@@ -44,6 +44,10 @@ Em 320px botão e nome quebram em duas linhas; nomes longos quebram sem empurrar
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | revisor | /projetos/novo/, /projetos/detalhe/, /conta/atendimento/ | 3 | `web/components/FilePicker.tsx + web/app/file-picker.css` (comentário `inteiro-demand: seletor-de-arquivo`) |
+| saude-financeira | /#/importar, /#/assistente | 2 | `public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)` (comentário `inteiro-demand: seletor-de-arquivo`) |
+
+### saude-financeira
+Variante área de soltar (drag-and-drop) com botão primário, múltiplos arquivos e estado `is-over`; no assistente, botão ghost que abre o seletor e mostra os anexos como Badge com remoção.
 
 ## Alternativas avaliadas
 TextField com type=file mostra o controle nativo do navegador, fora da identidade e diferente entre navegadores.
