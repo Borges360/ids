@@ -11,6 +11,7 @@ import { generateKeyPairSync } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { bootstrapFixture } from "../helpers/bootstrap-fixture.ts";
+import { IDS_VERSION } from "../helpers/ids-version.ts";
 it("transports bootstrap dry-run through the CLI without creating a worker", async () => {
   const fixture = await bootstrapFixture();
   try {
@@ -145,7 +146,7 @@ for (const mutation of [
     try {
       if (mutation === "archive")
         await writeFile(
-          join(fixture.dataset, "artifacts/tarballs/inteiro-cli-2.0.0-rc.1.tgz"),
+          join(fixture.dataset, `artifacts/tarballs/inteiro-cli-${IDS_VERSION}.tgz`),
           "changed",
         );
       if (mutation === "invalid-seed") {

@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Changed
+- Versão única de ponta a ponta: o `version` do `package.json` da raiz é a única fonte. A automação de release grava esse campo a partir das tags e dos Conventional Commits e roda `npm run version` (`scripts/sync-version.mjs`), que propaga a versão para todos os pacotes, dependências internas, `package-lock.json`, constantes do código (MCP `/health`, CLI, contratos, temas do Pi, tokens), demo e documentação. `npm run version:check` e o teste `version-lockstep` acusam qualquer divergência.
+- A numeração `2.0.0-rc.1` foi retirada e o arquivo `VERSION` removido: pacotes, tag, release do GitHub e `/health` passam a mostrar o mesmo número (1.5.0 em diante). Pré-release não é usado; o 2.0.0 fica para a mudança visual que quebra compatibilidade.
+
+## 1.5.0
+
+### Added
+- Skills `inteiro-conformance` (validação completa de um projeto até 100% de aderência, com fluxos de negócio sem impacto no cliente) e `inteiro-demand` (registro de componentes que faltam), geradas pelo gerador de skills. `inteiro skills generate --only <nomes> --out <dir>` instala só as skills escolhidas, com os arquivos de referência.
+- Pasta `demandas/` com processo, modelo e ranking por frequência × importância × relevância (`npm run demandas:rank`, `npm run demandas:check`).
+
+## 1.4.0
+
+### Added
+- Favicon do IDS (I em azul-600 do design system) na demonstração.
+
+## 1.3.2 — primeira versão do gitflow automático
+
+A tag `v1.3.2` foi a primeira criada pela automação de release. Ela reaproveitou o número da 1.3.2 manual (seção mais abaixo, documentação arquivada em `/v/1.3.2/`) e publicou também o conteúdo anunciado como `2.0.0-rc.1`.
+
 ### Added
 - `@inteiro/pi-theme`: temas `inteiro-dark`, `inteiro-light`, `inteiro-contrast-dark` e `inteiro-contrast-light` para o Pi, gerados dos tokens por `npm run generate:pi-theme`. Violeta em `accent`, laranja só em `bashMode` e `thinkingMax`, `color.selection.background` em `selectedBg`. O teste confere o arquivo gerado, os papéis do Pi 1.6 e contraste de 4,5:1.
 - Temas do Pi revistos papel por papel, com o tema Dracula para Pi como referência de componentes (não de visual):
@@ -20,9 +39,9 @@
 - Adaptador Pi do `@inteiro/terminal`: o item com foco ganha o fundo `selectedBg` na largura toda, além de `>` e `accent`, como manda a regra de foco. A barra de ações pinta cada botão pelo papel: salvar e tarefas com efeito externo em `bashMode` e negrito, as demais em `accent`, e o botão com foco com `selectedBg`. Antes a barra saía sem cor e o foco dependia só da cor do texto.
 - Perfil `standard`: a linha `[Buscar itens]` deixa de aparecer vazia no topo da lista; agora só aparece com filtro ativo, como texto secundário. A saída `legacy` não muda.
 
-## 2.0.0-rc.1
+## 2.0.0-rc.1 — numeração retirada, publicada na tag v1.3.2
 
-Release candidate: todos os pacotes numa única versão (`2.0.0-rc.1`). O visual mais suave da 2.0.0 ainda é proposta e não está nesta versão.
+Anunciada como release candidate com todos os pacotes numa única versão. Não chegou a ser tag: o conteúdo saiu na tag `v1.3.2` e segue nas versões seguintes. O visual mais suave continua proposta para a 2.0.0.
 
 ### Added
 - Documentação versionada: cópias congeladas das versões 1.1.0, 1.1.1, 1.3.1 e 1.3.2 em `docs-archive/<versão>/`, servidas em `/v/<versão>/`, lista em `/versions.json` e seletor de versão no menu da página. `scripts/archive-docs-version.mjs <ref> <versão>` gera a cópia a partir de um `release/x.y.z`; as páginas arquivadas mostram uma faixa de aviso. Novas seções "Versões da documentação" e changelog atualizado até 1.3.2.
@@ -37,7 +56,7 @@ Release candidate: todos os pacotes numa única versão (`2.0.0-rc.1`). O visual
 - `@inteiro/terminal` deixa de depender de `string-width`: a largura vem de uma tabela UAX #11 própria ou da medida injetada pelo renderer (`visibleWidth` no adaptador Pi). `openPiSettings` passa a usar o perfil Pi por padrão; a saída da raiz em `pt-BR` não muda.
 - O tratamento das mensagens do MCP foi movido para `packages/mcp/src/rpc.ts`, compartilhado por `stdio` e HTTP, sem mudança de comportamento.
 
-## 1.3.2
+## 1.3.2 — manual, anterior à automação
 
 ### Changed
 - Documentação do Terminal reorganizada: o grupo sai do topo do menu e passa a vir depois de Patterns, com cinco páginas (Visão geral, Fundamentos, Componentes, Padrões e Qualificação), em português e inglês.

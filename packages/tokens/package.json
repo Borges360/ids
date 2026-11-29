@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/tokens",
-  "version": "2.0.0-rc.1",
+  "version": "1.5.0",
   "description": "INTEIRO Identity Design System — catálogo DTCG 2025.10, temas e exportações",
   "type": "module",
   "sideEffects": [

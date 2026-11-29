@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/agent-core",
-  "version": "2.0.0-rc.1",
+  "version": "1.5.0",
   "description": "INTEIRO Agent Core — consulta de tokens, guidelines, recipes, auditoria e sugestão semântica",
   "type": "module",
   "exports": {
@@ -18,10 +18,10 @@
     "build": "node --experimental-strip-types ../tokens/src/build.ts"
   },
   "dependencies": {
-    "@inteiro/composition": "^2.0.0-rc.1",
-    "@inteiro/contracts": "^2.0.0-rc.1",
-    "@inteiro/terminal": "^2.0.0-rc.1",
-    "@inteiro/tokens": "2.0.0-rc.1",
+    "@inteiro/composition": "^1.5.0",
+    "@inteiro/contracts": "^1.5.0",
+    "@inteiro/terminal": "^1.5.0",
+    "@inteiro/tokens": "1.5.0",
     "yaml": "2.9.1"
   },
   "engines": {
