@@ -10,9 +10,11 @@
     "line-height normal",
     "tabela rolável",
     "table scroll",
-    "in-sr-only vazando"
+    "in-sr-only vazando",
+    "skip link",
+    "badge quebrando"
   ],
-  "resumo": "A receita CSS de Button não zera padding-block e line-height do agente do navegador, e a .in-table-wrap não contém o texto só-para-leitor nem tem foco visível quando rola; o input de .in-choice mantém a margem do agente.",
+  "resumo": "A receita CSS de Button não zera padding-block e line-height do agente do navegador, e a .in-table-wrap não contém o texto só-para-leitor nem tem foco visível quando rola; o input de .in-choice mantém a margem do agente. O link de salto aparece em capturas de página rolada e o selo quebra em pílula dentro de tabela.",
   "status": "aberta",
   "criadaEm": "2026-11-29",
   "atualizadaEm": "2026-11-29",
@@ -32,10 +34,10 @@
         "/#/conta",
         "/entrar"
       ],
-      "usos": 2,
+      "usos": 4,
       "importancia": 3,
       "relevancia": 5,
-      "provisorio": "public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-table-wrap)"
+      "provisorio": "public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-skip-link, .in-table .in-badge, .in-table-wrap)"
     },
     {
       "projeto": "lume",

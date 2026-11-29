@@ -15,7 +15,7 @@ Prioridade = projetos distintos × maior importância × média de relevância. 
 | 5 | [Gráfico comparativo (séries múltiplas, referência e composição)](./grafico-comparativo/especificacao.md) | variante | aberta | 32 | 2 | 4 | 4 | 7 | saude-financeira, lume |
 | 6 | [Conversa com assistente](./conversa-assistente/especificacao.md) | padrao | aberta | 32 | 2 | 4 | 4 | 2 | saude-financeira, lume |
 | 7 | [Rótulo de contexto (eyebrow)](./rotulo-de-contexto/especificacao.md) | componente | aberta | 30 | 3 | 2 | 5 | 46 | revisor, saude-financeira, lume |
-| 8 | [Normalização de Button e da tabela rolável](./normalizacao-botao-e-tabela/especificacao.md) | variante | aberta | 30 | 2 | 3 | 5 | 4 | saude-financeira, lume |
+| 8 | [Normalização de Button e da tabela rolável](./normalizacao-botao-e-tabela/especificacao.md) | variante | aberta | 30 | 2 | 3 | 5 | 6 | saude-financeira, lume |
 | 9 | [Cartão de escolha (radio/checkbox em cartão)](./cartao-de-escolha/especificacao.md) | variante | aberta | 16 | 1 | 4 | 4 | 7 | revisor |
 | 10 | [Barra de ações em lote](./barra-de-acoes-em-lote/especificacao.md) | componente | aberta | 12 | 1 | 3 | 4 | 1 | saude-financeira |
 
