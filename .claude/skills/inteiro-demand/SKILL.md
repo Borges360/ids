@@ -3,7 +3,7 @@ name: inteiro-demand
 description: "Registrar no projeto IDS (pasta demandas/) a especificação de um componente, variante, padrão ou token que falta no INTEIRO, deduplicando e contando a frequência por projeto para priorizar as próximas releases. Use quando uma validação, migração ou interface precisar de algo inexistente no INTEIRO, ou quando o usuário pedir para documentar uma demanda para o design system."
 license: MIT
 metadata:
-  inteiro: "2.0.0-rc.1"
+  inteiro: "1.5.0"
 ---
 
 # Demanda de componente para o INTEIRO

@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { createHash, generateKeyPairSync } from "node:crypto";
 import { hash, governanceContractHash } from "@inteiro/contracts";
 import { workerFixture } from "./worker-fixture.ts";
+import { IDS_VERSION } from "./ids-version.ts";
 export async function bootstrapFixture(realDistribution = false) {
   const fixture = await workerFixture();
   const write = async (path: string, value: unknown) => {
@@ -190,7 +191,7 @@ export async function bootstrapFixture(realDistribution = false) {
       packages: { "": { name: "synthetic-bootstrap", dependencies: {} } },
     };
     for (const name of names) {
-      const filename = `inteiro-${name}-2.0.0-rc.1.tgz`,
+      const filename = `inteiro-${name}-${IDS_VERSION}.tgz`,
         bytes = Buffer.from(
           "Synthetic dry-run integrity fixture only: " + name,
         ),
@@ -202,14 +203,14 @@ export async function bootstrapFixture(realDistribution = false) {
       );
       packages.push({
         name: "@inteiro/" + name,
-        version: "2.0.0-rc.1",
+        version: IDS_VERSION,
         filename,
         integrity,
       });
       lock.packages[""].dependencies["@inteiro/" + name] =
         "file:../tarballs/" + filename;
       lock.packages["node_modules/@inteiro/" + name] = {
-        version: "2.0.0-rc.1",
+        version: IDS_VERSION,
         resolved: "file:../tarballs/" + filename,
         integrity,
       };

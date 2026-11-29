@@ -16,6 +16,9 @@ Componentes, variantes, padrões e tokens que faltam nos projetos são registrad
 
 ## Semver
 
+**Versão única.** A fonte é o `version` do `package.json` da raiz. A automação de release (gitflow do harness) calcula a versão pelos Conventional Commits desde a última tag, grava esse campo e roda `npm run version`, que propaga o número para pacotes, dependências internas, lock, constantes do código, demo e documentação. Não edite versões à mão nem use pré-release (`-rc`): a automação recusa formato fora de `x.y.z`. Mudança incompatível entra com `feat!:` ou `BREAKING CHANGE:` e gera a major. `npm run version:check` verifica o alinhamento.
+
+
 Adicionar token, componente ou variante compatível: minor. Corrigir implementação preservando o contrato: patch. Remover/renomear token, mudar tipo ou significado semântico, remover prop ou alterar interação incompatível: major, com período de depreciação e guia de migração. `color.accent` continua compatível e depreciado; não foi removido.
 
 `check:tokens` compara o catálogo com `TOKEN_BASE_REF` (HEAD por padrão para alterações locais), rejeitando remoção, mudança de tipo ou CSS var. O primeiro commit da migração JSON usa o snapshot de contrato em `tests/fixtures`. A CI de PR busca o histórico e define o SHA base; Jenkins usa o commit anterior bem-sucedido quando disponível. A avaliação de significado continua na revisão humana.
