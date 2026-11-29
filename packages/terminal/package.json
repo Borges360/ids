@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/terminal",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "INTEIRO Terminal: contratos, estado e componentes portáveis; adaptadores optativos Pi e prompts",
   "type": "module",
   "exports": {

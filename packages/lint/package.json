@@ -1,15 +1,15 @@
 {
   "name": "@inteiro/lint",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "type": "module",
   "exports": "./src/index.ts",
   "files": [
     "src"
   ],
   "dependencies": {
-    "@inteiro/contracts": "1.5.0",
-    "@inteiro/tokens": "1.5.0",
-    "@inteiro/composition": "1.5.0",
+    "@inteiro/contracts": "1.5.1",
+    "@inteiro/tokens": "1.5.1",
+    "@inteiro/composition": "1.5.1",
     "typescript": "^5.9.2",
     "postcss": "^8.5.29",
     "parse5": "^8.0.0",
