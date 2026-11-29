@@ -1,6 +1,6 @@
 {
   "name": "inteiro",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "type": "module",
   "description": "INTEIRO — Identity Design System pessoal, completo e production-ready",
@@ -72,7 +72,7 @@
     "@earendil-works/pi-tui": "^1.5.2",
     "@fontsource-variable/recursive": "5.3.0",
     "@inquirer/prompts": "^7.10.1",
-    "@inteiro/visual": "^1.5.0",
+    "@inteiro/visual": "^1.5.1",
     "@playwright/test": "^1.64.1",
     "@storybook/addon-a11y": "^10.6.2",
     "@storybook/addon-docs": "^10.6.2",
