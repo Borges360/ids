@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "lista-de-descricao",
+  "titulo": "Lista de descrição (pares e métricas)",
+  "tipo": "componente",
+  "categoria": "display",
+  "status": "aberta",
+  "sinonimos": [
+    "description list",
+    "dl",
+    "key-value",
+    "resumo",
+    "stat",
+    "métricas",
+    "ficha"
+  ],
+  "resumo": "Lista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "revisor",
+      "rotas": [
+        "/",
+        "/projetos/",
+        "/projetos/novo/",
+        "/parceiros/",
+        "/admin/"
+      ],
+      "usos": 14,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)"
+    }
+  ],
+  "release": null
+}
