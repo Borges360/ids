@@ -32,6 +32,20 @@
       "relevancia": 5,
       "registradaEm": "2026-11-29",
       "provisorio": "web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/visao",
+        "/#/investimentos",
+        "/#/carteiras",
+        "/#/importar"
+      ],
+      "usos": 4,
+      "importancia": 3,
+      "relevancia": 5,
+      "provisorio": "public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)"
     }
   ],
   "release": null
