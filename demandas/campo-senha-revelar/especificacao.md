@@ -42,6 +42,10 @@ Em 320px o botão mantém 44px e o input encolhe (min-inline-size 0).
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | revisor | /entrar/, /cadastro/, /redefinir-senha/, /admin/ | 5 | `web/components/PasswordField.tsx` (comentário `inteiro-demand: campo-senha-revelar`) |
+| saude-financeira | /entrar | 2 | `public/entrar.html + public/js/entrar.js (.password, [data-toggle])` (comentário `inteiro-demand: campo-senha-revelar`) |
+
+### saude-financeira
+Entrar e Criar conta: botão Mostrar/Ocultar (`aria-controls` no campo) ao lado do `in-input`.
 
 ## Alternativas avaliadas
 TextField type=password não tem a ação; IconButton ao lado exige montar a composição em cada tela.

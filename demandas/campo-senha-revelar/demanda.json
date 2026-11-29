@@ -28,6 +28,17 @@
       "relevancia": 5,
       "registradaEm": "2026-11-29",
       "provisorio": "web/components/PasswordField.tsx"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/entrar"
+      ],
+      "usos": 2,
+      "importancia": 4,
+      "relevancia": 5,
+      "provisorio": "public/entrar.html + public/js/entrar.js (.password, [data-toggle])"
     }
   ],
   "release": null
