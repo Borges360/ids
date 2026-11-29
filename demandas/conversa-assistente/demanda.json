@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "conversa-assistente",
+  "titulo": "Conversa com assistente",
+  "tipo": "padrao",
+  "categoria": "display",
+  "sinonimos": [
+    "chat",
+    "mensagens",
+    "composer",
+    "assistente de IA",
+    "conversation",
+    "streaming"
+  ],
+  "resumo": "Padrão de conversa com assistente: lista de conversas, histórico com mensagens do usuário e respostas em fluxo, passos executados, anexos e campo de envio.",
+  "status": "aberta",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/assistente"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 4,
+      "provisorio": "public/js/views/chat.js + public/styles.css (.chat, .chat__log, .msg, .chat__composer)"
+    }
+  ],
+  "release": null
+}
