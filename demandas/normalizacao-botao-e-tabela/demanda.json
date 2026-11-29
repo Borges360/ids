@@ -12,7 +12,7 @@
     "table scroll",
     "in-sr-only vazando"
   ],
-  "resumo": "A receita CSS de Button não zera padding-block e line-height do agente do navegador, e a .in-table-wrap não contém o texto só-para-leitor nem tem foco visível quando rola.",
+  "resumo": "A receita CSS de Button não zera padding-block e line-height do agente do navegador, e a .in-table-wrap não contém o texto só-para-leitor nem tem foco visível quando rola; o input de .in-choice mantém a margem do agente.",
   "status": "aberta",
   "criadaEm": "2026-11-29",
   "atualizadaEm": "2026-11-29",
@@ -35,7 +35,7 @@
       "usos": 2,
       "importancia": 3,
       "relevancia": 5,
-      "provisorio": "public/styles.css (.in-button, .in-button--sm, .in-table-wrap)"
+      "provisorio": "public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-table-wrap)"
     }
   ],
   "release": null

@@ -8,7 +8,7 @@ Agir sobre várias linhas de uma tabela de uma vez (categorizar, mover, marcar c
 ## Anatomia
 1. Resumo da seleção: "N selecionado(s) · total".
 2. Ações rápidas: Select (categorizar, mover) e Buttons (secundário, danger, ghost "Limpar seleção").
-3. Contêiner aderente ao fim da área rolável, elevado sobre a tabela.
+3. Contêiner entre os filtros e a tabela, elevado, sem sobrepor linhas (WCAG 2.4.11).
 
 ## API proposta
 | Prop | Tipo | Obrigatória | Padrão | Descrição |
@@ -20,7 +20,7 @@ Agir sobre várias linhas de uma tabela de uma vez (categorizar, mover, marcar c
 | label | string | não | "Ações para os selecionados" | Nome da região. |
 
 ## Variantes
-Padrão (aderente ao fim). Sem primary: ações em lote são secundárias; excluir usa danger com confirmação que nomeia a quantidade e o total.
+Padrão (acima da tabela). Uma variante aderente só pode existir se reservar espaço para não encobrir linhas e foco. Sem primary: ações em lote são secundárias; excluir usa danger com confirmação que nomeia a quantidade e o total.
 
 ## Estados
 oculta (0), visível, ação em andamento (loading no botão), erro (Toast danger), após excluir (Toast com Desfazer).
@@ -34,8 +34,6 @@ oculta (0), visível, ação em andamento (loading no botão), erro (Toast dange
 | contêiner | shadow | `elevation.2` |
 | contêiner | padding | `space.300` `space.400` |
 | contêiner | gap | `space.200` |
-| contêiner | inset-block-end | `space.400` |
-| contêiner | z-index | `z.raised` |
 
 ## Acessibilidade
 `role="region"` com nome; a contagem anunciada por `aria-live="polite"`; ordem de foco depois da tabela; alvos ≥ 44px; "Limpar seleção" devolve o foco ao "selecionar todos".

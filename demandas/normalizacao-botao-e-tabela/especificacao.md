@@ -5,10 +5,11 @@
 ## Propósito
 Duas lacunas das receitas CSS de `components.css` 1.5.0 que todo consumidor sem framework encontra:
 1. `.in-button` define `min-block-size` e `padding-inline`, mas não `padding-block` nem `line-height`. O agente do navegador deixa `padding: 1px 6px` e `line-height: normal` em `<button>`: valores fora da escala de espaço e da escala tipográfica em todos os botões.
-2. `.in-table-wrap` rola no eixo inline, mas não é bloco de contenção: o `.in-sr-only` de um cabeçalho (`position: absolute`) escapa do recorte e cria rolagem horizontal na página em 390px. A receita também não dá foco visível nem papel de região, que o padrão `data-table` (`in-table-scroll`, `role=region`, `tabindex=0`) já pede.
+2. `.in-choice input` herda a margem do agente (3–5px) em checkbox e radio, fora da escala de espaço.
+3. `.in-table-wrap` rola no eixo inline, mas não é bloco de contenção: o `.in-sr-only` de um cabeçalho (`position: absolute`) escapa do recorte e cria rolagem horizontal na página em 390px. A receita também não dá foco visível nem papel de região, que o padrão `data-table` (`in-table-scroll`, `role=region`, `tabindex=0`) já pede.
 
 ## Anatomia
-Sem partes novas: ajuste das receitas existentes `.in-button`, `.in-button--sm` e `.in-table-wrap`.
+Sem partes novas: ajuste das receitas existentes `.in-button`, `.in-button--sm`, `.in-choice input` e `.in-table-wrap`.
 
 ## API proposta
 | Prop | Tipo | Obrigatória | Padrão | Descrição |
@@ -28,6 +29,7 @@ Nenhuma nova. Vale para todas as variantes de Button e para toda tabela rolável
 | .in-button | padding-block | `space.000` |
 | .in-button | line-height | `type.body-sm.line-height` |
 | .in-button--sm | line-height | `type.label.line-height` |
+| .in-choice input | margin | `space.000` |
 | .in-table-wrap | position | `relative` (sem token) |
 | .in-table-wrap:focus-visible | outline | `border.focus` + `color.focus.ring`, offset `space.050` |
 
@@ -43,12 +45,13 @@ Não se aplica.
 ## Casos de uso por projeto
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
-| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta, /entrar | 2 | `public/styles.css (.in-button, .in-button--sm, .in-table-wrap)` (comentário `inteiro-demand: normalizacao-botao-e-tabela`) |
+| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta, /entrar | 2 | `public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-table-wrap)` (comentário `inteiro-demand: normalizacao-botao-e-tabela`) |
 
 ## Alternativas avaliadas
 Usar `composition.css` (tem `in-table-scroll`): redefine `.in-app-shell` e `.in-skip-link` em conflito com `components.css`. Reescrever o botão no projeto: seria reimplementar o componente.
 
 ## Critérios de aceite
+- [ ] `.in-choice input` sem margem do agente.
 - [ ] `.in-button` com `padding-block` e `line-height` por token; teste de estilos computados sem valor do agente.
 - [ ] `.in-table-wrap` com `position: relative` e foco visível; `DataTable` com região nomeada e focável.
 - [ ] Teste em 320px sem rolagem horizontal da página com cabeçalho `in-sr-only`.
