@@ -42,6 +42,10 @@ Substantivo ou locução curta: "Minha conta", "Novo pedido", "Acompanhamento".
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/perfil/, /conta/seguranca/, /conta/dados/, /conta/atendimento/, /parceiros/, /admin/, /admin/atendimento/, /entrar/, /cadastro/, /recuperar-senha/, /redefinir-senha/, /verificar-email/, /termos/, /privacidade/ | 31 | `web/app/globals.css (.eyebrow)` (comentário `inteiro-demand: rotulo-de-contexto`) |
+| saude-financeira | /#/visao, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/importar | 11 | `public/styles.css (.overline)` (comentário `inteiro-demand: rotulo-de-contexto`) |
+
+### saude-financeira
+Mês e carteira em exibição acima do título da seção; rótulos de valor dentro de cartões.
 
 ## Alternativas avaliadas
 `.in-field__label` nomeia campo (semântica errada); `.in-muted` não tem o peso e o tracking de rótulo; `Heading` cria nível de título indevido.

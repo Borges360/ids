@@ -44,6 +44,22 @@
       "relevancia": 5,
       "registradaEm": "2026-11-29",
       "provisorio": "web/app/globals.css (.eyebrow)"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/visao",
+        "/#/categorias",
+        "/#/oportunidades",
+        "/#/investimentos",
+        "/#/carteiras",
+        "/#/importar"
+      ],
+      "usos": 11,
+      "importancia": 2,
+      "relevancia": 5,
+      "provisorio": "public/styles.css (.overline)"
     }
   ],
   "release": null
