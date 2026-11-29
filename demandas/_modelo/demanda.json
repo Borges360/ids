@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "_modelo",
+  "titulo": "Nome do componente",
+  "tipo": "componente",
+  "categoria": "forms | display | navigation | overlays | feedback | data | templates",
+  "status": "aberta",
+  "sinonimos": [],
+  "resumo": "Uma frase: o problema que o componente resolve.",
+  "criadaEm": "AAAA-MM-DD",
+  "atualizadaEm": "AAAA-MM-DD",
+  "ocorrencias": [
+    {
+      "projeto": "<id do projeto no harness.yaml>",
+      "rotas": ["/rota"],
+      "usos": 1,
+      "importancia": 3,
+      "relevancia": 3,
+      "registradaEm": "AAAA-MM-DD",
+      "provisorio": "caminho/da/implementacao-provisoria"
+    }
+  ],
+  "release": null
+}

@@ -48,6 +48,10 @@ async function writeSkillDir(
     const path = join(base, skill.name, "SKILL.md");
     const st = await writer(path, frontmatter(skill), opts);
     actions.push(`${st} ${path}`);
+    for (const [rel, contents] of Object.entries(skill.files ?? {})) {
+      const extra = join(base, skill.name, rel);
+      actions.push(`${await writer(extra, contents, opts)} ${extra}`);
+    }
   }
   return actions;
 }

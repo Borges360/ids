@@ -10,6 +10,10 @@ A fonte editável é `packages/tokens/source/catalog.json`. Os demais arquivos e
 4. Abrir PR com comportamento antes/depois, impacto, migração e evidências. Revisão de design e desenvolvimento antecede merge.
 5. Promover a release pelo Jenkins e confirmar commit, imagem, rollout e health. Guardar URL do build e resultado. Em falha, restaurar a imagem anterior pelo procedimento do ambiente.
 
+## Demandas de consumidores
+
+Componentes, variantes, padrões e tokens que faltam nos projetos são registrados em `demandas/` pela skill `inteiro-demand`, a partir da validação `inteiro-conformance`. Ao planejar cada release minor, leia `demandas/RANKING.md` (prioridade = projetos distintos × maior importância × média de relevância), escolha as do topo, marque `planejada` e, na entrega, `implementada` com a versão. `npm run demandas:check` valida as demandas e o ranking.
+
 ## Semver
 
 Adicionar token, componente ou variante compatível: minor. Corrigir implementação preservando o contrato: patch. Remover/renomear token, mudar tipo ou significado semântico, remover prop ou alterar interação incompatível: major, com período de depreciação e guia de migração. `color.accent` continua compatível e depreciado; não foi removido.
