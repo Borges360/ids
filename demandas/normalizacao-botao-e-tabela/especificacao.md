@@ -50,6 +50,7 @@ Não se aplica.
 
 ### lume
 Medido por estilos computados em 5 larguras × 2 temas: todo `.in-button` saía com `padding-block: 1px` (agente). Além do botão, três elementos de texto do agente ficam fora das escalas quando a receita `.in-root` não os normaliza: `small` (`font-size: smaller` → 10px sob caption 12px), `p` (`margin: 1em` → 14px fora da escala de espaço) e `code` (`monospace` em vez de `font.family.machine`). Proposta complementar: `.in-root small { font-size: type.caption.size; line-height: type.caption.line-height }`, `.in-root p { margin-block: space.300 }` (ou 0, com o ritmo dado pelos contêineres) e `.in-root code { font-family: font.family.machine; font-variation-settings: font.voice.machine }`.
+Na tabela: `.in-table caption` tem só `padding-block`, então a legenda começa `space.300` antes do texto das células (`th`/`td` usam `padding-inline: space.300`); proposta `.in-table caption { padding-inline: space.300 }`. E a `.in-table` sem `nowrap` quebra cada célula numérica em várias linhas a 320–390px; o lume resolveu com `inline-size: max-content; min-inline-size: 100%` nas tabelas de 5+ colunas dentro do `.in-table-wrap` — candidato a modificador `.in-table--data` na receita.
 
 ## Alternativas avaliadas
 Usar `composition.css` (tem `in-table-scroll`): redefine `.in-app-shell` e `.in-skip-link` em conflito com `components.css`. Reescrever o botão no projeto: seria reimplementar o componente.
