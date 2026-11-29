@@ -1,0 +1,59 @@
+# AppShell com barra lateral de altura total e cabeçalho móvel contextual
+
+> Demanda `app-shell-barra-lateral` · tipo: variante · status: aberta
+
+## Propósito
+Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.
+
+## Anatomia
+Barra lateral fixa (sticky, 100dvh): marca; bloco de contexto do espaço de trabalho; navegação com rótulos de grupo e itens com ícone; rodapé com avatar, nome, papel e Sair. Área de trabalho: barra superior com área e título da página e ações (tema, perfil); `main`. No celular (≤ 760px): cabeçalho de uma faixa com marca, botão de menu, área/título e ações; o menu abre a navegação em painel.
+
+## API proposta
+| Prop | Tipo | Obrigatória | Padrão | Descrição |
+| --- | --- | --- | --- | --- |
+| brand | ReactNode | sim | — | Marca com link para o início. |
+| context | { label: string; title: string; detail?: string } | não | — | Bloco de contexto do espaço. |
+| groups | { label: string; items: NavItem & { icon?: ReactNode }[] }[] | sim | — | Navegação agrupada. |
+| account | ReactNode | não | — | Rodapé da barra (avatar, nome, sair). |
+| pageContext | { area: string; title: string } | sim | — | Área e título exibidos na barra superior e no cabeçalho móvel. |
+| actions | ReactNode | não | — | Ações globais (tema, perfil). |
+
+## Variantes
+`sidebar` (esta) e a atual `header` do AppShell. Densidade focus para admin (já existente).
+
+## Estados
+Menu móvel fechado/aberto (aria-expanded); item atual (aria-current=page, violeta); hover nos itens; foco visível; navegação fecha o menu.
+
+## Tokens
+| Parte | Propriedade | Token |
+| --- | --- | --- |
+| barra lateral | background | color.background.surface |
+| barra lateral | border-inline-end | border.hairline + color.border.subtle |
+| item | min-block-size | touch.target.min |
+| item atual | background / color | color.identity.subtle / color.identity.primary |
+| item hover | background | color.background.raised |
+| espaços | padding / gap | space.100 … space.800 |
+| avatar | tamanho | avatar.size.md |
+
+## Acessibilidade
+Um `main`; skip link para ele; `nav` com nome; botão de menu com aria-controls/aria-expanded e nome que muda (Abrir/Fechar menu); Escape fecha e devolve o foco ao botão; alvos ≥ 44px; ordem de foco: marca, menu, contexto, navegação.
+
+## Responsividade, RTL, tema e densidade
+Desktop: barra 224–248px; tablet (≤ 1100px) estreita; ≤ 760px vira cabeçalho de uma faixa (≤ 64px) sem rolagem horizontal em 320px; propriedades lógicas para RTL; dark/light pelos semânticos.
+
+## Microcopy
+"Abrir menu" / "Fechar menu"; "Pular para o conteúdo"; rótulos de grupo curtos ("Trabalho", "Minha conta", "Gestão").
+
+## Casos de uso por projeto
+| Projeto | Rota | Uso | Implementação provisória |
+| --- | --- | --- | --- |
+| revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/, /parceiros/, /admin/, /admin/atendimento/ | 1 | `web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)` (comentário `inteiro-demand: app-shell-barra-lateral`) |
+
+## Alternativas avaliadas
+AppShell oficial: cabeçalho no topo de largura total, sem bloco de contexto nem conta, menu móvel por `<details>` sem Escape nem retorno de foco e sem título contextual no celular. SideNav/Navigation: itens sem ícone e sem grupos.
+
+## Critérios de aceite
+- [ ] Componente React e classes CSS com tokens.
+- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.
+- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.
+- [ ] Projetos de origem avisados para trocar a implementação provisória.
