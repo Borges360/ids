@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "cartao-de-escolha",
+  "titulo": "Cartão de escolha (radio/checkbox em cartão)",
+  "tipo": "variante",
+  "categoria": "forms",
+  "status": "aberta",
+  "sinonimos": [
+    "choice card",
+    "radio card",
+    "opção em cartão",
+    "seletor segmentado",
+    "tile select"
+  ],
+  "resumo": "Variante de Radio/Checkbox em que a opção é um cartão clicável com título e descrição, e variante compacta em grade para escalas (intensidade 1–5).",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "revisor",
+      "rotas": [
+        "/projetos/novo/"
+      ],
+      "usos": 7,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2026-11-29",
+      "provisorio": "web/app/wizard.css (.choice-card, .intensity-option, .acceptance-check)"
+    }
+  ],
+  "release": null
+}
