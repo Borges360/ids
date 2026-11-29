@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { allTokens, type TokenDef } from "@inteiro/tokens";
+import { allTokens, VERSION, type TokenDef } from "@inteiro/tokens";
 import { GUIDELINES, RECIPES, COMPONENTS } from "@inteiro/agent-core";
 import { conformanceSkills } from "./skills-conformance.ts";
 
@@ -81,7 +81,7 @@ name: ${skill.name}
 description: ${JSON.stringify(skill.description)}
 license: MIT
 metadata:
-  inteiro: "2.0.0-rc.1"
+  inteiro: "${VERSION}"
 ---
 
 ${skill.body}

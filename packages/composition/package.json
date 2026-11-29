@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/composition",
-  "version": "2.0.0-rc.1",
+  "version": "1.5.1",
   "type": "module",
   "exports": {
     "./coverage": "./coverage-matrix.json",
@@ -21,8 +21,8 @@
     "fonts"
   ],
   "dependencies": {
-    "@inteiro/contracts": "^2.0.0-rc.1",
-    "@inteiro/tokens": "^2.0.0-rc.1"
+    "@inteiro/contracts": "^1.5.1",
+    "@inteiro/tokens": "^1.5.1"
   },
   "license": "MIT"
 }

@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 // @ts-expect-error plain ESM script without declarations
 import { vendor, check, closure } from "../../scripts/vendor-terminal.mjs";
+import { IDS_VERSION } from "../helpers/ids-version.ts";
 
 // Inside node_modules/.cache so the vendored pi.js resolves @earendil-works/pi-tui from the IDS install.
 const cache = resolve("node_modules/.cache");
@@ -25,7 +26,7 @@ describe("vendor:terminal", () => {
     it(`writes a verifiable ${format} copy with provenance and detects drift`, async () => {
       const out = join(base, format);
       const m = vendor({ out, format, date: "2026-11-23T00:00:00Z", allowDirty: true });
-      expect(m.version).toBe("2.0.0-rc.1");
+      expect(m.version).toBe(IDS_VERSION);
       expect(m.contract).toBe("1.0.0");
       expect(m.source.commit).toMatch(/^[a-f0-9]{40}$/);
       expect(m.source.date).toBe("2026-11-23T00:00:00.000Z");
