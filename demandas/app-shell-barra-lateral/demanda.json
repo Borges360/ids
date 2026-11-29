@@ -71,7 +71,7 @@
       "importancia": 4,
       "relevancia": 4,
       "registradaEm": "2026-11-29",
-      "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, main#main) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
+      "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, #main com role=main alternado pelo JS) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
     }
   ],
   "release": null
