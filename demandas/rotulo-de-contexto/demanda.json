@@ -60,6 +60,21 @@
       "importancia": 2,
       "relevancia": 5,
       "provisorio": "public/styles.css (.overline)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/",
+        "/#dashboard",
+        "/#campaigns",
+        "/#insights",
+        "/#reports"
+      ],
+      "usos": 4,
+      "importancia": 2,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/app.css (.eyebrow) + ui/index.html/app.js"
     }
   ],
   "release": null

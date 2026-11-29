@@ -53,6 +53,25 @@
       "importancia": 3,
       "relevancia": 4,
       "provisorio": "public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/#dashboard",
+        "/#campaigns",
+        "/#chat",
+        "/#insights",
+        "/#reports",
+        "/#explore",
+        "/#control",
+        "/#profile",
+        "/#admin"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, main#main) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
     }
   ],
   "release": null

@@ -43,9 +43,13 @@ Rótulos substantivos curtos ("Total", "Disponível", "Em revisão").
 | --- | --- | --- | --- |
 | revisor | /, /projetos/, /projetos/novo/, /parceiros/, /admin/ | 14 | `web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)` (comentário `inteiro-demand: lista-de-descricao`) |
 | saude-financeira | /#/visao, /#/investimentos, /#/carteiras, /#/importar | 4 | `public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)` (comentário `inteiro-demand: lista-de-descricao`) |
+| lume | /#profile, /#admin | 7 | `ui/app.css` (`.profile-grid dl`, `.ai-billing-panel dl`, `.ai-activity-grid`, `.admin-ai-keys`) (comentário `inteiro-demand: lista-de-descricao`) |
 
 ### saude-financeira
 Grade de indicadores (receitas, despesas, resultado, investido) no padrão stat-card, com valor em voz machine e nota de contexto; totais por carteira e resumo da planilha.
+
+### lume
+Perfil (conta, Google Ads, cobrança e uso de IA) e admin (chaves e atividade de IA): `dl` de pares em duas colunas que vira uma coluna abaixo de 760px; a variante de métricas mostra uso e limite com algarismos tabulares.
 
 ## Alternativas avaliadas
 List é `ul` sem pares; DataTable é pesado para 2–6 pares; Card + Text perde a semântica dl.

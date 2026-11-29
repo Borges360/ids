@@ -48,6 +48,10 @@ SVG fluido; barras horizontais reorganizam rótulo e valor em 320px; propriedade
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | saude-financeira | /#/visao, /#/investimentos | 4 | `public/js/views/overview.js (monthlyChart, categoryBars) + public/js/views/investments.js (.stack) + public/styles.css (.bars, .bar, .stack, .chart)` (comentário `inteiro-demand: grafico-comparativo`) |
+| lume | /#dashboard, /#campaigns, /#admin | 3 | `ui/app.js` (gráficos SVG) + `ui/app.css` (`.chart`, `.chart-legend`, `.donut`) (comentário `inteiro-demand: grafico-comparativo`) |
+
+### lume
+Dashboard de Google Ads: série temporal por métrica (custo, conversões, valor) com granularidade dia/semana/mês, **comparação com o período anterior** (linha de referência), **empilhamento por campanha** (até 6 séries com `dataviz.categorical`), legenda alternável (`aria-pressed`), ponto ativo navegável por teclado com detalhe em `aria-live`, tabela equivalente em `details`, exportação CSV e **rosca de composição** por campanha. No admin, série diária de uso de IA com abas Gráfico/Tabela (`in-tabs`).
 
 ## Alternativas avaliadas
 Chart bar com uma série por gráfico duplica eixos e perde a comparação; `Progress` não tem referência nem cor por categoria; pie para alocação perde leitura de proporções pequenas.

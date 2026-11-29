@@ -46,6 +46,10 @@ Não se aplica.
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta, /entrar | 2 | `public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-table-wrap)` (comentário `inteiro-demand: normalizacao-botao-e-tabela`) |
+| lume | /, /#dashboard, /#campaigns, /#chat, /#insights, /#reports, /#explore, /#control, /#profile, /#admin | 2 | `ui/app.css` (`.in-button { padding-block }`; `small`, `p`, `code`) (comentário `inteiro-demand: normalizacao-botao-e-tabela`) |
+
+### lume
+Medido por estilos computados em 5 larguras × 2 temas: todo `.in-button` saía com `padding-block: 1px` (agente). Além do botão, três elementos de texto do agente ficam fora das escalas quando a receita `.in-root` não os normaliza: `small` (`font-size: smaller` → 10px sob caption 12px), `p` (`margin: 1em` → 14px fora da escala de espaço) e `code` (`monospace` em vez de `font.family.machine`). Proposta complementar: `.in-root small { font-size: type.caption.size; line-height: type.caption.line-height }`, `.in-root p { margin-block: space.300 }` (ou 0, com o ritmo dado pelos contêineres) e `.in-root code { font-family: font.family.machine; font-variation-settings: font.voice.machine }`.
 
 ## Alternativas avaliadas
 Usar `composition.css` (tem `in-table-scroll`): redefine `.in-app-shell` e `.in-skip-link` em conflito com `components.css`. Reescrever o botão no projeto: seria reimplementar o componente.

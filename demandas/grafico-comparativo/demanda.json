@@ -30,6 +30,19 @@
       "importancia": 3,
       "relevancia": 4,
       "provisorio": "public/js/views/overview.js (monthlyChart, categoryBars) + public/js/views/investments.js (.stack) + public/styles.css (.bars, .bar, .stack, .chart)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/#dashboard",
+        "/#campaigns",
+        "/#admin"
+      ],
+      "usos": 3,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/app.js (chartFocusableAttrs, gráficos SVG) + ui/app.css (.chart, .chart-legend, .donut)"
     }
   ],
   "release": null

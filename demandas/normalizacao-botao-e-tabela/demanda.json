@@ -36,6 +36,26 @@
       "importancia": 3,
       "relevancia": 5,
       "provisorio": "public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-table-wrap)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/",
+        "/#dashboard",
+        "/#campaigns",
+        "/#chat",
+        "/#insights",
+        "/#reports",
+        "/#explore",
+        "/#control",
+        "/#profile",
+        "/#admin"
+      ],
+      "usos": 2,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/app.css (.in-button padding-block; small, p e code normalizados)"
     }
   ],
   "release": null

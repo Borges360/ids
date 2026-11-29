@@ -43,9 +43,13 @@ Substantivo ou locução curta: "Minha conta", "Novo pedido", "Acompanhamento".
 | --- | --- | --- | --- |
 | revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/perfil/, /conta/seguranca/, /conta/dados/, /conta/atendimento/, /parceiros/, /admin/, /admin/atendimento/, /entrar/, /cadastro/, /recuperar-senha/, /redefinir-senha/, /verificar-email/, /termos/, /privacidade/ | 31 | `web/app/globals.css (.eyebrow)` (comentário `inteiro-demand: rotulo-de-contexto`) |
 | saude-financeira | /#/visao, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/importar | 11 | `public/styles.css (.overline)` (comentário `inteiro-demand: rotulo-de-contexto`) |
+| lume | /, /#dashboard, /#campaigns, /#insights, /#reports | 4 | `ui/app.css` (`.eyebrow`) (comentário `inteiro-demand: rotulo-de-contexto`) |
 
 ### saude-financeira
 Mês e carteira em exibição acima do título da seção; rótulos de valor dentro de cartões.
+
+### lume
+Eyebrow em caixa alta acima do `h1` da entrada pública ("INTELIGÊNCIA DE CAMPANHAS") e dos cabeçalhos de página, em `color.identity.primary`, `type.caption.size` e `type.overline.tracking`.
 
 ## Alternativas avaliadas
 `.in-field__label` nomeia campo (semântica errada); `.in-muted` não tem o peso e o tracking de rótulo; `Heading` cria nível de título indevido.

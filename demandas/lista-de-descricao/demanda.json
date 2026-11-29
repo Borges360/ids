@@ -46,6 +46,18 @@
       "importancia": 3,
       "relevancia": 5,
       "provisorio": "public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/#profile",
+        "/#admin"
+      ],
+      "usos": 7,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/app.css (.profile-grid dl, .ai-billing-panel dl, .ai-activity-grid, .admin-ai-keys)"
     }
   ],
   "release": null

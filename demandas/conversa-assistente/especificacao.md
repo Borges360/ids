@@ -50,6 +50,10 @@ Lista vira faixa horizontal abaixo de 1024px; histórico sem altura máxima no c
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | saude-financeira | /#/assistente | 1 | `public/js/views/chat.js + public/styles.css (.chat, .chat__log, .msg, .chat__composer)` (comentário `inteiro-demand: conversa-assistente`) |
+| lume | /#chat | 1 | `ui/app.js` (`renderChat`) + `ui/app.css` (`.chat-layout`, `.message`, `.compose-box`, `.conversation`) (comentário `inteiro-demand: conversa-assistente`) |
+
+### lume
+Assistente de Google Ads: lista de conversas ("Suas conversas" em diálogo no celular), boas-vindas com sugestões (botões secondary), mensagens com avatar do assistente, "próximo passo" destacado, aviso de limite de uso de IA acima do composer, seletor de modelo e estado "Preparando resposta" (já trocado por `in-spinner` + `role=status`). Erros do provedor aparecem no próprio fluxo com texto do que fazer em seguida.
 
 ## Alternativas avaliadas
 Card + List + Textarea: perde log/streaming e a separação por autor; MasterDetailTemplate não cobre o composer.
