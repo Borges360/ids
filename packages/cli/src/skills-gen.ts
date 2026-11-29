@@ -1,12 +1,15 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { allTokens, type TokenDef } from "@inteiro/tokens";
 import { GUIDELINES, RECIPES, COMPONENTS } from "@inteiro/agent-core";
+import { conformanceSkills } from "./skills-conformance.ts";
 
 export interface SkillDoc {
   name: string;
   description: string;
   body: string;
+  /** Arquivos extras da skill (caminho relativo → conteúdo), ex.: references/*.md. */
+  files?: Record<string, string>;
 }
 
 export function skillNameFor(token: TokenDef): string {
@@ -106,7 +109,7 @@ Procedimento:
 8. WCAG 2.2 AA + target 44px + focus visível + reduced-motion + RTL lógico.
 9. Auditoria de código é estática. Use o MCP \`inteiro_get_visual_review\` e confira capturas renderizadas antes de declarar harmonia visual.
 
-Skills relacionadas: inteiro-interface, inteiro-audit, inteiro-migrate, inteiro-choose-token, inteiro-identity, inteiro-a11y, inteiro-voice, inteiro-components, inteiro-validate.
+Skills relacionadas: inteiro-interface, inteiro-audit, inteiro-migrate, inteiro-choose-token, inteiro-identity, inteiro-a11y, inteiro-voice, inteiro-components, inteiro-validate, inteiro-conformance, inteiro-demand.
 `
     },
     {
@@ -181,8 +184,11 @@ Warm Frost sobre Obsidian. Sem Inter, sem neon, sem glassmorphism.
 npx inteiro tokens validate
 npx inteiro audit .
 npx inteiro agents doctor
+
+Validação completa do projeto (todas as páginas, fluxos não destrutivos, versão instalada e correção até 100%): skill \`inteiro-conformance\`.
 `
-    }
+    },
+    ...conformanceSkills()
   ];
 }
 
@@ -196,21 +202,37 @@ export function skillIndex(): string[] {
   return allTokens().map(skillNameFor);
 }
 
-export async function generateSkills(outDir: string, opts: { dryRun: boolean }): Promise<{ count: number; dir: string }> {
+export async function writeSkill(outDir: string, skill: SkillDoc): Promise<void> {
+  const dir = join(outDir, skill.name);
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, "SKILL.md"), frontmatter(skill), "utf8");
+  for (const [rel, contents] of Object.entries(skill.files ?? {})) {
+    const path = join(dir, rel);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, contents, "utf8");
+  }
+}
+
+export async function generateSkills(
+  outDir: string,
+  opts: { dryRun: boolean; only?: string[] }
+): Promise<{ count: number; dir: string; skills?: string[] }> {
+  if (opts.only?.length) {
+    const top = topLevelSkills();
+    const unknown = opts.only.filter((n) => !top.some((s) => s.name === n));
+    if (unknown.length) throw new Error(`Skill canônica desconhecida: ${unknown.join(", ")}`);
+    const selected = top.filter((s) => opts.only!.includes(s.name));
+    if (!opts.dryRun) {
+      await mkdir(outDir, { recursive: true });
+      for (const skill of selected) await writeSkill(outDir, skill);
+    }
+    return { count: selected.length, dir: outDir, skills: selected.map((s) => s.name) };
+  }
   const tokens = allTokens();
   if (opts.dryRun) return { count: tokens.length + topLevelSkills().length, dir: outDir };
   await mkdir(outDir, { recursive: true });
-  for (const skill of topLevelSkills()) {
-    const dir = join(outDir, skill.name);
-    await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, "SKILL.md"), frontmatter(skill), "utf8");
-  }
-  for (const token of tokens) {
-    const skill = tokenSkill(token);
-    const dir = join(outDir, skill.name);
-    await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, "SKILL.md"), frontmatter(skill), "utf8");
-  }
+  for (const skill of topLevelSkills()) await writeSkill(outDir, skill);
+  for (const token of tokens) await writeSkill(outDir, tokenSkill(token));
   const index = {
     generated: true,
     count: tokens.length,

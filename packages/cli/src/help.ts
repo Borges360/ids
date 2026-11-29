@@ -47,6 +47,7 @@ Comandos:
 
   skills list                  Lista skills canônicas e geradas
   skills generate              Gera SKILL.md por token
+    --only <a,b> --out <dir>   Gera só as skills canônicas indicadas (instalação seletiva)
   skills explain <name>        Explica uma skill
 
   agents list                  Lista harnesses e mecanismos reais

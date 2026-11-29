@@ -432,8 +432,13 @@ export async function run(argv: string[]): Promise<number> {
     if (cmd[0] === "skills" && cmd[1] === "generate") {
       const outDir =
         flag(flags, "out") || join(cwd, "packages", "skills", "generated");
+      const only = (flag(flags, "only") || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
       const result = await generateSkills(outDir, {
         dryRun: bool(flags, "dry-run"),
+        only,
       });
       return print(
         {
