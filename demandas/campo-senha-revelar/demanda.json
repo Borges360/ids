@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "campo-senha-revelar",
+  "titulo": "Campo de senha com mostrar/ocultar",
+  "tipo": "variante",
+  "categoria": "forms",
+  "status": "aberta",
+  "sinonimos": [
+    "password field",
+    "senha",
+    "revelar senha",
+    "toggle password"
+  ],
+  "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "revisor",
+      "rotas": [
+        "/entrar/",
+        "/cadastro/",
+        "/redefinir-senha/",
+        "/admin/"
+      ],
+      "usos": 5,
+      "importancia": 4,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "web/components/PasswordField.tsx"
+    }
+  ],
+  "release": null
+}
