@@ -48,6 +48,10 @@ Desktop: barra 224–248px; tablet (≤ 1100px) estreita; ≤ 760px vira cabeça
 | Projeto | Rota | Uso | Implementação provisória |
 | --- | --- | --- | --- |
 | revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/, /parceiros/, /admin/, /admin/atendimento/ | 1 | `web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)` (comentário `inteiro-demand: app-shell-barra-lateral`) |
+| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta | 1 | `public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)` (comentário `inteiro-demand: app-shell-barra-lateral`) |
+
+### saude-financeira
+Painel financeiro em HTML puro: barra lateral de altura total com marca e navegação com ícones; no topo da área principal, título da página, seletores de carteira e mês e a conta. No celular usa `details.in-mobile-nav` com Esc e fechamento ao navegar, implementados no projeto.
 
 ## Alternativas avaliadas
 AppShell oficial: cabeçalho no topo de largura total, sem bloco de contexto nem conta, menu móvel por `<details>` sem Escape nem retorno de foco e sem título contextual no celular. SideNav/Navigation: itens sem ícone e sem grupos.

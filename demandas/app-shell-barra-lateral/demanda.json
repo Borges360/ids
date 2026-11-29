@@ -34,6 +34,25 @@
       "relevancia": 4,
       "registradaEm": "2026-11-29",
       "provisorio": "web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/visao",
+        "/#/lancamentos",
+        "/#/importar",
+        "/#/categorias",
+        "/#/oportunidades",
+        "/#/investimentos",
+        "/#/carteiras",
+        "/#/assistente",
+        "/#/conta"
+      ],
+      "usos": 1,
+      "importancia": 3,
+      "relevancia": 4,
+      "provisorio": "public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)"
     }
   ],
   "release": null
