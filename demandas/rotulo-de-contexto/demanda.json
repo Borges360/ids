@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "rotulo-de-contexto",
+  "titulo": "Rótulo de contexto (eyebrow)",
+  "tipo": "componente",
+  "categoria": "display",
+  "status": "aberta",
+  "sinonimos": [
+    "eyebrow",
+    "overline",
+    "sobretítulo",
+    "kicker",
+    "rótulo de seção"
+  ],
+  "resumo": "Texto curto acima do título que situa a página, o cartão ou o grupo (área, etapa, tipo de registro).",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "revisor",
+      "rotas": [
+        "/",
+        "/projetos/",
+        "/projetos/novo/",
+        "/projetos/detalhe/",
+        "/assistente/",
+        "/conta/perfil/",
+        "/conta/seguranca/",
+        "/conta/dados/",
+        "/conta/atendimento/",
+        "/parceiros/",
+        "/admin/",
+        "/admin/atendimento/",
+        "/entrar/",
+        "/cadastro/",
+        "/recuperar-senha/",
+        "/redefinir-senha/",
+        "/verificar-email/",
+        "/termos/",
+        "/privacidade/"
+      ],
+      "usos": 31,
+      "importancia": 2,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "web/app/globals.css (.eyebrow)"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/visao",
+        "/#/categorias",
+        "/#/oportunidades",
+        "/#/investimentos",
+        "/#/carteiras",
+        "/#/importar"
+      ],
+      "usos": 11,
+      "importancia": 2,
+      "relevancia": 5,
+      "provisorio": "public/styles.css (.overline)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/",
+        "/#dashboard",
+        "/#campaigns",
+        "/#insights",
+        "/#reports"
+      ],
+      "usos": 4,
+      "importancia": 2,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/app.css (.eyebrow) + ui/index.html/app.js"
+    }
+  ],
+  "release": null
+}

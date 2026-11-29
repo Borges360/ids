@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "barra-de-acoes-em-lote",
+  "titulo": "Barra de ações em lote",
+  "tipo": "componente",
+  "categoria": "data",
+  "sinonimos": [
+    "bulk actions",
+    "ações em massa",
+    "seleção múltipla",
+    "action bar",
+    "toolbar de seleção"
+  ],
+  "resumo": "Barra fixa que aparece quando há linhas selecionadas numa tabela e reúne a contagem, o total e as ações sobre a seleção.",
+  "status": "aberta",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/lancamentos"
+      ],
+      "usos": 1,
+      "importancia": 3,
+      "relevancia": 4,
+      "provisorio": "public/js/views/transactions.js + public/styles.css (.bulkbar)"
+    }
+  ],
+  "release": null
+}
