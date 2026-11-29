@@ -4,7 +4,7 @@
 // grava o arquivo de versão nativo da stack e é idempotente por SHA: um commit que já
 // tem tag de versão não recebe outra. Mensagem inválida bloqueia (não adivinha versão).
 // Não cria tag, não faz push e não publica: esses efeitos exigem pedido explícito.
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -145,7 +145,8 @@ export function runVersionHook(dir, file) {
   if (file !== "package.json") return false;
   const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
   if (typeof pkg.scripts?.version !== "string") return false;
-  execFileSync("npm", ["run", "--silent", "version"], { cwd: dir, stdio: ["ignore", "inherit", "inherit"], shell: process.platform === "win32" });
+  // Comando fixo, sem argumentos variáveis: o shell só resolve npm/npm.cmd.
+  execSync("npm run --silent version", { cwd: dir, stdio: ["ignore", "inherit", "inherit"] });
   return true;
 }
 
