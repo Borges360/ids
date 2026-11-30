@@ -140,7 +140,7 @@ export function validateUsage(input: { token?: string; code?: string; layer?: st
     if (/z-index:\s*999/.test(input.code)) issues.push("Não existe z-index: 999999. Use a escala z.*.");
     if (/outline:\s*none/.test(input.code)) issues.push("Não remover o foco visível.");
     if (/border-left/.test(input.code)) issues.push("Use border-inline-start para a Costura (RTL).");
-    if (/Inter|JetBrains Mono/.test(input.code)) issues.push("Tipografia canônica é Recursive com vozes, não Inter + JetBrains.");
+    if (FOREIGN_FONT.test(input.code)) issues.push("Tipografia canônica é Recursive com vozes, não Inter + JetBrains.");
     if (/Oops!|🎉|😅|Are you sure\?/i.test(input.code)) issues.push("Microcopy viola o tom INTEIRO.");
   }
   return { ok: issues.length === 0, issues };
@@ -154,6 +154,9 @@ export interface AuditFinding {
   suggestion?: string;
 }
 
+// Família tipográfica fora da identidade só em declaração de fonte ou nome entre aspas:
+// identificadores como chartInteractiveAttrs ou a palavra "Internet" não são fontes.
+const FOREIGN_FONT = /(?:font-family|fontFamily|font)\s*[:=][^;\n]*\b(?:Inter|JetBrains(?:\s+Mono)?)\b|["'](?:Inter|JetBrains Mono)["']/;
 const HEX = /#([0-9a-fA-F]{3,8})\b/g;
 const HEX_MAP: Record<string, string> = {
   "#8B5CF6": "color.identity.primary",
@@ -191,7 +194,7 @@ export function auditSource(file: string, source: string): AuditFinding[] {
         });
       }
     }
-    if (/Inter|JetBrains/.test(line)) {
+    if (FOREIGN_FONT.test(line)) {
       findings.push({ file, line: index + 1, kind: "type", message: "Família fora da identidade.", suggestion: "font.family.sans / font.voice.*" });
     }
     if (/overflow-wrap\s*:\s*anywhere/i.test(line)) {

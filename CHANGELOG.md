@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+- `inteiro agents install codex`: `mcpServers` declarado como referência a arquivo (`"mcp.json"`) deixava de ser espalhado em objeto de caracteres (`{"0":"m",…}`); só mapas de servidores são mesclados e referências diferentes viram conflito preservado.
+- `*.installed.json` registra conflitos com caminho relativo ao projeto e separador `/`, sem o caminho absoluto da máquina.
+- `inteiro audit` e `validate_usage`: a regra de família fora da identidade só dispara em declaração de fonte (`font`, `font-family`, `fontFamily`) ou nome entre aspas; identificadores como `chartInteractiveAttrs` deixam de ser falso positivo.
+
 ### Changed
 - Versão única de ponta a ponta: o `version` do `package.json` da raiz é a única fonte. A automação de release grava esse campo a partir das tags e dos Conventional Commits e roda `npm run version` (`scripts/sync-version.mjs`), que propaga a versão para todos os pacotes, dependências internas, `package-lock.json`, constantes do código (MCP `/health`, CLI, contratos, temas do Pi, tokens), demo e documentação. `npm run version:check` e o teste `version-lockstep` acusam qualquer divergência.
 - A numeração `2.0.0-rc.1` foi retirada e o arquivo `VERSION` removido: pacotes, tag, release do GitHub e `/health` passam a mostrar o mesmo número (1.5.0 em diante). Pré-release não é usado; o 2.0.0 fica para a mudança visual que quebra compatibilidade.
