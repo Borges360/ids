@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -67,6 +67,20 @@ describe("CLI INTEIRO", () => {
     const { code, out } = await capture(["agents", "install", "all", "--cwd", dir, "--dry-run", "--json"]);
     expect(code).toBe(0);
     expect(out).toContain("codex");
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it("agents install codex preserva mcpServers por referência e registra conflito com caminho relativo", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "inteiro-cx-"));
+    await mkdir(join(dir, ".codex-plugin"), { recursive: true });
+    await writeFile(join(dir, ".codex-plugin", "plugin.json"), JSON.stringify({ name: "inteiro", version: "0.0.1", mcpServers: "mcp.json" }));
+    await writeFile(join(dir, "mcp.json"), JSON.stringify({ mcpServers: { inteiro: { url: "https://mcp.example.invalid/inteiro" } } }));
+    const ins = await capture(["agents", "install", "codex", "--cwd", dir, "--yes", "--json"]);
+    expect(ins.code).toBe(7); // needs_review: o mcp.json do projeto é preservado como conflito
+    const plugin = JSON.parse(await readFile(join(dir, ".codex-plugin", "plugin.json"), "utf8"));
+    expect(plugin.mcpServers).toBe("mcp.json");
+    const installed = JSON.parse(await readFile(join(dir, ".inteiro", "codex.installed.json"), "utf8"));
+    expect(installed.conflicts).toEqual(["mcp.json"]);
     await rm(dir, { recursive: true, force: true });
   });
 
