@@ -27,6 +27,8 @@ COPY --from=build /src/docs-archive ./docs-archive
 COPY --from=build /src/packages/tokens/dist ./packages/tokens/dist
 COPY --from=build /src/packages/design-system/src/components.css ./packages/design-system/src/components.css
 COPY --from=build /src/packages/composition ./packages/composition
+COPY --from=build /src/packages/motion/css ./packages/motion/css
+COPY --from=build /src/packages/motion/src ./packages/motion/src
 COPY --from=build /src/storybook-static ./storybook-static
 COPY --from=build /src/runtime/inteiro-mcp ./inteiro-mcp
 USER node

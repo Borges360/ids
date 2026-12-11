@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tc-painel { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    #tc-linha { position: absolute; top: 0; bottom: 0; left: 0; width: var(--in-seam-width); background: var(--in-color-identity-primary); }
+  </style>
+  <!-- Transição Costura. 1,2 s, sobreposta ao corte (corte no meio: 0,6 s).
+       A costura atravessa o quadro levando a cena anterior; passa de novo e entrega a próxima. Troca de assunto. -->
+  <div id="root" data-composition-id="transicao-costura" data-width="1920" data-height="1080">
+    <div id="tc-painel" data-layout-allow-occlusion></div>
+    <div id="tc-linha"></div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const tl = gsap.timeline({ paused: true });
+      const half = 0.5;
+      tl.fromTo("#tc-painel", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: half, ease: M.ease.standard }, 0);
+      tl.fromTo("#tc-linha", { x: 0 }, { x: 1920, duration: half, ease: M.ease.standard }, 0);
+      tl.fromTo("#tc-painel", { clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 100%)", duration: half, ease: M.ease.standard, immediateRender: false }, half + 0.2);
+      tl.fromTo("#tc-linha", { x: 0 }, { x: 1920, duration: half, ease: M.ease.standard, immediateRender: false }, half + 0.2);
+      tl.set("#tc-linha", { opacity: 0 }, half * 2 + 0.2);
+      window.__timelines["transicao-costura"] = tl;
+    })();
+  </script>
+</template>

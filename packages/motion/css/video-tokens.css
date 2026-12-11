@@ -1,0 +1,65 @@
+/* INTEIRO Motion — tokens de vídeo. Gerado por scripts/generate-motion.mjs. Não editar. */
+
+:root {
+  --in-video-duration-cut: 0s;
+  --in-video-duration-snap: 0.2s;
+  --in-video-duration-fast: 0.333s;
+  --in-video-duration-normal: 0.5s;
+  --in-video-duration-deliberate: 0.8s;
+  --in-video-duration-slow: 1.2s;
+  --in-video-duration-ambient: 2s;
+  --in-video-ease-enter: var(--in-ease-enter);
+  --in-video-ease-exit: var(--in-ease-exit);
+  --in-video-ease-standard: var(--in-ease-standard);
+  --in-video-ease-emphasis: var(--in-ease-emphasis);
+  --in-video-ease-linear: var(--in-ease-linear);
+  --in-video-stagger-letter: 0.033s;
+  --in-video-stagger-word: 0.067s;
+  --in-video-stagger-item: 0.067s;
+  --in-video-stagger-line: 0.133s;
+  --in-video-type-display: 120;
+  --in-video-type-title: 76;
+  --in-video-type-heading: 52;
+  --in-video-type-body: 40;
+  --in-video-type-caption: 32;
+  --in-video-type-legend: 44;
+  --in-video-type-label: 28;
+}
+
+[data-in-video-format="portrait"], [data-in-video-format="feed"] {
+  --in-video-type-display: 104;
+  --in-video-type-title: 84;
+  --in-video-type-heading: 60;
+  --in-video-type-body: 46;
+  --in-video-type-caption: 36;
+  --in-video-type-legend: 54;
+  --in-video-type-label: 30;
+}
+
+[data-in-video-format="landscape"] {
+  --in-video-width: 1920;
+  --in-video-height: 1080;
+  --in-video-title-safe: 0.9;
+  --in-video-action-safe: 0.93;
+}
+
+[data-in-video-format="portrait"] {
+  --in-video-width: 1080;
+  --in-video-height: 1920;
+  --in-video-title-safe: 0.8;
+  --in-video-action-safe: 0.9;
+}
+
+[data-in-video-format="square"] {
+  --in-video-width: 1080;
+  --in-video-height: 1080;
+  --in-video-title-safe: 0.86;
+  --in-video-action-safe: 0.93;
+}
+
+[data-in-video-format="feed"] {
+  --in-video-width: 1080;
+  --in-video-height: 1350;
+  --in-video-title-safe: 0.86;
+  --in-video-action-safe: 0.93;
+}

@@ -92,6 +92,7 @@ const groupLabels = Object.freeze({
     Foundations: "Fundamentos",
     Components: "Componentes",
     Patterns: "Padrões",
+    Motion: "Motion e vídeo",
     Identity: "Identidade",
     Accessibility: "Acessibilidade",
     Engineering: "Engenharia",
@@ -130,6 +131,12 @@ const itemLabels = Object.freeze({
     "terminal/patterns": "Patterns",
     "terminal/pi-theme": "Pi theme",
     "terminal/quality": "Qualification",
+    "motion/overview": "Overview",
+    "motion/language": "Language",
+    "motion/typography": "Kinetic typography",
+    "motion/transitions": "Transitions",
+    "motion/graphics": "Graphic elements",
+    "motion/production": "Production and delivery",
     "practice/identity": "In practice",
     "a11y/guide": "Requirements",
     "engineering/guide": "Architecture",
@@ -140,6 +147,30 @@ const itemLabels = Object.freeze({
 });
 
 const englishPages = Object.freeze({
+  "motion/overview": [
+    "INTEIRO Motion",
+    "The identity in motion: video, motion graphics and transitions. Motion only enters when there is tension to resolve; everything else stays still.",
+  ],
+  "motion/language": [
+    "Motion language",
+    "Six signature gestures, timing in frames and the same easings as the interface. Every motion has a cause; anything without one stays still.",
+  ],
+  "motion/typography": [
+    "Kinetic typography",
+    "Recursive animates what no other brand font could: the voice moves from machine to rational to human without changing family.",
+  ],
+  "motion/transitions": [
+    "Transitions",
+    "The hard cut is the default. Four authored transitions exist for four different causes, and each one says why it is there.",
+  ],
+  "motion/graphics": [
+    "Graphic elements",
+    "Opening, chapter, identification, interface callout, metric, two truths, reflection, caption and closing. Each one exists in the HyperFrames kit.",
+  ],
+  "motion/production": [
+    "Production and delivery",
+    "Formats, safe areas, captions, sound, accessibility and the studio workflow. Plus the references that shaped this section.",
+  ],
   "terminal/overview": [
     "INTEIRO Terminal",
     "The INTEIRO identity in text cells: violet chooses, orange confirms, and nothing depends on color alone.",
