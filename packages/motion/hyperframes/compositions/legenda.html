@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #lg-faixa {
+      position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); max-width: 1500px;
+      padding: 14px 28px 16px; border-radius: 8px; text-align: center;
+      background: color-mix(in srgb, var(--in-color-background-canvas) 84%, transparent);
+      font-family: var(--in-font-family-sans); font-size: 44px; line-height: 1.3; font-weight: 500;
+      color: var(--in-color-text-secondary);
+    }
+    .in-mo-palavra { display: inline-block; }
+  </style>
+  <!-- Legenda com a palavra falada em destaque. Texto até 42 caracteres por linha, 2 linhas.
+       A palavra atual ganha texto primário; nunca escala nem pula. Tempos: a variável "ritmo" (s por palavra)
+       ou, num projeto real, os tempos de words.json do transcrever. -->
+  <div id="root" data-composition-id="legenda" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Texto (até 84 caracteres)","default":"A estrutura pesa mais que a expressão."},{"id":"ritmo","type":"number","label":"Segundos por palavra","default":0.32,"min":0.15,"max":1,"step":0.01}]'>
+    <div id="lg-faixa" data-var-text="texto" data-layout-allow-caption-zone>A estrutura pesa mais que a expressão.</div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const ritmo = Number(vars.ritmo ?? 0.32);
+      const tl = gsap.timeline({ paused: true });
+      const words = M.palavras("#lg-faixa");
+      tl.fromTo("#lg-faixa", { opacity: 0 }, { opacity: 1, duration: M.dur.fast, ease: M.ease.enter }, 0);
+      const apagada = M.cor("color-text-secondary");
+      const falada = M.cor("color-text-primary");
+      words.forEach(function (word, index) {
+        const at = 0.2 + index * ritmo;
+        tl.fromTo(word, { color: apagada }, { color: falada, duration: M.dur.snap, ease: M.ease.standard }, at);
+      });
+      const end = 0.2 + words.length * ritmo + 0.6;
+      M.sair(tl, "#lg-faixa", end, { duration: M.dur.fast * M.tokens.exitRatio });
+      window.__timelines["legenda"] = tl;
+    })();
+  </script>
+</template>

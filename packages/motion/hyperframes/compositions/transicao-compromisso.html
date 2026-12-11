@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tm-painel { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    #tm-borda { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--in-color-identity-commit); }
+  </style>
+  <!-- Transição Compromisso. 1,2 s, corte em 0,6 s. UMA vez por peça, só quando algo se torna real:
+       lançamento, publicação, resultado. A borda laranja preenche, o painel sobe e entrega a cena. -->
+  <div id="root" data-composition-id="transicao-compromisso" data-width="1920" data-height="1080">
+    <div id="tm-painel" data-layout-allow-occlusion><div id="tm-borda"></div></div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tm-painel", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: M.ease.standard }, 0);
+      M.tornarReal(tl, "#tm-borda", 0, { duration: 0.5 });
+      tl.to("#tm-painel", { yPercent: -100, duration: 0.5, ease: M.ease.standard }, 0.7);
+      window.__timelines["transicao-compromisso"] = tl;
+    })();
+  </script>
+</template>

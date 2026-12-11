@@ -55,3 +55,7 @@ examples/nextjs/*.tsbuildinfo
 
 # Documentação congelada (inclui packages/tokens/dist/css de cada versão)
 !docs-archive/**/dist/
+
+# INTEIRO Motion: fontes copiadas de packages/composition/fonts pelo gerador
+packages/motion/hyperframes/assets/fonts/
+packages/motion/hyperframes/.hyperframes/
