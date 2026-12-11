@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #me-fundo { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    #me-cartao {
+      position: absolute; left: 160px; top: 50%; transform: translateY(-50%); width: 1100px;
+      padding: 56px 64px 60px; border-radius: 12px; background: var(--in-color-background-surface);
+      border: 1px solid var(--in-color-border-subtle); font-family: var(--in-font-family-sans);
+    }
+    #me-rotulo { font-size: 30px; color: var(--in-color-text-secondary); }
+    #me-numero {
+      margin-top: 16px; font-size: 168px; line-height: 1; font-weight: 600; color: var(--in-color-text-primary);
+      font-variation-settings: var(--in-font-voice-machine); font-variant-numeric: tabular-nums;
+    }
+    #me-trilho { margin-top: 40px; height: 8px; border-radius: 4px; background: var(--in-color-background-raised); overflow: hidden; }
+    #me-barra { height: 100%; width: calc(var(--proporcao) * 1%); background: var(--in-color-identity-primary); }
+    #me-leitura {
+      margin-top: 32px; padding-inline-start: 24px; border-inline-start: var(--in-seam-width) solid var(--in-color-identity-primary);
+      font-size: 36px; line-height: 1.35; color: var(--in-color-text-primary); font-variation-settings: var(--in-font-voice-human);
+    }
+  </style>
+  <!-- Métrica. 5 s. O número conta em voz machine; a leitura humana entra com a Costura. Dado primeiro, interpretação depois. -->
+  <div id="root" data-composition-id="metrica" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"rotulo","type":"string","label":"O que é medido","default":"Tempo até a primeira entrega"},{"id":"valor","type":"number","label":"Valor final","default":38},{"id":"sufixo","type":"string","label":"Unidade","default":" min"},{"id":"proporcao","type":"number","label":"Barra (%)","default":62,"min":0,"max":100},{"id":"leitura","type":"string","label":"Leitura (voz humana)","default":"Metade do que levava no trimestre passado."}]'>
+    <div id="me-fundo"></div>
+    <div id="me-cartao">
+      <div id="me-rotulo" data-var-text="rotulo">Tempo até a primeira entrega</div>
+      <div id="me-numero">0</div>
+      <div id="me-trilho"><div id="me-barra"></div></div>
+      <div id="me-leitura" data-var-text="leitura">Metade do que levava no trimestre passado.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const valor = Number(vars.valor ?? 38);
+      const sufixo = vars.sufixo ?? " min";
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#me-cartao", { opacity: 0 }, { opacity: 1, duration: M.dur.normal, ease: M.ease.enter }, 0);
+      M.assentar(tl, "#me-rotulo", 0.15);
+      M.contar(tl, "#me-numero", 0.4, { to: valor, suffix: sufixo, duration: M.dur.slow });
+      tl.fromTo("#me-barra", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: M.dur.slow, ease: M.ease.enter }, 0.4);
+      M.assentar(tl, "#me-leitura", 1.9);
+      M.sair(tl, "#me-cartao", 4.55);
+      window.__timelines["metrica"] = tl;
+    })();
+  </script>
+</template>

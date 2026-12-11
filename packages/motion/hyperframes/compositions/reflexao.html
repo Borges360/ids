@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #re-fundo { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    #re-bloco {
+      position: absolute; left: 240px; top: 50%; transform: translateY(-50%); width: 1300px;
+      padding-inline-start: 48px; font-family: var(--in-font-family-sans);
+    }
+    #re-costura { position: absolute; left: 0; top: 0; bottom: 0; width: var(--in-seam-width); background: var(--in-color-identity-primary); }
+    #re-texto {
+      font-size: 64px; line-height: 1.3; color: var(--in-color-text-primary);
+      font-variation-settings: var(--in-font-voice-editorial-reflection);
+    }
+    #re-autoria {
+      margin-top: 40px; font-size: 28px; color: var(--in-color-text-tertiary);
+      font-variation-settings: var(--in-font-voice-machine);
+    }
+    .in-mo-palavra { display: inline-block; }
+  </style>
+  <!-- Reflexão ou citação. 7 s em calm. Palavra a palavra, voz humana CASL 0.40, Costura no início. -->
+  <div id="root" data-composition-id="reflexao" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Reflexão","default":"Inteiro não é não ter partes em conflito. É conseguir fazê-las pertencer ao mesmo sistema."},{"id":"autoria","type":"string","label":"Autoria (voz machine)","default":"— INTEIRO"}]'>
+    <div id="re-fundo"></div>
+    <div id="re-bloco">
+      <div id="re-costura"></div>
+      <div id="re-texto" data-var-text="texto">Inteiro não é não ter partes em conflito. É conseguir fazê-las pertencer ao mesmo sistema.</div>
+      <div id="re-autoria" data-var-text="autoria">— INTEIRO</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const tl = gsap.timeline({ paused: true });
+      const words = M.palavras("#re-texto");
+      M.costurar(tl, "#re-costura", 0.2, { duration: M.dur.slow });
+      const end = M.assentar(tl, words, 0.6, { duration: M.dur.deliberate, stagger: M.tokens.stagger.word * 1.5, distance: 8 });
+      M.assentar(tl, "#re-autoria", end + 0.2);
+      M.sair(tl, ["#re-texto", "#re-autoria", "#re-costura"], 6.4);
+      window.__timelines["reflexao"] = tl;
+    })();
+  </script>
+</template>

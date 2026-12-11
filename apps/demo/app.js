@@ -684,6 +684,17 @@ async function copyText(text) {
   }
 }
 
+function bindMotionToggle(event) {
+  const button = event.target.closest("[data-mo-toggle]");
+  if (!button || !article.contains(button)) return;
+  const stage = button.closest(".in-mo-figure")?.querySelector(".in-mo-stage");
+  if (!stage) return;
+  const paused = !stage.hasAttribute("data-paused");
+  stage.toggleAttribute("data-paused", paused);
+  button.setAttribute("aria-pressed", String(paused));
+  button.textContent = paused ? button.dataset.off : button.dataset.on;
+}
+
 function bindCopy(event) {
   const button = event.target.closest("[data-copy], [data-copy-text]");
   if (!button || !article.contains(button)) return;
@@ -861,6 +872,7 @@ searchResults.addEventListener("click", (event) => {
 });
 
 article.addEventListener("click", bindCopy);
+article.addEventListener("click", bindMotionToggle);
 navEl.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeNav();
 });

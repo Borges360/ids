@@ -1,0 +1,186 @@
+// Gera o INTEIRO Motion a partir do catálogo de tokens e de packages/motion/src/video-motion.js.
+//
+//   node scripts/generate-motion.mjs            grava as saídas
+//   node scripts/generate-motion.mjs --check    falha se alguma saída versionada estiver desatualizada
+//   node scripts/generate-motion.mjs --to <dir> grava e copia o kit HyperFrames completo (com fontes) para <dir>
+//
+// Saídas versionadas:
+//   packages/motion/css/video-tokens.css                         --in-video-* para páginas e prévias
+//   packages/motion/hyperframes/assets/inteiro-motion.tokens.js  números do runtime GSAP
+//   packages/motion/hyperframes/assets/inteiro-brand.css         cores do tema escuro, voz e @font-face do kit
+// Saída não versionada (binários já versionados em packages/composition/fonts):
+//   packages/motion/hyperframes/assets/fonts/*.woff2
+//
+// Nenhum hexadecimal é escrito à mão: cada cor vem de packages/tokens/dist/json/tokens.json.
+import { readFile, writeFile, mkdir, copyFile, cp, stat } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  durations, easings, formats, runtimeTokens, seconds, stagger, typeScale,
+} from "../packages/motion/src/video-motion.js";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const args = process.argv.slice(2);
+const check = args.includes("--check");
+const toIndex = args.indexOf("--to");
+const exportTo = toIndex >= 0 ? args[toIndex + 1] : undefined;
+if (toIndex >= 0 && !exportTo) throw new Error("--to exige um diretório de destino");
+
+const tokens = JSON.parse(await readFile(join(root, "packages/tokens/dist/json/tokens.json"), "utf8"));
+const dark = tokens.dark;
+const read = (path) => {
+  const node = dark[path];
+  const value = node && typeof node === "object" ? (node.$value ?? node.value) : node;
+  if (value === undefined) throw new Error(`Token ausente no tema escuro: ${path}`);
+  return value;
+};
+
+// Easings: o vídeo usa as mesmas curvas da interface. Divergência é erro, não ajuste.
+for (const item of easings) {
+  const expected = `cubic-bezier(${item.bezier.join(", ")})`;
+  if (read(item.token) !== expected) {
+    throw new Error(`Easing ${item.id} diverge do catálogo: ${item.token} = ${read(item.token)}, video-motion.js = ${expected}`);
+  }
+}
+
+const header = (what) => `/* INTEIRO Motion — ${what}. Gerado por scripts/generate-motion.mjs. Não editar. */\n`;
+
+// 1. Variáveis de vídeo para páginas e prévias (temas vêm de @inteiro/tokens).
+function videoTokensCss() {
+  const lines = [header("tokens de vídeo"), ":root {"];
+  for (const item of durations) lines.push(`  --in-video-duration-${item.id}: ${seconds(item.frames)}s;`);
+  for (const item of easings) lines.push(`  --in-video-ease-${item.id}: var(--in-${item.token.replace(".", "-")});`);
+  for (const [key, frames] of Object.entries(stagger)) lines.push(`  --in-video-stagger-${key}: ${seconds(frames)}s;`);
+  for (const [role, px] of Object.entries(typeScale.landscape)) lines.push(`  --in-video-type-${role}: ${px};`);
+  lines.push("}", "");
+  lines.push('[data-in-video-format="portrait"], [data-in-video-format="feed"] {');
+  for (const [role, px] of Object.entries(typeScale.portrait)) lines.push(`  --in-video-type-${role}: ${px};`);
+  lines.push("}", "");
+  for (const format of formats) {
+    lines.push(`[data-in-video-format="${format.id}"] {`);
+    lines.push(`  --in-video-width: ${format.width};`);
+    lines.push(`  --in-video-height: ${format.height};`);
+    lines.push(`  --in-video-title-safe: ${format.titleSafe};`);
+    lines.push(`  --in-video-action-safe: ${format.actionSafe};`);
+    lines.push("}", "");
+  }
+  return lines.join("\n");
+}
+
+// 2. Números do runtime GSAP.
+function runtimeJs() {
+  return `// INTEIRO Motion — números do runtime. Gerado por scripts/generate-motion.mjs. Não editar.\nwindow.INTEIRO_MOTION_TOKENS = Object.freeze(${JSON.stringify(runtimeTokens(), null, 2)});\n`;
+}
+
+// 3. Marca do kit: o vídeo sai no tema escuro (Obsidian), com Recursive embutida.
+const BRAND = [
+  "color.background.canvas",
+  "color.background.surface",
+  "color.background.raised",
+  "color.background.sunken",
+  "color.text.primary",
+  "color.text.secondary",
+  "color.text.tertiary",
+  "color.text.inverse",
+  "color.border.subtle",
+  "color.border.interactive",
+  "color.border.strong",
+  "color.identity.primary",
+  "color.identity.primary-hover",
+  "color.identity.commit",
+  "color.identity.commit-hover",
+  "color.identity.subtle",
+  "color.status.success",
+  "color.status.warning",
+  "color.status.danger",
+  "color.status.info",
+  "color.dataviz.categorical.01",
+  "color.dataviz.categorical.02",
+  "color.dataviz.categorical.03",
+  "color.dataviz.categorical.04",
+  "font.voice.rational",
+  "font.voice.human",
+  "font.voice.signal",
+  "font.voice.machine",
+  "font.voice.editorial-reflection",
+];
+const FONTS = ["recursive-latin-full-normal.woff2", "recursive-latin-ext-full-normal.woff2"];
+
+function brandCss() {
+  const lines = [header("marca do kit HyperFrames (tema escuro)")];
+  lines.push(
+    "/* Recursive (SIL OFL 1.1): eixos wght, CASL, MONO, slnt e CRSV. Arquivos em assets/fonts. */",
+    "@font-face {",
+    '  font-family: "Recursive";',
+    "  font-style: oblique 0deg 15deg;",
+    "  font-weight: 300 1000;",
+    "  font-display: block;",
+    '  src: url("fonts/recursive-latin-full-normal.woff2") format("woff2-variations");',
+    "  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;",
+    "}",
+    "@font-face {",
+    '  font-family: "Recursive";',
+    "  font-style: oblique 0deg 15deg;",
+    "  font-weight: 300 1000;",
+    "  font-display: block;",
+    '  src: url("fonts/recursive-latin-ext-full-normal.woff2") format("woff2-variations");',
+    "  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;",
+    "}",
+    "",
+    ":root {",
+  );
+  for (const path of BRAND) lines.push(`  --in-${path.replaceAll(".", "-")}: ${read(path)};`);
+  lines.push(`  --in-font-family-sans: ${read("font.family.sans")};`);
+  for (const item of easings) lines.push(`  --in-${item.token.replace(".", "-")}: ${read(item.token)};`);
+  lines.push("  --in-seam-width: 2px;");
+  lines.push("  --in-mo-mono: 0;");
+  lines.push("  --in-mo-casl: 0;");
+  lines.push("}", "");
+  lines.push("/* Voz animável: trocarVoz() interpola --in-mo-mono e --in-mo-casl. */");
+  lines.push('.in-mo-voz { font-variation-settings: "MONO" var(--in-mo-mono), "CASL" var(--in-mo-casl); }');
+  lines.push("");
+  return lines.join("\n");
+}
+
+const outputs = [
+  ["packages/motion/css/video-tokens.css", videoTokensCss()],
+  ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
+  ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],
+];
+
+const stale = [];
+for (const [path, content] of outputs) {
+  const target = join(root, path);
+  if (check) {
+    const current = await readFile(target, "utf8").catch(() => "");
+    if (current.replace(/\r\n/g, "\n") !== content) stale.push(path);
+    continue;
+  }
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, content);
+}
+if (check) {
+  if (stale.length) {
+    console.error(`INTEIRO Motion desatualizado: ${stale.join(", ")}. Rode node scripts/generate-motion.mjs.`);
+    process.exit(1);
+  }
+  console.log("INTEIRO Motion em dia com os tokens.");
+  process.exit(0);
+}
+
+const fontsDir = join(root, "packages/motion/hyperframes/assets/fonts");
+await mkdir(fontsDir, { recursive: true });
+for (const font of FONTS) await copyFile(join(root, "packages/composition/fonts", font), join(fontsDir, font));
+await copyFile(join(root, "packages/composition/fonts/LICENSE"), join(fontsDir, "LICENSE"));
+
+console.log(`INTEIRO Motion: ${outputs.length} arquivos gerados e ${FONTS.length} fontes copiadas.`);
+
+if (exportTo) {
+  const destination = resolve(exportTo);
+  const exists = await stat(destination).then(() => true, () => false);
+  await cp(join(root, "packages/motion/hyperframes"), destination, {
+    recursive: true,
+    filter: (source) => !/[\\/]\.hyperframes([\\/]|$)/.test(source),
+  });
+  console.log(`Kit ${exists ? "atualizado" : "copiado"} em ${destination}`);
+}

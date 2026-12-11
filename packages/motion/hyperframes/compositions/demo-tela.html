@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--in-color-background-sunken); }
+    #demo-app {
+      position: absolute; left: 160px; top: 110px; width: 1600px; height: 860px; display: flex; overflow: hidden;
+      border-radius: 12px; border: 1px solid var(--in-color-border-subtle); background: var(--in-color-background-canvas);
+    }
+    #demo-lateral { width: 320px; padding: 40px 28px; background: var(--in-color-background-surface); border-inline-end: 1px solid var(--in-color-border-subtle); }
+    .demo-item { height: 52px; margin-bottom: 8px; padding: 0 18px; display: flex; align-items: center; border-radius: 6px; font-size: 28px; color: var(--in-color-text-secondary); }
+    .demo-item--ativo { background: var(--in-color-identity-subtle); color: var(--in-color-text-primary); border-inline-start: 2px solid var(--in-color-identity-primary); }
+    #demo-conteudo { flex: 1; padding: 48px 56px; }
+    #demo-titulo { font-size: 44px; font-weight: 650; }
+    .demo-linha { height: 72px; margin-top: 16px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-radius: 8px; background: var(--in-color-background-surface); font-size: 30px; color: var(--in-color-text-secondary); }
+    .demo-estado { font-size: 28px; color: var(--in-color-text-tertiary); font-variation-settings: var(--in-font-voice-machine); }
+  </style>
+  <!-- Tela de demonstração. Num projeto real, troque esta cena por <video> da gravação limpa pelo MakeMyClip. -->
+  <div id="root" data-composition-id="demo-tela" data-width="1920" data-height="1080" data-no-timeline>
+    <div id="demo-app">
+      <div id="demo-lateral">
+        <div class="demo-item demo-item--ativo">Projetos</div>
+        <div class="demo-item">Revisões</div>
+        <div class="demo-item">Entregas</div>
+      </div>
+      <div id="demo-conteudo">
+        <div id="demo-titulo">Projetos</div>
+        <div class="demo-linha"><span>Aula 03 · Contratos visuais</span><span class="demo-estado">rascunho</span></div>
+        <div class="demo-linha"><span>Lançamento · Terminal</span><span class="demo-estado">em revisão</span></div>
+        <div class="demo-linha"><span>Ensaio · Duas verdades</span><span class="demo-estado">publicado</span></div>
+      </div>
+    </div>
+  </div>
+</template>
