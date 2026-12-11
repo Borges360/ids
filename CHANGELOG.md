@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+- `inteiro agents install codex`: `mcpServers` declarado como referência a arquivo (`"mcp.json"`) deixava de ser espalhado em objeto de caracteres (`{"0":"m",…}`); só mapas de servidores são mesclados e referências diferentes viram conflito preservado.
+- `*.installed.json` registra conflitos com caminho relativo ao projeto e separador `/`, sem o caminho absoluto da máquina.
+- `inteiro audit` e `validate_usage`: a regra de família fora da identidade só dispara em declaração de fonte (`font`, `font-family`, `fontFamily`) ou nome entre aspas; identificadores como `chartInteractiveAttrs` deixam de ser falso positivo.
 ### Added
 - `@inteiro/motion`: a identidade em vídeo e motion graphics. Vocabulário único (`src/video-motion.js`) com durações em quadros (≈ 2,5× o token de UI), os mesmos easings do catálogo, intervalos, tempo de leitura, escala tipográfica de vídeo, formatos e áreas seguras, limites de acessibilidade e loudness.
 - Kit HyperFrames na identidade INTEIRO: 9 cenas e sobreposições (abertura, capítulo, lower third, callout, métrica, duas verdades, reflexão, legenda, encerramento), 4 transições de autoria (Costura, Encontro, Respiro, Compromisso), runtime `InteiroMotion` com os seis gestos (costurar, assentar, escolher, tornar real, respirar, duas verdades) e um reel de 43 s. Passa em `hf lint` e `hf check` sem erros.
