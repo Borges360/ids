@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "app-shell-barra-lateral",
+  "titulo": "AppShell com barra lateral de altura total e cabeçalho móvel contextual",
+  "tipo": "variante",
+  "categoria": "templates",
+  "status": "aberta",
+  "sinonimos": [
+    "sidebar layout",
+    "shell de aplicação",
+    "menu lateral",
+    "navegação lateral fixa",
+    "cabeçalho móvel"
+  ],
+  "resumo": "Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "revisor",
+      "rotas": [
+        "/",
+        "/projetos/",
+        "/projetos/novo/",
+        "/projetos/detalhe/",
+        "/assistente/",
+        "/conta/",
+        "/parceiros/",
+        "/admin/",
+        "/admin/atendimento/"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2026-11-29",
+      "provisorio": "web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/visao",
+        "/#/lancamentos",
+        "/#/importar",
+        "/#/categorias",
+        "/#/oportunidades",
+        "/#/investimentos",
+        "/#/carteiras",
+        "/#/assistente",
+        "/#/conta"
+      ],
+      "usos": 1,
+      "importancia": 3,
+      "relevancia": 4,
+      "provisorio": "public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/#dashboard",
+        "/#campaigns",
+        "/#chat",
+        "/#insights",
+        "/#reports",
+        "/#explore",
+        "/#control",
+        "/#profile",
+        "/#admin"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, #main com role=main alternado pelo JS) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
+    }
+  ],
+  "release": null
+}

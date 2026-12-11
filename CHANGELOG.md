@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- `@inteiro/motion`: a identidade em vídeo e motion graphics. Vocabulário único (`src/video-motion.js`) com durações em quadros (≈ 2,5× o token de UI), os mesmos easings do catálogo, intervalos, tempo de leitura, escala tipográfica de vídeo, formatos e áreas seguras, limites de acessibilidade e loudness.
+- Kit HyperFrames na identidade INTEIRO: 9 cenas e sobreposições (abertura, capítulo, lower third, callout, métrica, duas verdades, reflexão, legenda, encerramento), 4 transições de autoria (Costura, Encontro, Respiro, Compromisso), runtime `InteiroMotion` com os seis gestos (costurar, assentar, escolher, tornar real, respirar, duas verdades) e um reel de 43 s. Passa em `hf lint` e `hf check` sem erros.
+- `scripts/generate-motion.mjs` (`npm run generate:motion`, `npm run check:motion` no CI): gera `--in-video-*`, a marca do kit a partir dos tokens e entrega o kit ao estúdio com `--to`.
+- Seção **Motion** na documentação, em português e inglês: visão geral, linguagem, tipografia cinética, transições, elementos gráficos, produção e entrega, com prévias animadas em CSS que pausam e respeitam `prefers-reduced-motion`, e as referências pesquisadas.
+
 ### Changed
 - Versão única de ponta a ponta: o `version` do `package.json` da raiz é a única fonte. A automação de release grava esse campo a partir das tags e dos Conventional Commits e roda `npm run version` (`scripts/sync-version.mjs`), que propaga a versão para todos os pacotes, dependências internas, `package-lock.json`, constantes do código (MCP `/health`, CLI, contratos, temas do Pi, tokens), demo e documentação. `npm run version:check` e o teste `version-lockstep` acusam qualquer divergência.
 - A numeração `2.0.0-rc.1` foi retirada e o arquivo `VERSION` removido: pacotes, tag, release do GitHub e `/health` passam a mostrar o mesmo número (1.5.0 em diante). Pré-release não é usado; o 2.0.0 fica para a mudança visual que quebra compatibilidade.

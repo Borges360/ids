@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ab-fundo { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    #ab-bloco {
+      position: absolute; left: 160px; top: 50%; transform: translateY(-50%);
+      width: 1400px; padding-inline-start: 48px; font-family: var(--in-font-family-sans);
+    }
+    #ab-costura {
+      position: absolute; left: 0; top: 0; bottom: 0; width: var(--in-seam-width);
+      background: var(--in-color-identity-primary);
+    }
+    #ab-rotulo {
+      font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--in-color-text-tertiary); font-variation-settings: var(--in-font-voice-machine);
+    }
+    #ab-titulo {
+      margin-top: 24px; font-size: 120px; line-height: 1.02; font-weight: 650; letter-spacing: -0.02em;
+      color: var(--in-color-text-primary); font-variation-settings: var(--in-font-voice-signal);
+    }
+    #ab-sub {
+      margin-top: 32px; font-size: 44px; line-height: 1.3; color: var(--in-color-text-secondary);
+      max-width: 1100px;
+    }
+    .in-mo-palavra { display: inline-block; }
+  </style>
+  <!-- Abertura. 5 s. Com capa = true (padrão), o quadro 0 já mostra costura, rótulo e título: é a miniatura das redes.
+       O subtítulo assenta e troca de voz (racional → humana). Com capa = false, tudo entra pela Costura. -->
+  <div id="root" data-composition-id="abertura" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"rotulo","type":"string","label":"Rótulo (voz machine)","default":"INTEIRO · 01"},{"id":"titulo","type":"string","label":"Título","default":"Dar forma à tensão"},{"id":"subtitulo","type":"string","label":"Subtítulo (troca para a voz humana)","default":"Duas verdades no mesmo sistema."},{"id":"capa","type":"boolean","label":"Quadro 0 é capa (título já assentado)","default":true}]'>
+    <div id="ab-fundo"></div>
+    <div id="ab-bloco">
+      <div id="ab-costura"></div>
+      <div id="ab-rotulo" data-var-text="rotulo">INTEIRO · 01</div>
+      <div id="ab-titulo" data-var-text="titulo">Dar forma à tensão</div>
+      <div id="ab-sub" class="in-mo-voz" data-var-text="subtitulo">Duas verdades no mesmo sistema.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const capa = !(vars.capa === false || vars.capa === "false");
+      const tl = gsap.timeline({ paused: true });
+      let at = 0.3;
+      if (!capa) {
+        M.costurar(tl, "#ab-costura", 0.2);
+        M.assentar(tl, "#ab-rotulo", 0.5);
+        at = M.assentar(tl, M.palavras("#ab-titulo"), 0.7, { distance: M.tokens.settleDistance.block }) - 0.3;
+      }
+      M.assentar(tl, "#ab-sub", at);
+      M.trocarVoz(tl, "#ab-sub", at + 0.7, { from: "rational", to: "human" });
+      M.sair(tl, ["#ab-rotulo", "#ab-titulo", "#ab-sub", "#ab-costura"], 4.5);
+      window.__timelines["abertura"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* x, y, l (largura), a (altura) em % do quadro: a região da interface a destacar. */
+    #co-alvo {
+      position: absolute;
+      left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+      width: calc(var(--l) * 1%); height: calc(var(--a) * 1%);
+    }
+    #co-vela {
+      position: absolute; inset: -12px; border-radius: 8px;
+      box-shadow: 0 0 0 9999px color-mix(in srgb, var(--in-color-background-canvas) 62%, transparent);
+    }
+    #co-caixa { position: absolute; inset: -12px; border: 2px solid var(--in-color-identity-primary); border-radius: 8px; }
+    #co-real {
+      position: absolute; inset: -12px; border-radius: 8px;
+      background: color-mix(in srgb, var(--in-color-identity-commit) 16%, transparent);
+      border: 2px solid var(--in-color-identity-commit); opacity: 0;
+    }
+    #co-rotulo {
+      position: absolute; left: -12px; top: calc(100% + 28px); white-space: nowrap;
+      padding: 14px 24px 14px 26px; border-radius: 0 8px 8px 0;
+      background: var(--in-color-background-raised); color: var(--in-color-text-primary);
+      font-family: var(--in-font-family-sans); font-size: 34px; font-weight: 600;
+      border-inline-start: var(--in-seam-width) solid var(--in-color-identity-primary);
+    }
+    #co-alvo.co-acima #co-rotulo { top: auto; bottom: calc(100% + 28px); }
+    #co-alvo.co-direita #co-rotulo { top: -12px; left: calc(100% + 40px); }
+    #co-alvo.co-esquerda #co-rotulo { top: -12px; left: auto; right: calc(100% + 40px); border-radius: 8px 0 0 8px; border-inline-start: 0; border-inline-end: var(--in-seam-width) solid var(--in-color-identity-primary); }
+  </style>
+  <!-- Destaque de interface. 4,5 s. Violeta aponta a escolha. Com compromisso = true, laranja confirma um efeito real. -->
+  <div id="root" data-composition-id="callout" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Rótulo","default":"Escolha o projeto"},{"id":"x","type":"number","label":"Esquerda (%)","default":40,"min":0,"max":100},{"id":"y","type":"number","label":"Topo (%)","default":40,"min":0,"max":100},{"id":"l","type":"number","label":"Largura (%)","default":20,"min":1,"max":100},{"id":"a","type":"number","label":"Altura (%)","default":10,"min":1,"max":100},{"id":"lado","type":"enum","label":"Lado do rótulo","default":"abaixo","options":[{"value":"abaixo","label":"Abaixo"},{"value":"acima","label":"Acima"},{"value":"direita","label":"À direita"},{"value":"esquerda","label":"À esquerda"}]},{"id":"compromisso","type":"boolean","label":"Confirma um efeito real (laranja)","default":false}]'>
+    <div id="co-alvo" data-layout-allow-overflow>
+      <div id="co-vela"></div>
+      <div id="co-caixa"></div>
+      <div id="co-real"></div>
+      <div id="co-rotulo" data-var-text="texto" data-layout-allow-overlap data-layout-allow-occlusion>Escolha o projeto</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const real = vars.compromisso === true || vars.compromisso === "true";
+      if (vars.lado && vars.lado !== "abaixo") document.getElementById("co-alvo").classList.add("co-" + vars.lado);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#co-vela", { opacity: 0 }, { opacity: 1, duration: M.dur.normal, ease: M.ease.standard }, 0);
+      tl.fromTo("#co-caixa", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: M.dur.normal, ease: M.ease.enter }, 0.1);
+      M.assentar(tl, "#co-rotulo", 0.35);
+      if (real) {
+        tl.fromTo("#co-real", { opacity: 0 }, { opacity: 1, duration: M.dur.deliberate, ease: M.ease.emphasis }, 1.6);
+        tl.to("#co-rotulo", { borderInlineStartColor: M.cor("color-identity-commit"), duration: M.dur.fast, ease: M.ease.standard }, 1.6);
+      }
+      M.sair(tl, ["#co-vela", "#co-caixa", "#co-real", "#co-rotulo"], 4.1);
+      window.__timelines["callout"] = tl;
+    })();
+  </script>
+</template>

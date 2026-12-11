@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "seletor-de-arquivo",
+  "titulo": "Seletor de arquivo",
+  "tipo": "componente",
+  "categoria": "forms",
+  "status": "aberta",
+  "sinonimos": [
+    "file input",
+    "upload",
+    "anexo",
+    "escolher arquivo",
+    "dropzone"
+  ],
+  "resumo": "Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "revisor",
+      "rotas": [
+        "/projetos/novo/",
+        "/projetos/detalhe/",
+        "/conta/atendimento/"
+      ],
+      "usos": 3,
+      "importancia": 4,
+      "relevancia": 5,
+      "registradaEm": "2026-11-29",
+      "provisorio": "web/components/FilePicker.tsx + web/app/file-picker.css"
+    },
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/importar",
+        "/#/assistente"
+      ],
+      "usos": 2,
+      "importancia": 4,
+      "relevancia": 5,
+      "provisorio": "public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)"
+    }
+  ],
+  "release": null
+}

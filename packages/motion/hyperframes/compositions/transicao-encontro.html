@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .te-metade { position: absolute; left: 0; right: 0; height: 50%; }
+    #te-cima { top: 0; background: var(--in-color-background-canvas); }
+    #te-baixo { bottom: 0; background: var(--in-color-background-surface); }
+    #te-costura { position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: var(--in-seam-width); background: var(--in-color-identity-primary); }
+  </style>
+  <!-- Transição Encontro. 1,2 s, corte no meio (0,6 s). Duas metades chegam de lados opostos e se encontram na Costura.
+       Para contraste, antes/depois, mudança de interpretação. -->
+  <div id="root" data-composition-id="transicao-encontro" data-width="1920" data-height="1080">
+    <div id="te-cima" class="te-metade" data-layout-allow-occlusion></div>
+    <div id="te-baixo" class="te-metade" data-layout-allow-occlusion></div>
+    <div id="te-costura"></div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const tl = gsap.timeline({ paused: true });
+      const half = 0.45;
+      tl.fromTo("#te-cima", { yPercent: -100 }, { yPercent: 0, duration: half, ease: M.ease.standard }, 0);
+      tl.fromTo("#te-baixo", { yPercent: 100 }, { yPercent: 0, duration: half, ease: M.ease.standard }, 0);
+      M.costurar(tl, "#te-costura", half - 0.1, { axis: "inline", duration: M.dur.fast });
+      tl.to("#te-costura", { opacity: 0, duration: M.dur.snap, ease: M.ease.exit }, 0.75);
+      tl.to("#te-cima", { yPercent: -100, duration: half, ease: M.ease.standard }, 0.75);
+      tl.to("#te-baixo", { yPercent: 100, duration: half, ease: M.ease.standard }, 0.75);
+      window.__timelines["transicao-encontro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #dv-fundo { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    .dv-lado {
+      position: absolute; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 120px; font-family: var(--in-font-family-sans);
+    }
+    #dv-a { left: 0; background: var(--in-color-background-canvas); }
+    #dv-b { right: 0; background: var(--in-color-background-surface); }
+    .dv-rotulo {
+      font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--in-color-text-tertiary);
+      font-variation-settings: var(--in-font-voice-machine);
+    }
+    .dv-texto {
+      margin-top: 24px; font-size: 56px; line-height: 1.18; font-weight: 600; color: var(--in-color-text-primary);
+      font-variation-settings: var(--in-font-voice-signal);
+    }
+    #dv-costura { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: var(--in-seam-width); background: var(--in-color-identity-primary); }
+    #dv-sintese {
+      position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); white-space: nowrap;
+      padding: 16px 28px; border-radius: 8px; background: var(--in-color-background-raised);
+      font-family: var(--in-font-family-sans); font-size: 34px; color: var(--in-color-text-primary);
+      font-variation-settings: var(--in-font-voice-human);
+    }
+  </style>
+  <!-- Duas verdades. 6 s. Dois lados chegam de direções opostas e se encontram na Costura. Para antes/depois, opção A/B, tensão. -->
+  <div id="root" data-composition-id="duas-verdades" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"rotuloA","type":"string","label":"Rótulo A","default":"Estrutura"},{"id":"textoA","type":"string","label":"Texto A","default":"Grade, escala e silêncio."},{"id":"rotuloB","type":"string","label":"Rótulo B","default":"Expressão"},{"id":"textoB","type":"string","label":"Texto B","default":"Uma decisão, uma cor."},{"id":"sintese","type":"string","label":"Síntese (voz humana, opcional)","default":"As duas cabem no mesmo sistema."}]'>
+    <div id="dv-fundo"></div>
+    <div id="dv-a" class="dv-lado">
+      <div class="dv-rotulo" data-var-text="rotuloA">Estrutura</div>
+      <div class="dv-texto" data-var-text="textoA">Grade, escala e silêncio.</div>
+    </div>
+    <div id="dv-b" class="dv-lado">
+      <div class="dv-rotulo" data-var-text="rotuloB">Expressão</div>
+      <div class="dv-texto" data-var-text="textoB">Uma decisão, uma cor.</div>
+    </div>
+    <div id="dv-costura"></div>
+    <div id="dv-sintese" data-var-text="sintese">As duas cabem no mesmo sistema.</div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#dv-a", { xPercent: -100 }, { xPercent: 0, duration: M.dur.slow, ease: M.ease.standard }, 0);
+      tl.fromTo("#dv-b", { xPercent: 100 }, { xPercent: 0, duration: M.dur.slow, ease: M.ease.standard }, 0);
+      M.costurar(tl, "#dv-costura", 1.1);
+      M.assentar(tl, ["#dv-a .dv-rotulo", "#dv-b .dv-rotulo"], 1.3, { stagger: M.tokens.stagger.item });
+      M.assentar(tl, ["#dv-a .dv-texto", "#dv-b .dv-texto"], 1.5, { stagger: M.tokens.stagger.line });
+      M.assentar(tl, "#dv-sintese", 3.0);
+      M.sair(tl, ["#dv-a", "#dv-b", "#dv-costura", "#dv-sintese"], 5.6);
+      window.__timelines["duas-verdades"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "grafico-comparativo",
+  "titulo": "Gráfico comparativo (séries múltiplas, referência e composição)",
+  "tipo": "variante",
+  "categoria": "data",
+  "sinonimos": [
+    "barras agrupadas",
+    "multi-série",
+    "barra horizontal",
+    "linha de referência",
+    "média",
+    "barra empilhada 100%",
+    "alocação",
+    "meter"
+  ],
+  "resumo": "Variantes do Chart: barras agrupadas com duas séries, barras horizontais com marca de referência (média/limite) e barra empilhada de composição.",
+  "status": "aberta",
+  "criadaEm": "2026-11-29",
+  "atualizadaEm": "2026-11-29",
+  "ocorrencias": [
+    {
+      "projeto": "saude-financeira",
+      "registradaEm": "2026-11-29",
+      "rotas": [
+        "/#/visao",
+        "/#/investimentos"
+      ],
+      "usos": 4,
+      "importancia": 3,
+      "relevancia": 4,
+      "provisorio": "public/js/views/overview.js (monthlyChart, categoryBars) + public/js/views/investments.js (.stack) + public/styles.css (.bars, .bar, .stack, .chart)"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/#dashboard",
+        "/#campaigns",
+        "/#admin"
+      ],
+      "usos": 3,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2026-11-29",
+      "provisorio": "ui/app.js (chartFocusableAttrs, gráficos SVG) + ui/app.css (.chart, .chart-legend, .donut)"
+    }
+  ],
+  "release": null
+}

@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cap-fundo { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
+    #cap-bloco { position: absolute; left: 160px; top: 50%; transform: translateY(-50%); font-family: var(--in-font-family-sans); }
+    #cap-numero {
+      font-size: 120px; line-height: 1; color: var(--in-color-text-tertiary);
+      font-variation-settings: var(--in-font-voice-machine); font-variant-numeric: tabular-nums;
+    }
+    #cap-costura { margin-top: 32px; width: 240px; height: var(--in-seam-width); background: var(--in-color-identity-primary); }
+    #cap-titulo {
+      margin-top: 32px; font-size: 76px; line-height: 1.08; font-weight: 650; max-width: 1400px;
+      color: var(--in-color-text-primary); font-variation-settings: var(--in-font-voice-signal);
+    }
+  </style>
+  <!-- Cartela de capítulo. 3 s. Número em voz machine, costura horizontal, título em signal. -->
+  <div id="root" data-composition-id="capitulo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"numero","type":"string","label":"Número","default":"02"},{"id":"titulo","type":"string","label":"Título do capítulo","default":"Onde a estrutura cala"}]'>
+    <div id="cap-fundo"></div>
+    <div id="cap-bloco">
+      <div id="cap-numero" data-var-text="numero">02</div>
+      <div id="cap-costura"></div>
+      <div id="cap-titulo" data-var-text="titulo">Onde a estrutura cala</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const M = window.InteiroMotion;
+      const tl = gsap.timeline({ paused: true });
+      M.assentar(tl, "#cap-numero", 0.1);
+      M.costurar(tl, "#cap-costura", 0.3, { axis: "inline" });
+      M.assentar(tl, "#cap-titulo", 0.6, { distance: M.tokens.settleDistance.block });
+      M.sair(tl, ["#cap-numero", "#cap-costura", "#cap-titulo"], 2.55);
+      window.__timelines["capitulo"] = tl;
+    })();
+  </script>
+</template>

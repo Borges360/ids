@@ -11,6 +11,8 @@ for (const directory of [
   "packages/tokens/dist/json",
   "packages/tokens/dist/figma",
   "packages/design-system/src",
+  "packages/motion/css",
+  "packages/motion/src",
 ])
   await cp(directory, `dist/site/${directory}`, { recursive: true });
 await cp("apps/demo/index.html", "dist/site/index.html");

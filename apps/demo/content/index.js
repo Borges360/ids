@@ -6,6 +6,7 @@ import { qualityPages } from "./quality.js";
 import { startPages } from "./start.js";
 import { libraryPages } from "./library.js";
 import { terminalPages } from "./terminal.js";
+import { motionPages } from "./motion.js";
 
 /** @typedef {{ id: string, title: string, lede: string, keywords?: string[], status: string, source: string, sections: { id: string, title: string, html: string }[] }} DocPage */
 
@@ -17,6 +18,7 @@ export const pages = [
   ...componentPages,
   ...libraryPages,
   ...terminalPages,
+  ...motionPages,
   ...patternPages,
   ...practicePages,
   ...qualityPages
@@ -85,6 +87,18 @@ export const nav = [
       { id: "terminal/patterns", label: "Padrões" },
       { id: "terminal/pi-theme", label: "Tema do Pi" },
       { id: "terminal/quality", label: "Qualificação" }
+    ]
+  },
+  {
+    id: "motion",
+    label: "Motion",
+    items: [
+      { id: "motion/overview", label: "Visão geral" },
+      { id: "motion/language", label: "Linguagem" },
+      { id: "motion/typography", label: "Tipografia cinética" },
+      { id: "motion/transitions", label: "Transições" },
+      { id: "motion/graphics", label: "Elementos gráficos" },
+      { id: "motion/production", label: "Produção e entrega" }
     ]
   },
   {
