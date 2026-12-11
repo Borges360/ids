@@ -3,7 +3,7 @@ name: inteiro-conformance
 description: "Validar um projeto inteiro contra o INTEIRO até 100% de aderência: inventário de todas as páginas e estados, execução não destrutiva de todos os fluxos de negócio (escritas sempre mockadas, inclusive no homelab), versão instalada do INTEIRO, auditoria de tokens, espaçamento, tipografia, componentes e acessibilidade, com correção e reauditoria. Use quando o usuário pedir validação completa, auditoria total, conformidade ou aderência ao INTEIRO em qualquer projeto."
 license: MIT
 metadata:
-  inteiro: "1.5.1"
+  inteiro: "1.6.0"
 ---
 
 # Conformidade total INTEIRO
