@@ -1,9 +1,10 @@
 // Seção Motion da documentação: identidade INTEIRO em vídeo, motion graphics e transições.
-// Uma fonte para os dois idiomas: cada seção é uma função de t(pt, en). Os números vêm de @inteiro/motion.
+// Uma fonte para os dois idiomas: cada seção é uma função de t(pt, en). Os números vêm de @inteiro/motion,
+// pela cópia gerada motion-data.js: o site publicado só serve apps/demo.
 import { esc } from "./format.js";
 import {
   FPS, UI_TO_VIDEO, durations, easings, formats, hold, holdFor, loudness, safety, seconds, stagger, typeScale, voices,
-} from "../../../packages/motion/src/video-motion.js";
+} from "./motion-data.js";
 
 const UI_MS = { "motion.none": 0, "motion.snap": 90, "motion.fast": 140, "motion.normal": 200, "motion.deliberate": 320, "motion.slow": 480, "motion.ambient": 700 };
 const num = (value, lang) => String(value).replace(".", lang === "en" ? "." : ",");

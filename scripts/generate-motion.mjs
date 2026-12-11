@@ -8,6 +8,9 @@
 //   packages/motion/css/video-tokens.css                         --in-video-* para páginas e prévias
 //   packages/motion/hyperframes/assets/inteiro-motion.tokens.js  números do runtime GSAP
 //   packages/motion/hyperframes/assets/inteiro-brand.css         cores do tema escuro, voz e @font-face do kit
+// Cópias para o site (a imagem de deploy só serve apps/demo e alguns dist; ver tests/motion.test.ts):
+//   apps/demo/content/motion-data.js   cópia de packages/motion/src/video-motion.js
+//   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
 // Saída não versionada (binários já versionados em packages/composition/fonts):
 //   packages/motion/hyperframes/assets/fonts/*.woff2
 //
@@ -142,8 +145,16 @@ function brandCss() {
   return lines.join("\n");
 }
 
+// 4. Cópias servidas pelo site. A página não importa nada de packages/motion: a imagem não o copia.
+const motionSource = await readFile(join(root, "packages/motion/src/video-motion.js"), "utf8");
+const specimensSource = await readFile(join(root, "packages/motion/css/specimens.css"), "utf8");
+const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/video-motion.js. Não editar.\n${motionSource.replace(/\r\n/g, "\n")}`;
+const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}`;
+
 const outputs = [
   ["packages/motion/css/video-tokens.css", videoTokensCss()],
+  ["apps/demo/content/motion-data.js", siteData],
+  ["apps/demo/motion.css", siteCss],
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],
 ];
