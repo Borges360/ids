@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/adapter-claude",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Adaptador INTEIRO para Claude Code (skills + .claude-plugin/plugin.json + MCP)",
   "license": "MIT"
 }

@@ -388,9 +388,9 @@ export async function prepareBenchmarkWorker(
           private: true,
           type: "module",
           dependencies: {
-            "@inteiro/cli": "1.5.1",
-            "@inteiro/evaluation": "1.5.1",
-            "@inteiro/composition": "1.5.1",
+            "@inteiro/cli": "1.6.0",
+            "@inteiro/evaluation": "1.6.0",
+            "@inteiro/composition": "1.6.0",
           },
         },
         null,

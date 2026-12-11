@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/skills",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Gerador de Agent Skills INTEIRO",
   "type": "module",
   "scripts": {

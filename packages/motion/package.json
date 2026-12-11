@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/motion",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "INTEIRO Motion: linguagem de movimento para vídeo, tokens de vídeo e kit HyperFrames na identidade INTEIRO",
   "license": "MIT",
   "type": "module",
