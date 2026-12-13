@@ -16,7 +16,7 @@ Objetivo: deixar o projeto **100% aderente** ao INTEIRO, com evidência. Cem por
   1. `.harness/project.json` do projeto → `sourceRoot` aponta o workspace.
   2. No workspace, `config/defaults.yaml` → `designSystem.root` (padrão `../IDS`) e a entrada `id: IDS` de `harness.yaml`.
   3. Sem harness: pergunte ao usuário o caminho do checkout do IDS.
-  4. API para agentes: MCP `inteiro` (grupo `workspace` do MCPHub) — `inteiro_get_component`, `inteiro_find_pattern`, `inteiro_validate_composition`, `inteiro_audit`, `inteiro_validate_usage`, `inteiro_get_visual_review`, `inteiro_get_gate_report`, `inteiro_get_repair_context`.
+  4. API para agentes: MCP `inteiro` (grupo `workspace` do MCPHub) — `inteiro_get_component`, `inteiro_find_pattern`, `inteiro_validate_composition`, `inteiro_audit`, `inteiro_validate_usage`, `inteiro_get_visual_review`, `inteiro_get_gate_report`, `inteiro_get_repair_context`, `inteiro_get_demands` (o que já foi pedido e ainda falta) e, para vídeo, `inteiro_get_motion`; em terminal, `inteiro_get_terminal_component` e `inteiro_get_terminal_guide`.
   5. CLI: `npx inteiro` quando o projeto tem `@inteiro/cli`; senão `node --experimental-strip-types <IDS>/packages/cli/src/cli.ts <comando> --cwd <projeto>`.
 - **Branch no projeto, não no workspace.** Correções vão em `feature/inteiro-conformidade-<AAAA-MM-DD>` no repositório do projeto, pelo gitflow dele. Sem push, merge ou deploy sem pedido.
 - Evidências em `artifacts/inteiro-conformidade/<AAAA-MM-DD>/` (ou pasta de evidência já ignorada pelo git do projeto). Nunca versione capturas com dados reais.

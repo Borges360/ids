@@ -151,7 +151,7 @@ npx inteiro agents install cursor --yes
 npx inteiro agents doctor
 ```
 
-São dez skills de entrada: `inteiro`, `inteiro-interface`, `inteiro-audit`, `inteiro-migrate`, `inteiro-choose-token`, `inteiro-identity`, `inteiro-a11y`, `inteiro-voice`, `inteiro-components`, `inteiro-validate`. A consulta fina de um token fica na CLI ou no MCP. `inteiro_get_visual_review` aceita um inventário de rotas para gerar cobertura concreta por viewport, tema e estado; `inteiro_audit` sinaliza riscos no fonte, enquanto capturas renderizadas ainda exigem avaliação humana. Para vídeo, `inteiro_get_motion` entrega o vocabulário do INTEIRO Motion e o kit HyperFrames; `inteiro_get_theme` também inspeciona os temas do Pi.
+São dez skills de entrada: `inteiro`, `inteiro-interface`, `inteiro-audit`, `inteiro-migrate`, `inteiro-choose-token`, `inteiro-identity`, `inteiro-a11y`, `inteiro-voice`, `inteiro-components`, `inteiro-validate`. A consulta fina de um token fica na CLI ou no MCP. `inteiro_get_visual_review` aceita um inventário de rotas para gerar cobertura concreta por viewport, tema e estado; `inteiro_audit` sinaliza riscos no fonte, enquanto capturas renderizadas ainda exigem avaliação humana. Para vídeo, `inteiro_get_motion` entrega o vocabulário do INTEIRO Motion e o kit HyperFrames; `inteiro_get_theme` também inspeciona os temas do Pi. `inteiro_get_demands` traz as demandas de consumidores ranqueadas, `inteiro_get_skill` as skills canônicas e `inteiro_get_terminal_guide` o guia normativo do Terminal.
 
 ## Documentação
 

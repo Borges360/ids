@@ -72,6 +72,10 @@ try {
   const motion = await call(5, "inteiro_get_motion", { query: "compositions" });
   check(motion.compositions?.length >= 13, "motion: catálogo do kit vazio");
   check((await call(6, "inteiro_get_theme", { name: "inteiro-dark" })).target === "pi", "tema do Pi: resposta inesperada");
+  // Guia do Terminal, demandas e skills vêm de knowledge.generated.json, também embutido.
+  check((await call(7, "inteiro_get_demands")).total > 0, "demandas: ranking vazio");
+  check((await call(8, "inteiro_get_skill", { name: "inteiro-demand" })).body?.length > 0, "skills: inteiro-demand ausente");
+  check((await call(9, "inteiro_get_terminal_guide")).sections?.length > 0, "guia do Terminal vazio");
   // Uma chamada por pacote que lê arquivo em tempo de execução: contratos, composição e tokens.
   check(Array.isArray(await call(2, "inteiro_get_terminal_component")), "terminal: resposta inesperada");
   check(Array.isArray(await call(3, "inteiro_get_component_recipe", { name: "mobile-navigation" })), "recipe: resposta inesperada");

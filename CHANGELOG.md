@@ -14,6 +14,10 @@
 - `packages/motion/kit.catalog.json`, gerado das próprias composições por `generate-motion.mjs` (variáveis de `data-composition-variables`, descrição e duração do cabeçalho) e conferido por `check:motion`. Exportado como `@inteiro/motion/kit.catalog.json`; `@inteiro/motion` ganha tipos (`src/video-motion.d.ts`).
 - MCP `inteiro_get_theme` aceita os temas do Pi (`inteiro-dark`, `inteiro-light`, `inteiro-contrast-dark`, `inteiro-contrast-light` ou `pi:<nome>`) e devolve o JSON do tema com a instalação. Nomes web (`dark`, `light`…) não mudam.
 - Diretriz `motion-video` em `inteiro_get_guidelines`, apontando para `inteiro_get_motion`.
+- MCP `inteiro_get_demands`: as demandas de consumidores ranqueadas (prioridade, projetos, notas), com busca por título, sinônimo, resumo ou projeto, filtro por status e a demanda completa com a especificação por `slug`. Recurso `inteiro://demands/process` com o processo. A skill `inteiro-demand` passa a deduplicar por essa ferramenta.
+- MCP `inteiro_get_skill`: as skills canônicas (`inteiro`, `inteiro-interface`, `inteiro-audit`, `inteiro-conformance`, `inteiro-demand`…) com SKILL.md e referências, para seguir o procedimento sem instalar a skill.
+- MCP `inteiro_get_terminal_guide`: o guia normativo do INTEIRO Terminal por seção (interação, estado e efeitos, geometria e acessibilidade, automação, tema do Pi, adaptador Pi 1.4 e vendoring). `inteiro_get_terminal_component` continua com os contratos de componente.
+- `scripts/generate-agent-knowledge.ts` (`npm run generate:agent-knowledge`, `npm run check:agent-knowledge` no CI) gera `packages/agent-core/src/knowledge.generated.json` com guia do Terminal, demandas e skills, embutido no bundle do MCP. `npm run demandas:rank` também o regenera.
 - Seção **Motion** na documentação, em português e inglês: visão geral, linguagem, tipografia cinética, transições, elementos gráficos, produção e entrega, com prévias animadas em CSS que pausam e respeitam `prefers-reduced-motion`, e as referências pesquisadas.
 
 ### Changed

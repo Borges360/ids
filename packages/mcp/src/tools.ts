@@ -4,7 +4,10 @@ import {
   explainToken,
   getComponentRecipe,
   getComponentContract,
+  getDemands,
   getMotion,
+  getSkill,
+  getTerminalGuide,
   getPiTheme,
   getTerminalComponent,
   getGuidelines,
@@ -23,6 +26,32 @@ import { resolveContext, resolvedRepairContext } from "@inteiro/agent-core";
 const WEB_THEMES = ["dark", "light", "contrast-dark", "contrast-light"];
 
 export const MCP_TOOLS = [
+  {
+    name: "inteiro_get_terminal_guide",
+    description:
+      "Guia normativo do INTEIRO Terminal: formatos, interação (teclas, Esc, Ctrl+S), estado e efeitos, geometria e acessibilidade, automação, tema do Pi, adaptador Pi 1.4 (idioma, apresentação standard, linhas de ação, erros e cancelamento) e vendoring. Sem topic devolve o índice; topic é o id da seção ou um termo.",
+    inputSchema: { type: "object", properties: { topic: { type: "string", maxLength: 120 } }, additionalProperties: false },
+  },
+  {
+    name: "inteiro_get_demands",
+    description:
+      "Demandas de consumidores: componentes, variantes, padrões e tokens que os projetos precisaram e o INTEIRO ainda não oferece, ranqueados por prioridade. Consulte antes de criar um componente provisório. Sem argumentos devolve o ranking; query busca por título, sinônimo, resumo ou projeto; status filtra (aberta, planejada, implementada, recusada); slug devolve a demanda completa com a especificação.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", maxLength: 120 },
+        query: { type: "string", maxLength: 120 },
+        status: { type: "string", enum: ["aberta", "planejada", "implementada", "recusada"] },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "inteiro_get_skill",
+    description:
+      "Skills canônicas do INTEIRO (inteiro, inteiro-interface, inteiro-audit, inteiro-conformance, inteiro-demand...). Sem name lista nomes e descrições; com name devolve o SKILL.md e os arquivos de referência, para seguir o procedimento sem instalar a skill.",
+    inputSchema: { type: "object", properties: { name: { type: "string", maxLength: 80 } }, additionalProperties: false },
+  },
   { name: "inteiro_get_terminal_component", description: "Contratos INTEIRO Terminal versionados: componentes, foco, teclado, modo linear e resize. IDs terminal.*; separados da biblioteca web.", inputSchema: { type: "object", properties: { query: { type: "string" } }, additionalProperties: false } },
   ...[
     [
@@ -202,6 +231,16 @@ export function callMcpTool(
   switch (name) {
     case "inteiro_get_terminal_component":
       return getTerminalComponent(String(args.query ?? ""));
+    case "inteiro_get_terminal_guide":
+      return getTerminalGuide(args.topic === undefined ? undefined : String(args.topic));
+    case "inteiro_get_demands":
+      return getDemands({
+        ...(args.slug !== undefined ? { slug: String(args.slug) } : {}),
+        ...(args.query !== undefined ? { query: String(args.query) } : {}),
+        ...(args.status !== undefined ? { status: String(args.status) } : {}),
+      });
+    case "inteiro_get_skill":
+      return getSkill(args.name === undefined ? undefined : String(args.name));
     case "inteiro_find_pattern":
       return {
         status: "passed",

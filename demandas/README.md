@@ -21,7 +21,7 @@ demandas/
 3. Dê as notas da ocorrência:
    - **importancia** 1–5: impacto no fluxo de negócio do projeto (5 bloqueia fluxo crítico, 3 fluxo frequente, 1 cosmético);
    - **relevancia** 1–5: valor para o sistema (5 padrão genérico e reutilizável, coerente com a tese INTEIRO; 3 família de produtos; 1 específico de domínio).
-4. Rode `npm run demandas:rank` e faça commit em `feature/demandas-<AAAA-MM-DD>` a partir de `develop`: `docs(demandas): <slug> (<projeto>)`.
+4. Rode `npm run demandas:rank` (regenera `RANKING.md` e o catálogo servido pelo MCP `inteiro_get_demands`) e faça commit em `feature/demandas-<AAAA-MM-DD>` a partir de `develop`: `docs(demandas): <slug> (<projeto>)`.
 
 ## Priorizar nas releases
 

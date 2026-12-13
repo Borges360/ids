@@ -41,7 +41,7 @@ const LOCATE_IDS = `Localizar o INTEIRO (fonte única, nunca presuma caminho):
 1. ${code(".harness/project.json")} do projeto → ${code("sourceRoot")} aponta o workspace.
 2. No workspace, ${code("config/defaults.yaml")} → ${code("designSystem.root")} (padrão ${code("../IDS")}) e a entrada ${code("id: IDS")} de ${code("harness.yaml")}.
 3. Sem harness: pergunte ao usuário o caminho do checkout do IDS.
-4. API para agentes: MCP ${code("inteiro")} (grupo ${code("workspace")} do MCPHub) — ${code("inteiro_get_component")}, ${code("inteiro_find_pattern")}, ${code("inteiro_validate_composition")}, ${code("inteiro_audit")}, ${code("inteiro_validate_usage")}, ${code("inteiro_get_visual_review")}, ${code("inteiro_get_gate_report")}, ${code("inteiro_get_repair_context")}.
+4. API para agentes: MCP ${code("inteiro")} (grupo ${code("workspace")} do MCPHub) — ${code("inteiro_get_component")}, ${code("inteiro_find_pattern")}, ${code("inteiro_validate_composition")}, ${code("inteiro_audit")}, ${code("inteiro_validate_usage")}, ${code("inteiro_get_visual_review")}, ${code("inteiro_get_gate_report")}, ${code("inteiro_get_repair_context")}, ${code("inteiro_get_demands")} (o que já foi pedido e ainda falta) e, para vídeo, ${code("inteiro_get_motion")}; em terminal, ${code("inteiro_get_terminal_component")} e ${code("inteiro_get_terminal_guide")}.
 5. CLI: ${code("npx inteiro")} quando o projeto tem ${code("@inteiro/cli")}; senão ${code("node --experimental-strip-types <IDS>/packages/cli/src/cli.ts <comando> --cwd <projeto>")}.`;
 
 function conformanceSkill(): SkillDoc {
@@ -291,7 +291,8 @@ ${LOCATE_IDS}
 A pasta é ${code("<IDS>/demandas/")}; o processo está em ${code("<IDS>/demandas/README.md")} e o modelo em ${code("<IDS>/demandas/_modelo/")}.
 
 ## 3. Deduplicar
-- Leia todos os ${code("demandas/*/demanda.json")}. Compare título, ${code("sinonimos")}, categoria e propósito, não só o nome.
+- Comece pelo MCP ${code("inteiro_get_demands")} com o termo (busca título, sinônimos, resumo e projeto) e, achando candidata, ${code("inteiro_get_demands")} com ${code("slug")} para ler a especificação.
+- Confirme nos arquivos: leia todos os ${code("demandas/*/demanda.json")}. Compare título, ${code("sinonimos")}, categoria e propósito, não só o nome.
 - **Já existe**: atualize a ocorrência do projeto (um registro por projeto; some ${code("usos")}, acrescente ${code("rotas")}, revise as notas se mudaram) e complemente ${code("especificacao.md")} com os casos novos em "Casos de uso por projeto". Atualize ${code("atualizadaEm")}. Se estava ${code("recusada")}, mantenha o status e acrescente o novo caso para reavaliação.
 - **Não existe**: copie ${code("demandas/_modelo/")} para ${code("demandas/<slug>/")} (slug kebab-case em português, ex.: ${code("stepper-etapas")}) e preencha.
 
@@ -304,7 +305,7 @@ A pasta é ${code("<IDS>/demandas/")}; o processo está em ${code("<IDS>/demanda
 Preencha ${code("especificacao.md")} sem lacunas: propósito, anatomia, props/API, variantes, estados, tokens usados (somente existentes; token novo vira demanda própria do tipo ${code("token")}), acessibilidade (role, nome acessível, teclado, ARIA), responsividade, RTL, temas e densidade, microcopy, casos de uso com rotas, alternativas avaliadas, critérios de aceite e referência da implementação provisória.
 
 ## 6. Atualizar o ranking
-No IDS: ${code("npm run demandas:rank")} (valida os JSON e regenera ${code("demandas/RANKING.md")}). Erro de validação = corrija antes de seguir.
+No IDS: ${code("npm run demandas:rank")} (valida os JSON, regenera ${code("demandas/RANKING.md")} e o catálogo que o MCP serve em ${code("inteiro_get_demands")}). Erro de validação = corrija antes de seguir.
 
 ## 7. Git no IDS
 - É mudança de conteúdo do IDS: use ${code("feature/demandas-<AAAA-MM-DD>")} a partir de ${code("develop")} do IDS, reaproveitada no lote até o merge.
