@@ -22,6 +22,12 @@ export {
 } from "./visual-review.ts";
 export type { VisualReviewRoute } from "./visual-review.ts";
 export { COMPONENTS, getComponentContract } from "./library.ts";
+export { getMotion, MOTION_DELIVERY, MOTION_PRINCIPLES, MOTION_RUNTIME } from "./motion.ts";
+export type { MotionComposition, MotionRequest } from "./motion.ts";
+export { getPiTheme, PI_THEME_NAMES, resolvePiThemeName } from "./pi-theme.ts";
+export { getDemandProcess, getDemands, getSkill, getTerminalGuide } from "./knowledge.ts";
+export type { Demand } from "./knowledge.ts";
+export type { PiThemeName } from "./pi-theme.ts";
 export { TERMINAL_COMPONENTS, TERMINAL_CONTEXT, getTerminalComponent } from "@inteiro/terminal";
 export type { ComponentContract } from "./library.ts";
 export {

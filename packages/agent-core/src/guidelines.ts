@@ -148,6 +148,19 @@ export const GUIDELINES: Guideline[] = [
     avoid: ["Bouncing como linguagem padrão.", "Ambient em UI operacional."]
   },
   {
+    id: "motion-video",
+    title: "Movimento em vídeo",
+    sourceSection: "Motion",
+    body: "Vídeo e motion graphics usam @inteiro/motion: durações em quadros (≈ 2,5× a UI, 30 fps), os mesmos easings e o kit HyperFrames. Consulte números, cenas e runtime com inteiro_get_motion.",
+    rules: [
+      "Corte seco é o padrão; transições Costura, Encontro, Respiro e Compromisso só quando a passagem significa algo.",
+      "Laranja uma vez por peça: Compromisso ou a ação do encerramento, nunca os dois.",
+      "Texto fica parado 0,5 s + 0,3 s por palavra (calm × 1,5; última frase ≥ 2 s).",
+      "No máximo 3 flashes por segundo, zoom até 1,15, contraste de texto 4,5:1, legenda com 42 caracteres e 2 linhas."
+    ],
+    avoid: ["Hexadecimal escrito à mão no kit.", "Texto digitado letra a letra.", "Overshoot ou bounce na entrada."]
+  },
+  {
     id: "dataviz",
     title: "Visualização de dados",
     sourceSection: "Data visualization",

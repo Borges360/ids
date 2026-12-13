@@ -1,0 +1,768 @@
+{
+  "generatedBy": "scripts/generate-agent-knowledge.ts",
+  "terminalGuide": {
+    "source": "docs/terminal/README.md",
+    "sections": [
+      {
+        "id": "entrada",
+        "title": "Entrada",
+        "markdown": "```ts\nimport { SettingsSession, PanelController, resolveBindings } from '@inteiro/terminal';\n// O núcleo não carrega Pi, Inquirer, React, streams ou filesystem.\nimport { openPiSettings } from '@inteiro/terminal/pi'; // peer Pi opcional\nimport { runPrompts } from '@inteiro/terminal/prompts'; // peer Inquirer opcional\nimport { runLinear } from '@inteiro/terminal/linear'; // Node readline, append-only\n```\n\nPacotes são consumidos pelo workspace ou pela distribuição local; não se presume publicação npm. Núcleo exige Node 22.14+. Inquirer de referência: 7.10.1 (Node ≥18). Adaptador Pi de referência: pi-tui 1.5.2 a 1.6.x (Node ≥22.19), requisito isolado na integração opcional; o IDS não eleva sua engine global. A largura é medida por grafema (`Intl.Segmenter`) com uma tabela UAX #11 sem dependência; o renderer pode injetar a própria medida com `setCellWidthMeasure`, e o adaptador Pi injeta `visibleWidth` do host. O núcleo não tem dependências de runtime. Variações de fonte/terminal devem ser qualificadas."
+      },
+      {
+        "id": "formatos-e-posse-da-tela",
+        "title": "Formatos e posse da tela",
+        "markdown": "| Necessidade | Formato |\n|---|---|\n| Informação, ajuda, diagnóstico, logs, resultado | Saída linear, preservada no histórico |\n| Escolha curta | Prompt no fluxo com resumo final |\n| Vários valores relacionados | Painel com contexto, estado, conteúdo, feedback e ações |\n| Exploração persistente de lista/detalhe, tabela e logs | Workspace deliberado; `WorkspaceModel` define foco, ações, ordenação e rolagem |\n| Extensão dentro de host | APIs, tema, teclado e lifecycle do host |\n\nNão abrir outra janela do sistema por padrão. Buffer alternativo é responsabilidade do renderer de workspace e requer entrada deliberada e restauração do buffer anterior em saídas controláveis. A referência Pi usa overlay temporário nativo: nunca cria buffer próprio, substitui editor/footer global ou escreve nos streams do host. O núcleo não implementa um renderer ANSI concorrente."
+      },
+      {
+        "id": "interacao-normativa",
+        "title": "Interação normativa",
+        "markdown": "Menus agrupam tarefas do usuário e têm IDs estáveis. A linha distingue valor, rota, ação ou estado. Preferir no máximo dois níveis abaixo da raiz; estruturas maiores pedem reavaliação e busca, não bloqueio artificial. `Navigation` preserva foco, filtro e offset ao retornar; listas param nas pontas. Seletor começa no valor atual; menu começa no primeiro item seguro. Indisponibilidade tem motivo visível e não dispara ação.\n\nO painel tem cinco regiões, nesta ordem: contexto e escopo; estado efetivo/alterações; conteúdo; ajuda e feedback persistentes; ações e hints. As projeções em `components.ts` retornam `View` (linhas, foco e texto integral); os modelos e adapters fornecem o comportamento. `fullText` é a alternativa integral para conteúdo que não cabe no viewport. Não usar a projeção, sozinha, como editor ou dispatcher.\n\nSetas navegam sem selecionar. Enter em campo valida e altera somente rascunho. Espaço marca seleção múltipla. Tab/Shift+Tab alternam regiões. Esc abandona edição incompleta, volta de seção ou pede decisão no painel alterado. A decisão oferece continuar, salvar e fechar ou descartar, inicialmente em continuar. Esc na decisão retorna à edição; com `discardOnSecondEscape` (padrão em `openPiSettings`, conforme o padrão de extensões Pi do workspace) o primeiro Esc avisa e o segundo descarta e fecha, sem persistir. Ajuda usa F1 ou `?` apenas na navegação. `?` e caracteres colados em campo continuam texto.\n\n`resolveBindings` resolve reservas e overrides; `keyAction` e `KeyHints` usam esse mesmo registro. Reservas do host vêm primeiro; decisão modal, campo e contexto vêm depois. Nenhuma ação essencial depende de Ctrl+S. Salvar é visível e alcançável por Tab/Enter. Ctrl+S só é habilitado se entregue pelo ambiente; em edição, valida o valor atual antes de persistir o conjunto. Ctrl+C standalone interrompe com cleanup e sem salvar implicitamente; em Pi pertence ao host. Ctrl+D/EOF, Ctrl+Z, Ctrl+P, Alt, q ou j/k não são atalhos globais obrigatórios. Teclado avançado e mouse usam detecção optativa; suporte desconhecido permanece no básico. Não capturar seleção de texto com mouse por padrão."
+      },
+      {
+        "id": "estado-e-efeitos",
+        "title": "Estado e efeitos",
+        "markdown": "`SettingsSession` mantém persistido, rascunho, editor e efetivo separados, com snapshots sem referências mutáveis. Override informa origem e impede edição local silenciosa. Validação de tipo, opções e regras do produto precede persistência; erro conserva rascunho e aponta o campo. Salvar mantém o painel aberto. Erro de armazenamento conserva rascunho. O callback `Persist` pertence ao produto e recebe sinal de cancelamento; use gravação atômica quando suportada. O piloto grava arquivo temporário no mesmo diretório, verifica abort antes do rename e remove temporário em finally.\n\nSalvar configuração não aplica, publica, exclui ou executa. Ações com efeito externo apresentam objeto, destino e consequência; ações destrutivas têm rótulo concreto e foco inicial seguro. `ConfirmAction` e `ChangeSummary` compõem essa revisão, mas não autorizam nem executam callbacks por navegação. O produto continua dono de autorização e IO. Mudança local reversível não exige confirmação repetida.\n\n`Operation` tem `idle`, `running`, `cancelling`, `succeeded`, `failed`, `cancelled` e `outcomeUnknown`; protege contra duplicidade e exige timeout finito. Cancelamento solicitado não significa rollback. Operação externa sem confirmação bloqueia nova tentativa até `reconcile`. Recursos têm dono; disposal aborta somente recursos próprios e invalida resultados atrasados. Progresso só calcula percentual com denominador conhecido. Ajuda e cancelamento continuam disponíveis. O piloto de diagnóstico usa o rascunho, informa etapas e não faz rede nem grava como efeito oculto.\n\nSalvamento também é limitado por timeout (15 s por padrão, configurável em `save`), sinal de cancelamento e isolamento de resultados atrasados. Persistência sem confirmação bloqueia repetição até uma leitura atual do produto ser fornecida a `reconcilePersistence`; o rascunho permanece. Backends podem reportar `PersistenceOutcomeUnknown` quando não conseguem determinar se a gravação foi aplicada. `OperationCancelled` só confirma parada quando o produto a comprovou; uma operação que concluiu apesar do pedido de cancelamento continua sendo sucesso."
+      },
+      {
+        "id": "geometria-identidade-e-acessibilidade",
+        "title": "Geometria, identidade e acessibilidade",
+        "markdown": "Referências: 40×12, 80×24 e 120×36. Em 40 colunas, rótulo e valor empilham; em 80 podem dividir linha; em 120, lista/detalhe pode usar duas regiões. Abaixo de 40×12, oferecer modo linear mantendo sessão e rascunho; dentro de um host, onde o modo linear não é acionável, mostrar a mensagem localizada de redimensionar (`narrow: \"resize\"`). Resize reprojeta a mesma sessão. Conteúdo extenso quebra por grafemas; truncamento é resumo, com detalhe/linear integral. `safeText` remove controles externos (CSI, OSC de clipboard/título, DCS e C1); cor vem somente do renderer confiável. Política ASCII troca decoração, sem transliterar conteúdo do usuário. Densidade `focus` usa intervalos mínimos; `calm` acrescenta linhas quando há espaço.\n\nPapéis existentes: texto/auxiliar, escolha (`color.identity.primary`), efeito (`color.identity.commit`), foco, seleção e status. Não há nova paleta. Pi traduz pelo tema do host: escolha → `accent`; efeito → `bashMode` em negrito (a cor do editor executando comandos de verdade); foco → `>`, `accent` e fundo `selectedBg` na largura toda; seleção → `selectedBg`. O pacote `@inteiro/pi-theme` (seção [Tema do Pi](#tema-do-pi)) leva esses papéis às cores do IDS; standalone respeita a cor do terminal e `NO_COLOR` não vazio. Preferência explícita precede detecção conservadora. Foco `>`, seleção `(x)`/`[x]`, erros e estados textuais dispensam cor. Recursive, Nerd Fonts, emoji e ligaturas não são requisitos. Preferência sem movimento usa mensagens estáveis, sem animação obrigatória.\n\nNão transportar 44 px, DOM, ARIA web ou resultado axe para declarar conformidade Terminal. A orientação é WCAG2ICT; o fluxo linear append-only precisa de ensaio com leitor de tela identificado. RTL e macOS são suporte a qualificar; não receberam selo nesta entrega. Texto longo e i18n devem ser exercitados pelo consumidor; o pacote traz catálogos `en` e `pt-BR` completos, e tradução ausente cai no catálogo, nunca em chave interna ou texto vazio. Leitor de tela e revisão qualitativa pendentes permanecem declarados em `qualification.json`."
+      },
+      {
+        "id": "automacao-e-resultado",
+        "title": "Automação e resultado",
+        "markdown": "CI, sem TTY, stdout redirecionado, `--no-input` e `--json` não abrem prompt nem esperam teclado. Linear interativo é um modo diferente de execução sem entrada. `detectCapabilities` recebe capacidades, sem ler processo no núcleo. `requireInput` produz erro acionável se faltarem argumentos. Protocolos existentes do CLI IDS permanecem intactos; a consulta `recipe terminal.* --json` e o MCP `inteiro_get_terminal_component` são aditivos.\n\nNos pilotos standalone, UI humana vai a stderr e resultado a stdout; JSON é um único documento sem banner, ANSI ou progresso no stream. Códigos do piloto: 0 sucesso, 1 falha, 2 entrada inválida e 130 interrupção. Esses códigos não substituem os 0/2/3/4/5/6/7/8 existentes no CLI IDS. Segredos são omitidos dos resumos e não podem ser transportados por canal linear com eco. O produto deve filtrar também seus próprios resultados e logs de operações.\n\nInquirer possui streams e limpeza do terminal que alterou; Pi possui seu renderer. Restaurar recursos próprios em finally nas saídas e erros tratáveis; não prometer cleanup após desligamento ou sinais não interceptáveis."
+      },
+      {
+        "id": "tema-do-pi",
+        "title": "Tema do Pi",
+        "markdown": "`packages/pi-theme` é um pacote Pi com `inteiro-dark`, `inteiro-light`, `inteiro-contrast-dark` e `inteiro-contrast-light`, gerados dos tokens por `npm run generate:pi-theme`. A especificação completa, papel por papel (componente do Pi, token do IDS e regra), é gerada da mesma tabela em [pi-theme.md](pi-theme.md) e na página **Terminal → Tema do Pi** da documentação web, com uma prévia SVG por tema. O tema Dracula para Pi serviu de referência de **componentes**, não de visual. As regras, em resumo:\n\n- os neutros dominam;\n- violeta escolhe: `accent`, links, palavras-chave, a Costura na citação e a seleção;\n- laranja só para efeito real: `bashMode` e o topo da escada de raciocínio;\n- status mantém o papel;\n- sintaxe usa a paleta categórica, sem a 02;\n- caixas se afastam do canvas;\n- foco é `>` com `selectedBg`;\n- texto com 4,5:1 sobre o canvas e sobre a própria caixa.\n\n`tests/terminal/pi-theme.test.ts` confere arquivos, prévias, especificação, regras e contraste.\n\n**Instalação automática:** a extensão que usa o adaptador chama `registerInteiroPiThemes(pi)` na fábrica. Os temas são gravados em `<agent-dir>/themes/`, onde o Pi os encontra a cada início, e também devolvidos no `resources_discover`, para aparecerem já na primeira sessão. Várias extensões devolvem os mesmos caminhos, e o Pi junta caminhos iguais, então não há colisão de nomes. Um tema editado pelo usuário nunca é sobrescrito; uma cópia antiga nunca substitui uma mais nova (registro em `<agent-dir>/state/inteiro-terminal/pi-themes.json`); falhas de escrita não impedem a extensão de carregar; `PI_DESIGN_THEMES=off` desliga. A extensão não escolhe o tema: isso continua em `/settings`. Fora de uma extensão, o pacote também instala com `pi install ./packages/pi-theme`."
+      },
+      {
+        "id": "adaptador-pi-1-4",
+        "title": "Adaptador Pi 1.4",
+        "markdown": "Opções novas são optativas e preservam a saída 1.3 (`presentation: \"legacy\"`, `pt-BR`). `openPiSettings` liga o perfil Pi: inglês quando nem a opção nem a sessão escolhem idioma, `presentation: \"standard\"`, `discardOnSecondEscape`, `cancellableSave` e `narrow: \"resize\"`. `openPiWorkspace` também usa inglês sem `locale` e `narrow: \"resize\"`, salvo `narrow` explícito no modelo ou nas opções.\n\n- **Idioma.** `locale: \"en\" | \"pt-BR\"` e `messages` parciais em `SettingsSession`, `Operation`, `PanelController`, `WorkspaceModel`, `resolveBindings` e `piBindings`. O padrão do pacote é `pt-BR`; locale desconhecido cai em inglês. Teclas aparecem como `↑↓`, `Enter`, `Esc`, `Ctrl+S`, `PgUp/PgDn`. A ajuda, no perfil `standard`, nomeia ações em vez de ids.\n- **Apresentação `standard`.** Título com ` *` enquanto o rascunho difere do salvo; valores alinhados em colunas quando cabem; `select` mostra o rótulo da escolha; `boolean` alterna com um Enter e mostra ligado/desligado; `format(value)` por campo; `override` e `locked` mostram a origem; dicas compactas (`↑↓ navegar · Enter editar/abrir · Ctrl+S salvar · Esc fechar · Tab ações`); a posição `x-y de N linhas` só aparece quando há rolagem; a linha de busca só aparece com filtro ativo (`Buscar itens: …`, texto secundário), porque a dica de teclas já oferece `/`.\n- **Linhas de ação.** `actions: PanelAction[]` entram na lista depois dos campos e rodam com Enter como `Operation` própria, com AbortSignal, timeout, progresso e mensagem final. `confirm` mostra destino e efeito com foco inicial em Voltar; `requiresSaved` recusa com rascunho pendente; `closeWith` fecha o painel e `openPiSettings` devolve `action`/`actionValue` junto com os valores persistidos. Valor entregue depois de Esc nunca fecha o painel nem abre submenu. Resultado externo desconhecido não trava a ação: `reconcile` consulta o destino ou o painel pede confirmação antes de repetir. O mesmo vale para salvamento não confirmado sem `reconcile`: Ctrl+S pede [Salvar de novo].\n- **Erros e cancelamento.** `formatError(error, { phase, id, label })` dá causa e recuperação do produto, sem payload; exceções e texto vazio caem na mensagem do pacote. Sinal abortado, `AbortError` ou `code: \"CANCELLED\"` contam como cancelamento em trabalho local; em efeito externo só `OperationCancelled` ou `code: \"CANCELLED\"` confirmam. `cancelGraceMs` e `saveTimeoutMs` são configuráveis. Com `cancellableSave`, Esc durante o salvamento aborta o sinal do `persist`; se ele rejeitar, o rascunho fica e o salvamento pode ser repetido; se não responder, o estado é `outcomeUnknown` e `reconcile` (Ctrl+S ou [Conferir armazenamento]) faz uma leitura atual. Sem `reconcile`, Esc continua levando à decisão de descarte: o painel nunca fica sem saída.\n- **Escolhas sob demanda.** `Field.loadChoices(signal)` roda só ao ativar o campo, como operação cancelável; abrir o painel continua sem IO.\n- **Prévia.** `onDraftChange(draft, { reason }, panel)` é chamado quando o rascunho muda (`edit`) ou volta ao salvo (`discard`); `panel.setLocale` e `panel.relabel` trocam o idioma e os textos do painel aberto antes do Ctrl+S.\n- **Largura e geometria.** Nenhuma linha passa da largura pedida (o pi-tui 1.6 encerra a TUI nesse caso); o texto digitado continua visível com rótulo quebrado; `overlay` define largura e altura máxima; cor por papel de linha (`theme.fg`, `theme.bg`, `theme.bold`), sem ANSI fixo nem paleta própria. A barra de ações tem o tipo de linha `actions`: `actionSegments` separa os botões sem mudar o texto, e cada um é pintado pelo papel (`commit` para salvar e para tarefas com efeito externo; `choose` para os demais). Sem `theme.bg`, o foco cai para cor e `>`.\n- **Workspace.** `WorkspaceModel` aceita `title`, `scope`, `help`, `hints`, `locale` e `messages`; `openPiWorkspace(ui, model, signal, { locale, title, scope, overlay, reservedKeys, narrow })`.\n\n### Cópia versionada (vendoring)\n\n`npm run vendor:terminal -- --out <dir> --format ts|js` copia o fecho mínimo de `pi.ts` (sem `prompts`, `linear` nem `string-width`; único pacote externo: `@earendil-works/pi-tui`, resolvido pelo loader do Pi; módulos `node:` do próprio Node são permitidos). `ts` copia as fontes como estão, para projetos `tsc` com `rewriteRelativeImportExtensions`; `js` emite ESM ES2022 com imports `.js`, transpilado pelo TypeScript do IDS, para projetos `.mjs` sem build e CI em Node 20. O diretório recebe `VENDOR.json` (pacote, versão, contrato, commit, data, formato, sha256 de cada arquivo de origem e emitido sobre texto com LF, `patches: []`), `LICENSE` e `verify-vendor.mjs`, verificador sem dependências que os testes do consumidor rodam sem o IDS ao lado. `--check <dir>` refaz integridade com o verificador embutido no próprio script (nunca executa código do diretório verificado e exige `verify-vendor.mjs` idêntico), procedência a partir do commit registrado e reprodutibilidade; `--upstream` também falha quando o IDS avançou. `peerDependencies` do manifesto lista só os imports externos do fecho."
+      },
+      {
+        "id": "executar-e-integrar",
+        "title": "Executar e integrar",
+        "markdown": "```sh\nnpm run generate:terminal\nnpm run test:terminal\nnode examples/terminal/standalone.ts --config /caminho/preferencias.json\nnode examples/terminal/standalone.ts --config /caminho/preferencias.json --ui linear\nnode examples/terminal/standalone.ts --json --no-input\nnode examples/terminal/standalone.ts --json --no-input --limit 5\nnode examples/terminal/standalone.ts --config /caminho/preferencias.json --json --no-input --limit 5 --save\npi --extension ./examples/terminal/pi-extension.ts\n# Dentro do Pi: /terminal-preferences\nnpx inteiro recipe terminal.SettingsList --json\nnpm run vendor:terminal -- --out ../extensao/vendor/terminal --format js\n```\n\nOs dois pilotos reutilizam campos, validação, persistência e diagnóstico em `examples/terminal/shared.ts`. São referências técnicas do mesmo fluxo, não um produto externo inventado. `WorkspaceModel` demonstra lista/detalhe, tabela ordenável e logs limitados, com exportação textual. Consumidores integram ações de busca, ordenação, pausa e exportação sem expor decoração no arquivo.\n\nNo standalone, `--connection`, `--language` e `--limit` fornecem a alternativa por argumentos. Sem `--save`, mostram somente o rascunho; `--save` valida e grava explicitamente. Sem `--config`, a referência usa `.inteiro/terminal-preferences.json` no projeto, compartilhado com o piloto Pi. `--color auto|always|never`, `--ascii` e `--ui linear|prompts` permitem substituir a detecção. `/terminal-workspace` demonstra exploração de dados dentro do Pi."
+      },
+      {
+        "id": "decisoes-e-migracao",
+        "title": "Decisões e migração",
+        "markdown": "Inquirer foi selecionado para a referência standalone: fornece prompts e cleanup sem exigir React no núcleo. Clack continua candidato a wizard; Ink a workspace Node persistente; Textual a consumidor Python. Não foi criado renderer ANSI próprio. A semântica e os schemas JSON permitem implementar o contrato em outra linguagem.\n\nO perfil novo adota descarte explícito e listas sem wrap. Nenhuma extensão instalada, padrão do harness ou `@inteiro/adapter-pi` (instalador de skills) é migrado automaticamente. Adotar exige importar o adapter de UI optativo, mapear reservas do host, mover IO para callbacks, validar o mesmo fluxo e registrar evidência. Mudança incompatível de tecla/persistência em API pública do consumidor exige análise major. Correção de overflow compatível é patch; novos componentes optativos são minor.\n\nIDs web e Terminal não colidem (`terminal.*`). A resolução de contexto reconhece `surface: 'terminal'` ou tarefa explícita Terminal/TUI, devolve catálogo e verificações de terminal. O gate PR existente continua obrigatório; Browser Gate não substitui ensaios TUI. Baseline não pode ser autoaprovada. Build local, CI remoto e deploy são estados distintos, com commit e resultado registrados.\n\nFontes de decisões: [CLI Guidelines](https://clig.dev/), [Node 22 TTY](https://nodejs.org/docs/latest-v22.x/api/tty.html), [NO_COLOR](https://no-color.org/), [buffer alternativo Microsoft](https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#alternate-screen-buffer), [Inquirer](https://github.com/SBoudrias/Inquirer.js), [Pi TUI](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/tui.md), [UAX #11](https://www.unicode.org/reports/tr11/), [WCAG2ICT](https://www.w3.org/TR/wcag2ict-22/). Discovery original: RFC-TERM-001 v0.1.0, 19/11/2026."
+      }
+    ]
+  },
+  "demands": {
+    "source": "demandas/",
+    "formula": "prioridade = projetos distintos × maior importância × média de relevância; desempate: usos totais, depois a mais antiga",
+    "process": "# Demandas de consumidores\n\nComponentes, variantes, padrões e tokens que os projetos precisaram e o INTEIRO ainda não oferece. Cada demanda nasce da validação de um projeto real (skill `inteiro-conformance`) e é registrada pela skill `inteiro-demand`. Esta pasta documenta necessidades; a implementação acontece nas releases, por prioridade.\n\n## Estrutura\n\n```text\ndemandas/\n  README.md          este processo\n  RANKING.md         gerado por npm run demandas:rank — não editar\n  _modelo/           copiar para criar uma demanda nova\n  <slug>/\n    demanda.json     metadados, ocorrências por projeto e notas\n    especificacao.md especificação completa do componente\n```\n\n## Registrar\n\n1. Confirme que o catálogo não resolve (MCP `inteiro_get_component`, `inteiro_find_pattern`, `inteiro compose find`, `docs/LIBRARY.md`).\n2. Procure uma demanda equivalente (título, `sinonimos`, propósito). Se existir, atualize a ocorrência do projeto — um registro por projeto — e complemente a especificação. Se não, copie `_modelo/` para `<slug>/`.\n3. Dê as notas da ocorrência:\n   - **importancia** 1–5: impacto no fluxo de negócio do projeto (5 bloqueia fluxo crítico, 3 fluxo frequente, 1 cosmético);\n   - **relevancia** 1–5: valor para o sistema (5 padrão genérico e reutilizável, coerente com a tese INTEIRO; 3 família de produtos; 1 específico de domínio).\n4. Rode `npm run demandas:rank` (regenera `RANKING.md` e o catálogo servido pelo MCP `inteiro_get_demands`) e faça commit em `feature/demandas-<AAAA-MM-DD>` a partir de `develop`: `docs(demandas): <slug> (<projeto>)`.\n\n## Priorizar nas releases\n\n```text\nprioridade = projetos distintos × maior importância × média de relevância\ndesempate  = usos totais (desc) → demanda mais antiga\n```\n\nAo planejar uma release minor do IDS:\n\n1. Leia `RANKING.md` e escolha as demandas do topo que cabem no ciclo. Frequência pesa primeiro: o que aparece em vários projetos vence o que é urgente em um só.\n2. Marque as escolhidas como `planejada`. Ao entregar, `implementada` com `release: \"x.y.z\"`; o CHANGELOG cita o slug. Demandas fora da tese ficam `recusada`, com o motivo na especificação.\n3. A release que implementa um componente avisa os projetos de `ocorrencias`: os pontos de troca estão marcados no código com `inteiro-demand: <slug>`.\n\n`npm run demandas:check` valida os JSON e falha se `RANKING.md` estiver desatualizado.\n",
+    "items": [
+      {
+        "rank": 1,
+        "schemaVersion": "1.0",
+        "slug": "app-shell-barra-lateral",
+        "titulo": "AppShell com barra lateral de altura total e cabeçalho móvel contextual",
+        "tipo": "variante",
+        "categoria": "templates",
+        "status": "aberta",
+        "sinonimos": [
+          "sidebar layout",
+          "shell de aplicação",
+          "menu lateral",
+          "navegação lateral fixa",
+          "cabeçalho móvel"
+        ],
+        "resumo": "Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/",
+              "/projetos/",
+              "/projetos/novo/",
+              "/projetos/detalhe/",
+              "/assistente/",
+              "/conta/",
+              "/parceiros/",
+              "/admin/",
+              "/admin/atendimento/"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/visao",
+              "/#/lancamentos",
+              "/#/importar",
+              "/#/categorias",
+              "/#/oportunidades",
+              "/#/investimentos",
+              "/#/carteiras",
+              "/#/assistente",
+              "/#/conta"
+            ],
+            "usos": 1,
+            "importancia": 3,
+            "relevancia": 4,
+            "provisorio": "public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/#dashboard",
+              "/#campaigns",
+              "/#chat",
+              "/#insights",
+              "/#reports",
+              "/#explore",
+              "/#control",
+              "/#profile",
+              "/#admin"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2026-11-29",
+            "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, #main com role=main alternado pelo JS) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 3,
+          "importancia": 4,
+          "relevancia": 4,
+          "usos": 3,
+          "prioridade": 48
+        },
+        "especificacao": "# AppShell com barra lateral de altura total e cabeçalho móvel contextual\n\n> Demanda `app-shell-barra-lateral` · tipo: variante · status: aberta\n\n## Propósito\nVariante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.\n\n## Anatomia\nBarra lateral fixa (sticky, 100dvh): marca; bloco de contexto do espaço de trabalho; navegação com rótulos de grupo e itens com ícone; rodapé com avatar, nome, papel e Sair. Área de trabalho: barra superior com área e título da página e ações (tema, perfil); `main`. No celular (≤ 760px): cabeçalho de uma faixa com marca, botão de menu, área/título e ações; o menu abre a navegação em painel.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| brand | ReactNode | sim | — | Marca com link para o início. |\n| context | { label: string; title: string; detail?: string } | não | — | Bloco de contexto do espaço. |\n| groups | { label: string; items: NavItem & { icon?: ReactNode }[] }[] | sim | — | Navegação agrupada. |\n| account | ReactNode | não | — | Rodapé da barra (avatar, nome, sair). |\n| pageContext | { area: string; title: string } | sim | — | Área e título exibidos na barra superior e no cabeçalho móvel. |\n| actions | ReactNode | não | — | Ações globais (tema, perfil). |\n\n## Variantes\n`sidebar` (esta) e a atual `header` do AppShell. Densidade focus para admin (já existente).\n\n## Estados\nMenu móvel fechado/aberto (aria-expanded); item atual (aria-current=page, violeta); hover nos itens; foco visível; navegação fecha o menu.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| barra lateral | background | color.background.surface |\n| barra lateral | border-inline-end | border.hairline + color.border.subtle |\n| item | min-block-size | touch.target.min |\n| item atual | background / color | color.identity.subtle / color.identity.primary |\n| item hover | background | color.background.raised |\n| espaços | padding / gap | space.100 … space.800 |\n| avatar | tamanho | avatar.size.md |\n\n## Acessibilidade\nUm `main`; skip link para ele; `nav` com nome; botão de menu com aria-controls/aria-expanded e nome que muda (Abrir/Fechar menu); Escape fecha e devolve o foco ao botão; alvos ≥ 44px; ordem de foco: marca, menu, contexto, navegação.\n\n## Responsividade, RTL, tema e densidade\nDesktop: barra 224–248px; tablet (≤ 1100px) estreita; ≤ 760px vira cabeçalho de uma faixa (≤ 64px) sem rolagem horizontal em 320px; propriedades lógicas para RTL; dark/light pelos semânticos.\n\n## Microcopy\n\"Abrir menu\" / \"Fechar menu\"; \"Pular para o conteúdo\"; rótulos de grupo curtos (\"Trabalho\", \"Minha conta\", \"Gestão\").\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/, /parceiros/, /admin/, /admin/atendimento/ | 1 | `web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)` (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta | 1 | `public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)` (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| lume | /#dashboard, /#campaigns, /#chat, /#insights, /#reports, /#explore, /#control, /#profile, /#admin | 1 | `ui/index.html` + `ui/app.css` (`.sidebar`, `.app-shell`, `--lume-sidebar-inline-size`, gaveta < 760px) (comentário `inteiro-demand: app-shell-barra-lateral`) |\n\n### saude-financeira\nPainel financeiro em HTML puro: barra lateral de altura total com marca e navegação com ícones; no topo da área principal, título da página, seletores de carteira e mês e a conta. No celular usa `details.in-mobile-nav` com Esc e fechamento ao navegar, implementados no projeto.\n\n### lume\nPainel de Google Ads em HTML puro (Spring Boot serve os estáticos). Pede duas variantes que o AppShell oficial não tem:\n1. **Trilho de ícones** entre 760 e 1180px: a barra lateral encolhe para 195px e depois 84px/64px, os rótulos somem visualmente e o nome acessível fica em `aria-label`/`title` do link; grupo, contexto e nota da barra são ocultados.\n2. **Gaveta de navegação abaixo de 760px**: a mesma barra vira painel deslizante `inline-start` (`min(18rem, 86vw)`, 100dvh) com scrim `color.overlay.scrim`, botão com `aria-expanded`/`aria-controls`, Escape fecha e devolve o foco, `prefers-reduced-motion` sem transição. A troca por `details.in-mobile-nav` mudaria a navegação já aprovada.\nCamadas por token: scrim em `z.overlay`, painel em `z.modal`; movimento `motion.normal` + `ease.enter`. A largura da barra é um token de componente local (`--lume-sidebar-inline-size`) — candidata a `layout.sidebar.*` no IDS.\n\n## Alternativas avaliadas\nAppShell oficial: cabeçalho no topo de largura total, sem bloco de contexto nem conta, menu móvel por `<details>` sem Escape nem retorno de foco e sem título contextual no celular. SideNav/Navigation: itens sem ícone e sem grupos.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 2,
+        "schemaVersion": "1.0",
+        "slug": "lista-de-descricao",
+        "titulo": "Lista de descrição (pares e métricas)",
+        "tipo": "componente",
+        "categoria": "display",
+        "status": "aberta",
+        "sinonimos": [
+          "description list",
+          "dl",
+          "key-value",
+          "resumo",
+          "stat",
+          "métricas",
+          "ficha"
+        ],
+        "resumo": "Lista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/",
+              "/projetos/",
+              "/projetos/novo/",
+              "/parceiros/",
+              "/admin/"
+            ],
+            "usos": 14,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/visao",
+              "/#/investimentos",
+              "/#/carteiras",
+              "/#/importar"
+            ],
+            "usos": 4,
+            "importancia": 3,
+            "relevancia": 5,
+            "provisorio": "public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/#profile",
+              "/#admin"
+            ],
+            "usos": 7,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "ui/app.css (.profile-grid dl, .ai-billing-panel dl, .ai-activity-grid, .admin-ai-keys)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 3,
+          "importancia": 3,
+          "relevancia": 5,
+          "usos": 25,
+          "prioridade": 45
+        },
+        "especificacao": "# Lista de descrição (pares e métricas)\n\n> Demanda `lista-de-descricao` · tipo: componente · status: aberta\n\n## Propósito\nLista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.\n\n## Anatomia\n`dl` com grupos `div > dt + dd`. Variante pairs: linha com dt à esquerda e dd à direita, separador hairline; total destacado. Variante metrics: grade auto-fit, dt pequeno e dd em heading h3 com algarismos tabulares.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| items | { label: string; value: ReactNode; emphasis?: boolean }[] | sim | — | Pares. |\n| variant | \"pairs\" | \"metrics\" | não | \"pairs\" | Layout. |\n| label | string | não | — | Nome acessível do grupo. |\n\n## Variantes\npairs (resumos, cotação, extrato) e metrics (painéis).\n\n## Estados\nrest; vazio (valor \"—\" com texto alternativo); carregando (Skeleton no dd).\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| dt | color / size | color.text.secondary / type.body.sm.size |\n| dd metrics | size / weight | type.heading.h3.size / font.weight.semibold |\n| separador | border | border.hairline + color.border.subtle |\n| espaço | gap / padding | space.100 … space.400 |\n\n## Acessibilidade\nSemântica dl/dt/dd preservada; valores numéricos com font-variant-numeric tabular-nums; valor monetário com moeda por extenso no nome acessível quando abreviado.\n\n## Responsividade, RTL, tema e densidade\npairs quebra dt/dd em duas linhas em 320px; metrics vira 1–2 colunas; quebra de emergência só em identificadores.\n\n## Microcopy\nRótulos substantivos curtos (\"Total\", \"Disponível\", \"Em revisão\").\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /parceiros/, /admin/ | 14 | `web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)` (comentário `inteiro-demand: lista-de-descricao`) |\n| saude-financeira | /#/visao, /#/investimentos, /#/carteiras, /#/importar | 4 | `public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)` (comentário `inteiro-demand: lista-de-descricao`) |\n| lume | /#profile, /#admin | 7 | `ui/app.css` (`.profile-grid dl`, `.ai-billing-panel dl`, `.ai-activity-grid`, `.admin-ai-keys`) (comentário `inteiro-demand: lista-de-descricao`) |\n\n### saude-financeira\nGrade de indicadores (receitas, despesas, resultado, investido) no padrão stat-card, com valor em voz machine e nota de contexto; totais por carteira e resumo da planilha.\n\n### lume\nPerfil (conta, Google Ads, cobrança e uso de IA) e admin (chaves e atividade de IA): `dl` de pares em duas colunas que vira uma coluna abaixo de 760px; a variante de métricas mostra uso e limite com algarismos tabulares.\n\n## Alternativas avaliadas\nList é `ul` sem pares; DataTable é pesado para 2–6 pares; Card + Text perde a semântica dl.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 3,
+        "schemaVersion": "1.0",
+        "slug": "campo-senha-revelar",
+        "titulo": "Campo de senha com mostrar/ocultar",
+        "tipo": "variante",
+        "categoria": "forms",
+        "status": "aberta",
+        "sinonimos": [
+          "password field",
+          "senha",
+          "revelar senha",
+          "toggle password"
+        ],
+        "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/entrar/",
+              "/cadastro/",
+              "/redefinir-senha/",
+              "/admin/"
+            ],
+            "usos": 5,
+            "importancia": 4,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/components/PasswordField.tsx"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/entrar"
+            ],
+            "usos": 2,
+            "importancia": 4,
+            "relevancia": 5,
+            "provisorio": "public/entrar.html + public/js/entrar.js (.password, [data-toggle])"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 2,
+          "importancia": 4,
+          "relevancia": 5,
+          "usos": 7,
+          "prioridade": 40
+        },
+        "especificacao": "# Campo de senha com mostrar/ocultar\n\n> Demanda `campo-senha-revelar` · tipo: variante · status: aberta\n\n## Propósito\nVariante do TextField para senha com botão Mostrar/Ocultar acessível.\n\n## Anatomia\nRótulo; linha com input e botão secundário \"Mostrar\"/\"Ocultar\"; mensagem de ajuda/erro.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| label | string | sim | — | Nome do campo. |\n| helpText / error | string | não | — | Ajuda e erro. |\n| revealLabel / hideLabel | string | não | Mostrar/Ocultar | Textos do botão. |\n| autoComplete | \"current-password\" | \"new-password\" | sim | — | Preenchimento. |\n\n## Variantes\ncurrent-password e new-password (com regra de força no helpText).\n\n## Estados\noculta, visível (aria-pressed=true), focus-visible, disabled, error.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| linha | gap | space.200 |\n| input | dimensões | input.height.md |\n| botão | estilo | Button secondary |\n\n## Acessibilidade\nBotão com aria-controls para o input, aria-pressed e nome \"Mostrar senha\"/\"Ocultar senha\"; o tipo do input alterna entre password e text; não move o foco ao alternar.\n\n## Responsividade, RTL, tema e densidade\nEm 320px o botão mantém 44px e o input encolhe (min-inline-size 0).\n\n## Microcopy\n\"Mostrar\", \"Ocultar\"; nome acessível \"Mostrar senha\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /entrar/, /cadastro/, /redefinir-senha/, /admin/ | 5 | `web/components/PasswordField.tsx` (comentário `inteiro-demand: campo-senha-revelar`) |\n| saude-financeira | /entrar | 2 | `public/entrar.html + public/js/entrar.js (.password, [data-toggle])` (comentário `inteiro-demand: campo-senha-revelar`) |\n\n### saude-financeira\nEntrar e Criar conta: botão Mostrar/Ocultar (`aria-controls` no campo) ao lado do `in-input`.\n\n## Alternativas avaliadas\nTextField type=password não tem a ação; IconButton ao lado exige montar a composição em cada tela.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 4,
+        "schemaVersion": "1.0",
+        "slug": "seletor-de-arquivo",
+        "titulo": "Seletor de arquivo",
+        "tipo": "componente",
+        "categoria": "forms",
+        "status": "aberta",
+        "sinonimos": [
+          "file input",
+          "upload",
+          "anexo",
+          "escolher arquivo",
+          "dropzone"
+        ],
+        "resumo": "Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/projetos/novo/",
+              "/projetos/detalhe/",
+              "/conta/atendimento/"
+            ],
+            "usos": 3,
+            "importancia": 4,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/components/FilePicker.tsx + web/app/file-picker.css"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/importar",
+              "/#/assistente"
+            ],
+            "usos": 2,
+            "importancia": 4,
+            "relevancia": 5,
+            "provisorio": "public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 2,
+          "importancia": 4,
+          "relevancia": 5,
+          "usos": 5,
+          "prioridade": 40
+        },
+        "especificacao": "# Seletor de arquivo\n\n> Demanda `seletor-de-arquivo` · tipo: componente · status: aberta\n\n## Propósito\nCampo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.\n\n## Anatomia\nRótulo do campo (`in-field__label`); input `type=file` nativo, visualmente sobreposto ao botão; botão secundário \"Escolher arquivo(s)\"; texto com o(s) nome(s) selecionado(s) ou \"Nenhum arquivo selecionado\"; mensagem de ajuda/erro.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| label | string | sim | — | Nome do campo. |\n| accept | string | não | — | Tipos aceitos. |\n| multiple | boolean | não | false | Vários arquivos. |\n| helpText / error | string | não | — | Ajuda e erro (in-field__message). |\n| onChange | (files: File[]) => void | sim | — | Seleção. |\n\n## Variantes\nSimples e múltiplo. Arrastar e soltar fica fora desta demanda.\n\n## Estados\nrest, hover, focus-visible (anel no botão), disabled, error (mensagem textual + aria-invalid), com seleção.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| botão | estilo | componente Button secondary |\n| texto da seleção | color | color.text.secondary |\n| anel de foco | outline | border.focus + color.focus.ring |\n| espaço | gap | space.200 |\n\n## Acessibilidade\nO input nativo recebe foco e nome pelo rótulo (aria-labelledby); botão e texto de seleção são aria-hidden para não duplicar; mudança de seleção anunciada pelo próprio input; alvo ≥ 44px.\n\n## Responsividade, RTL, tema e densidade\nEm 320px botão e nome quebram em duas linhas; nomes longos quebram sem empurrar a página.\n\n## Microcopy\n\"Escolher arquivo\", \"Escolher arquivos\", \"Nenhum arquivo selecionado\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /projetos/novo/, /projetos/detalhe/, /conta/atendimento/ | 3 | `web/components/FilePicker.tsx + web/app/file-picker.css` (comentário `inteiro-demand: seletor-de-arquivo`) |\n| saude-financeira | /#/importar, /#/assistente | 2 | `public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)` (comentário `inteiro-demand: seletor-de-arquivo`) |\n\n### saude-financeira\nVariante área de soltar (drag-and-drop) com botão primário, múltiplos arquivos e estado `is-over`; no assistente, botão ghost que abre o seletor e mostra os anexos como Badge com remoção.\n\n## Alternativas avaliadas\nTextField com type=file mostra o controle nativo do navegador, fora da identidade e diferente entre navegadores.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 5,
+        "schemaVersion": "1.0",
+        "slug": "grafico-comparativo",
+        "titulo": "Gráfico comparativo (séries múltiplas, referência e composição)",
+        "tipo": "variante",
+        "categoria": "data",
+        "sinonimos": [
+          "barras agrupadas",
+          "multi-série",
+          "barra horizontal",
+          "linha de referência",
+          "média",
+          "barra empilhada 100%",
+          "alocação",
+          "meter"
+        ],
+        "resumo": "Variantes do Chart: barras agrupadas com duas séries, barras horizontais com marca de referência (média/limite) e barra empilhada de composição.",
+        "status": "aberta",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/visao",
+              "/#/investimentos"
+            ],
+            "usos": 4,
+            "importancia": 3,
+            "relevancia": 4,
+            "provisorio": "public/js/views/overview.js (monthlyChart, categoryBars) + public/js/views/investments.js (.stack) + public/styles.css (.bars, .bar, .stack, .chart)"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/#dashboard",
+              "/#campaigns",
+              "/#admin"
+            ],
+            "usos": 3,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2026-11-29",
+            "provisorio": "ui/app.js (chartFocusableAttrs, gráficos SVG) + ui/app.css (.chart, .chart-legend, .donut)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 2,
+          "importancia": 4,
+          "relevancia": 4,
+          "usos": 7,
+          "prioridade": 32
+        },
+        "especificacao": "# Gráfico comparativo\n\n> Demanda `grafico-comparativo` · tipo: variante · status: aberta\n\n## Propósito\nO `Chart` do INTEIRO (bar, line, pie) tem uma série e não tem referência. Um painel financeiro precisa de: receitas × despesas por mês (duas séries, meses futuros esmaecidos), categorias contra a média dos meses anteriores e o limite, e a composição do patrimônio por classe.\n\n## Anatomia\n`figure.in-chart` > `figcaption` + `svg role=img` (nomeado pela legenda) + tabela equivalente `in-sr-only` + legenda textual.\n1. **Barras agrupadas**: grupos por categoria do eixo; uma cor por série; grade; rótulo do item atual em destaque; itens previstos com opacidade.\n2. **Barras horizontais com referência**: rótulo (link), valor, trilho, preenchimento, marca de referência e nota textual (média, limite, excedente).\n3. **Composição 100%**: segmentos proporcionais com legenda de rótulo, percentual e valor.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| kind | \"bar\" \\| \"line\" \\| \"pie\" \\| \"grouped-bar\" \\| \"bullet\" \\| \"stacked\" | não | \"bar\" | Novas variantes. |\n| series | {id,label}[] | não | — | Séries de grouped-bar. |\n| data | {label, values: Record<string,number>, reference?, limit?, muted?}[] | sim | — | Pontos. |\n| formatValue | (n) => string | não | — | Formato de valor (moeda). |\n\n## Variantes\ngrouped-bar, bullet (horizontal com referência), stacked (100%). Cores pela paleta `dataviz.categorical`, nunca como único sinal.\n\n## Estados\nrest, hover (valor no título do elemento), vazio (\"Sem despesas neste mês.\"), carregando (Skeleton), item atual, itens previstos.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| séries | fill | `color.dataviz.categorical.01–08` |\n| grade | stroke | `color.border.subtle` |\n| texto | fill/fonte | `color.text.secondary`, `type.caption.size`, `font.voice.machine` |\n| trilho | background / radius | `color.background.raised` / `radius.full` |\n| referência | background / largura | `color.text.primary` / `border.emphasis` |\n| previstos | opacity | `opacity.040` |\n\n## Acessibilidade\n`svg` com nome pela `figcaption`; tabela equivalente; legenda textual; trilho decorativo `aria-hidden`; rótulos navegáveis são links com alvo ≥ 44px; contraste ≥ 3:1 das marcas.\n\n## Responsividade, RTL, tema e densidade\nSVG fluido; barras horizontais reorganizam rótulo e valor em 320px; propriedades lógicas (`inset-inline-start` da referência); dark/light/contrast; densidade ajusta gaps.\n\n## Microcopy\n\"Receitas e despesas por mês\", \"Barras claras: meses futuros, só previsto e parcelas\", \"média anterior R$ X\", \"Limite R$ X — passou R$ Y\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| saude-financeira | /#/visao, /#/investimentos | 4 | `public/js/views/overview.js (monthlyChart, categoryBars) + public/js/views/investments.js (.stack) + public/styles.css (.bars, .bar, .stack, .chart)` (comentário `inteiro-demand: grafico-comparativo`) |\n| lume | /#dashboard, /#campaigns, /#admin | 3 | `ui/app.js` (gráficos SVG) + `ui/app.css` (`.chart`, `.chart-legend`, `.donut`) (comentário `inteiro-demand: grafico-comparativo`) |\n\n### lume\nDashboard de Google Ads: série temporal por métrica (custo, conversões, valor) com granularidade dia/semana/mês, **comparação com o período anterior** (linha de referência), **empilhamento por campanha** (até 6 séries com `dataviz.categorical`), legenda alternável (`aria-pressed`), ponto ativo navegável por teclado com detalhe em `aria-live`, tabela equivalente em `details`, exportação CSV e **rosca de composição** por campanha. No admin, série diária de uso de IA com abas Gráfico/Tabela (`in-tabs`).\n\n## Alternativas avaliadas\nChart bar com uma série por gráfico duplica eixos e perde a comparação; `Progress` não tem referência nem cor por categoria; pie para alocação perde leitura de proporções pequenas.\n\n## Critérios de aceite\n- [ ] Variantes no `Chart` (React) e receita CSS para HTML puro.\n- [ ] Tabela equivalente e legenda em todas as variantes; axe sem violações.\n- [ ] Revisão visual em 320/768/1440, temas e densidades.\n- [ ] Projetos de origem avisados.\n"
+      },
+      {
+        "rank": 6,
+        "schemaVersion": "1.0",
+        "slug": "conversa-assistente",
+        "titulo": "Conversa com assistente",
+        "tipo": "padrao",
+        "categoria": "display",
+        "sinonimos": [
+          "chat",
+          "mensagens",
+          "composer",
+          "assistente de IA",
+          "conversation",
+          "streaming"
+        ],
+        "resumo": "Padrão de conversa com assistente: lista de conversas, histórico com mensagens do usuário e respostas em fluxo, passos executados, anexos e campo de envio.",
+        "status": "aberta",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/assistente"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 4,
+            "provisorio": "public/js/views/chat.js + public/styles.css (.chat, .chat__log, .msg, .chat__composer)"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/#chat"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2026-11-29",
+            "provisorio": "ui/app.js (renderChat) + ui/app.css (.chat-layout, .message, .compose-box, .conversation)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 2,
+          "importancia": 4,
+          "relevancia": 4,
+          "usos": 2,
+          "prioridade": 32
+        },
+        "especificacao": "# Conversa com assistente\n\n> Demanda `conversa-assistente` · tipo: padrão · status: aberta\n\n## Propósito\nConversar com um assistente que responde em fluxo, mostra os passos (ferramentas) e aceita anexos. O catálogo tem Card, Textarea, Badge, Alert e Spinner, mas não a composição: histórico com papel de log, bolhas por autor, resposta parcial, passos e composer.\n\n## Anatomia\n1. Lista de conversas (nav) com \"Nova conversa\" e a conversa atual marcada (`aria-current`).\n2. Painel (Card sem padding): histórico (`role=log`) e composer.\n3. Mensagem do usuário (bolha, voz rational) e resposta (voz human, markdown seguro, tabelas em `in-table-wrap`).\n4. Passos executados (Badge outline) e estado \"Pensando…\" (Spinner + status).\n5. Composer: anexos (Badge com remoção), Textarea, ações (anexar, provedor, Enviar/Parar).\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| conversations | {id,title}[] | sim | — | Lista lateral. |\n| messages | {role,text,steps}[] | sim | — | Histórico. |\n| streaming | {text,steps,status} | não | — | Resposta em andamento. |\n| onSend | (text, attachments) => void | sim | — | Envio (Enter envia; Shift+Enter quebra linha). |\n| onStop | () => void | não | — | Interrompe a resposta. |\n| suggestions | string[] | não | — | Perguntas iniciais. |\n\n## Variantes\nCom lista lateral (desktop) e lista horizontal rolável (≤ 1023px). Um primary: Enviar (vira \"Parar\" durante o fluxo).\n\n## Estados\nvazio (sugestões), histórico, respondendo, erro do provedor (Alert danger dentro da resposta, persistente), sem chave (EmptyState), anexo enviando.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| bolha do usuário | background | `color.identity.subtle` |\n| bolha | radius / padding | `radius.lg` / `space.300` `space.400` |\n| resposta | tipografia | `type.body-md` + `font.voice.human` |\n| histórico | gap / padding | `space.500` |\n| composer | borda / fundo | `border.hairline` + `color.border.subtle` / `color.background.surface` |\n\n## Acessibilidade\nHistórico com `role=log` e `aria-live=polite`; passos anunciados por `role=status`; erro com `role=alert`; Textarea com nome; lista de conversas como `nav` nomeada; foco volta ao campo depois do envio; alvos ≥ 44px.\n\n## Responsividade, RTL, tema e densidade\nLista vira faixa horizontal abaixo de 1024px; histórico sem altura máxima no celular; propriedades lógicas (bolha do usuário em `align-self: flex-end`); temas e densidades.\n\n## Microcopy\n\"Nova conversa\", \"Pensando…\", \"Enviar\"/\"Parar\", \"Anexar extrato ou fatura\", \"Mensagem para o assistente\". Erros nomeiam o provedor e o próximo passo.\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| saude-financeira | /#/assistente | 1 | `public/js/views/chat.js + public/styles.css (.chat, .chat__log, .msg, .chat__composer)` (comentário `inteiro-demand: conversa-assistente`) |\n| lume | /#chat | 1 | `ui/app.js` (`renderChat`) + `ui/app.css` (`.chat-layout`, `.message`, `.compose-box`, `.conversation`) (comentário `inteiro-demand: conversa-assistente`) |\n\n### lume\nAssistente de Google Ads: lista de conversas (\"Suas conversas\" em diálogo no celular), boas-vindas com sugestões (botões secondary), mensagens com avatar do assistente, \"próximo passo\" destacado, aviso de limite de uso de IA acima do composer, seletor de modelo e estado \"Preparando resposta\" (já trocado por `in-spinner` + `role=status`). Erros do provedor aparecem no próprio fluxo com texto do que fazer em seguida.\n\n## Alternativas avaliadas\nCard + List + Textarea: perde log/streaming e a separação por autor; MasterDetailTemplate não cobre o composer.\n\n## Critérios de aceite\n- [ ] Padrão com exemplo HTML/CSS e componente React.\n- [ ] Teclado (Enter/Shift+Enter, Esc para parar), axe, leitor de tela anunciando a resposta uma vez.\n- [ ] Revisão visual em 320/768/1440, temas e densidades.\n- [ ] Projetos de origem avisados.\n"
+      },
+      {
+        "rank": 7,
+        "schemaVersion": "1.0",
+        "slug": "rotulo-de-contexto",
+        "titulo": "Rótulo de contexto (eyebrow)",
+        "tipo": "componente",
+        "categoria": "display",
+        "status": "aberta",
+        "sinonimos": [
+          "eyebrow",
+          "overline",
+          "sobretítulo",
+          "kicker",
+          "rótulo de seção"
+        ],
+        "resumo": "Texto curto acima do título que situa a página, o cartão ou o grupo (área, etapa, tipo de registro).",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/",
+              "/projetos/",
+              "/projetos/novo/",
+              "/projetos/detalhe/",
+              "/assistente/",
+              "/conta/perfil/",
+              "/conta/seguranca/",
+              "/conta/dados/",
+              "/conta/atendimento/",
+              "/parceiros/",
+              "/admin/",
+              "/admin/atendimento/",
+              "/entrar/",
+              "/cadastro/",
+              "/recuperar-senha/",
+              "/redefinir-senha/",
+              "/verificar-email/",
+              "/termos/",
+              "/privacidade/"
+            ],
+            "usos": 31,
+            "importancia": 2,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/app/globals.css (.eyebrow)"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/visao",
+              "/#/categorias",
+              "/#/oportunidades",
+              "/#/investimentos",
+              "/#/carteiras",
+              "/#/importar"
+            ],
+            "usos": 11,
+            "importancia": 2,
+            "relevancia": 5,
+            "provisorio": "public/styles.css (.overline)"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/",
+              "/#dashboard",
+              "/#campaigns",
+              "/#insights",
+              "/#reports"
+            ],
+            "usos": 4,
+            "importancia": 2,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "ui/app.css (.eyebrow) + ui/index.html/app.js"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 3,
+          "importancia": 2,
+          "relevancia": 5,
+          "usos": 46,
+          "prioridade": 30
+        },
+        "especificacao": "# Rótulo de contexto (eyebrow)\n\n> Demanda `rotulo-de-contexto` · tipo: componente · status: aberta\n\n## Propósito\nTexto curto acima do título que situa a página, o cartão ou o grupo (área, etapa, tipo de registro).\n\n## Anatomia\nUm único elemento de texto (`p` ou `span`) antes do `h1`/`h2` do bloco. Não é título nem label de campo: não recebe foco e não nomeia controles.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| children | ReactNode | sim | — | Texto curto, sem pontuação final. |\n| as | \"p\" | \"span\" | não | \"p\" | Elemento renderizado. |\n\n## Variantes\nÚnica. Opcionalmente `tone=\"identity\"` para áreas de escolha (violeta), nunca laranja.\n\n## Estados\nSomente rest. Não tem hover, foco nem disabled.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| texto | color | color.text.secondary |\n| texto | font-size | type.label.size |\n| texto | font-weight | type.label.weight |\n| texto | letter-spacing | type.label.tracking |\n| bloco | margin-block-end | space.100 |\n\n## Acessibilidade\nTexto comum, lido antes do título. Contraste ≥ 4,5:1 sobre surface e canvas nos dois temas. Não usar caixa-alta por CSS que mude a leitura; se o conteúdo vier em caixa-alta, o leitor de tela lê letra a letra siglas curtas — prefira caixa normal.\n\n## Responsividade, RTL, tema e densidade\nQuebra natural em 320px; propriedades lógicas; dark/light/contrast pelos tokens semânticos; mesmo tamanho em calm e focus.\n\n## Microcopy\nSubstantivo ou locução curta: \"Minha conta\", \"Novo pedido\", \"Acompanhamento\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/perfil/, /conta/seguranca/, /conta/dados/, /conta/atendimento/, /parceiros/, /admin/, /admin/atendimento/, /entrar/, /cadastro/, /recuperar-senha/, /redefinir-senha/, /verificar-email/, /termos/, /privacidade/ | 31 | `web/app/globals.css (.eyebrow)` (comentário `inteiro-demand: rotulo-de-contexto`) |\n| saude-financeira | /#/visao, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/importar | 11 | `public/styles.css (.overline)` (comentário `inteiro-demand: rotulo-de-contexto`) |\n| lume | /, /#dashboard, /#campaigns, /#insights, /#reports | 4 | `ui/app.css` (`.eyebrow`) (comentário `inteiro-demand: rotulo-de-contexto`) |\n\n### saude-financeira\nMês e carteira em exibição acima do título da seção; rótulos de valor dentro de cartões.\n\n### lume\nEyebrow em caixa alta acima do `h1` da entrada pública (\"INTELIGÊNCIA DE CAMPANHAS\") e dos cabeçalhos de página, em `color.identity.primary`, `type.caption.size` e `type.overline.tracking`.\n\n## Alternativas avaliadas\n`.in-field__label` nomeia campo (semântica errada); `.in-muted` não tem o peso e o tracking de rótulo; `Heading` cria nível de título indevido.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 8,
+        "schemaVersion": "1.0",
+        "slug": "normalizacao-botao-e-tabela",
+        "titulo": "Normalização de Button e da tabela rolável",
+        "tipo": "variante",
+        "categoria": "actions",
+        "sinonimos": [
+          "reset de botão",
+          "padding do agente",
+          "line-height normal",
+          "tabela rolável",
+          "table scroll",
+          "in-sr-only vazando",
+          "skip link",
+          "badge quebrando"
+        ],
+        "resumo": "A receita CSS de Button não zera padding-block e line-height do agente do navegador, e a .in-table-wrap não contém o texto só-para-leitor nem tem foco visível quando rola; o input de .in-choice mantém a margem do agente. O link de salto aparece em capturas de página rolada e o selo quebra em pílula dentro de tabela.",
+        "status": "aberta",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/visao",
+              "/#/lancamentos",
+              "/#/importar",
+              "/#/categorias",
+              "/#/oportunidades",
+              "/#/investimentos",
+              "/#/carteiras",
+              "/#/assistente",
+              "/#/conta",
+              "/entrar"
+            ],
+            "usos": 4,
+            "importancia": 3,
+            "relevancia": 5,
+            "provisorio": "public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-skip-link, .in-table .in-badge, .in-table-wrap)"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/",
+              "/#dashboard",
+              "/#campaigns",
+              "/#chat",
+              "/#insights",
+              "/#reports",
+              "/#explore",
+              "/#control",
+              "/#profile",
+              "/#admin"
+            ],
+            "usos": 2,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "ui/app.css (.in-button padding-block; small, p e code normalizados)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 2,
+          "importancia": 3,
+          "relevancia": 5,
+          "usos": 6,
+          "prioridade": 30
+        },
+        "especificacao": "# Normalização de Button e da tabela rolável\n\n> Demanda `normalizacao-botao-e-tabela` · tipo: variante · status: aberta\n\n## Propósito\nDuas lacunas das receitas CSS de `components.css` 1.5.0 que todo consumidor sem framework encontra:\n1. `.in-button` define `min-block-size` e `padding-inline`, mas não `padding-block` nem `line-height`. O agente do navegador deixa `padding: 1px 6px` e `line-height: normal` em `<button>`: valores fora da escala de espaço e da escala tipográfica em todos os botões.\n2. `.in-choice input` herda a margem do agente (3–5px) em checkbox e radio, fora da escala de espaço.\n3. `.in-skip-link` some só por `translateY(-200%)` a partir da viewport: numa página rolada ele aparece no meio de capturas de página inteira (baselines poluídas). Proposta: `clip-path: inset(50%)` fora do foco, mantendo-o focável.\n4. `.in-badge` (pílula) quebra em várias linhas em colunas estreitas e vira uma bolha. Proposta: `inline-size: max-content` dentro de tabela, com a região rolando.\n5. `.in-table-wrap` rola no eixo inline, mas não é bloco de contenção: o `.in-sr-only` de um cabeçalho (`position: absolute`) escapa do recorte e cria rolagem horizontal na página em 390px. A receita também não dá foco visível nem papel de região, que o padrão `data-table` (`in-table-scroll`, `role=region`, `tabindex=0`) já pede.\n\n## Anatomia\nSem partes novas: ajuste das receitas existentes `.in-button`, `.in-button--sm`, `.in-choice input` e `.in-table-wrap`.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| — | — | — | — | Mudança só de CSS. No React, `DataTable` passa a renderizar o invólucro com `role=\"region\"`, `aria-label` (caption) e `tabIndex=0`. |\n\n## Variantes\nNenhuma nova. Vale para todas as variantes de Button e para toda tabela rolável.\n\n## Estados\n- Button: rest, hover, focus-visible, active, disabled e loading sem mudança de altura de linha.\n- Tabela: focus-visible no invólucro rolável.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| .in-button | padding-block | `space.000` |\n| .in-button | line-height | `type.body-sm.line-height` |\n| .in-button--sm | line-height | `type.label.line-height` |\n| .in-choice input | margin | `space.000` |\n| .in-skip-link:not(:focus) | clip-path | `inset(50%)` (sem token) |\n| .in-table .in-badge | inline-size | `max-content` (sem token) |\n| .in-table-wrap | position | `relative` (sem token) |\n| .in-table-wrap:focus-visible | outline | `border.focus` + `color.focus.ring`, offset `space.050` |\n\n## Acessibilidade\nRegião rolável alcançável por teclado (axe `scrollable-region-focusable`), nome acessível vindo do caption, foco visível de 2px. Reflow em 320px sem rolagem da página.\n\n## Responsividade, RTL, tema e densidade\nPropriedades lógicas; sem dependência de tema; calm/focus inalterados.\n\n## Microcopy\nNão se aplica.\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta, /entrar | 2 | `public/styles.css (.in-button, .in-button--sm, .in-choice input, .in-table-wrap)` (comentário `inteiro-demand: normalizacao-botao-e-tabela`) |\n| lume | /, /#dashboard, /#campaigns, /#chat, /#insights, /#reports, /#explore, /#control, /#profile, /#admin | 2 | `ui/app.css` (`.in-button { padding-block }`; `small`, `p`, `code`) (comentário `inteiro-demand: normalizacao-botao-e-tabela`) |\n\n### lume\nMedido por estilos computados em 5 larguras × 2 temas: todo `.in-button` saía com `padding-block: 1px` (agente). Além do botão, três elementos de texto do agente ficam fora das escalas quando a receita `.in-root` não os normaliza: `small` (`font-size: smaller` → 10px sob caption 12px), `p` (`margin: 1em` → 14px fora da escala de espaço) e `code` (`monospace` em vez de `font.family.machine`). Proposta complementar: `.in-root small { font-size: type.caption.size; line-height: type.caption.line-height }`, `.in-root p { margin-block: space.300 }` (ou 0, com o ritmo dado pelos contêineres) e `.in-root code { font-family: font.family.machine; font-variation-settings: font.voice.machine }`.\nNa tabela: `.in-table caption` tem só `padding-block`, então a legenda começa `space.300` antes do texto das células (`th`/`td` usam `padding-inline: space.300`); proposta `.in-table caption { padding-inline: space.300 }`. E a `.in-table` sem `nowrap` quebra cada célula numérica em várias linhas a 320–390px; o lume resolveu com `inline-size: max-content; min-inline-size: 100%` nas tabelas de 5+ colunas dentro do `.in-table-wrap` — candidato a modificador `.in-table--data` na receita.\nEntrelinha herdada: a raiz fica com `type.body-md.line-height` (25px) e as receitas que mudam só o tamanho (`.in-button` 14px, `.in-button--sm` 13px, `.in-badge` 12px, `.in-breadcrumbs`) herdam 25px; um título de 32px dentro de um contêiner com entrelinha em px chegou a se sobrepor (21px). O lume passou a declarar o par tamanho → entrelinha em toda regra de tipo e normalizou `.in-button` (body-sm), `.in-button--sm` (label) e `.in-badge` (caption). Proposta: cada receita que define `font-size` declara a `line-height` do mesmo papel.\n\n## Alternativas avaliadas\nUsar `composition.css` (tem `in-table-scroll`): redefine `.in-app-shell` e `.in-skip-link` em conflito com `components.css`. Reescrever o botão no projeto: seria reimplementar o componente.\n\n## Critérios de aceite\n- [ ] `.in-choice input` sem margem do agente.\n- [ ] Link de salto invisível em capturas de página rolada e focável.\n- [ ] Selo em tabela sem quebra de linha.\n- [ ] `.in-button` com `padding-block` e `line-height` por token; teste de estilos computados sem valor do agente.\n- [ ] `.in-table-wrap` com `position: relative` e foco visível; `DataTable` com região nomeada e focável.\n- [ ] Teste em 320px sem rolagem horizontal da página com cabeçalho `in-sr-only`.\n- [ ] Projetos de origem avisados para remover a normalização local.\n"
+      },
+      {
+        "rank": 9,
+        "schemaVersion": "1.0",
+        "slug": "cartao-de-escolha",
+        "titulo": "Cartão de escolha (radio/checkbox em cartão)",
+        "tipo": "variante",
+        "categoria": "forms",
+        "status": "aberta",
+        "sinonimos": [
+          "choice card",
+          "radio card",
+          "opção em cartão",
+          "seletor segmentado",
+          "tile select"
+        ],
+        "resumo": "Variante de Radio/Checkbox em que a opção é um cartão clicável com título e descrição, e variante compacta em grade para escalas (intensidade 1–5).",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/projetos/novo/"
+            ],
+            "usos": 7,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/app/wizard.css (.choice-card, .intensity-option, .acceptance-check)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 1,
+          "importancia": 4,
+          "relevancia": 4,
+          "usos": 7,
+          "prioridade": 16
+        },
+        "especificacao": "# Cartão de escolha (radio/checkbox em cartão)\n\n> Demanda `cartao-de-escolha` · tipo: variante · status: aberta\n\n## Propósito\nVariante de Radio/Checkbox em que a opção é um cartão clicável com título e descrição, e variante compacta em grade para escalas (intensidade 1–5).\n\n## Anatomia\nLabel que envolve o input nativo; título; descrição secundária; estado selecionado no cartão inteiro. Variante compacta: grade de opções curtas (número + rótulo).\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| type | \"radio\" | \"checkbox\" | sim | — | Controle. |\n| title | string | sim | — | Nome da opção. |\n| description | string | não | — | Detalhe. |\n| layout | \"card\" | \"compact\" | não | \"card\" | Cartão ou grade compacta. |\n\n## Variantes\ncard, compact. Seleção é violeta (estou escolhendo); nunca laranja.\n\n## Estados\nrest, hover, focus-within (anel), selecionado, disabled, error do grupo.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| cartão | border | border.hairline + color.border.subtle |\n| selecionado | border-color / background | color.identity.primary / color.identity.subtle |\n| cartão | padding | space.300 |\n| cartão | radius | radius.md |\n| altura mínima | min-block-size | touch.target.min |\n\n## Acessibilidade\nInput nativo dentro do label (nome = título + descrição via aria-describedby); grupo em fieldset/legend; teclado nativo de radio (setas); foco visível no cartão; seleção não depende só de cor (borda + marcação nativa).\n\n## Responsividade, RTL, tema e densidade\ncard: 1 coluna em 320px, 2–3 em tablet/desktop; compact: 5 colunas no desktop e 2 em 320px.\n\n## Microcopy\nTítulo curto + descrição do efeito: \"Normativa — gramática, concordância e regência\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /projetos/novo/ | 7 | `web/app/wizard.css (.choice-card, .intensity-option, .acceptance-check)` (comentário `inteiro-demand: cartao-de-escolha`) |\n\n## Alternativas avaliadas\nRadio/Checkbox oficiais (`in-choice`) são inline, sem área de cartão nem descrição.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 10,
+        "schemaVersion": "1.0",
+        "slug": "barra-de-acoes-em-lote",
+        "titulo": "Barra de ações em lote",
+        "tipo": "componente",
+        "categoria": "data",
+        "sinonimos": [
+          "bulk actions",
+          "ações em massa",
+          "seleção múltipla",
+          "action bar",
+          "toolbar de seleção"
+        ],
+        "resumo": "Barra fixa que aparece quando há linhas selecionadas numa tabela e reúne a contagem, o total e as ações sobre a seleção.",
+        "status": "aberta",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2026-11-29",
+        "ocorrencias": [
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/lancamentos"
+            ],
+            "usos": 1,
+            "importancia": 3,
+            "relevancia": 4,
+            "provisorio": "public/js/views/transactions.js + public/styles.css (.bulkbar)"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 1,
+          "importancia": 3,
+          "relevancia": 4,
+          "usos": 1,
+          "prioridade": 12
+        },
+        "especificacao": "# Barra de ações em lote\n\n> Demanda `barra-de-acoes-em-lote` · tipo: componente · status: aberta\n\n## Propósito\nAgir sobre várias linhas de uma tabela de uma vez (categorizar, mover, marcar como realizado, excluir) sem perder a lista de vista. O `DataTable` do INTEIRO não tem seleção nem barra de ações; `Toast`/`Banner` não servem porque a barra é interativa e persiste enquanto há seleção.\n\n## Anatomia\n1. Resumo da seleção: \"N selecionado(s) · total\".\n2. Ações rápidas: Select (categorizar, mover) e Buttons (secundário, danger, ghost \"Limpar seleção\").\n3. Contêiner entre os filtros e a tabela, elevado, sem sobrepor linhas (WCAG 2.4.11).\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| count | number | sim | — | Quantidade selecionada; 0 esconde a barra. |\n| summary | ReactNode | não | — | Texto complementar (ex.: soma dos valores). |\n| actions | ReactNode | sim | — | Ações; no máximo uma danger. |\n| onClear | () => void | sim | — | Limpa a seleção. |\n| label | string | não | \"Ações para os selecionados\" | Nome da região. |\n\n## Variantes\nPadrão (acima da tabela). Uma variante aderente só pode existir se reservar espaço para não encobrir linhas e foco. Sem primary: ações em lote são secundárias; excluir usa danger com confirmação que nomeia a quantidade e o total.\n\n## Estados\noculta (0), visível, ação em andamento (loading no botão), erro (Toast danger), após excluir (Toast com Desfazer).\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| contêiner | background | `color.background.raised` |\n| contêiner | border | `border.hairline` + `color.border.strong` |\n| contêiner | radius | `radius.lg` |\n| contêiner | shadow | `elevation.2` |\n| contêiner | padding | `space.300` `space.400` |\n| contêiner | gap | `space.200` |\n\n## Acessibilidade\n`role=\"region\"` com nome; a contagem anunciada por `aria-live=\"polite\"`; ordem de foco depois da tabela; alvos ≥ 44px; \"Limpar seleção\" devolve o foco ao \"selecionar todos\".\n\n## Responsividade, RTL, tema e densidade\nQuebra em várias linhas em 320px; propriedades lógicas; dark/light/contrast; mesma altura de controles em calm e focus.\n\n## Microcopy\n\"N selecionado(s) · R$ X\", \"Categorizar como…\", \"Mover para a carteira…\", \"Marcar como realizado\", \"Excluir\", \"Limpar seleção\". Confirmação: \"Excluir N lançamentos? Total de R$ X. Eles saem dos totais e das comparações.\"\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| saude-financeira | /#/lancamentos | 1 | `public/js/views/transactions.js + public/styles.css (.bulkbar)` (comentário `inteiro-demand: barra-de-acoes-em-lote`) |\n\n## Alternativas avaliadas\nBarra de filtros (`filter-bar`) não tem estado de seleção; Drawer tira a lista de vista; Toast é efêmero.\n\n## Critérios de aceite\n- [ ] Componente React e classe CSS com tokens; integração opcional com seleção do `DataTable`.\n- [ ] Teclado, axe e revisão visual em 320/768/1440, temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "inteiro",
+      "description": "Aplicar o Identity Design System INTEIRO a qualquer interface. Use sempre que for criar, auditar ou migrar UI neste ecossistema.",
+      "body": "Você está aplicando INTEIRO, não um tema genérico.\n\nTese: Inteiro não é não ter partes em conflito. É fazê-las pertencer ao mesmo sistema.\nVioleta = estou escolhendo. Laranja = estou tornando real.\n\nProcedimento:\n1. Ler docs/BRAND.md e a skill de identidade se a tarefa for visual.\n2. Preferir tokens semânticos. Nunca primitivos de cor em componentes.\n3. Consultar tokens: `npx inteiro tokens search <q>` / `explain <id>` ou MCP inteiro_*.\n4. Não instalar milhares de skills de token no contexto. Use o índice e a CLI.\n5. Costura só em reflexão, conflito, mudança de interpretação ou transição de contexto.\n6. Um primary por contexto. Commit separado. Pill não é botão padrão.\n7. Microcopy direto, sem 😅 nem “Are you sure?”.\n8. WCAG 2.2 AA + target 44px + focus visível + reduced-motion + RTL lógico.\n9. Auditoria de código é estática. Use o MCP `inteiro_get_visual_review` e confira capturas renderizadas antes de declarar harmonia visual.\n\nSkills relacionadas: inteiro-interface, inteiro-audit, inteiro-migrate, inteiro-choose-token, inteiro-identity, inteiro-a11y, inteiro-voice, inteiro-components, inteiro-validate, inteiro-conformance, inteiro-demand.\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-interface",
+      "description": "Criar uma interface nova seguindo INTEIRO (layout, densidade, vozes, ações).",
+      "body": "Crie a interface com:\n- data-in-theme dark|light e data-in-density calm|focus\n- Recursive nas quatro vozes\n- Hierarquia tipográfica da escala type.*\n- Espaço da escala space.*\n- Botões: primary (violeta) vs commit (laranja)\n- Propriedades lógicas CSS\nRecipes: button-primary, button-commit, button-danger, button-secondary, button-ghost, button-quiet, input, card, card-reflection, card-commit, badge, dashboard, editorial, dialog, table, navigation, app-shell, mobile-navigation, profile, stepper, feedback-error, feedback-success, empty-state, loading, focus\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-audit",
+      "description": "Auditar uma interface existente contra INTEIRO e WCAG 2.2.",
+      "body": "Execute `npx inteiro audit <path>` e revise:\n- Texto normal ≥ 4.5:1. Texto grande ≥ 3:1. Componente ≥ 3:1.\n- Focus visível e distinto de selected.\n- Navegação completa por teclado.\n- Não depender só de cor.\n- prefers-reduced-motion.\n- 320px reflow. 200%/400% zoom. Text-spacing override.\n- Disabled ≠ readonly. Erro com mensagem textual.\n- LTR + RTL. Name/role/state para leitor de tela.\n- Propriedades lógicas: margin-inline, border-inline-start, text-align: start.\nChecklist identitário: a tela parece SaaS genérico? Purple decorativo? Orange é decisão real? Costura comunica algo?\nAuditoria de fonte não avalia layout renderizado. Consulte o MCP `inteiro_get_visual_review`, percorra rotas e estados e compare capturas em desktop e mobile antes de aprovar alinhamento, hierarquia, escala ou harmonia.\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-migrate",
+      "description": "Migrar estilos hardcoded para tokens INTEIRO sem search-and-replace cego.",
+      "body": "A migração é mudança de linguagem:\n#8B5CF6 → color.identity.primary\n#FF9138 → color.identity.commit\nInter → Recursive rational\nJetBrains → voice.machine\nRode `npx inteiro migrate <path>` e mapeie semântica, não só hex.\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-choose-token",
+      "description": "Escolher o token semântico correto a partir de uma intenção (ação, status, espaço, tipo).",
+      "body": "Pergunte a intenção, não a cor.\nEscolher/selecionar → identity.primary\nTornar real → identity.commit\nErro → status.danger + mensagem\nUse `npx inteiro tokens search` e `suggest`.\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-identity",
+      "description": "Aplicar identidade visual e tipografia Recursive (vozes rational/human/signal/machine).",
+      "body": "Recursive. rational 0/0, human 0/0.35, signal 0/0.10, machine 1/0.\nWarm Frost sobre Obsidian. Sem Inter, sem neon, sem glassmorphism.\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-a11y",
+      "description": "Revisar acessibilidade INTEIRO / WCAG 2.2 AA, foco, target 44px, RTL, reduced motion.",
+      "body": "Baseline WCAG 2.2 AA. Target primário INTEIRO 44×44. Focus ring 2px offset 2px. Estados são linguagem global.\n\n- Texto normal ≥ 4.5:1. Texto grande ≥ 3:1. Componente ≥ 3:1.\n- Focus visível e distinto de selected.\n- Navegação completa por teclado.\n- Não depender só de cor.\n- prefers-reduced-motion.\n- 320px reflow. 200%/400% zoom. Text-spacing override.\n- Disabled ≠ readonly. Erro com mensagem textual.\n- LTR + RTL. Name/role/state para leitor de tela.\n- Propriedades lógicas: margin-inline, border-inline-start, text-align: start.\n\nEvitar:\n- Remover outline.\n- Erro só com borda vermelha.\n- z-index: 999999.",
+      "files": {}
+    },
+    {
+      "name": "inteiro-voice",
+      "description": "Aplicar tom de voz e microcopy INTEIRO.",
+      "body": "Direto, preciso, reflexivo, técnico quando necessário, honesto sobre incerteza, convicto sobre decisões, humano. Manifesto: não eliminar a tensão. Dar forma a ela.\n\n- Nomear o que aconteceu e o que fazer em seguida.\n- Confirmar destruição com o objeto concreto e as consequências.\n- Sucesso factual: o que foi feito, onde, quando.\n\nEvitar:\n- Oops! Algo deu errado 😅\n- Are you sure?\n- Success! 🎉\n- Quirky startup\n- Pedante, místico, jargon-heavy, arrogante, indeciso",
+      "files": {}
+    },
+    {
+      "name": "inteiro-components",
+      "description": "Criar componentes e padrões de interação (botão, input, card, dashboard, dialog).",
+      "body": "Use a biblioteca implementada antes de reconstruir um controle. Consulte inteiro_get_component no MCP ou docs/LIBRARY.md.\n\n## Button\nimport { Button } from \"@inteiro/react\";\n<Button variant=\"outline\" size=\"md\">Revisar</Button>\n\n## IconButton\nimport { IconButton } from \"@inteiro/react\";\n<IconButton label=\"Favoritar\">☆</IconButton>\n\n## TextField\nimport { TextField } from \"@inteiro/react\";\n<TextField label=\"E-mail\" type=\"email\" error=\"Informe um e-mail válido.\" />\n\n## Textarea\nimport { Textarea } from \"@inteiro/react\";\n<Textarea label=\"Descrição\" rows={4} />\n\n## Select\nimport { Select } from \"@inteiro/react\";\n<Select label=\"Ambiente\" options={[{value:\"prod\",label:\"Produção\"}]} />\n\n## MultiSelect\nimport { MultiSelect } from \"@inteiro/react\";\n<MultiSelect label=\"Equipes\" options={[{value:\"design\",label:\"Design\"}]} />\n\n## Search\nimport { Search } from \"@inteiro/react\";\n<Search label=\"Pesquisar\" />\n\n## Checkbox\nimport { Checkbox } from \"@inteiro/react\";\n<Checkbox label=\"Aceito os termos\" />\n\n## Radio\nimport { Radio } from \"@inteiro/react\";\n<Radio name=\"density\" value=\"focus\" label=\"Focus\" />\n\n## Switch\nimport { Switch } from \"@inteiro/react\";\n<Switch label=\"Receber avisos\" />\n\n## DatePicker\nimport { DatePicker } from \"@inteiro/react\";\n<DatePicker label=\"Data\" min=\"2026-01-01\" />\n\n## TimePicker\nimport { TimePicker } from \"@inteiro/react\";\n<TimePicker label=\"Horário\" />\n\n## Form\nimport { Form } from \"@inteiro/react\";\n<Form onSubmit={save}><TextField label=\"Nome\" required /><Button type=\"submit\">Salvar</Button></Form>\n\n## InlineEdit\nimport { InlineEdit } from \"@inteiro/react\";\n<InlineEdit label=\"Nome\" value={name} onSave={setName} />\n\n## Badge\nimport { Badge } from \"@inteiro/react\";\n<Badge severity=\"success\">Concluído</Badge>\n\n## Tag\nimport { Tag } from \"@inteiro/react\";\n<Tag onRemove={remove}>Design</Tag>\n\n## Avatar\nimport { Avatar } from \"@inteiro/react\";\n<Avatar name=\"Luiz Borges\" />\n\n## AvatarGroup\nimport { AvatarGroup } from \"@inteiro/react\";\n<AvatarGroup><Avatar name=\"Luiz Borges\" /></AvatarGroup>\n\n## Card\nimport { Card } from \"@inteiro/react\";\n<Card title=\"Projeto\" footer={<Button>Revisar</Button>}>Conteúdo</Card>\n\n## CardHeader\nimport { CardHeader } from \"@inteiro/react\";\n<CardHeader title=\"Projeto\" />\n\n## CardBody\nimport { CardBody } from \"@inteiro/react\";\n<CardBody>Conteúdo</CardBody>\n\n## CardFooter\nimport { CardFooter } from \"@inteiro/react\";\n<CardFooter><Button>Revisar</Button></CardFooter>\n\n## Panel\nimport { Panel } from \"@inteiro/react\";\n<Panel title=\"Detalhes\">Conteúdo</Panel>\n\n## Heading\nimport { Heading } from \"@inteiro/react\";\n<Heading level={2}>Detalhes</Heading>\n\n## Text\nimport { Text } from \"@inteiro/react\";\n<Text>Descrição do projeto.</Text>\n\n## Code\nimport { Code } from \"@inteiro/react\";\n<Code>npm run build</Code>\n\n## CodeBlock\nimport { CodeBlock } from \"@inteiro/react\";\n<CodeBlock>{\"npm run build\"}</CodeBlock>\n\n## List\nimport { List } from \"@inteiro/react\";\n<List items={[\"Primeiro\", \"Segundo\"]} />\n\n## Grid\nimport { Grid } from \"@inteiro/react\";\n<Grid><Card title=\"Métrica\">12</Card></Grid>\n\n## Dialog\nimport { Dialog } from \"@inteiro/react\";\n<Dialog open={open} onClose={() => setOpen(false)} title=\"Revisar\"><p>Confira as alterações.</p></Dialog>\n\n## Drawer\nimport { Drawer } from \"@inteiro/react\";\n<Drawer open={open} onClose={() => setOpen(false)} title=\"Filtros\">Conteúdo</Drawer>\n\n## Tooltip\nimport { Tooltip } from \"@inteiro/react\";\n<Tooltip text=\"Contexto adicional\">Ajuda</Tooltip>\n\n## Popover\nimport { Popover } from \"@inteiro/react\";\n<Popover label=\"Filtros\">Opções</Popover>\n\n## Alert\nimport { Alert } from \"@inteiro/react\";\n<Alert title=\"Não foi possível salvar\" severity=\"danger\">Verifique a conexão.</Alert>\n\n## Banner\nimport { Banner } from \"@inteiro/react\";\n<Banner title=\"Manutenção programada\" />\n\n## Toast\nimport { Toast } from \"@inteiro/react\";\n<Toast title=\"Alterações salvas\" severity=\"success\" />\n\n## Progress\nimport { Progress } from \"@inteiro/react\";\n<Progress label=\"Upload\" value={40} />\n\n## Spinner\nimport { Spinner } from \"@inteiro/react\";\n<Spinner label=\"Carregando dados\" />\n\n## Skeleton\nimport { Skeleton } from \"@inteiro/react\";\n<Skeleton />\n\n## Navigation\nimport { Navigation } from \"@inteiro/react\";\n<Navigation items={[{href:\"/\",label:\"Início\",current:true}]} />\n\n## SideNav\nimport { SideNav } from \"@inteiro/react\";\n<SideNav items={[{href:\"/\",label:\"Início\"}]} />\n\n## Breadcrumbs\nimport { Breadcrumbs } from \"@inteiro/react\";\n<Breadcrumbs items={[{href:\"/\",label:\"Início\"}]} />\n\n## Tabs\nimport { Tabs } from \"@inteiro/react\";\n<Tabs label=\"Projeto\" items={[{id:\"overview\",label:\"Visão geral\",content:<p>Resumo</p>}]} />\n\n## Pagination\nimport { Pagination } from \"@inteiro/react\";\n<Pagination page={1} pageCount={4} onPageChange={setPage} />\n\n## DataTable\nimport { DataTable } from \"@inteiro/react\";\n<DataTable caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\"}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"}]} />\n\n## Chart\nimport { Chart } from \"@inteiro/react\";\n<Chart title=\"Entregas\" kind=\"bar\" data={[{label:\"Outubro\",value:12}]} />\n\n## PageTemplate\nimport { PageTemplate } from \"@inteiro/react\";\n<PageTemplate title=\"Projeto\"><Card>Conteúdo</Card></PageTemplate>\n\n## AppShell\nimport { AppShell } from \"@inteiro/react\";\n<AppShell title=\"Inteiro\" navigation={[{href:\"/\",label:\"Início\"}]}><h1>Projeto</h1></AppShell>\n\n## LoginTemplate\nimport { LoginTemplate } from \"@inteiro/react\";\n<LoginTemplate onSubmit={authenticate} />\n\n## DashboardTemplate\nimport { DashboardTemplate } from \"@inteiro/react\";\n<DashboardTemplate title=\"Operação\" metrics={[{label:\"Entregas\",value:\"12\"}]} data={[{label:\"Hoje\",value:12}]} />\n\n## MasterDetailTemplate\nimport { MasterDetailTemplate } from \"@inteiro/react\";\n<MasterDetailTemplate title=\"Projetos\" list={<List items={[\"Inteiro\"]} />} detail={<Card>Detalhes</Card>} />\n\n## SettingsTemplate\nimport { SettingsTemplate } from \"@inteiro/react\";\n<SettingsTemplate><Switch label=\"Avisos\" /></SettingsTemplate>\n\n## DataTemplate\nimport { DataTemplate } from \"@inteiro/react\";\n<DataTemplate rows={[{id:\"1\",name:\"Inteiro\",status:\"Ativo\"}]} />\n\n## EmptyState\nimport { EmptyState } from \"@inteiro/react\";\n<EmptyState description=\"Crie o primeiro projeto.\" />\n\n## ErrorTemplate\nimport { ErrorTemplate } from \"@inteiro/react\";\n<ErrorTemplate code=\"404\" />\n\n## Botão primary\nAção deliberada principal do contexto (salvar rascunho, revisar, editar).\nBom: [ Salvar rascunho ] primary   [ Publicar ] commit\nRuim: [ Cancelar ] [ Continuar ] [ Confirmar ] [ Salvar ] — quatro violet\n\n## Botão commit\nA ação sai do sistema para o mundo: publicar, deploy, aplicar.\nBom: [ Deploy ▸ ] commit\nRuim: Gráfico inteiro laranja “porque é marca”\n\n## Botão danger\nAção destrutiva. Excluir, romper.\nBom: Excluir “projeto-x”? Remove também os três ambientes. [Cancelar] [Excluir projeto]\nRuim: Are you sure?\n\n## Botão secondary\nAção relevante concorrente, não a deliberação principal.\nBom: [ Revisar mudanças ] secondary ao lado de [ Deploy ] commit\nRuim: Secondary filled violet\n\n## Botão ghost\nAção contextual.\nBom: ghost em toolbar\nRuim: ghost com gradient\n\n## Botão quiet\nBaixa prioridade.\nBom: quiet “ver histórico”\nRuim: quiet com laranja\n\n## Campo de formulário\nQualquer entrada de dado.\nBom: Informe um endereço completo, como nome@dominio.com\nRuim: borda vermelha e só\n\n## Card neutro\nAgrupar conteúdo sem interpretação especial.\nBom: surface + hairline + radius.lg\nRuim: glassmorphism + glow violet\n\n## Card reflexivo\nReflexão editorial ou informação que muda interpretação.\nBom: data-kind=reflection\nRuim: Costura em cada card do dashboard\n\n## Card de decisão\nO bloco pede atravessar o limite.\nBom: data-kind=commit + botão commit\nRuim: Costura laranja decorativa\n\n## Badge\nMetadado descritivo, não acionável.\nBom: badge “PROD”\nRuim: badge clicável sem role de botão\n\n## Dashboard\nVisão operacional densa.\nBom: Sistema estável / As últimas 24h não mostram degradação relevante.\nRuim: Todos os KPI cards com Costura e laranja\n\n## Editorial\nTexto longo, reflexão, abertura.\nBom: max-inline-size: 70ch\nRuim: Inter no editorial e Recursive só no código\n\n## Dialog / modal\nInterromper para uma decisão.\nBom: modal elevation 3 + scrim 0.72\nRuim: modal sem scrim e sem trap de foco\n\n## Tabela\nDados tabulares.\nBom: row 40px em focus, seleção com selection.background\nRuim: tabela com radius.full e hover glow\n\n## Navegação\nOrientar o produto.\nBom: nav sticky + item ativo violet\nRuim: nav glassmorphism neon\n\n## Estrutura de aplicação\nPortal autenticado com várias áreas, tarefas recorrentes e conteúdo operacional.\nBom: Shell estável + navegação contextual + área de trabalho com largura legível\nRuim: Cada rota inventa sua própria largura, cabeçalho, raio e escala de espaçamento\n\n## Navegação mobile de aplicação\nO shell precisa continuar orientando tarefas em telas estreitas.\nBom: Barra inferior curta, destinos rotulados e conteúdo com espaço reservado\nRuim: Sidebar desktop espremida, ícones sem nome e botões menores para caber\n\n## Perfil e preferências\nA pessoa consulta identidade, dados da conta, segurança ou preferências.\nBom: Dados atuais legíveis + edição explícita + feedback junto à seção alterada\nRuim: Campos sem rótulo, ações desalinhadas e status indicado só por cor\n\n## Fluxo por etapas\nUma tarefa longa exige decisões em sequência, como enviar conteúdo para revisão.\nBom: Etapa atual legível, resumo preservado e erro com instrução de correção\nRuim: Cinco rótulos comprimidos, navegação ambígua e dados apagados ao voltar\n\n## Feedback de erro\nAlgo falhou.\nBom: Não foi possível salvar. A conexão foi interrompida antes da confirmação. Tentar novamente\nRuim: Oops! Algo deu errado 😅\n\n## Feedback de sucesso\nResolução real.\nBom: Deploy concluído  production · 2f41c9a · agora\nRuim: Success! 🎉\n\n## Estado vazio\nAinda não há dados.\nBom: Nenhum ambiente ainda. Criar o primeiro ambiente.\nRuim: Nada por aqui... ✨\n\n## Loading e skeleton\nEspera previsível.\nBom: skeleton surface + subtle identity\nRuim: spinner neon bounce infinito\n\n## Foco visível\nSempre que houver controle.\nBom: outline: 2px solid var(--in-color-focus-ring); outline-offset: 2px;\nRuim: outline: none;",
+      "files": {}
+    },
+    {
+      "name": "inteiro-validate",
+      "description": "Validar conformidade do projeto com o catálogo e as regras INTEIRO.",
+      "body": "npx inteiro doctor\nnpx inteiro tokens validate\nnpx inteiro audit .\nnpx inteiro agents doctor\n\nValidação completa do projeto (todas as páginas, fluxos não destrutivos, versão instalada e correção até 100%): skill `inteiro-conformance`.\n",
+      "files": {}
+    },
+    {
+      "name": "inteiro-conformance",
+      "description": "Validar um projeto inteiro contra o INTEIRO até 100% de aderência: inventário de todas as páginas e estados, execução não destrutiva de todos os fluxos de negócio (escritas sempre mockadas, inclusive no homelab), versão instalada do INTEIRO, auditoria de tokens, espaçamento, tipografia, componentes e acessibilidade, com correção e reauditoria. Use quando o usuário pedir validação completa, auditoria total, conformidade ou aderência ao INTEIRO em qualquer projeto.",
+      "body": "# Conformidade total INTEIRO\n\nObjetivo: deixar o projeto **100% aderente** ao INTEIRO, com evidência. Cem por cento significa zero violação aberta em todas as frentes abaixo; a única exceção aceita é componente inexistente no INTEIRO **registrado como demanda** pela skill `inteiro-demand`.\n\n## Pré-condições\n- **Adoção explícita.** O projeto declara `designSystem: { role: consumer }` no `harness.yaml` ou o usuário pediu a adoção nesta sessão. Sem isso, pare e pergunte: metadados, dependências ou skills não autorizam aplicar o design system.\n- Localizar o INTEIRO (fonte única, nunca presuma caminho):\n  1. `.harness/project.json` do projeto → `sourceRoot` aponta o workspace.\n  2. No workspace, `config/defaults.yaml` → `designSystem.root` (padrão `../IDS`) e a entrada `id: IDS` de `harness.yaml`.\n  3. Sem harness: pergunte ao usuário o caminho do checkout do IDS.\n  4. API para agentes: MCP `inteiro` (grupo `workspace` do MCPHub) — `inteiro_get_component`, `inteiro_find_pattern`, `inteiro_validate_composition`, `inteiro_audit`, `inteiro_validate_usage`, `inteiro_get_visual_review`, `inteiro_get_gate_report`, `inteiro_get_repair_context`, `inteiro_get_demands` (o que já foi pedido e ainda falta) e, para vídeo, `inteiro_get_motion`; em terminal, `inteiro_get_terminal_component` e `inteiro_get_terminal_guide`.\n  5. CLI: `npx inteiro` quando o projeto tem `@inteiro/cli`; senão `node --experimental-strip-types <IDS>/packages/cli/src/cli.ts <comando> --cwd <projeto>`.\n- **Branch no projeto, não no workspace.** Correções vão em `feature/inteiro-conformidade-<AAAA-MM-DD>` no repositório do projeto, pelo gitflow dele. Sem push, merge ou deploy sem pedido.\n- Evidências em `artifacts/inteiro-conformidade/<AAAA-MM-DD>/` (ou pasta de evidência já ignorada pelo git do projeto). Nunca versione capturas com dados reais.\n\n## Segurança: nada de impacto no cliente (inegociável)\nLeia `references/fluxos-seguros.md` antes de abrir o navegador. Resumo:\n- Nada é deletado, alterado ou criado em dados reais — **inclusive no homelab** (`*.lab`).\n- Toda requisição mutante (POST/PUT/PATCH/DELETE, mutation GraphQL, escrita por WebSocket, upload, `sendBeacon`) é interceptada e respondida com mock **antes da primeira navegação**.\n- Escrita real só em ambiente efêmero de teste iniciado nesta sessão, com banco descartável e integrações externas mockadas, usando registros criados pela própria sessão.\n- Sem e-mail, pagamento, webhook, notificação, IA paga, job Jenkins ou deploy. Login só com conta de teste/mock declarada no projeto; nunca leia `.env` de produção nem o cofre.\n- Na dúvida se uma ação muda estado: não execute, registre \"fluxo não exercitado — motivo\" e peça decisão.\n\n## Fases\n\n### 1. Inventário\n- **Todas as páginas**: roteador (Next `app/`/`pages/`, React Router, Vue/Svelte router, `public/*.html` estático, templates de servidor), menus e links, sitemap, `inteiro.routes.json` se existir e um rastreador de links no app rodando (somente GET, mesmo domínio).\n- **Estados por rota**: padrão, carregando, vazio, erro, sem permissão, formulário inválido, diálogo/drawer aberto, menu mobile aberto.\n- **Fluxos de negócio**: derive de README, testes e2e, rotas de API e menus. Tabela: fluxo → passos → requisições mutantes → estratégia de mock.\n- Salve `inventario.json` na pasta de evidência. Rota fora do inventário não pode ser declarada conforme.\n\n### 2. Versão do INTEIRO instalado\n- **Instalado**: `@inteiro/*` em `package.json`/`package-lock.json` (tgz em `vendor/inteiro/` traz a versão no nome) ou `node_modules/@inteiro/design-system/package.json`. CSS copiado (ex.: `public/vendor/inteiro/*.css`): compare o sha256 com `git -C <IDS> show v<x.y.z>:packages/design-system/src/components.css` e o CSS de tokens da mesma tag até achar a versão.\n- **Disponível**: última tag estável `git -C <IDS> tag --sort=-v:refname` ignorando pré-release (`-rc`, `-beta`); confirme com o MCP GitHub (`get_latest_release` de `Borges360/ids`) quando disponível. Pré-release só se o projeto já optou por ela.\n- **Violação**: versão desatualizada, pacotes `@inteiro/*` em versões diferentes entre si, CSS sem versão rastreável, skills/adaptadores INTEIRO do projeto desatualizados (`inteiro agents doctor`, `.inteiro/*.installed.json`).\n- Atualize seguindo `CHANGELOG.md` e `docs/MIGRATION.md` do IDS (major exige o guia de migração) e rode os testes do projeto.\n\n### 3. Auditoria estática\n- `inteiro doctor --json`, `inteiro tokens validate`, `inteiro audit <src> --json`, `inteiro lint <src> --format json --strict` e, com `inteiro.config.json`, `inteiro gate run --profile pr --json`. Sem config: `inteiro init --dry-run` para propor uma.\n- MCP `inteiro_audit` por arquivo de UI e `inteiro_validate_usage` para trechos duvidosos.\n- Varredura de hardcode: hex/rgb/hsl; `px`/`rem` literais em margin, padding, gap, font-size, line-height, border-radius, shadow, z-index e duração; `font-family` fora de Recursive; primitivos de cor em componente; propriedades físicas (`margin-left`, `left`, `text-align: left`) em vez de lógicas.\n\n### 4. Frontend renderizado\nChecklist completo em `references/checklist-frontend.md`.\n- Suba o app pelo comando `dev` do harness/projeto, ou use a URL do homelab em modo somente leitura.\n- Playwright (MCP `playwright` ou `@playwright/test` do projeto) com o interceptador **ativo**.\n- Para cada rota × estado × viewport (320, 390, 768, 1280 e 1440) × tema (dark, light e contrast quando declarado) × densidade declarada: captura, axe, estilos computados contra a escala de espaço e tipo, overflow horizontal, alvos menores que 44px, foco visível, RTL quando suportado.\n- Peça a matriz ao MCP `inteiro_get_visual_review` com `routes[]`. Harmonia visual exige revisão humana: o relatório pede a aprovação; nunca autoaprove baseline.\n\n### 5. Componentes\n- Cada elemento de UI recorrente deve mapear para um componente, template ou padrão INTEIRO (lista abaixo, `inteiro_get_component`, `inteiro_find_pattern`, `inteiro compose find`). Reimplementação local do que já existe é violação: troque pelo componente ou classe oficial.\n- Variantes, slots e estados: `inteiro_validate_composition`. Um primary por contexto; commit (laranja) só na ação que torna real; pill não é botão padrão.\n- **Componente que não existe no INTEIRO**: invoque a skill `inteiro-demand`. No projeto, a implementação provisória usa só tokens semânticos e primitivas INTEIRO e leva o comentário `inteiro-demand: <slug>`. Conta como exceção rastreada.\n\n### 6. Fluxos de negócio\nExecute cada fluxo do inventário de ponta a ponta com mocks. Verifique validação de formulário, feedback (alert/toast), erro (simule 4xx/5xx no mock), vazio e carregamento, microcopy (`inteiro-voice`) e teclado do início ao fim. Ao final, confira a lista de mutações bloqueadas: toda escrita esperada foi interceptada e nada vazou.\n\n### 7. Corrigir e reauditar até 100%\n- Prioridade: bloqueio de acessibilidade > componente errado ou recriado > token/hardcode > espaçamento e layout > tipografia > voz.\n- Corrija em lotes pequenos, rode lint/test/build do projeto e repita as fases 3 a 6 nas rotas afetadas.\n- Repita até cumprir o critério de saída. Não altere o IDS para o projeto passar (isso é demanda), não desligue regra de lint e não rebaixe o profile do gate.\n\n## Critério de saída (100%)\nRelatório em `references/relatorio.md`. Só declare 100% quando:\n- versão instalada = última estável, pacotes alinhados;\n- auditoria, lint estrito e gate `pr` sem violação;\n- todas as rotas e estados do inventário capturados e sem achado aberto;\n- todos os fluxos exercitados com mock, ou com justificativa aceita pelo usuário;\n- toda exceção ligada a uma demanda em `<IDS>/demandas/`;\n- revisão visual humana solicitada (pendente ou aprovada, nunca autoaprovada).\n\n## Catálogo de componentes desta versão\n- **actions**: Button, IconButton\n- **forms**: TextField, Textarea, Select, MultiSelect, Search, Checkbox, Radio, Switch, DatePicker, TimePicker, Form, InlineEdit\n- **display**: Badge, Tag, Avatar, AvatarGroup, Card, CardHeader, CardBody, CardFooter, Panel, Heading, Text, Code, CodeBlock, List, Grid\n- **overlays**: Dialog, Drawer, Tooltip, Popover\n- **feedback**: Alert, Banner, Toast, Progress, Spinner, Skeleton\n- **navigation**: Navigation, SideNav, Breadcrumbs, Tabs, Pagination\n- **data**: DataTable, Chart\n- **templates**: PageTemplate, AppShell, LoginTemplate, DashboardTemplate, MasterDetailTemplate, SettingsTemplate, DataTemplate, EmptyState, ErrorTemplate\n\n## Escala de espaço\n0px → `var(--in-space-000)` · 2px → `var(--in-space-050)` · 4px → `var(--in-space-100)` · 6px → `var(--in-space-150)` · 8px → `var(--in-space-200)` · 12px → `var(--in-space-300)` · 16px → `var(--in-space-400)` · 20px → `var(--in-space-500)` · 24px → `var(--in-space-600)` · 32px → `var(--in-space-800)` · 40px → `var(--in-space-1000)` · 48px → `var(--in-space-1200)` · 64px → `var(--in-space-1600)` · 80px → `var(--in-space-2000)` · 96px → `var(--in-space-2400)` · 128px → `var(--in-space-3200)`\n\nSkills relacionadas: `inteiro`, `inteiro-audit`, `inteiro-a11y`, `inteiro-components`, `inteiro-voice`, `inteiro-migrate`, `inteiro-demand`.\n",
+      "files": {
+        "references/fluxos-seguros.md": "# Fluxos seguros — exercitar sem impactar o cliente\n\n## Regra\nNada é deletado, alterado ou criado em dados reais, em nenhum ambiente — produção, homologação ou homelab (`*.lab`). Escrita real só acontece em **ambiente efêmero de teste**, e somente se os quatro critérios valerem:\n1. foi iniciado nesta sessão (dev server local, `docker compose` de teste, Testcontainers);\n2. o banco é descartável (container criado agora, SQLite temporário, schema efêmero);\n3. integrações externas estão mockadas (e-mail, pagamento, IA, webhooks, filas);\n4. os registros foram criados pela própria sessão e têm o prefixo `inteiro-mock-`.\n\nQualquer outro alvo: somente leitura com o interceptador abaixo.\n\n## Interceptador (instale antes da primeira navegação)\n```js\nconst MUTATING = new Set([\"POST\", \"PUT\", \"PATCH\", \"DELETE\"]);\nconst SIDE_EFFECT_GET = /\\/(delete|remove|excluir|apagar|cancel|cancelar|logout|sair|unsubscribe)(\\/|\\?|$)/i;\nconst ALLOWED_WRITES = []; // vazio por padrão; só ambiente efêmero que cumpra os 4 critérios\nconst blocked = [];\n\nawait context.route(\"**/*\", async (route) => {\n  const req = route.request();\n  const body = req.postData() ?? \"\";\n  const gqlMutation = /graphql/i.test(req.url()) && /\\bmutation\\b/.test(body);\n  const mutating = MUTATING.has(req.method()) || gqlMutation || (req.method() === \"GET\" && SIDE_EFFECT_GET.test(req.url()));\n  if (!mutating || ALLOWED_WRITES.some((origin) => req.url().startsWith(origin))) return route.continue();\n  blocked.push({ method: req.method(), url: req.url(), body: body.slice(0, 500) });\n  return route.fulfill({ status: 200, contentType: \"application/json\", body: JSON.stringify(mockFor(req)) });\n});\n// Playwright >= 1.48: WebSocket passa leituras e retém escritas.\nawait context.routeWebSocket(/.*/, (ws) => {\n  const server = ws.connectToServer();\n  ws.onMessage((msg) => {\n    if (isWriteMessage(msg)) blocked.push({ ws: ws.url(), msg: String(msg).slice(0, 500) });\n    else server.send(msg);\n  });\n});\n```\n\n- `mockFor(req)` devolve a resposta de sucesso que a interface espera (use fixtures, factories ou mocks dos testes do projeto). Gere também variantes 400, 403, 404, 409 e 500 para os estados de erro.\n- `isWriteMessage(msg)` reconhece as mensagens de escrita do protocolo do app (leia o cliente WebSocket do projeto). Sem como distinguir, retenha todas e trate o fluxo como somente leitura.\n- Fluxos com escrita rodam num script `@playwright/test` (o do projeto ou um temporário na pasta de evidência) com o interceptador acima. O MCP `playwright` não expõe `route` e um stub injetado por `browser_evaluate` se perde a cada navegação: use-o só para navegar, capturar e inspecionar, sem clicar em ações de escrita. Confira `browser_network_requests` depois de cada página.\n- Ao fim de cada fluxo, salve `blocked` na evidência e compare com as requisições do fluxo: nenhuma escrita pode ter chegado ao servidor.\n\n## Autenticação\n- Só contas de teste ou mock declaradas no projeto (fixtures, seeds, variáveis de teste). Nunca credenciais pessoais, de cliente ou de produção.\n- Não leia `.env` de produção, cofre (OpenBao) nem tokens. Se o login exigir segredo indisponível, mocke a sessão (cookie/token de teste) ou registre o fluxo como bloqueado.\n- POST de login no homelab só com conta de teste e confirmação do usuário; nunca conta real.\n- Basic auth de borda: use proxy local que injeta o cabeçalho, sem gravar o valor em arquivo, log ou chat.\n\n## Nunca execute\nSeeds, migrations, `prune`, limpeza de fila, scripts de manutenção, suíte e2e cujo `baseURL` aponte para ambiente compartilhado, jobs Jenkins, envio de e-mail/SMS/push, cobranças, chamadas de IA paga sem mock, upload para armazenamento real.\n\n## Se algo vazar\nPare. Registre método, URL, horário e o que foi enviado (sem segredos), avise o usuário na hora e não tente \"desfazer\" escrevendo de novo no sistema.\n",
+        "references/checklist-frontend.md": "# Checklist do frontend renderizado\n\nCada item é verificado por rota × estado × viewport × tema × densidade. Achado = violação com captura, seletor e regra.\n\n## Tokens e espaçamento\n- Margin, padding e gap só com `var(--in-space-*)` ou token de componente. Valores computados fora da escala são violação.\n- Escala de espaço: 0px → `var(--in-space-000)` · 2px → `var(--in-space-050)` · 4px → `var(--in-space-100)` · 6px → `var(--in-space-150)` · 8px → `var(--in-space-200)` · 12px → `var(--in-space-300)` · 16px → `var(--in-space-400)` · 20px → `var(--in-space-500)` · 24px → `var(--in-space-600)` · 32px → `var(--in-space-800)` · 40px → `var(--in-space-1000)` · 48px → `var(--in-space-1200)` · 64px → `var(--in-space-1600)` · 80px → `var(--in-space-2000)` · 96px → `var(--in-space-2400)` · 128px → `var(--in-space-3200)`\n- Ritmo: elementos irmãos equivalentes com o mesmo espaçamento; seções, cards, listas e formulários seguem a densidade.\n- Raio, borda, sombra, z-index e duração por token; nenhum valor literal.\n- Cor só por token semântico; nenhum primitivo de cor em componente; nada de hex/rgb literal.\n\n### Calm e Focus\ncalm não significa grande; significa respiração. focus não significa apertado; significa densidade útil.\n\n- Editorial e reflexão: data-in-density=calm.\n- Dashboard operacional: data-in-density=focus.\n- Card padding 24/16. Table row 52/40. Input 48/44. Section 48/32. List 12/8.\nEvitar:\n- Encolher fonte abaixo da escala para caber dados.\n\n### Vozes Recursive\nRecursive é a assinatura tipográfica. MONO transita sans↔mono. CASL transita linear↔casual.\n\n- rational: MONO 0 CASL 0 — interface.\n- human: MONO 0 CASL 0.35 — editorial.\n- signal: MONO 0 CASL 0.10 — headlines e decisões.\n- machine: MONO 1 CASL 0 — código, IDs, métricas, timestamps.\n- Pill não é a forma padrão de um botão.\nEvitar:\n- Inter + JetBrains como duas personalidades.\n- Script fonts no editorial.\n\n### Semântica cromática\nVioleta = estou escolhendo. Laranja = estou tornando real. Neutros ~80%, identity ~14%, signal ~4%, status ~2% num dashboard típico.\n\n- Selecionar, configurar, abrir: violet ou neutro.\n- Deploy, publicar, aplicar mudança externa: orange.\n- Excluir/falha: red. Aviso: amber. Info: blue. Sucesso: mint.\n- Componentes consomem tokens semânticos, nunca primitivos de cor.\n- Não reduzir opacidade de texto ativo para hierarquia.\nEvitar:\n- Laranja como accent genérico.\n- Roxo como decoração.\n- Preto absoluto e branco absoluto como canvas.\n- Quatro botões violet na mesma fileira.\n\n## Componentes\n- Botões, campos, seleção, tabelas, diálogos, navegação, feedback e templates vêm do INTEIRO (`@inteiro/react` ou classes de `@inteiro/design-system/css/components`).\n- Equivalentes têm as mesmas dimensões (altura de input/botão, padding de card) entre telas.\n- Variantes e estados válidos (`inteiro_validate_composition`); estados `hover`, `focus-visible`, `disabled`, `error` e `loading` conferidos.\n- Componente inexistente → skill `inteiro-demand` e comentário `inteiro-demand: <slug>`.\n\n### Composição\nEspaço entre coisas relacionadas nunca maior que o espaço entre o grupo e o próximo grupo. Um primary por contexto. Commit separado de primary.\n\n- Label 8 input 8 helper, depois 24 para o próximo campo.\n- Propriedades lógicas por padrão.\n- Assimetria só quando comunica tensão.\n- Grid 4px, rhythm 8px.\nEvitar:\n- Layout-base instável.\n- Dois primaries concorrendo.\n\n## Layout e responsividade\n- 320px sem rolagem horizontal; tablet e desktop sem colunas espremidas; texto sem clipping nem quebra arbitrária.\n- Zoom 200%/400% e text-spacing override sem perda de conteúdo.\n- Propriedades lógicas (`margin-inline`, `padding-block`, `inset-inline-start`); RTL quando suportado.\n\n### Checklist de acessibilidade\nBaseline WCAG 2.2 AA. Target primário INTEIRO 44×44. Focus ring 2px offset 2px. Estados são linguagem global.\n\n- Texto normal ≥ 4.5:1. Texto grande ≥ 3:1. Componente ≥ 3:1.\n- Focus visível e distinto de selected.\n- Navegação completa por teclado.\n- Não depender só de cor.\n- prefers-reduced-motion.\n- 320px reflow. 200%/400% zoom. Text-spacing override.\n- Disabled ≠ readonly. Erro com mensagem textual.\n- LTR + RTL. Name/role/state para leitor de tela.\n- Propriedades lógicas: margin-inline, border-inline-start, text-align: start.\nEvitar:\n- Remover outline.\n- Erro só com borda vermelha.\n- z-index: 999999.\n\n### Movimento\nMotion expressa causalidade: entrada desacelera, saída é mais rápida, commit é deliberado.\n\n- Snap 90, fast 140, normal 200, deliberate 320.\n- ease-enter, ease-exit, ease-emphasis.\n- Respeitar prefers-reduced-motion.\nEvitar:\n- Bouncing como linguagem padrão.\n- Ambient em UI operacional.\n\n### Tom de voz e microcopy\nDireto, preciso, reflexivo, técnico quando necessário, honesto sobre incerteza, convicto sobre decisões, humano. Manifesto: não eliminar a tensão. Dar forma a ela.\n\n- Nomear o que aconteceu e o que fazer em seguida.\n- Confirmar destruição com o objeto concreto e as consequências.\n- Sucesso factual: o que foi feito, onde, quando.\nEvitar:\n- Oops! Algo deu errado 😅\n- Are you sure?\n- Success! 🎉\n- Quirky startup\n- Pedante, místico, jargon-heavy, arrogante, indeciso\n\n### Revisão visual com evidência\nAuditoria de fonte encontra padrões textuais. Hierarquia, alinhamento, escala, quebra de texto e comportamento mobile só podem ser avaliados na interface renderizada.\n\n- Inventarie rotas, perfis e estados antes de escolher capturas.\n- Compare cada rota crítica em desktop e mobile; teste 320px e tablet por shell e formulário complexo.\n- Revise alinhamento, dimensões de componentes equivalentes, hierarquia, wrapping e overflow entre telas.\n- Registre baseline aprovada por rota, viewport, tema, densidade, perfil, estado e commit.\n- Use diffs para localizar mudanças e revisão humana para aprovar intenção e harmonia.\nEvitar:\n- Declarar aprovação visual só porque tokens, lint ou auditoria estática passaram.\n- Comparar imagens com fontes, dados ou estados instáveis.\n- Mascarar texto ou deslocamento de layout no teste visual.\n\n## Medição automatizável (Playwright)\n- `getComputedStyle` em margin/padding/gap/font-size/line-height/border-radius de cada elemento visível; compare com os valores resolvidos dos tokens no tema e densidade correntes.\n- `document.documentElement.scrollWidth > innerWidth` → overflow.\n- `getBoundingClientRect()` de controles interativos < 44×44 → alvo pequeno.\n- axe-core por estado; foco percorrido com Tab do início ao fim da página.\n",
+        "references/relatorio.md": "# Relatório de conformidade INTEIRO\n\nSalve como `relatorio.md` na pasta de evidência e resuma no chat.\n\n```md\n# Conformidade INTEIRO — <projeto> — <AAAA-MM-DD>\nCommit avaliado: <sha> · Branch: <branch>\nINTEIRO instalado: <versão/forma> · Última estável: <versão> · Status: atual | desatualizado\n\n## Placar\n| Frente | Itens | Conformes | Violações abertas | Exceções (demanda) |\n| --- | ---: | ---: | ---: | ---: |\n| Versão e pacotes | | | | — |\n| Auditoria estática / lint / gate | | | | |\n| Páginas e estados (renderizado) | | | | |\n| Espaçamento e layout | | | | |\n| Tipografia e cor | | | | |\n| Componentes | | | | |\n| Acessibilidade | | | | — |\n| Fluxos de negócio | | | | — |\n| Voz e microcopy | | | | — |\n\nAderência = conformes ÷ (itens − exceções). 100% só com zero violação aberta em todas as linhas.\n\n## Inventário\nRotas: N · Estados: N · Fluxos: N exercitados / N total (motivo dos não exercitados)\n\n## Segurança\nMutações interceptadas: N · Escritas que chegaram ao servidor: 0 (obrigatório)\n\n## Violações corrigidas\n| Regra | Rota/arquivo | Antes | Depois | Evidência |\n\n## Violações abertas\n| Severidade | Regra | Rota/arquivo | Motivo | Próximo passo |\n\n## Exceções (demandas no IDS)\n| Slug | Componente | Rotas | Implementação provisória |\n\n## Revisão visual humana\nCapturas: <pasta> · Estado: pendente | aprovada por <pessoa> em <data>\n```\n"
+      }
+    },
+    {
+      "name": "inteiro-demand",
+      "description": "Registrar no projeto IDS (pasta demandas/) a especificação de um componente, variante, padrão ou token que falta no INTEIRO, deduplicando e contando a frequência por projeto para priorizar as próximas releases. Use quando uma validação, migração ou interface precisar de algo inexistente no INTEIRO, ou quando o usuário pedir para documentar uma demanda para o design system.",
+      "body": "# Demanda de componente para o INTEIRO\n\nRegistra, no projeto IDS, a especificação de um componente, variante, padrão ou token que falta no INTEIRO. As demandas são deduplicadas e contadas por projeto; cada release do IDS prioriza pelo ranking de frequência × importância × relevância.\n\nEsta skill **documenta**; não implementa o componente no IDS.\n\n## 1. Confirmar que falta mesmo\n- Consulte o catálogo: MCP `inteiro_get_component` (sem nome lista tudo), `inteiro_find_pattern` com a intenção, `inteiro compose find <termo>` e `docs/LIBRARY.md` do IDS.\n- Se um componente existente resolve com outra variante ou composição, use-o e não abra demanda.\n- Se falta só uma prop, variante ou estado de algo existente, a demanda é do tipo `variante`.\n\n## 2. Localizar o IDS\nLocalizar o INTEIRO (fonte única, nunca presuma caminho):\n1. `.harness/project.json` do projeto → `sourceRoot` aponta o workspace.\n2. No workspace, `config/defaults.yaml` → `designSystem.root` (padrão `../IDS`) e a entrada `id: IDS` de `harness.yaml`.\n3. Sem harness: pergunte ao usuário o caminho do checkout do IDS.\n4. API para agentes: MCP `inteiro` (grupo `workspace` do MCPHub) — `inteiro_get_component`, `inteiro_find_pattern`, `inteiro_validate_composition`, `inteiro_audit`, `inteiro_validate_usage`, `inteiro_get_visual_review`, `inteiro_get_gate_report`, `inteiro_get_repair_context`, `inteiro_get_demands` (o que já foi pedido e ainda falta) e, para vídeo, `inteiro_get_motion`; em terminal, `inteiro_get_terminal_component` e `inteiro_get_terminal_guide`.\n5. CLI: `npx inteiro` quando o projeto tem `@inteiro/cli`; senão `node --experimental-strip-types <IDS>/packages/cli/src/cli.ts <comando> --cwd <projeto>`.\n\nA pasta é `<IDS>/demandas/`; o processo está em `<IDS>/demandas/README.md` e o modelo em `<IDS>/demandas/_modelo/`.\n\n## 3. Deduplicar\n- Comece pelo MCP `inteiro_get_demands` com o termo (busca título, sinônimos, resumo e projeto) e, achando candidata, `inteiro_get_demands` com `slug` para ler a especificação.\n- Confirme nos arquivos: leia todos os `demandas/*/demanda.json`. Compare título, `sinonimos`, categoria e propósito, não só o nome.\n- **Já existe**: atualize a ocorrência do projeto (um registro por projeto; some `usos`, acrescente `rotas`, revise as notas se mudaram) e complemente `especificacao.md` com os casos novos em \"Casos de uso por projeto\". Atualize `atualizadaEm`. Se estava `recusada`, mantenha o status e acrescente o novo caso para reavaliação.\n- **Não existe**: copie `demandas/_modelo/` para `demandas/<slug>/` (slug kebab-case em português, ex.: `stepper-etapas`) e preencha.\n\n## 4. Notas por ocorrência\n- **importancia** (1–5): impacto no fluxo de negócio do projeto. 5 bloqueia um fluxo crítico; 3 aparece em fluxo frequente; 1 é cosmético.\n- **relevancia** (1–5): valor para o sistema. 5 é padrão genérico reutilizável por qualquer produto e coerente com a tese INTEIRO; 3 é útil em uma família de produtos; 1 é específico de um domínio.\n- Prioridade = projetos distintos × maior importância × média de relevância; desempate por usos totais e depois pela demanda mais antiga.\n\n## 5. Especificar\nPreencha `especificacao.md` sem lacunas: propósito, anatomia, props/API, variantes, estados, tokens usados (somente existentes; token novo vira demanda própria do tipo `token`), acessibilidade (role, nome acessível, teclado, ARIA), responsividade, RTL, temas e densidade, microcopy, casos de uso com rotas, alternativas avaliadas, critérios de aceite e referência da implementação provisória.\n\n## 6. Atualizar o ranking\nNo IDS: `npm run demandas:rank` (valida os JSON, regenera `demandas/RANKING.md` e o catálogo que o MCP serve em `inteiro_get_demands`). Erro de validação = corrija antes de seguir.\n\n## 7. Git no IDS\n- É mudança de conteúdo do IDS: use `feature/demandas-<AAAA-MM-DD>` a partir de `develop` do IDS, reaproveitada no lote até o merge.\n- Commit: `docs(demandas): <slug> (<projeto>)`. Leve só `demandas/**`. Sem push sem pedido.\n- Se o checkout do IDS estiver em outra branch com mudanças locais, não misture: avise o usuário e não troque de branch sobre trabalho alheio.\n\n## 8. Voltar ao projeto\nDevolva o slug. No projeto, a implementação provisória usa só tokens semânticos e primitivas INTEIRO e leva o comentário `inteiro-demand: <slug>`, para que a próxima validação ligue a exceção à demanda e a release que implementar o componente encontre os pontos de troca.\n\n## Esquema de `demanda.json`\n```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"slug\": \"stepper-etapas\",\n  \"titulo\": \"Stepper de etapas\",\n  \"tipo\": \"componente\",\n  \"categoria\": \"navigation\",\n  \"status\": \"aberta\",\n  \"sinonimos\": [\n    \"wizard\",\n    \"etapas\",\n    \"progresso de formulário\"\n  ],\n  \"resumo\": \"Indica a etapa atual de um fluxo de várias etapas e permite voltar às concluídas.\",\n  \"criadaEm\": \"2026-11-29\",\n  \"atualizadaEm\": \"2026-11-29\",\n  \"ocorrencias\": [\n    {\n      \"projeto\": \"sistemalux\",\n      \"rotas\": [\n        \"/orcamento/novo\"\n      ],\n      \"usos\": 2,\n      \"importancia\": 4,\n      \"relevancia\": 4,\n      \"registradaEm\": \"2026-11-29\",\n      \"provisorio\": \"src/components/Stepper.tsx\"\n    }\n  ],\n  \"release\": null\n}\n```\n- `tipo`: `componente` | `variante` | `padrao` | `token`.\n- `status`: `aberta` | `planejada` | `implementada` | `recusada`. Só a release do IDS muda para `planejada`/`implementada` e preenche `release`.\n",
+      "files": {}
+    }
+  ]
+}
