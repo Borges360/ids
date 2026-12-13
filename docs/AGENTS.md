@@ -22,4 +22,6 @@ npx inteiro agents doctor
 
 Automático após install: o harness descobre skills de entrada (`inteiro`, `inteiro-interface`, …). Consulta fina de tokens é sob demanda (CLI/MCP), não por milhares de skills no prompt.
 
+Para vídeo e motion graphics, consulte `inteiro_get_motion` no MCP: durações em quadros, formatos e áreas seguras, transições, limites de acessibilidade, loudness, as cenas do kit HyperFrames com suas variáveis e o runtime `InteiroMotion`. Passe `text` para saber quanto tempo uma frase precisa ficar parada. Temas do Pi saem de `inteiro_get_theme` com `inteiro-dark`, `inteiro-light` ou as variantes de contraste.
+
 No MCP, `inteiro_audit` é uma análise estática do texto-fonte e sinaliza padrões que podem quebrar texto ou cortar conteúdo. Para avaliar a interface renderizada, passe o inventário `routes[]` a `inteiro_get_visual_review`, percorra a matriz de viewports e estados, compare capturas e registre cada defeito com causa provável, ação, validação e reversão. O MCP não captura nem interpreta pixels; tokens, lint e diff não substituem a revisão humana.

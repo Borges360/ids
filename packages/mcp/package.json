@@ -1,7 +1,7 @@
 {
   "name": "@inteiro/mcp",
   "version": "1.5.1",
-  "description": "INTEIRO MCP server — tokens, recipes, static layout-risk audit, route-based visual review planning",
+  "description": "INTEIRO MCP server — tokens, recipes, static layout-risk audit, route-based visual review planning, video motion and Pi themes",
   "type": "module",
   "bin": {
     "inteiro-mcp": "./src/server.ts"

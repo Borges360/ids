@@ -20,6 +20,8 @@
   "dependencies": {
     "@inteiro/composition": "^1.5.1",
     "@inteiro/contracts": "^1.5.1",
+    "@inteiro/motion": "^1.5.1",
+    "@inteiro/pi-theme": "^1.5.1",
     "@inteiro/terminal": "^1.5.1",
     "@inteiro/tokens": "1.5.1",
     "yaml": "2.9.1"
