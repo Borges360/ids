@@ -72,6 +72,8 @@ const packageNames = [
   "tokens",
   "contracts",
   "composition",
+  "motion",
+  "pi-theme",
   "agent-core",
   "lint",
   "evaluation",

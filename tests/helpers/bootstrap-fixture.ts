@@ -175,6 +175,8 @@ export async function bootstrapFixture(realDistribution = false) {
       "tokens",
       "contracts",
       "composition",
+      "motion",
+      "pi-theme",
       "agent-core",
       "lint",
       "evaluation",
