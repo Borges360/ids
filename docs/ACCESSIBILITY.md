@@ -1,6 +1,6 @@
 # Acessibilidade
 
-Baseline: WCAG 2.2 AA. Extras INTEIRO: target primário 44×44, focus 2px offset 2px.
+Baseline: WCAG 2.2 AA. Extras INTEIRO: target 44×44 no toque e 36×36 com ponteiro preciso em `focus` (o AA pede 24×24), focus 2px offset 2px.
 
 Gates de release (fonte):
 

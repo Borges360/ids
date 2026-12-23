@@ -31,11 +31,11 @@ export function contrastPairs(): ContrastPair[] {
     lightDoc?: number;
     notes: string;
   }> = [
-    { id: "text.primary/canvas", fg: "color.text.primary", bg: "color.background.canvas", min: 4.5, darkDoc: 17.21, lightDoc: 16.78, notes: "Texto normal sobre canvas. Gate AA." },
-    { id: "text.secondary/canvas", fg: "color.text.secondary", bg: "color.background.canvas", min: 4.5, darkDoc: 9.61, lightDoc: 6.48, notes: "Texto secundário sobre canvas." },
-    { id: "identity.primary/canvas", fg: "color.identity.primary", bg: "color.background.canvas", min: 4.5, darkDoc: 7.13, lightDoc: 5.0, notes: "Violeta sobre canvas como texto/ícone." },
-    { id: "button.primary", fg: "color.action.primary.foreground", bg: "color.action.primary.background", min: 4.5, darkDoc: 6.89, lightDoc: 5.45, notes: "Botão violet / foreground." },
-    { id: "button.commit", fg: "color.action.commit.foreground", bg: "color.action.commit.background", min: 4.5, darkDoc: 8.94, lightDoc: 5.32, notes: "Botão orange / foreground." },
+    { id: "text.primary/canvas", fg: "color.text.primary", bg: "color.background.canvas", min: 4.5, darkDoc: 13.66, lightDoc: 14.19, notes: "Texto normal sobre canvas. Gate AA." },
+    { id: "text.secondary/canvas", fg: "color.text.secondary", bg: "color.background.canvas", min: 4.5, darkDoc: 7.94, lightDoc: 6.48, notes: "Texto secundário sobre canvas." },
+    { id: "identity.primary/canvas", fg: "color.identity.primary", bg: "color.background.canvas", min: 4.5, darkDoc: 6.86, lightDoc: 5.01, notes: "Violeta sobre canvas como texto/ícone." },
+    { id: "button.primary", fg: "color.action.primary.foreground", bg: "color.action.primary.background", min: 4.5, darkDoc: 6.72, lightDoc: 5.45, notes: "Botão violet / foreground." },
+    { id: "button.commit", fg: "color.action.commit.foreground", bg: "color.action.commit.background", min: 4.5, darkDoc: 8.72, lightDoc: 5.32, notes: "Botão orange / foreground." },
     { id: "text.primary/surface", fg: "color.text.primary", bg: "color.background.surface", min: 4.5, notes: "Texto sobre card." },
     { id: "text.primary/raised", fg: "color.text.primary", bg: "color.background.raised", min: 4.5, notes: "Texto sobre raised." },
     { id: "status.success/canvas", fg: "color.status.success", bg: "color.background.canvas", min: 3, notes: "Status como gráfico; texto usa secondary se < 4.5." },

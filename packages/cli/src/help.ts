@@ -56,6 +56,10 @@ Comandos:
   agents uninstall <harness>   Remove arquivos gerenciados
   agents doctor                Diagnóstico de instalação
 
+  vendor --out <pasta>         Copia CSS, fontes e JS para sistemas sem npm (nomes estáveis)
+    --check                    Falha se a cópia divergir da versão do IDS; use no CI
+    --yes                      Sobrescreve arquivos editados à mão
+
   audit [path]                 Auditoria de conformidade (hex, a11y, RTL)
   migrate [path]               Preview de migração e checksums; preserva casos ambíguos
     --mapping <policy.json> --dry-run

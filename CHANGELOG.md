@@ -2,11 +2,27 @@
 
 ## Unreleased
 
+Mudança visual proposta para a 2.0.0. Atualização em `docs/MIGRATION.md`.
+
+### Changed
+- Cores, pesos, escala de títulos e bordas revistos para telas de trabalho. O texto principal passa de cerca de 17:1 para cerca de 14:1; o teste de contraste exige de 12:1 a 15:1 no lugar de "mais que 16:1". Temas `contrast-*` não mudam.
+- Botão, campo, seleção, data e arquivo têm a mesma altura: 36 px em `focus` com mouse, 44 px no toque.
+- Tabela com cabeçalho discreto e algarismos alinhados; abas sem quebra de linha; diálogo, popover e dica com transição, respeitando `prefers-reduced-motion`.
+- `check:compat` aceita mudança de valor só quando declarada em `packages/tokens/source/visual-changes.json` e aprovada por uma pessoa.
+### Fixed
+- `data-in-density` era anulada pelos blocos de tema na raiz; `--in-type-*-typography` saía com a referência da fonte sem resolver.
+- `.in-button--sm` tinha a altura sobrescrita no mesmo arquivo; o botão de `input type="file"` e o de senha desalinhavam.
+
 ### Fixed
 - `inteiro agents install codex`: `mcpServers` declarado como referência a arquivo (`"mcp.json"`) deixava de ser espalhado em objeto de caracteres (`{"0":"m",…}`); só mapas de servidores são mesclados e referências diferentes viram conflito preservado.
 - `*.installed.json` registra conflitos com caminho relativo ao projeto e separador `/`, sem o caminho absoluto da máquina.
 - `inteiro audit` e `validate_usage`: a regra de família fora da identidade só dispara em declaração de fonte (`font`, `font-family`, `fontFamily`) ou nome entre aspas; identificadores como `chartInteractiveAttrs` deixam de ser falso positivo.
 ### Added
+- Peças de sistema em CSS puro: casca com menu lateral, indicadores, grade de formulário, filtros, lista de descrição, cartão de escolha, senha com mostrar, ações em lote. Guia em `docs/SYSTEMS.md`, página de referência em `packages/design-system/examples/sistema.html`. Base em CSS e JS das demandas abaixo, que seguem `planejada` até terem componente React, story e contrato no MCP: `app-shell-barra-lateral`, `lista-de-descricao`, `campo-senha-revelar`, `seletor-de-arquivo`, `rotulo-de-contexto`, `normalizacao-botao-e-tabela`, `cartao-de-escolha`, `barra-de-acoes-em-lote`.
+- `@inteiro/design-system/js`: ordenação padrão em toda `table.in-table`, sem framework, com suporte a htmx e CSP. `@inteiro/design-system/theme`: claro/escuro persistente.
+- React: `useSort`, `SortHeader`, `ThemeToggle`, `compareValues`; `DataTable` deixa vazio no fim.
+- `inteiro vendor --out <pasta> [--check]`: entrega CSS, fontes e JS a sistemas sem npm, com nomes estáveis e hashes.
+- Lint: `IN-COMP-004`, `IN-FORM-001`, `IN-TABLE-001`, `IN-THEME-001`, `IN-TYPE-001`, como orientação; bloqueiam com `--strict`.
 - `@inteiro/motion`: a identidade em vídeo e motion graphics. Vocabulário único (`src/video-motion.js`) com durações em quadros (≈ 2,5× o token de UI), os mesmos easings do catálogo, intervalos, tempo de leitura, escala tipográfica de vídeo, formatos e áreas seguras, limites de acessibilidade e loudness.
 - Kit HyperFrames na identidade INTEIRO: 9 cenas e sobreposições (abertura, capítulo, lower third, callout, métrica, duas verdades, reflexão, legenda, encerramento), 4 transições de autoria (Costura, Encontro, Respiro, Compromisso), runtime `InteiroMotion` com os seis gestos (costurar, assentar, escolher, tornar real, respirar, duas verdades) e um reel de 43 s. Passa em `hf lint` e `hf check` sem erros.
 - `scripts/generate-motion.mjs` (`npm run generate:motion`, `npm run check:motion` no CI): gera `--in-video-*`, a marca do kit a partir dos tokens e entrega o kit ao estúdio com `--to`.

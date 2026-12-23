@@ -70,6 +70,11 @@ const tokens = previous.allTokens().map((token) => ({
   ),
 }));
 const violations = [];
+// Mudança visual intencional: declarada valor a valor e aprovada por uma pessoa (approval.by/ref).
+const visual = JSON.parse(
+  await readFile("packages/tokens/source/visual-changes.json", "utf8"),
+);
+const declared = [];
 const now = new Map(current.allTokens().map((token) => [token.id, token]));
 for (const token of tokens) {
   const next = now.get(token.id);
@@ -80,13 +85,23 @@ for (const token of tokens) {
   for (const key of ["type", "layer", "cssVar"])
     if (token[key] !== next[key])
       violations.push("Changed " + key + " " + token.id);
-  for (const theme of previous.THEMES)
-    if (
-      token.values[theme] !==
-      current.formatCssValue(current.resolveToken(token.id, theme).value)
-    )
-      violations.push("Changed value " + token.id + " " + theme);
+  for (const theme of previous.THEMES) {
+    const value = current.formatCssValue(
+      current.resolveToken(token.id, theme).value,
+    );
+    if (token.values[theme] === value) continue;
+    if (visual.tokens[token.id]?.[theme] === value)
+      declared.push(token.id + " " + theme);
+    else violations.push("Changed value " + token.id + " " + theme);
+  }
 }
+if (declared.length && !(visual.approval?.by && visual.approval?.ref))
+  violations.push(
+    declared.length +
+      " declared visual changes for " +
+      visual.release +
+      " await human approval in packages/tokens/source/visual-changes.json",
+  );
 if (current.VERSION !== packageAfter.version)
   violations.push("Current token version metadata mismatch");
 const names = ["tokens", "agent-core", "react", "design-system"];
@@ -285,6 +300,7 @@ const report = {
   historicalReportedTokenVersion: previous.VERSION,
   currentVersion: current.VERSION,
   legacyTokens: tokens.length,
+  declaredVisualChanges: declared.length,
   themes: previous.THEMES,
   publicExportCounts: Object.fromEntries(
     names.map((name) => [name, publicExports[name].length]),

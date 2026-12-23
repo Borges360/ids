@@ -88,6 +88,8 @@ export interface TokenDef {
   value?: TokenValue | `{${string}}`;
   themes?: Partial<Record<Appearance, TokenValue | `{${string}}`>>;
   density?: Partial<Record<Density, TokenValue | `{${string}}`>>;
+  /** Valor com ponteiro preciso em janela larga; só a densidade focus compacta controles. */
+  fine?: { focus: TokenValue };
   meta: TokenMeta;
 }
 

@@ -41,6 +41,7 @@ import { HELP } from "./help.ts";
 import { installHarness, uninstallHarness } from "./install-agents.ts";
 import { generateSkills, skillIndex, topLevelSkills } from "./skills-gen.ts";
 import { gateCommand } from "./gates.ts";
+import { vendorCommand } from "./vendor.ts";
 import { DEFAULTS } from "@inteiro/contracts";
 import { safeRead, exitCode } from "@inteiro/contracts";
 import {
@@ -567,6 +568,19 @@ export async function run(argv: string[]): Promise<number> {
             )
             .join("\n"),
         },
+        json,
+      );
+    }
+
+    if (cmd[0] === "vendor") {
+      const out = flag(flags, "out");
+      return print(
+        await vendorCommand(cwd, {
+          ...(out ? { out } : {}),
+          check: bool(flags, "check"),
+          dryRun: bool(flags, "dry-run"),
+          yes: bool(flags, "yes") || bool(flags, "y"),
+        }),
         json,
       );
     }

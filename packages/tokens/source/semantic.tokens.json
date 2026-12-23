@@ -4,8 +4,16 @@
     "background": {
       "canvas": {
         "$type": "color",
-        "$value": "{color.neutral.950}",
-        "$description": "Canvas da página. Dark: Obsidian. Light: off-white quente.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.067,
+            0.071,
+            0.094
+          ],
+          "hex": "#111218"
+        },
+        "$description": "Canvas da página. Dark: grafite, não preto. Light: off-white quente.",
         "$extensions": {
           "dev.inteiro": {
             "id": "color.background.canvas",
@@ -25,11 +33,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.075,
-            0.082,
-            0.114
+            0.098,
+            0.106,
+            0.137
           ],
-          "hex": "#13151D"
+          "hex": "#191B23"
         },
         "$description": "Superfície padrão de cards e painéis.",
         "$extensions": {
@@ -51,11 +59,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.102,
-            0.114,
-            0.157
+            0.133,
+            0.145,
+            0.184
           ],
-          "hex": "#1A1D28"
+          "hex": "#22252F"
         },
         "$description": "Superfície elevada (dropdown, popover, sticky).",
         "$extensions": {
@@ -77,11 +85,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.035,
-            0.039,
-            0.059
+            0.051,
+            0.055,
+            0.075
           ],
-          "hex": "#090A0F"
+          "hex": "#0D0E13"
         },
         "$description": "Superfície rebaixada. Campos readonly, wells, áreas de recuo.",
         "$extensions": {
@@ -102,8 +110,16 @@
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "{color.neutral.100}",
-        "$description": "Texto principal. Dark: Warm Frost. Light: quase-preto quente.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.875,
+            0.863,
+            0.839
+          ],
+          "hex": "#DFDCD6"
+        },
+        "$description": "Texto principal. Dark: marfim suave. Light: grafite quente.",
         "$extensions": {
           "dev.inteiro": {
             "id": "color.text.primary",
@@ -123,11 +139,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.725,
-            0.706,
-            0.773
+            0.671,
+            0.655,
+            0.71
           ],
-          "hex": "#B9B4C5"
+          "hex": "#ABA7B5"
         },
         "$description": "Texto secundário. Metadados e apoio.",
         "$extensions": {
@@ -149,11 +165,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.545,
-            0.529,
-            0.573
+            0.569,
+            0.553,
+            0.6
           ],
-          "hex": "#8B8792"
+          "hex": "#918D99"
         },
         "$description": "Texto terciário. Menor prioridade perceptiva.",
         "$extensions": {
@@ -200,7 +216,15 @@
     "border": {
       "subtle": {
         "$type": "color",
-        "$value": "{color.neutral.800}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.173,
+            0.18,
+            0.224
+          ],
+          "hex": "#2C2E39"
+        },
         "$description": "Borda silenciosa. Estrutura que não chama atenção.",
         "$extensions": {
           "dev.inteiro": {
@@ -222,10 +246,10 @@
           "colorSpace": "srgb",
           "components": [
             0.439,
-            0.42,
-            0.463
+            0.431,
+            0.494
           ],
-          "hex": "#706B76"
+          "hex": "#706E7E"
         },
         "$description": "Borda de controles em rest.",
         "$extensions": {
@@ -244,7 +268,15 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.neutral.400}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.557,
+            0.545,
+            0.604
+          ],
+          "hex": "#8E8B9A"
+        },
         "$description": "Borda enfática. Hover de input, ênfase estrutural.",
         "$extensions": {
           "dev.inteiro": {
@@ -336,7 +368,15 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.violet.950}",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.141,
+            0.122,
+            0.271
+          ],
+          "hex": "#241F45"
+        },
         "$description": "Fundo sutil de identidade.",
         "$extensions": {
           "dev.inteiro": {
@@ -1575,7 +1615,7 @@
               "value": 64,
               "unit": "px"
             },
-            "fontWeight": 700,
+            "fontWeight": 660,
             "lineHeight": {
               "value": 68,
               "unit": "px"
@@ -1585,7 +1625,7 @@
               "unit": "em"
             }
           },
-          "$description": "Display extra. Hero. 64/68, weight 700, tracking -0.035em. Composto DTCG (não compartilha o path com métricas filhas).",
+          "$description": "Display extra. Hero. 64/68, weight 660, tracking -0.035em. Composto DTCG (não compartilha o path com métricas filhas).",
           "$extensions": {
             "dev.inteiro": {
               "id": "type.display.xl.typography",
@@ -1644,7 +1684,7 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": 700,
+          "$value": 660,
           "$description": "Peso de type.display.xl.",
           "$extensions": {
             "dev.inteiro": {
@@ -1691,7 +1731,7 @@
               "value": 52,
               "unit": "px"
             },
-            "fontWeight": 700,
+            "fontWeight": 660,
             "lineHeight": {
               "value": 56,
               "unit": "px"
@@ -1701,7 +1741,7 @@
               "unit": "em"
             }
           },
-          "$description": "Display large. 52/56, weight 700, tracking -0.032em. Composto DTCG (não compartilha o path com métricas filhas).",
+          "$description": "Display large. 52/56, weight 660, tracking -0.032em. Composto DTCG (não compartilha o path com métricas filhas).",
           "$extensions": {
             "dev.inteiro": {
               "id": "type.display.lg.typography",
@@ -1760,7 +1800,7 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": 700,
+          "$value": 660,
           "$description": "Peso de type.display.lg.",
           "$extensions": {
             "dev.inteiro": {
@@ -1806,12 +1846,12 @@
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": {
-              "value": 40,
+              "value": 36,
               "unit": "px"
             },
-            "fontWeight": 700,
+            "fontWeight": 620,
             "lineHeight": {
-              "value": 44,
+              "value": 42,
               "unit": "px"
             },
             "letterSpacing": {
@@ -1819,7 +1859,7 @@
               "unit": "em"
             }
           },
-          "$description": "Heading 1. 40/44, weight 700, tracking -0.025em. Composto DTCG (não compartilha o path com métricas filhas).",
+          "$description": "Heading 1. 36/42, weight 620, tracking -0.025em. Composto DTCG (não compartilha o path com métricas filhas).",
           "$extensions": {
             "dev.inteiro": {
               "id": "type.heading.h1.typography",
@@ -1837,7 +1877,7 @@
         "size": {
           "$type": "dimension",
           "$value": {
-            "value": 40,
+            "value": 36,
             "unit": "px"
           },
           "$description": "Tamanho de type.heading.h1.",
@@ -1858,7 +1898,7 @@
         "line-height": {
           "$type": "dimension",
           "$value": {
-            "value": 44,
+            "value": 42,
             "unit": "px"
           },
           "$description": "Line-height de type.heading.h1.",
@@ -1878,7 +1918,7 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": 700,
+          "$value": 620,
           "$description": "Peso de type.heading.h1.",
           "$extensions": {
             "dev.inteiro": {
@@ -1922,12 +1962,12 @@
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": {
-              "value": 32,
+              "value": 28,
               "unit": "px"
             },
-            "fontWeight": 650,
+            "fontWeight": 600,
             "lineHeight": {
-              "value": 38,
+              "value": 34,
               "unit": "px"
             },
             "letterSpacing": {
@@ -1935,7 +1975,7 @@
               "unit": "em"
             }
           },
-          "$description": "Heading 2. 32/38, weight 650, tracking -0.02em. Composto DTCG (não compartilha o path com métricas filhas).",
+          "$description": "Heading 2. 28/34, weight 600, tracking -0.02em. Composto DTCG (não compartilha o path com métricas filhas).",
           "$extensions": {
             "dev.inteiro": {
               "id": "type.heading.h2.typography",
@@ -1953,7 +1993,7 @@
         "size": {
           "$type": "dimension",
           "$value": {
-            "value": 32,
+            "value": 28,
             "unit": "px"
           },
           "$description": "Tamanho de type.heading.h2.",
@@ -1974,7 +2014,7 @@
         "line-height": {
           "$type": "dimension",
           "$value": {
-            "value": 38,
+            "value": 34,
             "unit": "px"
           },
           "$description": "Line-height de type.heading.h2.",
@@ -1994,7 +2034,7 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": 650,
+          "$value": 600,
           "$description": "Peso de type.heading.h2.",
           "$extensions": {
             "dev.inteiro": {
@@ -2038,12 +2078,12 @@
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": {
-              "value": 24,
+              "value": 22,
               "unit": "px"
             },
-            "fontWeight": 650,
+            "fontWeight": 580,
             "lineHeight": {
-              "value": 30,
+              "value": 28,
               "unit": "px"
             },
             "letterSpacing": {
@@ -2051,7 +2091,7 @@
               "unit": "em"
             }
           },
-          "$description": "Heading 3. 24/30, weight 650, tracking -0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
+          "$description": "Heading 3. 22/28, weight 580, tracking -0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
           "$extensions": {
             "dev.inteiro": {
               "id": "type.heading.h3.typography",
@@ -2069,7 +2109,7 @@
         "size": {
           "$type": "dimension",
           "$value": {
-            "value": 24,
+            "value": 22,
             "unit": "px"
           },
           "$description": "Tamanho de type.heading.h3.",
@@ -2090,7 +2130,7 @@
         "line-height": {
           "$type": "dimension",
           "$value": {
-            "value": 30,
+            "value": 28,
             "unit": "px"
           },
           "$description": "Line-height de type.heading.h3.",
@@ -2110,7 +2150,7 @@
         },
         "weight": {
           "$type": "fontWeight",
-          "$value": 650,
+          "$value": 580,
           "$description": "Peso de type.heading.h3.",
           "$extensions": {
             "dev.inteiro": {
@@ -2158,7 +2198,7 @@
             "value": 20,
             "unit": "px"
           },
-          "fontWeight": 600,
+          "fontWeight": 560,
           "lineHeight": {
             "value": 26,
             "unit": "px"
@@ -2168,7 +2208,7 @@
             "unit": "em"
           }
         },
-        "$description": "Title de card/seção. 20/26, weight 600, tracking -0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
+        "$description": "Title de card/seção. 20/26, weight 560, tracking -0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
         "$extensions": {
           "dev.inteiro": {
             "id": "type.title.typography",
@@ -2227,7 +2267,7 @@
       },
       "weight": {
         "$type": "fontWeight",
-        "$value": 600,
+        "$value": 560,
         "$description": "Peso de type.title.",
         "$extensions": {
           "dev.inteiro": {
@@ -2624,7 +2664,7 @@
             "value": 13,
             "unit": "px"
           },
-          "fontWeight": 600,
+          "fontWeight": 500,
           "lineHeight": {
             "value": 17,
             "unit": "px"
@@ -2634,7 +2674,7 @@
             "unit": "em"
           }
         },
-        "$description": "Label de controle. 13/17, weight 600, tracking 0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
+        "$description": "Label de controle. 13/17, weight 500, tracking 0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
         "$extensions": {
           "dev.inteiro": {
             "id": "type.label.typography",
@@ -2693,7 +2733,7 @@
       },
       "weight": {
         "$type": "fontWeight",
-        "$value": 600,
+        "$value": 500,
         "$description": "Peso de type.label.",
         "$extensions": {
           "dev.inteiro": {
@@ -2740,7 +2780,7 @@
             "value": 12,
             "unit": "px"
           },
-          "fontWeight": 450,
+          "fontWeight": 430,
           "lineHeight": {
             "value": 16,
             "unit": "px"
@@ -2750,7 +2790,7 @@
             "unit": "em"
           }
         },
-        "$description": "Caption e metadata. 12/16, weight 450, tracking 0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
+        "$description": "Caption e metadata. 12/16, weight 430, tracking 0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
         "$extensions": {
           "dev.inteiro": {
             "id": "type.caption.typography",
@@ -2809,7 +2849,7 @@
       },
       "weight": {
         "$type": "fontWeight",
-        "$value": 450,
+        "$value": 430,
         "$description": "Peso de type.caption.",
         "$extensions": {
           "dev.inteiro": {
@@ -2972,7 +3012,7 @@
             "value": 11,
             "unit": "px"
           },
-          "fontWeight": 650,
+          "fontWeight": 560,
           "lineHeight": {
             "value": 16,
             "unit": "px"
@@ -2982,7 +3022,7 @@
             "unit": "em"
           }
         },
-        "$description": "Overline / kicker. 11/16, weight 650, tracking 0.08em. Composto DTCG (não compartilha o path com métricas filhas).",
+        "$description": "Overline / kicker. 11/16, weight 560, tracking 0.08em. Composto DTCG (não compartilha o path com métricas filhas).",
         "$extensions": {
           "dev.inteiro": {
             "id": "type.overline.typography",
@@ -3041,7 +3081,7 @@
       },
       "weight": {
         "$type": "fontWeight",
-        "$value": 650,
+        "$value": 560,
         "$description": "Peso de type.overline.",
         "$extensions": {
           "dev.inteiro": {
@@ -3470,7 +3510,7 @@
           "value": 44,
           "unit": "px"
         },
-        "$description": "Target mínimo interno para controles primários: 44×44 CSS px.",
+        "$description": "Target mínimo de controles: 44×44 CSS px no toque; 36×36 com ponteiro preciso na densidade focus.",
         "$extensions": {
           "dev.inteiro": {
             "id": "touch.target.min",
