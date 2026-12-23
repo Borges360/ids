@@ -1,6 +1,7 @@
 // Congela a documentação de uma versão publicada em docs-archive/<versão>/.
-// Uso: node scripts/archive-docs-version.mjs <ref-git> <versão> [--status=arquivada]
-// A cópia é imutável: gerada de um ref (release/x.y.z), com os CSS de tokens
+// Uso: node scripts/archive-docs-version.mjs <ref-git> <versão>
+// Roda sozinho na troca de versão (scripts/sync-version.mjs).
+// A cópia é imutável: gerada de um ref (tag vx.y.z), com os CSS de tokens
 // reconstruídos a partir do catálogo daquele ref e os caminhos absolutos
 // reescritos para /v/<versão>/. Fontes (packages/composition) e Storybook
 // continuam sendo os da versão atual.
@@ -26,7 +27,7 @@ const tmp = await mkdtemp(join(tmpdir(), `ids-${version}-`));
 const out = join("docs-archive", version);
 try {
   const tarFile = join(tmp, "src.tar");
-  await writeFile(tarFile, run("git", ["archive", "--format=tar", ref]));
+  await writeFile(tarFile, run("git", ["-c", "safe.directory=*", "archive", "--format=tar", ref]));
   const src = join(tmp, "src");
   await mkdir(src);
   // Caminhos relativos: o tar do Git Bash lê "C:" como nome de máquina.
@@ -35,7 +36,7 @@ try {
 
   const pkg = JSON.parse(await readFile(join(src, "package.json"), "utf8"));
   if (pkg.version !== version) throw new Error(`ref ${ref} tem versão ${pkg.version}, esperado ${version}`);
-  const commit = run("git", ["rev-parse", ref]).toString().trim();
+  const commit = run("git", ["-c", "safe.directory=*", "rev-parse", `${ref}^{commit}`]).toString().trim();
 
   await rm(out, { recursive: true, force: true });
   const copies = [

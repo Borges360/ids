@@ -235,16 +235,12 @@ npm run test:contrast`)}
           <div class="table-wrap">
             <table>
               <thead><tr><th>Versão</th><th>Situação</th><th>Documentação</th></tr></thead>
-              <tbody>
-                <tr><td><span class="in-voice-machine">${IDS_VERSION}</span></td><td>Atual</td><td><a href="/">Esta página</a>. Pacotes, tag, release e MCP na mesma versão. O visual mais suave (superfícies, bordas e espaçamento padrão) ainda é proposta e fica para a 2.0.0.</td></tr>
-                <tr><td><span class="in-voice-machine">1.3.2</span></td><td>Arquivada</td><td><a href="/v/1.3.2/">/v/1.3.2/</a></td></tr>
-                <tr><td><span class="in-voice-machine">1.3.1</span></td><td>Arquivada</td><td><a href="/v/1.3.1/">/v/1.3.1/</a></td></tr>
-                <tr><td><span class="in-voice-machine">1.1.1</span></td><td>Arquivada</td><td><a href="/v/1.1.1/">/v/1.1.1/</a></td></tr>
-                <tr><td><span class="in-voice-machine">1.1.0</span></td><td>Arquivada</td><td><a href="/v/1.1.0/">/v/1.1.0/</a></td></tr>
+              <tbody data-versions>
+                <tr><td><span class="in-voice-machine">${IDS_VERSION}</span></td><td>Atual</td><td><a href="/">Esta página</a>. Pacotes, tag, release e MCP na mesma versão.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>O Storybook e as fontes são sempre os da versão atual. A lista de versões vem de <a href="/versions.json"><code>/versions.json</code></a>. Para arquivar uma versão nova: <code>node scripts/archive-docs-version.mjs release/x.y.z x.y.z</code>.</p>
+          <p>O Storybook e as fontes são sempre os da versão atual. A lista de versões vem de <a href="/versions.json"><code>/versions.json</code></a>. Ao trocar a versão, <code>npm run version</code> guarda a anterior a partir da tag dela.</p>
         `
       },
       {
