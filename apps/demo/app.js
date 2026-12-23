@@ -41,9 +41,11 @@ if (versionLabel) versionLabel.textContent = `v${IDS_VERSION}`;
 
 // Seletor de versão: /versions.json lista a versão atual e as arquivadas (/v/<x.y.z>/).
 const versionSelect = document.querySelector("#version-select");
+const versionsManifest = fetch("/versions.json")
+  .then((response) => (response.ok ? response.json() : null))
+  .catch(() => null);
 if (versionSelect) {
-  fetch("/versions.json")
-    .then((response) => (response.ok ? response.json() : null))
+  versionsManifest
     .then((data) => {
       if (!data?.versions?.length) return;
       for (const entry of data.versions) {
@@ -179,6 +181,18 @@ function renderPager(pageId) {
   </nav>`;
 }
 
+/** Completa a tabela de versões da página com as arquivadas de /versions.json. */
+async function fillArchivedVersions() {
+  const table = article.querySelector("[data-versions]");
+  if (!table) return;
+  const label = table.closest("[lang]")?.lang === "en" ? "Archived" : "Arquivada";
+  const data = await versionsManifest;
+  const archived = (data?.versions ?? []).filter((entry) => entry.status === "arquivada");
+  table.insertAdjacentHTML("beforeend", archived
+    .map((entry) => `<tr><td><span class="in-voice-machine">${esc(entry.version)}</span></td><td>${label}</td><td><a href="${esc(entry.path)}">${esc(entry.path)}</a></td></tr>`)
+    .join(""));
+}
+
 function renderPage(page, group) {
   const title = demoPageTitle(activeLocale, page);
   const lede = demoPageLede(activeLocale, page);
@@ -203,6 +217,7 @@ function renderPage(page, group) {
     </header>
     <div class="doc-sections" lang="${translated ? "en" : "pt-BR"}">${sections}</div>
     ${renderPager(page.id)}`;
+  void fillArchivedVersions();
   document.title = `${title} — INTEIRO`;
   live.textContent = title;
 }

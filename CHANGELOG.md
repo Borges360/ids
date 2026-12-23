@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Site: a 1.5.1 e a 1.6.0 voltam ao seletor de versões, em `/v/1.5.1/` e `/v/1.6.0/`. Trocar a versão agora guarda a anterior em `docs-archive/` a partir da tag dela, e um teste reprova se uma release sumir da lista. A 1.4.0 e a 1.5.0 ficam de fora: o código delas se identifica como `2.0.0-rc.1`.
+
 Mudança visual proposta para a 2.0.0. Atualização em `docs/MIGRATION.md`.
 
 ### Changed

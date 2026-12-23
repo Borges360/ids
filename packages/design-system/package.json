@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/design-system",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "INTEIRO Design System SDK — tokens, CSS, recipes e CLI",
   "type": "module",
   "bin": {
@@ -24,9 +24,9 @@
     "build": "node --experimental-strip-types ../tokens/src/build.ts"
   },
   "dependencies": {
-    "@inteiro/tokens": "2.0.0",
-    "@inteiro/cli": "2.0.0",
-    "@inteiro/agent-core": "2.0.0"
+    "@inteiro/tokens": "2.0.1",
+    "@inteiro/cli": "2.0.1",
+    "@inteiro/agent-core": "2.0.1"
   },
   "engines": {
     "node": ">=22.14"
