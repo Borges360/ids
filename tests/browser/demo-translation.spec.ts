@@ -31,7 +31,7 @@ for (const width of [320, 375, 768, 1440]) {
   test(`all documentation pages switch language at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 812 });
     await page.route("**/*", (route) => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
-    const labels: Record<string, string> = { implementado: "implemented", misto: "mixed", especificado: "specified" };
+    const labels: Record<string, string> = { implementado: "implemented", misto: "mixed", especificado: "specified", "em qualificação": "in qualification" };
     for (const doc of pages) {
       await page.goto(`${url}/#/${doc.id}`);
       for (const lang of ["en", "pt-BR"]) {

@@ -214,7 +214,7 @@ ${guidelineRules("visual-review")}
 ## Medição automatizável (Playwright)
 - ${code("getComputedStyle")} em margin/padding/gap/font-size/line-height/border-radius de cada elemento visível; compare com os valores resolvidos dos tokens no tema e densidade correntes.
 - ${code("document.documentElement.scrollWidth > innerWidth")} → overflow.
-- ${code("getBoundingClientRect()")} de controles interativos < 44×44 → alvo pequeno.
+- ${code("getBoundingClientRect()")} de controles interativos < 44×44 (36×36 com mouse, a partir de 768 px, em densidade focus) → alvo pequeno.
 - axe-core por estado; foco percorrido com Tab do início ao fim da página.
 `;
 
