@@ -9,6 +9,7 @@ import {
   rm,
   realpath,
 } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { resolve, join, dirname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import { reviewSourceHash } from "../packages/contracts/src/index.ts";
@@ -19,6 +20,8 @@ const names = [
   "tokens",
   "contracts",
   "composition",
+  "motion",
+  "pi-theme",
   "agent-core",
   "lint",
   "evaluation",
@@ -28,6 +31,15 @@ const names = [
   "design-system",
   "react",
 ];
+// Todo @inteiro/* exigido por um pacote distribuído precisa ir junto: sem ele a instalação cai no npm e dá 404.
+for (const name of names) {
+  const { dependencies = {} } = JSON.parse(
+    await readFile("packages/" + name + "/package.json", "utf8"),
+  );
+  for (const dep of Object.keys(dependencies))
+    if (dep.startsWith("@inteiro/") && !names.includes(dep.slice(9)))
+      throw new Error(`${dep} is required by @inteiro/${name} but is not packed`);
+}
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error("Run this script through npm run pack:p0");
 const revision = spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" });
@@ -132,8 +144,15 @@ for (const name of names) {
       }
     }
   };
-  if (name !== "react") await compile();
-  if (name !== "react") {
+  // motion (JS e .d.ts prontos) e pi-theme (só temas) não têm TypeScript a compilar.
+  const sources = await readdir(original + "/src", { recursive: true }).catch(
+    () => [],
+  );
+  const compiled =
+    name !== "react" &&
+    sources.some((f) => /\.tsx?$/.test(f) && !f.endsWith(".d.ts"));
+  if (compiled) await compile();
+  if (compiled) {
     const copyTypes = async (rel = "") => {
       const source = join(join(declarationsRoot, "packages"), name, "src", rel);
       for (const entry of await readdir(source, { withFileTypes: true })) {
@@ -158,7 +177,7 @@ for (const name of names) {
     };
     await copyTypes();
   }
-  pkg.exports = rewrite(pkg.exports);
+  if (compiled || name === "react") pkg.exports = rewrite(pkg.exports);
   if (pkg.bin)
     pkg.bin = Object.fromEntries(
       Object.entries(pkg.bin).map(([key, value]) => [
@@ -168,7 +187,11 @@ for (const name of names) {
     );
   await cp("LICENSE", join(dir, "LICENSE"));
   pkg.files = [
-    ...new Set([...(pkg.files ?? ["src", "dist"]), "runtime", "LICENSE"]),
+    ...new Set([
+      ...(pkg.files ?? ["src", "dist"]),
+      ...(compiled || name === "react" ? ["runtime"] : []),
+      "LICENSE",
+    ]),
   ];
   delete pkg.scripts;
   if (name === "design-system") {
@@ -182,6 +205,13 @@ for (const name of names) {
     join(dir, "package.json"),
     JSON.stringify(pkg, null, 2) + "\n",
   );
+  const targets = (value) =>
+    typeof value === "string"
+      ? [value]
+      : Object.values(value ?? {}).flatMap(targets);
+  for (const target of targets(pkg.exports))
+    if (!target.includes("*") && !existsSync(join(dir, target)))
+      throw new Error(`${pkg.name} exports a missing file: ${target}`);
   const result = spawnSync(
     process.execPath,
     [
