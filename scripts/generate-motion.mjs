@@ -8,6 +8,7 @@
 //   packages/motion/css/video-tokens.css                         --in-video-* para páginas e prévias
 //   packages/motion/hyperframes/assets/inteiro-motion.tokens.js  números do runtime GSAP
 //   packages/motion/hyperframes/assets/inteiro-brand.css         cores do tema escuro, voz e @font-face do kit
+//   packages/motion/kit.catalog.json                             cenas e transições do kit, lidas das composições (MCP)
 // Cópias para o site (a imagem de deploy só serve apps/demo e alguns dist; ver tests/motion.test.ts):
 //   apps/demo/content/motion-data.js   cópia de packages/motion/src/video-motion.js
 //   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
@@ -15,11 +16,11 @@
 //   packages/motion/hyperframes/assets/fonts/*.woff2
 //
 // Nenhum hexadecimal é escrito à mão: cada cor vem de packages/tokens/dist/json/tokens.json.
-import { readFile, writeFile, mkdir, copyFile, cp, stat } from "node:fs/promises";
+import { readFile, readdir, writeFile, mkdir, copyFile, cp, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  durations, easings, formats, runtimeTokens, seconds, stagger, typeScale,
+  durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeScale,
 } from "../packages/motion/src/video-motion.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -145,7 +146,43 @@ function brandCss() {
   return lines.join("\n");
 }
 
-// 4. Cópias servidas pelo site. A página não importa nada de packages/motion: a imagem não o copia.
+// 4. Catálogo do kit para agentes (MCP inteiro_get_motion). Fonte: as próprias composições.
+// Variáveis vêm de data-composition-variables; descrição e duração, do comentário de cabeçalho.
+const compositionsDir = join(root, "packages/motion/hyperframes/compositions");
+async function kitCatalogJson() {
+  const files = (await readdir(compositionsDir)).filter((name) => name.endsWith(".html")).sort();
+  const items = [];
+  for (const file of files) {
+    const html = (await readFile(join(compositionsDir, file), "utf8")).replace(/\r\n/g, "\n");
+    const rootTag = html.match(/<div id="root"([^>]*)>/);
+    if (!rootTag) throw new Error(`Composição sem #root: ${file}`);
+    const attr = (name) => rootTag[1].match(new RegExp(`${name}=(?:"([^"]*)"|'([^']*)')`))?.slice(1).find((v) => v !== undefined);
+    const id = attr("data-composition-id");
+    if (id !== file.replace(/\.html$/, "")) throw new Error(`data-composition-id diverge do arquivo: ${file} → ${id}`);
+    const description = (html.match(/<!--([\s\S]*?)-->/)?.[1] ?? "").replace(/\s+/g, " ").trim();
+    if (!description) throw new Error(`Composição sem comentário de cabeçalho: ${file}`);
+    const kind = id.startsWith("transicao-") ? "transition" : id === "demo-tela" ? "placeholder" : "scene";
+    const transition = transitions.find((item) => `transicao-${item.id}` === id);
+    if (kind === "transition" && !transition) throw new Error(`Transição sem entrada em video-motion.js: ${id}`);
+    const stated = description.match(/(\d+(?:,\d+)?) s\b/);
+    const duration = transition ? seconds(transition.frames) : stated ? Number(stated[1].replace(",", ".")) : null;
+    const variablesAttr = attr("data-composition-variables");
+    items.push({
+      id,
+      kind,
+      file: `hyperframes/compositions/${file}`,
+      width: Number(attr("data-width")),
+      height: Number(attr("data-height")),
+      seconds: duration,
+      ...(transition ? { limitPerPiece: transition.limit } : {}),
+      description,
+      variables: variablesAttr ? JSON.parse(variablesAttr) : [],
+    });
+  }
+  return `${JSON.stringify({ generatedBy: "scripts/generate-motion.mjs", reel: "hyperframes/index.html", compositions: items }, null, 2)}\n`;
+}
+
+// 5. Cópias servidas pelo site. A página não importa nada de packages/motion: a imagem não o copia.
 const motionSource = await readFile(join(root, "packages/motion/src/video-motion.js"), "utf8");
 const specimensSource = await readFile(join(root, "packages/motion/css/specimens.css"), "utf8");
 const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/video-motion.js. Não editar.\n${motionSource.replace(/\r\n/g, "\n")}`;
@@ -157,6 +194,7 @@ const outputs = [
   ["apps/demo/motion.css", siteCss],
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],
+  ["packages/motion/kit.catalog.json", await kitCatalogJson()],
 ];
 
 const stale = [];

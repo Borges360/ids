@@ -1,5 +1,5 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
@@ -111,10 +111,21 @@ export async function installHarness(
             JSON.stringify(next.mcpServers.inteiro)
         )
           throw new Error("Conflicting MCP server");
+        // mcpServers pode ser um mapa de servidores ou a referência a um arquivo ("mcp.json"):
+        // só mapas são mesclados; referências diferentes são conflito, nunca um objeto de caracteres.
+        const isMap = (value: unknown): value is Record<string, unknown> =>
+          !!value && typeof value === "object" && !Array.isArray(value);
+        if (
+          old.mcpServers !== undefined &&
+          next.mcpServers !== undefined &&
+          !(isMap(old.mcpServers) && isMap(next.mcpServers)) &&
+          JSON.stringify(old.mcpServers) !== JSON.stringify(next.mcpServers)
+        )
+          throw new Error("Conflicting MCP server reference");
         const merged = {
           ...old,
           ...next,
-          ...(next.mcpServers
+          ...(isMap(old.mcpServers) && isMap(next.mcpServers)
             ? { mcpServers: { ...old.mcpServers, ...next.mcpServers } }
             : {}),
         };
@@ -126,7 +137,8 @@ export async function installHarness(
         /* Preserve conflicting or invalid consumer-owned JSON. */
       }
     }
-    conflicts.push(path);
+    // Caminho relativo ao projeto e com "/": o registro é versionado e precisa ser portátil.
+    conflicts.push(relative(cwd, path).split(sep).join("/"));
     return "conflict-preserved";
   };
 
@@ -154,7 +166,7 @@ export async function installHarness(
     const plugin = {
       $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
       name: "inteiro",
-      version: "1.6.0",
+      version: "2.0.0",
       description: "INTEIRO Identity Design System for Codex",
       license: "MIT",
       keywords: ["design-system", "inteiro", "tokens"],
@@ -172,7 +184,7 @@ export async function installHarness(
         JSON.stringify(
           {
             name: "inteiro",
-            version: "1.6.0",
+            version: "2.0.0",
             description: "INTEIRO for Codex",
             skills: "./.agents/skills/",
             mcpServers: "mcp.json",
@@ -196,7 +208,7 @@ export async function installHarness(
           {
             name: "inteiro",
             displayName: "INTEIRO",
-            version: "1.6.0",
+            version: "2.0.0",
             description: "Identity Design System INTEIRO",
             author: { name: "INTEIRO" },
             license: "MIT",
@@ -266,7 +278,7 @@ ${topLevelSkills()[0]!.body}
         JSON.stringify(
           {
             name: "inteiro",
-            version: "1.6.0",
+            version: "2.0.0",
             description: "INTEIRO Cursor plugin",
             skills: "./.cursor/skills",
             rules: "./.cursor/rules",
@@ -285,7 +297,7 @@ ${topLevelSkills()[0]!.body}
             $schema:
               "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             name: "inteiro",
-            version: "1.6.0",
+            version: "2.0.0",
             description: "INTEIRO Agent Plugin",
             license: "MIT",
           },
@@ -334,7 +346,7 @@ ${topLevelSkills()[0]!.body}
             $schema:
               "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             name: "inteiro",
-            version: "1.6.0",
+            version: "2.0.0",
             license: "MIT",
           },
           null,
@@ -352,7 +364,7 @@ ${topLevelSkills()[0]!.body}
       JSON.stringify(
         {
           harness: id,
-          version: "1.6.0",
+          version: "2.0.0",
           mechanism: opts.contextOnly ? 'AGENTS.md + Agent Skills (.agents/skills)' : harness.mechanism,
           ...(opts.contextOnly ? { integrationMode: 'context-only' } : {}),
           verified: harness.verified,

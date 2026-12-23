@@ -7,6 +7,7 @@ A identidade INTEIRO em movimento: vídeo, motion graphics e transições. Viole
 | Vocabulário | `src/video-motion.js` | Durações em quadros, easings do catálogo, intervalos, tempo de leitura, escala tipográfica, formatos, limites de acessibilidade e loudness. Fonte única. |
 | Tokens de vídeo | `css/video-tokens.css` | `--in-video-*` para páginas, prévias e apresentações. Gerado. |
 | Kit HyperFrames | `hyperframes/` | 9 cenas e sobreposições, 4 transições e o runtime `InteiroMotion` (GSAP). Ver `hyperframes/LEIAME.md`. |
+| Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`. |
 
 ```bash
 node scripts/generate-motion.mjs            # gera a partir dos tokens

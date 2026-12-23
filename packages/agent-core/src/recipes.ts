@@ -18,10 +18,10 @@ export const RECIPES: Recipe[] = [
     tokens: ["color.action.primary.background", "color.action.primary.foreground", "button.size.md.height", "radius.md", "motion.fast"],
     steps: [
       "Um primary por contexto.",
-      "min-block-size 44px no md.",
+      "Altura vem do token: 44px no toque, 36px com mouse em focus. Não fixe altura local.",
       "radius.md, não pill.",
       "focus-visible: outline 2px identity offset 2px.",
-      "Voz rational, weight 600."
+      "Voz rational, font.weight.medium."
     ],
     good: "[ Salvar rascunho ] primary   [ Publicar ] commit",
     bad: "[ Cancelar ] [ Continuar ] [ Confirmar ] [ Salvar ] — quatro violet"

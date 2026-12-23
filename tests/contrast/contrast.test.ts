@@ -7,7 +7,19 @@ describe("contraste WCAG 2.2", () => {
     expect(pairs.length).toBeGreaterThan(10);
     const darkPrimary = pairs.find((p) => p.id === "text.primary/canvas" && p.theme === "dark");
     expect(darkPrimary?.ratio).toBeGreaterThanOrEqual(4.5);
-    expect(darkPrimary?.ratio).toBeGreaterThan(16);
+  });
+
+  it("texto principal fica na faixa confortável: nem apagado, nem ofuscante", () => {
+    // Tela de trabalho é lida por horas: acima de 15:1 o texto claro sobre fundo escuro irradia.
+    // Quem precisa de mais usa os temas contrast-*.
+    const pairs = contrastPairs().filter(
+      (p) => p.id === "text.primary/canvas" && ["dark", "light"].includes(p.theme),
+    );
+    expect(pairs).toHaveLength(2);
+    for (const pair of pairs) {
+      expect(pair.ratio, pair.theme).toBeGreaterThanOrEqual(12);
+      expect(pair.ratio, pair.theme).toBeLessThanOrEqual(15);
+    }
   });
 
   it("botões primary e commit atingem AA no texto", () => {

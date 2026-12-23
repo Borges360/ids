@@ -2,10 +2,38 @@
 
 ## Unreleased
 
+Mudança visual proposta para a 2.0.0. Atualização em `docs/MIGRATION.md`.
+
+### Changed
+- Cores, pesos, escala de títulos e bordas revistos para telas de trabalho. O texto principal passa de cerca de 17:1 para cerca de 14:1; o teste de contraste exige de 12:1 a 15:1 no lugar de "mais que 16:1". Temas `contrast-*` não mudam.
+- Botão, campo, seleção, data e arquivo têm a mesma altura: 36 px em `focus` com mouse, 44 px no toque.
+- Tabela com cabeçalho discreto e algarismos alinhados; abas sem quebra de linha; diálogo, popover e dica com transição, respeitando `prefers-reduced-motion`.
+- `check:compat` aceita mudança de valor só quando declarada em `packages/tokens/source/visual-changes.json` e aprovada por uma pessoa.
+### Fixed
+- `data-in-density` era anulada pelos blocos de tema na raiz; `--in-type-*-typography` saía com a referência da fonte sem resolver.
+- `.in-button--sm` tinha a altura sobrescrita no mesmo arquivo; o botão de `input type="file"` e o de senha desalinhavam.
+
+### Fixed
+- `inteiro agents install codex`: `mcpServers` declarado como referência a arquivo (`"mcp.json"`) deixava de ser espalhado em objeto de caracteres (`{"0":"m",…}`); só mapas de servidores são mesclados e referências diferentes viram conflito preservado.
+- `*.installed.json` registra conflitos com caminho relativo ao projeto e separador `/`, sem o caminho absoluto da máquina.
+- `inteiro audit` e `validate_usage`: a regra de família fora da identidade só dispara em declaração de fonte (`font`, `font-family`, `fontFamily`) ou nome entre aspas; identificadores como `chartInteractiveAttrs` deixam de ser falso positivo.
 ### Added
+- Peças de sistema em CSS puro: casca com menu lateral, indicadores, grade de formulário, filtros, lista de descrição, cartão de escolha, senha com mostrar, ações em lote. Guia em `docs/SYSTEMS.md`, página de referência em `packages/design-system/examples/sistema.html`. Base em CSS e JS das demandas abaixo, que seguem `planejada` até terem componente React, story e contrato no MCP: `app-shell-barra-lateral`, `lista-de-descricao`, `campo-senha-revelar`, `seletor-de-arquivo`, `rotulo-de-contexto`, `normalizacao-botao-e-tabela`, `cartao-de-escolha`, `barra-de-acoes-em-lote`.
+- `@inteiro/design-system/js`: ordenação padrão em toda `table.in-table`, sem framework, com suporte a htmx e CSP. `@inteiro/design-system/theme`: claro/escuro persistente.
+- React: `useSort`, `SortHeader`, `ThemeToggle`, `compareValues`; `DataTable` deixa vazio no fim.
+- `inteiro vendor --out <pasta> [--check]`: entrega CSS, fontes e JS a sistemas sem npm, com nomes estáveis e hashes.
+- Lint: `IN-COMP-004`, `IN-FORM-001`, `IN-TABLE-001`, `IN-THEME-001`, `IN-TYPE-001`, como orientação; bloqueiam com `--strict`.
 - `@inteiro/motion`: a identidade em vídeo e motion graphics. Vocabulário único (`src/video-motion.js`) com durações em quadros (≈ 2,5× o token de UI), os mesmos easings do catálogo, intervalos, tempo de leitura, escala tipográfica de vídeo, formatos e áreas seguras, limites de acessibilidade e loudness.
 - Kit HyperFrames na identidade INTEIRO: 9 cenas e sobreposições (abertura, capítulo, lower third, callout, métrica, duas verdades, reflexão, legenda, encerramento), 4 transições de autoria (Costura, Encontro, Respiro, Compromisso), runtime `InteiroMotion` com os seis gestos (costurar, assentar, escolher, tornar real, respirar, duas verdades) e um reel de 43 s. Passa em `hf lint` e `hf check` sem erros.
 - `scripts/generate-motion.mjs` (`npm run generate:motion`, `npm run check:motion` no CI): gera `--in-video-*`, a marca do kit a partir dos tokens e entrega o kit ao estúdio com `--to`.
+- MCP `inteiro_get_motion`: o INTEIRO Motion passa a ser consultável por agentes. Sem argumentos devolve princípios, durações (quadros e segundos), easings, intervalos, tempo de leitura, formatos e áreas seguras, escala tipográfica, vozes, gestos, transições, limites de acessibilidade, loudness, o kit HyperFrames e o runtime `InteiroMotion`; `query` filtra por seção ou busca cena, gesto ou variável; `text` mede quanto tempo a frase precisa ficar parada (`holdFor`). A mesma consulta está em `@inteiro/agent-core` (`getMotion`).
+- `packages/motion/kit.catalog.json`, gerado das próprias composições por `generate-motion.mjs` (variáveis de `data-composition-variables`, descrição e duração do cabeçalho) e conferido por `check:motion`. Exportado como `@inteiro/motion/kit.catalog.json`; `@inteiro/motion` ganha tipos (`src/video-motion.d.ts`).
+- MCP `inteiro_get_theme` aceita os temas do Pi (`inteiro-dark`, `inteiro-light`, `inteiro-contrast-dark`, `inteiro-contrast-light` ou `pi:<nome>`) e devolve o JSON do tema com a instalação. Nomes web (`dark`, `light`…) não mudam.
+- Diretriz `motion-video` em `inteiro_get_guidelines`, apontando para `inteiro_get_motion`.
+- MCP `inteiro_get_demands`: as demandas de consumidores ranqueadas (prioridade, projetos, notas), com busca por título, sinônimo, resumo ou projeto, filtro por status e a demanda completa com a especificação por `slug`. Recurso `inteiro://demands/process` com o processo. A skill `inteiro-demand` passa a deduplicar por essa ferramenta.
+- MCP `inteiro_get_skill`: as skills canônicas (`inteiro`, `inteiro-interface`, `inteiro-audit`, `inteiro-conformance`, `inteiro-demand`…) com SKILL.md e referências, para seguir o procedimento sem instalar a skill.
+- MCP `inteiro_get_terminal_guide`: o guia normativo do INTEIRO Terminal por seção (interação, estado e efeitos, geometria e acessibilidade, automação, tema do Pi, adaptador Pi 1.4 e vendoring). `inteiro_get_terminal_component` continua com os contratos de componente.
+- `scripts/generate-agent-knowledge.ts` (`npm run generate:agent-knowledge`, `npm run check:agent-knowledge` no CI) gera `packages/agent-core/src/knowledge.generated.json` com guia do Terminal, demandas e skills, embutido no bundle do MCP. `npm run demandas:rank` também o regenera.
 - Seção **Motion** na documentação, em português e inglês: visão geral, linguagem, tipografia cinética, transições, elementos gráficos, produção e entrega, com prévias animadas em CSS que pausam e respeitam `prefers-reduced-motion`, e as referências pesquisadas.
 
 ### Changed

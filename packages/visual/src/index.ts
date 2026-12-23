@@ -1129,7 +1129,7 @@ export async function visualTest(
                 if (target.undersized)
                   add(
                     "VIS-TARGET-001",
-                    `INTEIRO target below 44×44 CSS px: ${target.tag}${target.id ? "#" + target.id : ""} ${target.name} (${target.targetWidth}×${target.targetHeight})`,
+                    `INTEIRO target below ${target.minimum}×${target.minimum} CSS px: ${target.tag}${target.id ? "#" + target.id : ""} ${target.name} (${target.targetWidth}×${target.targetHeight})`,
                   );
               await page.addScriptTag({ path: axePath });
               const axe = await page.evaluate(async () => {

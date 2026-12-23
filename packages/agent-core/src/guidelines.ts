@@ -113,7 +113,7 @@ export const GUIDELINES: Guideline[] = [
     id: "accessibility",
     title: "Checklist de acessibilidade",
     sourceSection: "Checklist obrigatório de acessibilidade",
-    body: "Baseline WCAG 2.2 AA. Target primário INTEIRO 44×44. Focus ring 2px offset 2px. Estados são linguagem global.",
+    body: "Baseline WCAG 2.2 AA. Target INTEIRO: 44×44 no toque; 36×36 com mouse em densidade focus (AA pede 24×24). Focus ring 2px offset 2px. Estados são linguagem global.",
     rules: [
       "Texto normal ≥ 4.5:1. Texto grande ≥ 3:1. Componente ≥ 3:1.",
       "Focus visível e distinto de selected.",
@@ -126,6 +126,27 @@ export const GUIDELINES: Guideline[] = [
       "Propriedades lógicas: margin-inline, border-inline-start, text-align: start."
     ],
     avoid: ["Remover outline.", "Erro só com borda vermelha.", "z-index: 999999."]
+  },
+  {
+    id: "system-screens",
+    title: "Telas de sistema e painel",
+    sourceSection: "docs/SYSTEMS.md",
+    body: "Tela de trabalho usa densidade focus e as peças prontas de sistema. Antes de criar um componente local, procure aqui.",
+    rules: [
+      'data-in-density="focus" na raiz; calm é para site.',
+      "Casca: in-system com in-system__sidebar, in-system__topbar e in-system__page.",
+      "Indicadores in-kpi; pares rótulo/valor in-dl; filtros in-toolbar; formulário in-form-grid.",
+      "Toda tabela é in-table e ordena por inteiro.js; paginada no servidor usa data-in-sort=\"server\".",
+      "Em React, DataTable ou useSort com SortHeader.",
+      "Claro/escuro: theme.js no head e data-in-theme-toggle.",
+      "Peso: medium em rótulo e botão, semibold em título. Nada de 700 em tela de trabalho.",
+      "Peça que falta vira demanda (inteiro-demand), não cópia local."
+    ],
+    avoid: [
+      "Redefinir aparência ou altura de classe in-*.",
+      "Título de landing dentro do painel.",
+      "Cartão esticado com vazio embaixo."
+    ]
   },
   {
     id: "density",
@@ -146,6 +167,19 @@ export const GUIDELINES: Guideline[] = [
     body: "Motion expressa causalidade: entrada desacelera, saída é mais rápida, commit é deliberado.",
     rules: ["Snap 90, fast 140, normal 200, deliberate 320.", "ease-enter, ease-exit, ease-emphasis.", "Respeitar prefers-reduced-motion."],
     avoid: ["Bouncing como linguagem padrão.", "Ambient em UI operacional."]
+  },
+  {
+    id: "motion-video",
+    title: "Movimento em vídeo",
+    sourceSection: "Motion",
+    body: "Vídeo e motion graphics usam @inteiro/motion: durações em quadros (≈ 2,5× a UI, 30 fps), os mesmos easings e o kit HyperFrames. Consulte números, cenas e runtime com inteiro_get_motion.",
+    rules: [
+      "Corte seco é o padrão; transições Costura, Encontro, Respiro e Compromisso só quando a passagem significa algo.",
+      "Laranja uma vez por peça: Compromisso ou a ação do encerramento, nunca os dois.",
+      "Texto fica parado 0,5 s + 0,3 s por palavra (calm × 1,5; última frase ≥ 2 s).",
+      "No máximo 3 flashes por segundo, zoom até 1,15, contraste de texto 4,5:1, legenda com 42 caracteres e 2 linhas."
+    ],
+    avoid: ["Hexadecimal escrito à mão no kit.", "Texto digitado letra a letra.", "Overshoot ou bounce na entrada."]
   },
   {
     id: "dataviz",

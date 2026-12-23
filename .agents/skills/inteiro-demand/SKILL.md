@@ -3,7 +3,7 @@ name: inteiro-demand
 description: "Registrar no projeto IDS (pasta demandas/) a especificação de um componente, variante, padrão ou token que falta no INTEIRO, deduplicando e contando a frequência por projeto para priorizar as próximas releases. Use quando uma validação, migração ou interface precisar de algo inexistente no INTEIRO, ou quando o usuário pedir para documentar uma demanda para o design system."
 license: MIT
 metadata:
-  inteiro: "1.6.0"
+  inteiro: "2.0.0"
 ---
 
 # Demanda de componente para o INTEIRO
@@ -22,13 +22,14 @@ Localizar o INTEIRO (fonte única, nunca presuma caminho):
 1. `.harness/project.json` do projeto → `sourceRoot` aponta o workspace.
 2. No workspace, `config/defaults.yaml` → `designSystem.root` (padrão `../IDS`) e a entrada `id: IDS` de `harness.yaml`.
 3. Sem harness: pergunte ao usuário o caminho do checkout do IDS.
-4. API para agentes: MCP `inteiro` (grupo `workspace` do MCPHub) — `inteiro_get_component`, `inteiro_find_pattern`, `inteiro_validate_composition`, `inteiro_audit`, `inteiro_validate_usage`, `inteiro_get_visual_review`, `inteiro_get_gate_report`, `inteiro_get_repair_context`.
+4. API para agentes: MCP `inteiro` (grupo `workspace` do MCPHub) — `inteiro_get_component`, `inteiro_find_pattern`, `inteiro_validate_composition`, `inteiro_audit`, `inteiro_validate_usage`, `inteiro_get_visual_review`, `inteiro_get_gate_report`, `inteiro_get_repair_context`, `inteiro_get_demands` (o que já foi pedido e ainda falta) e, para vídeo, `inteiro_get_motion`; em terminal, `inteiro_get_terminal_component` e `inteiro_get_terminal_guide`.
 5. CLI: `npx inteiro` quando o projeto tem `@inteiro/cli`; senão `node --experimental-strip-types <IDS>/packages/cli/src/cli.ts <comando> --cwd <projeto>`.
 
 A pasta é `<IDS>/demandas/`; o processo está em `<IDS>/demandas/README.md` e o modelo em `<IDS>/demandas/_modelo/`.
 
 ## 3. Deduplicar
-- Leia todos os `demandas/*/demanda.json`. Compare título, `sinonimos`, categoria e propósito, não só o nome.
+- Comece pelo MCP `inteiro_get_demands` com o termo (busca título, sinônimos, resumo e projeto) e, achando candidata, `inteiro_get_demands` com `slug` para ler a especificação.
+- Confirme nos arquivos: leia todos os `demandas/*/demanda.json`. Compare título, `sinonimos`, categoria e propósito, não só o nome.
 - **Já existe**: atualize a ocorrência do projeto (um registro por projeto; some `usos`, acrescente `rotas`, revise as notas se mudaram) e complemente `especificacao.md` com os casos novos em "Casos de uso por projeto". Atualize `atualizadaEm`. Se estava `recusada`, mantenha o status e acrescente o novo caso para reavaliação.
 - **Não existe**: copie `demandas/_modelo/` para `demandas/<slug>/` (slug kebab-case em português, ex.: `stepper-etapas`) e preencha.
 
@@ -41,7 +42,7 @@ A pasta é `<IDS>/demandas/`; o processo está em `<IDS>/demandas/README.md` e o
 Preencha `especificacao.md` sem lacunas: propósito, anatomia, props/API, variantes, estados, tokens usados (somente existentes; token novo vira demanda própria do tipo `token`), acessibilidade (role, nome acessível, teclado, ARIA), responsividade, RTL, temas e densidade, microcopy, casos de uso com rotas, alternativas avaliadas, critérios de aceite e referência da implementação provisória.
 
 ## 6. Atualizar o ranking
-No IDS: `npm run demandas:rank` (valida os JSON e regenera `demandas/RANKING.md`). Erro de validação = corrija antes de seguir.
+No IDS: `npm run demandas:rank` (valida os JSON, regenera `demandas/RANKING.md` e o catálogo que o MCP serve em `inteiro_get_demands`). Erro de validação = corrija antes de seguir.
 
 ## 7. Git no IDS
 - É mudança de conteúdo do IDS: use `feature/demandas-<AAAA-MM-DD>` a partir de `develop` do IDS, reaproveitada no lote até o merge.

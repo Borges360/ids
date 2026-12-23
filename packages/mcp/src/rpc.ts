@@ -1,7 +1,8 @@
+import { getDemandProcess } from "@inteiro/agent-core";
 import { allTokens, catalogStats } from "@inteiro/tokens";
 import { callMcpTool, MCP_TOOLS } from "./tools.ts";
 
-export const SERVER_VERSION = "1.6.0";
+export const SERVER_VERSION = "2.0.0";
 
 export interface Rpc {
   jsonrpc: "2.0";
@@ -47,7 +48,8 @@ export async function handle(msg: Rpc): Promise<Rpc | undefined> {
       resources: [
         { uri: "inteiro://catalog/stats", name: "Catalog stats" },
         { uri: "inteiro://tokens", name: "Token ids" },
-        { uri: "inteiro://guides/visual-review", name: "Visual review protocol" }
+        { uri: "inteiro://guides/visual-review", name: "Visual review protocol" },
+        { uri: "inteiro://demands/process", name: "Processo de demandas de consumidores", mimeType: "text/markdown" }
       ]
     });
   }
@@ -62,6 +64,9 @@ export async function handle(msg: Rpc): Promise<Rpc | undefined> {
     if (uri === "inteiro://guides/visual-review") {
       const guide = callMcpTool("inteiro_get_visual_review", {});
       return result(msg.id, { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(guide, null, 2) }] });
+    }
+    if (uri === "inteiro://demands/process") {
+      return result(msg.id, { contents: [{ uri, mimeType: "text/markdown", text: getDemandProcess() }] });
     }
   }
   if (msg.method === "ping") return result(msg.id, {});

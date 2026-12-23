@@ -1,0 +1,382 @@
+{
+  "generatedBy": "scripts/generate-motion.mjs",
+  "reel": "hyperframes/index.html",
+  "compositions": [
+    {
+      "id": "abertura",
+      "kind": "scene",
+      "file": "hyperframes/compositions/abertura.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 5,
+      "description": "Abertura. 5 s. Com capa = true (padrão), o quadro 0 já mostra costura, rótulo e título: é a miniatura das redes. O subtítulo assenta e troca de voz (racional → humana). Com capa = false, tudo entra pela Costura.",
+      "variables": [
+        {
+          "id": "rotulo",
+          "type": "string",
+          "label": "Rótulo (voz machine)",
+          "default": "INTEIRO · 01"
+        },
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título",
+          "default": "Dar forma à tensão"
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo (troca para a voz humana)",
+          "default": "Duas verdades no mesmo sistema."
+        },
+        {
+          "id": "capa",
+          "type": "boolean",
+          "label": "Quadro 0 é capa (título já assentado)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "callout",
+      "kind": "scene",
+      "file": "hyperframes/compositions/callout.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4.5,
+      "description": "Destaque de interface. 4,5 s. Violeta aponta a escolha. Com compromisso = true, laranja confirma um efeito real.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Rótulo",
+          "default": "Escolha o projeto"
+        },
+        {
+          "id": "x",
+          "type": "number",
+          "label": "Esquerda (%)",
+          "default": 40,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "Topo (%)",
+          "default": 40,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "l",
+          "type": "number",
+          "label": "Largura (%)",
+          "default": 20,
+          "min": 1,
+          "max": 100
+        },
+        {
+          "id": "a",
+          "type": "number",
+          "label": "Altura (%)",
+          "default": 10,
+          "min": 1,
+          "max": 100
+        },
+        {
+          "id": "lado",
+          "type": "enum",
+          "label": "Lado do rótulo",
+          "default": "abaixo",
+          "options": [
+            {
+              "value": "abaixo",
+              "label": "Abaixo"
+            },
+            {
+              "value": "acima",
+              "label": "Acima"
+            },
+            {
+              "value": "direita",
+              "label": "À direita"
+            },
+            {
+              "value": "esquerda",
+              "label": "À esquerda"
+            }
+          ]
+        },
+        {
+          "id": "compromisso",
+          "type": "boolean",
+          "label": "Confirma um efeito real (laranja)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "capitulo",
+      "kind": "scene",
+      "file": "hyperframes/compositions/capitulo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 3,
+      "description": "Cartela de capítulo. 3 s. Número em voz machine, costura horizontal, título em signal.",
+      "variables": [
+        {
+          "id": "numero",
+          "type": "string",
+          "label": "Número",
+          "default": "02"
+        },
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título do capítulo",
+          "default": "Onde a estrutura cala"
+        }
+      ]
+    },
+    {
+      "id": "demo-tela",
+      "kind": "placeholder",
+      "file": "hyperframes/compositions/demo-tela.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": null,
+      "description": "Tela de demonstração. Num projeto real, troque esta cena por <video> da gravação limpa pelo MakeMyClip.",
+      "variables": []
+    },
+    {
+      "id": "duas-verdades",
+      "kind": "scene",
+      "file": "hyperframes/compositions/duas-verdades.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Duas verdades. 6 s. Dois lados chegam de direções opostas e se encontram na Costura. Para antes/depois, opção A/B, tensão.",
+      "variables": [
+        {
+          "id": "rotuloA",
+          "type": "string",
+          "label": "Rótulo A",
+          "default": "Estrutura"
+        },
+        {
+          "id": "textoA",
+          "type": "string",
+          "label": "Texto A",
+          "default": "Grade, escala e silêncio."
+        },
+        {
+          "id": "rotuloB",
+          "type": "string",
+          "label": "Rótulo B",
+          "default": "Expressão"
+        },
+        {
+          "id": "textoB",
+          "type": "string",
+          "label": "Texto B",
+          "default": "Uma decisão, uma cor."
+        },
+        {
+          "id": "sintese",
+          "type": "string",
+          "label": "Síntese (voz humana, opcional)",
+          "default": "As duas cabem no mesmo sistema."
+        }
+      ]
+    },
+    {
+      "id": "encerramento",
+      "kind": "scene",
+      "file": "hyperframes/compositions/encerramento.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 5,
+      "description": "Encerramento. 5 s. Marca, tese em voz humana e, se houver, UMA ação real em laranja: o único laranja da peça.",
+      "variables": [
+        {
+          "id": "marca",
+          "type": "string",
+          "label": "Marca",
+          "default": "INTEIRO"
+        },
+        {
+          "id": "tese",
+          "type": "string",
+          "label": "Tese (voz humana)",
+          "default": "Não eliminar a tensão. Dar forma a ela."
+        },
+        {
+          "id": "acao",
+          "type": "string",
+          "label": "Ação real (vazio = sem laranja)",
+          "default": "Ler a documentação"
+        }
+      ]
+    },
+    {
+      "id": "legenda",
+      "kind": "scene",
+      "file": "hyperframes/compositions/legenda.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": null,
+      "description": "Legenda com a palavra falada em destaque. Texto até 42 caracteres por linha, 2 linhas. A palavra atual ganha texto primário; nunca escala nem pula. Tempos: a variável \"ritmo\" (s por palavra) ou, num projeto real, os tempos de words.json do transcrever.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Texto (até 84 caracteres)",
+          "default": "A estrutura pesa mais que a expressão."
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos por palavra",
+          "default": 0.32,
+          "min": 0.15,
+          "max": 1,
+          "step": 0.01
+        }
+      ]
+    },
+    {
+      "id": "lower-third",
+      "kind": "scene",
+      "file": "hyperframes/compositions/lower-third.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Identificação de pessoa. 6 s, fundo transparente. Fica longe da faixa de legenda (base 140 px).",
+      "variables": [
+        {
+          "id": "nome",
+          "type": "string",
+          "label": "Nome",
+          "default": "Nome da Pessoa"
+        },
+        {
+          "id": "papel",
+          "type": "string",
+          "label": "Papel (voz humana)",
+          "default": "O que ela faz, em uma linha"
+        }
+      ]
+    },
+    {
+      "id": "metrica",
+      "kind": "scene",
+      "file": "hyperframes/compositions/metrica.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 5,
+      "description": "Métrica. 5 s. O número conta em voz machine; a leitura humana entra com a Costura. Dado primeiro, interpretação depois.",
+      "variables": [
+        {
+          "id": "rotulo",
+          "type": "string",
+          "label": "O que é medido",
+          "default": "Tempo até a primeira entrega"
+        },
+        {
+          "id": "valor",
+          "type": "number",
+          "label": "Valor final",
+          "default": 38
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Unidade",
+          "default": " min"
+        },
+        {
+          "id": "proporcao",
+          "type": "number",
+          "label": "Barra (%)",
+          "default": 62,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "leitura",
+          "type": "string",
+          "label": "Leitura (voz humana)",
+          "default": "Metade do que levava no trimestre passado."
+        }
+      ]
+    },
+    {
+      "id": "reflexao",
+      "kind": "scene",
+      "file": "hyperframes/compositions/reflexao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Reflexão ou citação. 7 s em calm. Palavra a palavra, voz humana CASL 0.40, Costura no início.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Reflexão",
+          "default": "Inteiro não é não ter partes em conflito. É conseguir fazê-las pertencer ao mesmo sistema."
+        },
+        {
+          "id": "autoria",
+          "type": "string",
+          "label": "Autoria (voz machine)",
+          "default": "— INTEIRO"
+        }
+      ]
+    },
+    {
+      "id": "transicao-compromisso",
+      "kind": "transition",
+      "file": "hyperframes/compositions/transicao-compromisso.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": 1,
+      "description": "Transição Compromisso. 1,2 s, corte em 0,6 s. UMA vez por peça, só quando algo se torna real: lançamento, publicação, resultado. A borda laranja preenche, o painel sobe e entrega a cena.",
+      "variables": []
+    },
+    {
+      "id": "transicao-costura",
+      "kind": "transition",
+      "file": "hyperframes/compositions/transicao-costura.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Transição Costura. 1,2 s, sobreposta ao corte (corte no meio: 0,6 s). A costura atravessa o quadro levando a cena anterior; passa de novo e entrega a próxima. Troca de assunto.",
+      "variables": []
+    },
+    {
+      "id": "transicao-encontro",
+      "kind": "transition",
+      "file": "hyperframes/compositions/transicao-encontro.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Transição Encontro. 1,2 s, corte no meio (0,6 s). Duas metades chegam de lados opostos e se encontram na Costura. Para contraste, antes/depois, mudança de interpretação.",
+      "variables": []
+    },
+    {
+      "id": "transicao-respiro",
+      "kind": "transition",
+      "file": "hyperframes/compositions/transicao-respiro.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.3,
+      "limitPerPiece": null,
+      "description": "Transição Respiro. 1,3 s, corte no meio (0,65 s). Mergulho no canvas Obsidian (nunca preto puro), pausa, volta. Para passagem de tempo e para dar fôlego em densidade calm.",
+      "variables": []
+    }
+  ]
+}

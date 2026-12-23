@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-// @ts-expect-error módulo .js sem tipos
 import { durations, easings, holdFor, runtimeTokens, typeScale } from "../packages/motion/src/video-motion.js";
+import { MOTION_RUNTIME } from "../packages/agent-core/src/motion.ts";
 // @ts-expect-error módulo .js sem tipos
 import { motionPages, motionEnglishSections } from "../apps/demo/content/motion.js";
 
@@ -18,7 +18,7 @@ describe("INTEIRO Motion", () => {
   });
 
   it("os easings de vídeo são os do catálogo e nenhum tem overshoot", () => {
-    for (const item of easings as { token: string; bezier: [number, number, number, number] }[]) {
+    for (const item of easings) {
       const [, y1, , y2] = item.bezier;
       expect(tokens.dark[item.token]).toBe(`cubic-bezier(${item.bezier.join(", ")})`);
       expect(Math.max(y1, y2)).toBeLessThanOrEqual(1);
@@ -27,7 +27,7 @@ describe("INTEIRO Motion", () => {
   });
 
   it("durações crescem e o runtime fala em segundos", () => {
-    const frames = (durations as { frames: number }[]).map((item) => item.frames);
+    const frames = durations.map((item) => item.frames);
     expect([...frames].sort((a, b) => a - b)).toEqual(frames);
     const runtime = runtimeTokens();
     expect(runtime.duration.normal).toBe(0.5);
@@ -67,6 +67,27 @@ describe("INTEIRO Motion", () => {
     expect(index).toMatch(/"compromisso":false/);
     const mounted = [...index.matchAll(/data-composition-src="compositions\/([a-z-]+)\.html"/g)].map((match) => match[1]);
     expect(new Set(mounted).size).toBe(mounted.length);
+  });
+
+  it("o catálogo do MCP descreve exatamente o runtime InteiroMotion", () => {
+    const runtime = read("packages/motion/hyperframes/assets/inteiro-motion.js");
+    const block = runtime.match(/window\.InteiroMotion = Object\.freeze\(\{([\s\S]*?)\}\);/)?.[1] ?? "";
+    const exported = [...block.matchAll(/^\s*(\w+):/gm)].map((match) => match[1]).sort();
+    expect(exported.length).toBeGreaterThan(10);
+    expect(MOTION_RUNTIME.functions.map(({ name }) => name).sort()).toEqual(exported);
+  });
+
+  it("o catálogo do kit lista toda composição com as variáveis declaradas", () => {
+    const catalog = JSON.parse(read("packages/motion/kit.catalog.json")) as {
+      compositions: { id: string; file: string; variables: { id: string }[] }[];
+    };
+    const files = readdirSync(compositionsDir).filter((name) => name.endsWith(".html")).sort();
+    expect(catalog.compositions.map(({ file }) => file.split("/").pop())).toEqual(files);
+    for (const item of catalog.compositions) {
+      const html = read(`packages/motion/${item.file}`);
+      const declared = html.match(/data-composition-variables='([^']*)'/)?.[1];
+      expect(item.variables.map(({ id }) => id)).toEqual(declared ? JSON.parse(declared).map((variable: { id: string }) => variable.id) : []);
+    }
   });
 
   it("a documentação tem seis páginas e o inglês mantém as âncoras", () => {

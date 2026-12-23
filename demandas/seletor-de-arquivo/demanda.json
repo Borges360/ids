@@ -4,7 +4,7 @@
   "titulo": "Seletor de arquivo",
   "tipo": "componente",
   "categoria": "forms",
-  "status": "aberta",
+  "status": "planejada",
   "sinonimos": [
     "file input",
     "upload",
@@ -14,7 +14,7 @@
   ],
   "resumo": "Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-11-29",
+  "atualizadaEm": "2026-12-23",
   "ocorrencias": [
     {
       "projeto": "revisor",

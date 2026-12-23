@@ -4,9 +4,15 @@ import {
   explainToken,
   getComponentRecipe,
   getComponentContract,
+  getDemands,
+  getMotion,
+  getSkill,
+  getTerminalGuide,
+  getPiTheme,
   getTerminalComponent,
   getGuidelines,
   getTheme,
+  resolvePiThemeName,
   getToken,
   getVisualReviewGuidance,
   searchTokens,
@@ -17,7 +23,35 @@ import { findPatterns, validateComposition } from "@inteiro/composition";
 import { resolveConfig, readEvidence } from "@inteiro/contracts";
 import { resolveContext, resolvedRepairContext } from "@inteiro/agent-core";
 
+const WEB_THEMES = ["dark", "light", "contrast-dark", "contrast-light"];
+
 export const MCP_TOOLS = [
+  {
+    name: "inteiro_get_terminal_guide",
+    description:
+      "Guia normativo do INTEIRO Terminal: formatos, interação (teclas, Esc, Ctrl+S), estado e efeitos, geometria e acessibilidade, automação, tema do Pi, adaptador Pi 1.4 (idioma, apresentação standard, linhas de ação, erros e cancelamento) e vendoring. Sem topic devolve o índice; topic é o id da seção ou um termo.",
+    inputSchema: { type: "object", properties: { topic: { type: "string", maxLength: 120 } }, additionalProperties: false },
+  },
+  {
+    name: "inteiro_get_demands",
+    description:
+      "Demandas de consumidores: componentes, variantes, padrões e tokens que os projetos precisaram e o INTEIRO ainda não oferece, ranqueados por prioridade. Consulte antes de criar um componente provisório. Sem argumentos devolve o ranking; query busca por título, sinônimo, resumo ou projeto; status filtra (aberta, planejada, implementada, recusada); slug devolve a demanda completa com a especificação.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", maxLength: 120 },
+        query: { type: "string", maxLength: 120 },
+        status: { type: "string", enum: ["aberta", "planejada", "implementada", "recusada"] },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "inteiro_get_skill",
+    description:
+      "Skills canônicas do INTEIRO (inteiro, inteiro-interface, inteiro-audit, inteiro-conformance, inteiro-demand...). Sem name lista nomes e descrições; com name devolve o SKILL.md e os arquivos de referência, para seguir o procedimento sem instalar a skill.",
+    inputSchema: { type: "object", properties: { name: { type: "string", maxLength: 80 } }, additionalProperties: false },
+  },
   { name: "inteiro_get_terminal_component", description: "Contratos INTEIRO Terminal versionados: componentes, foco, teclado, modo linear e resize. IDs terminal.*; separados da biblioteca web.", inputSchema: { type: "object", properties: { query: { type: "string" } }, additionalProperties: false } },
   ...[
     [
@@ -105,11 +139,27 @@ export const MCP_TOOLS = [
   },
   {
     name: "inteiro_get_theme",
-    description: "Inspeciona um tema.",
+    description:
+      "Inspeciona um tema. Web: dark, light, contrast-dark, contrast-light (valores dos tokens). Pi: inteiro-dark, inteiro-light, inteiro-contrast-dark, inteiro-contrast-light (ou pi:dark etc.), com o JSON do tema e a instalação.",
     inputSchema: {
       type: "object",
       properties: { name: { type: "string" } },
       required: ["name"],
+    },
+  },
+  {
+    name: "inteiro_get_motion",
+    description:
+      "INTEIRO Motion para vídeo e motion graphics: durações em quadros, easings, intervalos, tempo de leitura, formatos e áreas seguras, escala tipográfica, vozes da Recursive, gestos, transições, limites de acessibilidade, loudness, o kit HyperFrames (cenas, transições e variáveis) e o runtime InteiroMotion. Sem argumentos devolve tudo; query filtra por seção (durations, formats, transitions, compositions, runtime, safety, loudness...) ou busca cena/gesto/variável; text mede quanto tempo a frase precisa ficar parada.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", maxLength: 120 },
+        text: { type: "string", maxLength: 2000 },
+        density: { type: "string", enum: ["calm", "focus"] },
+        last: { type: "boolean" },
+      },
+      additionalProperties: false,
     },
   },
   {
@@ -181,6 +231,16 @@ export function callMcpTool(
   switch (name) {
     case "inteiro_get_terminal_component":
       return getTerminalComponent(String(args.query ?? ""));
+    case "inteiro_get_terminal_guide":
+      return getTerminalGuide(args.topic === undefined ? undefined : String(args.topic));
+    case "inteiro_get_demands":
+      return getDemands({
+        ...(args.slug !== undefined ? { slug: String(args.slug) } : {}),
+        ...(args.query !== undefined ? { query: String(args.query) } : {}),
+        ...(args.status !== undefined ? { status: String(args.status) } : {}),
+      });
+    case "inteiro_get_skill":
+      return getSkill(args.name === undefined ? undefined : String(args.name));
     case "inteiro_find_pattern":
       return {
         status: "passed",
@@ -222,8 +282,18 @@ export function callMcpTool(
       return getGuidelines(args.topic ? String(args.topic) : undefined);
     case "inteiro_get_component_recipe":
       return getComponentRecipe(args.name ? String(args.name) : undefined);
-    case "inteiro_get_theme":
-      return getTheme(String(args.name));
+    case "inteiro_get_theme": {
+      // Nomes web têm prioridade: "dark" é o tema web; o do Pi é "inteiro-dark" ou "pi:dark".
+      const theme = String(args.name);
+      return WEB_THEMES.includes(theme) || !resolvePiThemeName(theme) ? getTheme(theme) : getPiTheme(theme);
+    }
+    case "inteiro_get_motion":
+      return getMotion({
+        ...(args.query !== undefined ? { query: String(args.query) } : {}),
+        ...(args.text !== undefined ? { text: String(args.text) } : {}),
+        ...(args.density === "calm" || args.density === "focus" ? { density: args.density } : {}),
+        ...(args.last !== undefined ? { last: args.last === true } : {}),
+      });
     case "inteiro_suggest_tokens":
       return suggestTokens(String(args.context));
     case "inteiro_validate_usage":

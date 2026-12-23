@@ -13,7 +13,7 @@ Deployment `jenkins-pipeline-sync`. O catálogo local fica em
 ## Onde está o quê
 
 - Esteiras de desenvolvimento: `deploy-<projeto>-dev.Jenkinsfile`, namespace `dev`.
-- Deploys Hostinger: `deploy-sistemalux.Jenkinsfile` e `deploy-publishsys.Jenkinsfile`,
+- Deploys Hostinger: `deploy-sistemalux.Jenkinsfile` e `deploy-gestao-editoralux.Jenkinsfile`,
   agente `hostinger-agent`, porta SSH 65002.
 - Fonte do Dockerfile de build: ConfigMaps (`<projeto>-dockerfile`).
 - Segredos: Secret `platform/jenkins-lab-credentials` (JCasC). Nunca literal.

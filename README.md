@@ -8,7 +8,7 @@ Sistema de identidade pessoal. Tokens, CSS, linha de comando e um contrato para 
 
 **Não eliminar a tensão. Dar forma a ela.**
 
-Este repositório transforma o documento de identidade em infraestrutura instalável: catálogo DTCG 2025.10, CSS, CLI, API para agentes, servidor MCP, adaptadores de harness, demonstração e testes. A versão do IDS é `1.6.0`; o catálogo semântico de tokens permanece em `1.1.0`, preservando IDs e valores anteriores. Metadados exportados acompanham a versão dos pacotes. A instalação é local, pelo monorepo ou por tarball.
+Este repositório transforma o documento de identidade em infraestrutura instalável: catálogo DTCG 2025.10, CSS, CLI, API para agentes, servidor MCP, adaptadores de harness, demonstração e testes. A versão do IDS é `2.0.0`; o catálogo semântico de tokens permanece em `1.1.0`, preservando IDs e valores anteriores. Metadados exportados acompanham a versão dos pacotes. A instalação é local, pelo monorepo ou por tarball.
 
 [INTEIRO Terminal](docs/terminal/README.md) acrescenta contratos e componentes de interação para CLIs e TUIs: menus, edição, salvamento, teclado, feedback, dados e integrações optativas Pi/prompts/linear. Contrato Terminal 1.0.0. Consulte o [estado de qualificação](docs/terminal/qualification.json); implementação não certifica plataformas ou leitores de tela sem ensaio.
 
@@ -151,13 +151,13 @@ npx inteiro agents install cursor --yes
 npx inteiro agents doctor
 ```
 
-São dez skills de entrada: `inteiro`, `inteiro-interface`, `inteiro-audit`, `inteiro-migrate`, `inteiro-choose-token`, `inteiro-identity`, `inteiro-a11y`, `inteiro-voice`, `inteiro-components`, `inteiro-validate`. A consulta fina de um token fica na CLI ou no MCP. `inteiro_get_visual_review` aceita um inventário de rotas para gerar cobertura concreta por viewport, tema e estado; `inteiro_audit` sinaliza riscos no fonte, enquanto capturas renderizadas ainda exigem avaliação humana.
+São dez skills de entrada: `inteiro`, `inteiro-interface`, `inteiro-audit`, `inteiro-migrate`, `inteiro-choose-token`, `inteiro-identity`, `inteiro-a11y`, `inteiro-voice`, `inteiro-components`, `inteiro-validate`. A consulta fina de um token fica na CLI ou no MCP. `inteiro_get_visual_review` aceita um inventário de rotas para gerar cobertura concreta por viewport, tema e estado; `inteiro_audit` sinaliza riscos no fonte, enquanto capturas renderizadas ainda exigem avaliação humana. Para vídeo, `inteiro_get_motion` entrega o vocabulário do INTEIRO Motion e o kit HyperFrames; `inteiro_get_theme` também inspeciona os temas do Pi. `inteiro_get_demands` traz as demandas de consumidores ranqueadas, `inteiro_get_skill` as skills canônicas e `inteiro_get_terminal_guide` o guia normativo do Terminal.
 
 ## Documentação
 
 Tudo em português brasileiro. Identificadores de API em inglês.
 
-**Usar** — [Começar](docs/GETTING_STARTED.md) · [CLI](docs/CLI.md) · [Quick-start para agentes](docs/QUICKSTART.md) · [Temas](docs/THEMING.md) · [Integrações](docs/INTEGRATIONS.md) · [Componentes](docs/COMPONENTS.md)
+**Usar** — [Começar](docs/GETTING_STARTED.md) · [CLI](docs/CLI.md) · [Quick-start para agentes](docs/QUICKSTART.md) · [Temas](docs/THEMING.md) · [Integrações](docs/INTEGRATIONS.md) · [Componentes](docs/COMPONENTS.md) · [Sistemas e painéis](docs/SYSTEMS.md)
 
 **Decidir** — [Marca](docs/BRAND.md) · [Voz](docs/VOICE_AND_TONE.md) · [Tokens](docs/TOKENS.md) · [Acessibilidade](docs/ACCESSIBILITY.md) · [Arquitetura](docs/ARCHITECTURE.md)
 

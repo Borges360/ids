@@ -215,7 +215,7 @@ kbd {
   color: var(--in-color-text-secondary);
 }
 .appearance select { min-inline-size: 8.5rem; flex: 1 1 auto; }
-.appearance #language { min-inline-size: 12rem; }
+.appearance #language { min-inline-size: 14rem; }
 
 .docs-body {
   display: grid;

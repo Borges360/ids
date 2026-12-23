@@ -88,6 +88,8 @@ export interface TokenDef {
   value?: TokenValue | `{${string}}`;
   themes?: Partial<Record<Appearance, TokenValue | `{${string}}`>>;
   density?: Partial<Record<Density, TokenValue | `{${string}}`>>;
+  /** Valor com ponteiro preciso em janela larga; só a densidade focus compacta controles. */
+  fine?: { focus: TokenValue };
   meta: TokenMeta;
 }
 
@@ -100,5 +102,5 @@ export interface CatalogStats {
 
 export const PREFIX = "in";
 // Exported document metadata follows the package train; semantic token IDs/values are unchanged.
-export const VERSION = "1.6.0";
+export const VERSION = "2.0.0";
 export const DTCG_SPEC = "2025.10";

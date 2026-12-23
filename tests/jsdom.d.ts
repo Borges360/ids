@@ -2,7 +2,7 @@
 // Keep its dynamic DOM surface local to tests while preserving module typing.
 declare module "jsdom" {
   export class JSDOM {
-    constructor(html?: string, options?: { url?: string });
+    constructor(html?: string, options?: { url?: string; runScripts?: "outside-only" | "dangerously" });
     readonly window: any;
   }
 }

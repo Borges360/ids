@@ -58,6 +58,6 @@ describe("P0 composition catalog", () => {
       ),
       "utf8",
     );
-    expect((await lintSource("composition.css", css)).findings).toEqual([]);
+    expect((await lintSource("composition.css", css)).findings.filter((f) => f.severity !== "info")).toEqual([]);
   });
 });

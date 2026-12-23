@@ -64,6 +64,17 @@ describe("agent-core", () => {
     expect(findings.filter(({ kind }) => kind === "layout-risk")).toHaveLength(3);
   });
 
+  it("sinaliza família fora da identidade só em declaração de fonte", () => {
+    const kinds = (source: string) => auditSource("type.css", source).filter(({ kind }) => kind === "type").length;
+    expect(kinds(".a { font-family: Inter, sans-serif; }")).toBe(1);
+    expect(kinds('const style = { fontFamily: "JetBrains Mono" };')).toBe(1);
+    expect(kinds("const label = 'Inter';")).toBe(1);
+    expect(kinds("function chartInteractiveAttrs(label) { return chartInteractionHint; }")).toBe(0);
+    expect(kinds("<p>Internet e JetBrainsToolbox não são fontes.</p>")).toBe(0);
+    expect(validateUsage({ code: ".a { font: 14px Inter; }" }).ok).toBe(false);
+    expect(validateUsage({ code: "const chartInteractiveAttrs = 1;" }).ok).toBe(true);
+  });
+
   it("mantém cada token citado por recipes resolvível no catálogo", () => {
     for (const recipe of getComponentRecipe()) {
       for (const token of recipe.tokens) {

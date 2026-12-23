@@ -27,7 +27,13 @@ const historical = JSON.parse(
     "utf8",
   ),
 ) as HistoricalContract;
-it("preserves every historical token contract and resolved theme value", () => {
+const visualChanges = JSON.parse(
+  readFileSync(
+    new URL("../../packages/tokens/source/visual-changes.json", import.meta.url),
+    "utf8",
+  ),
+) as { tokens: Record<string, Record<string, string>> };
+it("preserves every historical token contract; values only move when declared", () => {
   expect(historical.declaredVersion).toBe("1.1.0");
   expect(historical.tokens).toHaveLength(316);
   const current = tokens.tokensById();
@@ -42,7 +48,7 @@ it("preserves every historical token contract and resolved theme value", () => {
           tokens.resolveToken(previous.id, theme as tokens.Appearance).value,
         ),
         previous.id + ":" + theme,
-      ).toBe(value);
+      ).toBe(visualChanges.tokens[previous.id]?.[theme] ?? value);
   }
 });
 it("preserves historical runtime exports and MCP tool names", () => {
