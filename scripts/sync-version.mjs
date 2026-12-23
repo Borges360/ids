@@ -8,7 +8,11 @@
 //                                           o harness o roda depois de gravar a versão)
 //   node scripts/sync-version.mjs --check  só verifica; sai com 6 se algo divergir
 //
+// Ao trocar a versão, a que sai é guardada antes em docs-archive/<versão>/ (a partir da tag v<versão>)
+// e continua na lista do site. Se não der para guardar, a troca falha: versão lançada não some.
+//
 // Sem pré-release (x.y.z-rc.n): a automação usa x.y.z e recusa outro formato.
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -135,9 +139,41 @@ export function syncVersion(root, { check = false } = {}) {
   return { version, changed, problems: problems ?? [] };
 }
 
+/**
+ * Guarda a versão que está saindo de "atual" e a mantém em versions.json como arquivada.
+ * Devolve a versão arquivada, ou null se não há troca ou se a versão que sai nunca foi lançada (sem tag).
+ */
+export function archiveReplaced(root) {
+  const versionsPath = join(root, "docs-archive", "versions.json");
+  if (!existsSync(versionsPath) || !existsSync(join(root, ".git"))) return null;
+  const version = readJson(join(root, "package.json")).version;
+  const data = readJson(versionsPath);
+  const index = data.versions?.findIndex((v) => v.status === "atual") ?? -1;
+  const old = data.versions?.[index]?.version;
+  if (!old || old === version || !SEMVER.test(old) || data.versions.some((v) => v.version === old && v.status === "arquivada")) return null;
+
+  const run = (cmd, args) => spawnSync(cmd, args, { cwd: root, encoding: "utf8" });
+  const git = (...args) => run("git", ["-c", "safe.directory=*", ...args]);
+  const tag = git("rev-parse", "--verify", "--quiet", `refs/tags/v${old}^{commit}`);
+  if (tag.status === 1) return null;
+  if (tag.status !== 0) throw new Error(`não foi possível procurar a tag v${old}: ${tag.stderr}`);
+
+  const script = fileURLToPath(new URL("./archive-docs-version.mjs", import.meta.url));
+  const archived = run(process.execPath, [script, `v${old}`, old]);
+  if (archived.status !== 0) throw new Error(`não foi possível guardar a versão ${old} antes de trocar para ${version}:\n${archived.stderr}`);
+  data.versions.splice(index + 1, 0, { version: old, status: "arquivada", path: `/v/${old}/` });
+  writeJson(versionsPath, data);
+  // A automação de release só adiciona arquivos já rastreados: a cópia nova precisa entrar no índice.
+  const added = git("add", "--", `docs-archive/${old}`);
+  if (added.status !== 0) throw new Error(`git add docs-archive/${old}: ${added.stderr}`);
+  return old;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const check = process.argv.includes("--check");
+  const archived = check ? null : archiveReplaced(root);
+  if (archived) console.log(`versão ${archived} guardada em docs-archive/${archived}`);
   const { version, changed, problems } = syncVersion(root, { check });
   if (check) {
     if (problems.length) { console.error(`✗ versão única ${version} divergente:\n${problems.map((p) => `  - ${p}`).join("\n")}\nRode: npm run version`); process.exitCode = 6; }

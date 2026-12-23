@@ -561,7 +561,7 @@ export function bundle(config: Config, gates: GateResult[]): EvidenceBundle {
     ...(config.governance.mode === "technical-autonomous"
       ? { governanceContractHash: governanceContractHash() }
       : {}),
-    inteiroVersion: "2.0.0",
+    inteiroVersion: "2.0.1",
     configId: config.project.id,
     configHash: hash(config),
     createdAt: new Date().toISOString(),
