@@ -3244,7 +3244,7 @@
     "layer": "semantic",
     "category": "color",
     "subcategory": "background",
-    "description": "Canvas da página. Dark: Obsidian. Light: off-white quente.",
+    "description": "Canvas da página. Dark: grafite, não preto. Light: off-white quente.",
     "sourceSection": "Arquitetura e especificação completa de tokens / Semântica de cores",
     "status": "source",
     "consumerFacing": true,
@@ -3259,14 +3259,22 @@
         "Não usar em cards elevados.",
         "Não substituir por #000000."
       ],
-      "a11y": "Par com text.primary deve atingir ≥ 4.5:1 (contrato: dark 17.21:1, light 16.78:1).",
+      "a11y": "Par com text.primary: alvo entre 12:1 e 15:1 (dark 13.66:1, light 14.17:1). AA é o piso; acima de 15:1 cansa em tela cheia de dados.",
       "examples": {
         "good": "background: var(--in-color-background-canvas);",
         "bad": "background: #0C0D12;"
       }
     },
     "themes": {
-      "dark": "{color.neutral.950}",
+      "dark": {
+        "colorSpace": "srgb",
+        "components": [
+          0.067,
+          0.071,
+          0.094
+        ],
+        "hex": "#111218"
+      },
       "light": {
         "colorSpace": "srgb",
         "components": [
@@ -3322,11 +3330,11 @@
       "dark": {
         "colorSpace": "srgb",
         "components": [
-          0.075,
-          0.082,
-          0.114
+          0.098,
+          0.106,
+          0.137
         ],
-        "hex": "#13151D"
+        "hex": "#191B23"
       },
       "light": {
         "colorSpace": "srgb",
@@ -3391,11 +3399,11 @@
       "dark": {
         "colorSpace": "srgb",
         "components": [
-          0.102,
-          0.114,
-          0.157
+          0.133,
+          0.145,
+          0.184
         ],
-        "hex": "#1A1D28"
+        "hex": "#22252F"
       },
       "light": {
         "colorSpace": "srgb",
@@ -3452,20 +3460,20 @@
       "dark": {
         "colorSpace": "srgb",
         "components": [
-          0.035,
-          0.039,
-          0.059
+          0.051,
+          0.055,
+          0.075
         ],
-        "hex": "#090A0F"
+        "hex": "#0D0E13"
       },
       "light": {
         "colorSpace": "srgb",
         "components": [
-          0.933,
-          0.918,
-          0.894
+          0.937,
+          0.925,
+          0.902
         ],
-        "hex": "#EEEAE4"
+        "hex": "#EFECE6"
       },
       "contrast-dark": {
         "colorSpace": "srgb",
@@ -3490,7 +3498,7 @@
     "layer": "semantic",
     "category": "color",
     "subcategory": "text",
-    "description": "Texto principal. Dark: Warm Frost. Light: quase-preto quente.",
+    "description": "Texto principal. Dark: marfim suave. Light: grafite quente.",
     "sourceSection": "Arquitetura e especificação completa de tokens / Semântica de cores",
     "status": "source",
     "consumerFacing": true,
@@ -3503,22 +3511,30 @@
       "avoid": [
         "Não reduzir opacidade para criar hierarquia."
       ],
-      "a11y": "≥ 4.5:1 contra canvas (contrato dark 17.21:1, light 16.78:1).",
+      "a11y": "Alvo entre 12:1 e 15:1 contra canvas (dark 13.66:1, light 14.17:1). Quem precisa de mais usa contrast-dark ou contrast-light.",
       "examples": {
         "good": "background: var(--in-color-text-primary);",
         "bad": "background: #0C0D12;"
       }
     },
     "themes": {
-      "dark": "{color.neutral.100}",
+      "dark": {
+        "colorSpace": "srgb",
+        "components": [
+          0.875,
+          0.863,
+          0.839
+        ],
+        "hex": "#DFDCD6"
+      },
       "light": {
         "colorSpace": "srgb",
         "components": [
-          0.086,
-          0.078,
-          0.102
+          0.149,
+          0.137,
+          0.176
         ],
-        "hex": "#16141A"
+        "hex": "#26232D"
       },
       "contrast-dark": {
         "colorSpace": "srgb",
@@ -3574,11 +3590,11 @@
       "dark": {
         "colorSpace": "srgb",
         "components": [
-          0.725,
-          0.706,
-          0.773
+          0.671,
+          0.655,
+          0.71
         ],
-        "hex": "#B9B4C5"
+        "hex": "#ABA7B5"
       },
       "light": {
         "colorSpace": "srgb",
@@ -3635,11 +3651,11 @@
       "dark": {
         "colorSpace": "srgb",
         "components": [
-          0.545,
-          0.529,
-          0.573
+          0.569,
+          0.553,
+          0.6
         ],
-        "hex": "#8B8792"
+        "hex": "#918D99"
       },
       "light": {
         "colorSpace": "srgb",
@@ -3746,8 +3762,24 @@
       }
     },
     "themes": {
-      "dark": "{color.neutral.800}",
-      "light": "{color.neutral.300}",
+      "dark": {
+        "colorSpace": "srgb",
+        "components": [
+          0.173,
+          0.18,
+          0.224
+        ],
+        "hex": "#2C2E39"
+      },
+      "light": {
+        "colorSpace": "srgb",
+        "components": [
+          0.886,
+          0.867,
+          0.835
+        ],
+        "hex": "#E2DDD5"
+      },
       "contrast-dark": "{color.neutral.500}",
       "contrast-light": "{color.neutral.700}"
     }
@@ -3776,7 +3808,7 @@
       "avoid": [
         "Não usar como focus ring."
       ],
-      "a11y": "Contraste de identificação do componente ≥ 3:1.",
+      "a11y": "Entre 3:1 e 4:1 contra surface, raised e canvas: identifica o controle sem competir com o conteúdo.",
       "examples": {
         "good": "background: var(--in-color-border-interactive);",
         "bad": "background: #0C0D12;"
@@ -3787,19 +3819,19 @@
         "colorSpace": "srgb",
         "components": [
           0.439,
-          0.42,
-          0.463
+          0.431,
+          0.494
         ],
-        "hex": "#706B76"
+        "hex": "#706E7E"
       },
       "light": {
         "colorSpace": "srgb",
         "components": [
-          0.427,
-          0.404,
-          0.459
+          0.541,
+          0.522,
+          0.576
         ],
-        "hex": "#6D6775"
+        "hex": "#8A8593"
       },
       "contrast-dark": "{color.neutral.400}",
       "contrast-light": "{color.neutral.700}"
@@ -3836,8 +3868,24 @@
       }
     },
     "themes": {
-      "dark": "{color.neutral.400}",
-      "light": "{color.neutral.700}",
+      "dark": {
+        "colorSpace": "srgb",
+        "components": [
+          0.557,
+          0.545,
+          0.604
+        ],
+        "hex": "#8E8B9A"
+      },
+      "light": {
+        "colorSpace": "srgb",
+        "components": [
+          0.427,
+          0.404,
+          0.459
+        ],
+        "hex": "#6D6775"
+      },
       "contrast-dark": "{color.neutral.200}",
       "contrast-light": "{color.neutral.900}"
     }
@@ -4497,8 +4545,24 @@
       }
     },
     "themes": {
-      "dark": "{color.violet.950}",
-      "light": "{color.violet.050}",
+      "dark": {
+        "colorSpace": "srgb",
+        "components": [
+          0.141,
+          0.122,
+          0.271
+        ],
+        "hex": "#241F45"
+      },
+      "light": {
+        "colorSpace": "srgb",
+        "components": [
+          0.945,
+          0.925,
+          1
+        ],
+        "hex": "#F1ECFF"
+      },
       "contrast-dark": "{color.violet.900}",
       "contrast-light": "{color.violet.100}"
     }
@@ -6665,6 +6729,12 @@
         "value": 44,
         "unit": "px"
       }
+    },
+    "fine": {
+      "focus": {
+        "value": 36,
+        "unit": "px"
+      }
     }
   },
   {
@@ -6858,7 +6928,7 @@
     "layer": "primitive",
     "category": "typography",
     "subcategory": "weight",
-    "description": "Peso 500. Ênfase leve. Recursive wght 300–1000.",
+    "description": "Peso 480. Ênfase leve. Recursive wght 300–1000.",
     "sourceSection": "Arquitetura / Tipografia / Pesos",
     "status": "source",
     "consumerFacing": true,
@@ -6877,7 +6947,7 @@
         "bad": "font-weight: 350;"
       }
     },
-    "value": 500
+    "value": 480
   },
   {
     "id": "font.weight.semibold",
@@ -6890,7 +6960,7 @@
     "layer": "primitive",
     "category": "typography",
     "subcategory": "weight",
-    "description": "Peso 600. Labels e títulos médios. Recursive wght 300–1000.",
+    "description": "Peso 560. Labels e títulos médios. Recursive engorda cedo: 600 já lê como negrito em tela.",
     "sourceSection": "Arquitetura / Tipografia / Pesos",
     "status": "source",
     "consumerFacing": true,
@@ -6909,7 +6979,7 @@
         "bad": "font-weight: 350;"
       }
     },
-    "value": 600
+    "value": 560
   },
   {
     "id": "font.weight.bold",
@@ -6922,7 +6992,7 @@
     "layer": "primitive",
     "category": "typography",
     "subcategory": "weight",
-    "description": "Peso 700. Display e h1. Recursive wght 300–1000.",
+    "description": "Peso 640. Display e h1. Recursive wght 300–1000.",
     "sourceSection": "Arquitetura / Tipografia / Pesos",
     "status": "source",
     "consumerFacing": true,
@@ -6941,7 +7011,7 @@
         "bad": "font-weight: 350;"
       }
     },
-    "value": 700
+    "value": 640
   },
   {
     "id": "font.weight.strong",
@@ -6954,7 +7024,7 @@
     "layer": "primitive",
     "category": "typography",
     "subcategory": "weight",
-    "description": "Peso 800. Ênfase máxima rara. Recursive wght 300–1000.",
+    "description": "Peso 740. Ênfase máxima rara. Recursive wght 300–1000.",
     "sourceSection": "Arquitetura / Tipografia / Pesos",
     "status": "source",
     "consumerFacing": true,
@@ -6973,7 +7043,7 @@
         "bad": "font-weight: 350;"
       }
     },
-    "value": 800
+    "value": 740
   },
   {
     "id": "font.voice.rational",
@@ -7123,7 +7193,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "display",
-    "description": "Display extra. Hero. 64/68, weight 700, tracking -0.035em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Display extra. Hero. 64/68, weight 660, tracking -0.035em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -7149,7 +7219,7 @@
         "value": 64,
         "unit": "px"
       },
-      "fontWeight": 700,
+      "fontWeight": 660,
       "lineHeight": {
         "value": 68,
         "unit": "px"
@@ -7263,7 +7333,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 700
+    "value": 660
   },
   {
     "id": "type.display.xl.tracking",
@@ -7313,7 +7383,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "display",
-    "description": "Display large. 52/56, weight 700, tracking -0.032em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Display large. 52/56, weight 660, tracking -0.032em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -7339,7 +7409,7 @@
         "value": 52,
         "unit": "px"
       },
-      "fontWeight": 700,
+      "fontWeight": 660,
       "lineHeight": {
         "value": 56,
         "unit": "px"
@@ -7453,7 +7523,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 700
+    "value": 660
   },
   {
     "id": "type.display.lg.tracking",
@@ -7503,7 +7573,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "heading",
-    "description": "Heading 1. 40/44, weight 700, tracking -0.025em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Heading 1. 36/42, weight 620, tracking -0.025em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -7526,12 +7596,12 @@
     "value": {
       "fontFamily": "{font.family.sans}",
       "fontSize": {
-        "value": 40,
+        "value": 36,
         "unit": "px"
       },
-      "fontWeight": 700,
+      "fontWeight": 620,
       "lineHeight": {
-        "value": 44,
+        "value": 42,
         "unit": "px"
       },
       "letterSpacing": {
@@ -7572,8 +7642,18 @@
       }
     },
     "value": {
-      "value": 40,
+      "value": 36,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 36,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 30,
+        "unit": "px"
+      }
     }
   },
   {
@@ -7608,8 +7688,18 @@
       }
     },
     "value": {
-      "value": 44,
+      "value": 42,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 42,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 36,
+        "unit": "px"
+      }
     }
   },
   {
@@ -7643,7 +7733,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 700
+    "value": 620
   },
   {
     "id": "type.heading.h1.tracking",
@@ -7693,7 +7783,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "heading",
-    "description": "Heading 2. 32/38, weight 650, tracking -0.02em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Heading 2. 28/34, weight 600, tracking -0.02em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -7716,12 +7806,12 @@
     "value": {
       "fontFamily": "{font.family.sans}",
       "fontSize": {
-        "value": 32,
+        "value": 28,
         "unit": "px"
       },
-      "fontWeight": 650,
+      "fontWeight": 600,
       "lineHeight": {
-        "value": 38,
+        "value": 34,
         "unit": "px"
       },
       "letterSpacing": {
@@ -7762,8 +7852,18 @@
       }
     },
     "value": {
-      "value": 32,
+      "value": 28,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 28,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   },
   {
@@ -7798,8 +7898,18 @@
       }
     },
     "value": {
-      "value": 38,
+      "value": 34,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 34,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 30,
+        "unit": "px"
+      }
     }
   },
   {
@@ -7833,7 +7943,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 650
+    "value": 600
   },
   {
     "id": "type.heading.h2.tracking",
@@ -7883,7 +7993,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "heading",
-    "description": "Heading 3. 24/30, weight 650, tracking -0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Heading 3. 22/28, weight 580, tracking -0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -7906,12 +8016,12 @@
     "value": {
       "fontFamily": "{font.family.sans}",
       "fontSize": {
-        "value": 24,
+        "value": 22,
         "unit": "px"
       },
-      "fontWeight": 650,
+      "fontWeight": 580,
       "lineHeight": {
-        "value": 30,
+        "value": 28,
         "unit": "px"
       },
       "letterSpacing": {
@@ -7952,8 +8062,18 @@
       }
     },
     "value": {
-      "value": 24,
+      "value": 22,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 22,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 20,
+        "unit": "px"
+      }
     }
   },
   {
@@ -7988,8 +8108,18 @@
       }
     },
     "value": {
-      "value": 30,
+      "value": 28,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 28,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 26,
+        "unit": "px"
+      }
     }
   },
   {
@@ -8023,7 +8153,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 650
+    "value": 580
   },
   {
     "id": "type.heading.h3.tracking",
@@ -8072,7 +8202,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "title",
-    "description": "Title de card/seção. 20/26, weight 600, tracking -0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Title de card/seção. 20/26, weight 560, tracking -0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -8098,7 +8228,7 @@
         "value": 20,
         "unit": "px"
       },
-      "fontWeight": 600,
+      "fontWeight": 560,
       "lineHeight": {
         "value": 26,
         "unit": "px"
@@ -8142,6 +8272,16 @@
     "value": {
       "value": 20,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 20,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 17,
+        "unit": "px"
+      }
     }
   },
   {
@@ -8177,6 +8317,16 @@
     "value": {
       "value": 26,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 26,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   },
   {
@@ -8209,7 +8359,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 600
+    "value": 560
   },
   {
     "id": "type.title.tracking",
@@ -8519,6 +8669,16 @@
     "value": {
       "value": 16,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 16,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 15,
+        "unit": "px"
+      }
     }
   },
   {
@@ -8555,6 +8715,16 @@
     "value": {
       "value": 25,
       "unit": "px"
+    },
+    "density": {
+      "calm": {
+        "value": 25,
+        "unit": "px"
+      },
+      "focus": {
+        "value": 23,
+        "unit": "px"
+      }
     }
   },
   {
@@ -8827,7 +8997,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "label",
-    "description": "Label de controle. 13/17, weight 600, tracking 0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Label de controle. 13/17, weight 500, tracking 0.01em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -8853,7 +9023,7 @@
         "value": 13,
         "unit": "px"
       },
-      "fontWeight": 600,
+      "fontWeight": 500,
       "lineHeight": {
         "value": 17,
         "unit": "px"
@@ -8964,7 +9134,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 600
+    "value": 500
   },
   {
     "id": "type.label.tracking",
@@ -9012,7 +9182,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "caption",
-    "description": "Caption e metadata. 12/16, weight 450, tracking 0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Caption e metadata. 12/16, weight 430, tracking 0.015em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -9038,7 +9208,7 @@
         "value": 12,
         "unit": "px"
       },
-      "fontWeight": 450,
+      "fontWeight": 430,
       "lineHeight": {
         "value": 16,
         "unit": "px"
@@ -9149,7 +9319,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 450
+    "value": 430
   },
   {
     "id": "type.caption.tracking",
@@ -9382,7 +9552,7 @@
     "layer": "semantic",
     "category": "typography",
     "subcategory": "overline",
-    "description": "Overline / kicker. 11/16, weight 650, tracking 0.08em. Composto DTCG (não compartilha o path com métricas filhas).",
+    "description": "Overline / kicker. 11/16, weight 560, tracking 0.08em. Composto DTCG (não compartilha o path com métricas filhas).",
     "sourceSection": "Arquitetura / Tipografia",
     "status": "source",
     "consumerFacing": true,
@@ -9408,7 +9578,7 @@
         "value": 11,
         "unit": "px"
       },
-      "fontWeight": 650,
+      "fontWeight": 560,
       "lineHeight": {
         "value": 16,
         "unit": "px"
@@ -9519,7 +9689,7 @@
         "bad": "font-weight: bolder"
       }
     },
-    "value": 650
+    "value": 560
   },
   {
     "id": "type.overline.tracking",
@@ -11511,7 +11681,7 @@
     "layer": "semantic",
     "category": "density",
     "subcategory": "touch",
-    "description": "Target mínimo interno para controles primários: 44×44 CSS px.",
+    "description": "Target mínimo de controles: 44×44 CSS px no toque; 36×36 com ponteiro preciso na densidade focus.",
     "sourceSection": "Componentes / Estados / Target",
     "status": "source",
     "consumerFacing": true,
@@ -11522,9 +11692,9 @@
         "Botões, inputs, hits de navegação primária."
       ],
       "avoid": [
-        "Não reduzir abaixo de 44px em controles primários."
+        "Não fixar altura local; no toque, não reduzir abaixo de 44px."
       ],
-      "a11y": "Gate INTEIRO. WCAG AA mínimo é 24px; INTEIRO exige 44px.",
+      "a11y": "WCAG 2.2 AA pede 24px. INTEIRO usa 44px no toque e 36px com ponteiro preciso em focus.",
       "examples": {
         "good": "min-block-size: var(--in-touch-target-min);",
         "bad": "height: 28px no botão primary"
@@ -11533,6 +11703,12 @@
     "value": {
       "value": 44,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 36,
+        "unit": "px"
+      }
     }
   },
   {
@@ -11569,6 +11745,12 @@
     "value": {
       "value": 36,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 30,
+        "unit": "px"
+      }
     }
   },
   {
@@ -11677,6 +11859,12 @@
     "value": {
       "value": 44,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 36,
+        "unit": "px"
+      }
     }
   },
   {
@@ -11785,6 +11973,12 @@
     "value": {
       "value": 52,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 44,
+        "unit": "px"
+      }
     }
   },
   {
@@ -11898,6 +12092,12 @@
     "value": {
       "value": 36,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 30,
+        "unit": "px"
+      }
     }
   },
   {
@@ -11939,6 +12139,12 @@
     "value": {
       "value": 44,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 36,
+        "unit": "px"
+      }
     }
   },
   {
@@ -11980,6 +12186,12 @@
     "value": {
       "value": 52,
       "unit": "px"
+    },
+    "fine": {
+      "focus": {
+        "value": 44,
+        "unit": "px"
+      }
     }
   },
   {
@@ -12324,7 +12536,14 @@
         "bad": "border-radius: 32px em card de tabela"
       }
     },
-    "value": "{radius.lg}"
+    "value": "{radius.lg}",
+    "density": {
+      "calm": "{radius.lg}",
+      "focus": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
   },
   {
     "id": "color.accent",

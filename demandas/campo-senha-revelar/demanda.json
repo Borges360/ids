@@ -4,7 +4,7 @@
   "titulo": "Campo de senha com mostrar/ocultar",
   "tipo": "variante",
   "categoria": "forms",
-  "status": "aberta",
+  "status": "planejada",
   "sinonimos": [
     "password field",
     "senha",
@@ -13,7 +13,7 @@
   ],
   "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-11-29",
+  "atualizadaEm": "2026-12-23",
   "ocorrencias": [
     {
       "projeto": "revisor",

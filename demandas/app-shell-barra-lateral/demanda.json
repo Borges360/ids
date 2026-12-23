@@ -4,7 +4,7 @@
   "titulo": "AppShell com barra lateral de altura total e cabeçalho móvel contextual",
   "tipo": "variante",
   "categoria": "templates",
-  "status": "aberta",
+  "status": "planejada",
   "sinonimos": [
     "sidebar layout",
     "shell de aplicação",
@@ -14,7 +14,7 @@
   ],
   "resumo": "Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-11-29",
+  "atualizadaEm": "2026-12-23",
   "ocorrencias": [
     {
       "projeto": "revisor",

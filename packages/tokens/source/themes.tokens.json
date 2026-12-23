@@ -7,8 +7,16 @@
         "background": {
           "canvas": {
             "$type": "color",
-            "$value": "{color.neutral.950}",
-            "$description": "Canvas da página. Dark: Obsidian. Light: off-white quente.",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.067,
+                0.071,
+                0.094
+              ],
+              "hex": "#111218"
+            },
+            "$description": "Canvas da página. Dark: grafite, não preto. Light: off-white quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.background.canvas",
@@ -28,11 +36,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.075,
-                0.082,
-                0.114
+                0.098,
+                0.106,
+                0.137
               ],
-              "hex": "#13151D"
+              "hex": "#191B23"
             },
             "$description": "Superfície padrão de cards e painéis.",
             "$extensions": {
@@ -54,11 +62,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.102,
-                0.114,
-                0.157
+                0.133,
+                0.145,
+                0.184
               ],
-              "hex": "#1A1D28"
+              "hex": "#22252F"
             },
             "$description": "Superfície elevada (dropdown, popover, sticky).",
             "$extensions": {
@@ -80,11 +88,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.035,
-                0.039,
-                0.059
+                0.051,
+                0.055,
+                0.075
               ],
-              "hex": "#090A0F"
+              "hex": "#0D0E13"
             },
             "$description": "Superfície rebaixada. Campos readonly, wells, áreas de recuo.",
             "$extensions": {
@@ -105,8 +113,16 @@
         "text": {
           "primary": {
             "$type": "color",
-            "$value": "{color.neutral.100}",
-            "$description": "Texto principal. Dark: Warm Frost. Light: quase-preto quente.",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.875,
+                0.863,
+                0.839
+              ],
+              "hex": "#DFDCD6"
+            },
+            "$description": "Texto principal. Dark: marfim suave. Light: grafite quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.text.primary",
@@ -126,11 +142,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.725,
-                0.706,
-                0.773
+                0.671,
+                0.655,
+                0.71
               ],
-              "hex": "#B9B4C5"
+              "hex": "#ABA7B5"
             },
             "$description": "Texto secundário. Metadados e apoio.",
             "$extensions": {
@@ -152,11 +168,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.545,
-                0.529,
-                0.573
+                0.569,
+                0.553,
+                0.6
               ],
-              "hex": "#8B8792"
+              "hex": "#918D99"
             },
             "$description": "Texto terciário. Menor prioridade perceptiva.",
             "$extensions": {
@@ -203,7 +219,15 @@
         "border": {
           "subtle": {
             "$type": "color",
-            "$value": "{color.neutral.800}",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.173,
+                0.18,
+                0.224
+              ],
+              "hex": "#2C2E39"
+            },
             "$description": "Borda silenciosa. Estrutura que não chama atenção.",
             "$extensions": {
               "dev.inteiro": {
@@ -225,10 +249,10 @@
               "colorSpace": "srgb",
               "components": [
                 0.439,
-                0.42,
-                0.463
+                0.431,
+                0.494
               ],
-              "hex": "#706B76"
+              "hex": "#706E7E"
             },
             "$description": "Borda de controles em rest.",
             "$extensions": {
@@ -247,7 +271,15 @@
           },
           "strong": {
             "$type": "color",
-            "$value": "{color.neutral.400}",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.557,
+                0.545,
+                0.604
+              ],
+              "hex": "#8E8B9A"
+            },
             "$description": "Borda enfática. Hover de input, ênfase estrutural.",
             "$extensions": {
               "dev.inteiro": {
@@ -339,7 +371,15 @@
           },
           "subtle": {
             "$type": "color",
-            "$value": "{color.violet.950}",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.141,
+                0.122,
+                0.271
+              ],
+              "hex": "#241F45"
+            },
             "$description": "Fundo sutil de identidade.",
             "$extensions": {
               "dev.inteiro": {
@@ -974,7 +1014,7 @@
               ],
               "hex": "#F7F5F1"
             },
-            "$description": "Canvas da página. Dark: Obsidian. Light: off-white quente.",
+            "$description": "Canvas da página. Dark: grafite, não preto. Light: off-white quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.background.canvas",
@@ -1046,11 +1086,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.933,
-                0.918,
-                0.894
+                0.937,
+                0.925,
+                0.902
               ],
-              "hex": "#EEEAE4"
+              "hex": "#EFECE6"
             },
             "$description": "Superfície rebaixada. Campos readonly, wells, áreas de recuo.",
             "$extensions": {
@@ -1074,13 +1114,13 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.086,
-                0.078,
-                0.102
+                0.149,
+                0.137,
+                0.176
               ],
-              "hex": "#16141A"
+              "hex": "#26232D"
             },
-            "$description": "Texto principal. Dark: Warm Frost. Light: quase-preto quente.",
+            "$description": "Texto principal. Dark: marfim suave. Light: grafite quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.text.primary",
@@ -1169,7 +1209,15 @@
         "border": {
           "subtle": {
             "$type": "color",
-            "$value": "{color.neutral.300}",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.886,
+                0.867,
+                0.835
+              ],
+              "hex": "#E2DDD5"
+            },
             "$description": "Borda silenciosa. Estrutura que não chama atenção.",
             "$extensions": {
               "dev.inteiro": {
@@ -1190,11 +1238,11 @@
             "$value": {
               "colorSpace": "srgb",
               "components": [
-                0.427,
-                0.404,
-                0.459
+                0.541,
+                0.522,
+                0.576
               ],
-              "hex": "#6D6775"
+              "hex": "#8A8593"
             },
             "$description": "Borda de controles em rest.",
             "$extensions": {
@@ -1213,7 +1261,15 @@
           },
           "strong": {
             "$type": "color",
-            "$value": "{color.neutral.700}",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.427,
+                0.404,
+                0.459
+              ],
+              "hex": "#6D6775"
+            },
             "$description": "Borda enfática. Hover de input, ênfase estrutural.",
             "$extensions": {
               "dev.inteiro": {
@@ -1305,7 +1361,15 @@
           },
           "subtle": {
             "$type": "color",
-            "$value": "{color.violet.050}",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.945,
+                0.925,
+                1
+              ],
+              "hex": "#F1ECFF"
+            },
             "$description": "Fundo sutil de identidade.",
             "$extensions": {
               "dev.inteiro": {
@@ -1916,7 +1980,7 @@
           "canvas": {
             "$type": "color",
             "$value": "{color.neutral.950}",
-            "$description": "Canvas da página. Dark: Obsidian. Light: off-white quente.",
+            "$description": "Canvas da página. Dark: grafite, não preto. Light: off-white quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.background.canvas",
@@ -2014,7 +2078,7 @@
               ],
               "hex": "#FFFDF8"
             },
-            "$description": "Texto principal. Dark: Warm Frost. Light: quase-preto quente.",
+            "$description": "Texto principal. Dark: marfim suave. Light: grafite quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.text.primary",
@@ -2858,7 +2922,7 @@
               ],
               "hex": "#FFFDF8"
             },
-            "$description": "Canvas da página. Dark: Obsidian. Light: off-white quente.",
+            "$description": "Canvas da página. Dark: grafite, não preto. Light: off-white quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.background.canvas",
@@ -2956,7 +3020,7 @@
               ],
               "hex": "#0C0D12"
             },
-            "$description": "Texto principal. Dark: Warm Frost. Light: quase-preto quente.",
+            "$description": "Texto principal. Dark: marfim suave. Light: grafite quente.",
             "$extensions": {
               "dev.inteiro": {
                 "id": "color.text.primary",

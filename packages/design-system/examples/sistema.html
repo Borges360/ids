@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR" data-in-theme="auto" data-in-density="focus">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pedidos · Sistema de referência INTEIRO</title>
+    <link rel="stylesheet" href="ids/fonts.css" />
+    <link rel="stylesheet" href="ids/tokens.css" />
+    <link rel="stylesheet" href="ids/components.css" />
+    <script src="ids/theme.js"></script>
+    <script src="ids/inteiro.js" defer></script>
+  </head>
+  <body>
+    <a class="in-skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="in-system">
+      <nav class="in-system__sidebar" aria-label="Principal">
+        <a class="in-system__brand" href="#">Oficina</a>
+        <div class="in-nav-group">
+          <a class="in-nav-item" href="#">Visão geral</a>
+          <a class="in-nav-item" href="#" aria-current="page">Pedidos <span class="in-nav-item__count">8</span></a>
+          <a class="in-nav-item" href="#">Clientes</a>
+        </div>
+        <div class="in-nav-group">
+          <span class="in-nav-group__label">Sistema</span>
+          <a class="in-nav-item" href="#">Usuários</a>
+          <a class="in-nav-item" href="#">Integrações</a>
+        </div>
+        <div class="in-system__foot">
+          <button class="in-button in-button--ghost in-button--sm in-theme-toggle" type="button" data-in-theme-toggle>Tema escuro</button>
+        </div>
+      </nav>
+      <div class="in-system__work">
+        <header class="in-system__topbar">
+          <button class="in-button in-button--ghost in-system__menu" type="button" data-in-menu-toggle aria-expanded="false">Menu</button>
+          <span>Pedidos</span>
+          <button class="in-button in-button--secondary" type="button">Exportar</button>
+        </header>
+        <main class="in-system__page in-enter" id="conteudo">
+          <div class="in-page-head">
+            <div>
+              <h1>Pedidos</h1>
+              <p>Últimos 30 dias, até 23/12/2026</p>
+            </div>
+            <button class="in-button in-button--primary" type="button">Novo pedido</button>
+          </div>
+          <div class="in-kpis">
+            <div class="in-kpi"><span class="in-kpi__label">Faturado</span><p class="in-kpi__value">R$ 48.210,90</p><p class="in-kpi__note"><span class="in-delta" data-in-trend="good">+8,2%</span> ante o mês anterior</p></div>
+            <div class="in-kpi"><span class="in-kpi__label">Em aberto</span><p class="in-kpi__value">8</p><p class="in-kpi__note">2 vencem hoje</p></div>
+            <div class="in-kpi"><span class="in-kpi__label">Prazo médio</span><p class="in-kpi__value">3,4 dias</p><p class="in-kpi__note"><span class="in-delta" data-in-trend="bad">+0,6</span> dia</p></div>
+          </div>
+          <section class="in-card" aria-labelledby="lista">
+            <div class="in-panel-head">
+              <h2 id="lista">Todos os pedidos</h2>
+              <form class="in-toolbar">
+                <div class="in-field"><label class="in-field__label" for="busca">Buscar</label><input class="in-input" id="busca" type="search" /></div>
+                <div class="in-field"><label class="in-field__label" for="estado">Situação</label><select class="in-input" id="estado"><option>Todas</option><option>Em aberto</option></select></div>
+                <button class="in-button in-button--secondary" type="button">Filtrar</button>
+              </form>
+            </div>
+            <div class="in-bulk-bar" id="lote" hidden><span><span data-in-select-count>0</span> selecionados</span><button class="in-button in-button--secondary in-button--sm" type="button">Arquivar</button></div>
+            <div class="in-table-wrap" role="region" aria-label="Tabela de pedidos" tabindex="0">
+              <table class="in-table">
+                <thead><tr><th scope="col"><input type="checkbox" data-in-select-all="lote" aria-label="Selecionar todos" /></th><th scope="col">Cliente</th><th scope="col">Entrada</th><th scope="col">Situação</th><th scope="col" data-in-align="end">Valor</th></tr></thead>
+                <tbody>
+                  <tr><td><input type="checkbox" aria-label="Selecionar Marcenaria Alves" /></td><td>Marcenaria Alves</td><td>22/12/2026</td><td><span class="in-badge in-badge--success">Pago</span></td><td data-in-align="end">R$ 1.280,00</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Selecionar Água Clara" /></td><td>Água Clara</td><td>03/12/2026</td><td><span class="in-badge in-badge--warning">Vence hoje</span></td><td data-in-align="end">R$ 940,50</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Selecionar Estúdio Norte" /></td><td>Estúdio Norte</td><td>15/11/2026</td><td><span class="in-badge in-badge--danger">Atrasado</span></td><td data-in-align="end">R$ 12.400,00</td></tr>
+                  <tr><td><input type="checkbox" aria-label="Selecionar Zilda Reis" /></td><td>Zilda Reis</td><td>09/12/2026</td><td><span class="in-badge">Rascunho</span></td><td data-in-align="end">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div class="in-panels">
+            <section class="in-card" aria-labelledby="cadastro">
+              <div class="in-panel-head"><h2 id="cadastro">Novo cliente</h2></div>
+              <form>
+                <div class="in-form-grid">
+                  <div class="in-field"><label class="in-field__label" for="nome">Nome</label><input class="in-input" id="nome" /></div>
+                  <div class="in-field"><label class="in-field__label" for="doc">CPF ou CNPJ, como aparece na nota fiscal emitida</label><input class="in-input" id="doc" aria-invalid="true" aria-describedby="doc-erro" /><p class="in-field__message" id="doc-erro">Faltam 2 dígitos.</p></div>
+                  <div class="in-field"><label class="in-field__label" for="desde">Cliente desde</label><input class="in-input" id="desde" type="date" /></div>
+                  <div class="in-field"><label class="in-field__label" for="contrato">Contrato</label><input class="in-input" id="contrato" type="file" /></div>
+                </div>
+                <div class="in-field"><label class="in-field__label" for="senha">Senha de acesso</label><div class="in-password"><input class="in-input" id="senha" type="password" autocomplete="new-password" /><button class="in-button in-button--secondary" type="button" data-in-reveal="senha" aria-pressed="false">Mostrar</button></div></div>
+                <div class="in-form-foot"><button class="in-button in-button--ghost" type="button">Cancelar</button><button class="in-button in-button--primary" type="submit">Salvar cliente</button></div>
+              </form>
+            </section>
+            <section class="in-card" aria-labelledby="entrega">
+              <div class="in-panel-head"><h2 id="entrega">Entrega</h2></div>
+              <fieldset class="in-fieldset in-stack">
+                <legend>Como enviar</legend>
+                <label class="in-choice-card"><input type="radio" name="envio" checked /><span>Retirada</span><span class="in-choice-card__detail">Pronto em 1 dia útil</span></label>
+                <label class="in-choice-card"><input type="radio" name="envio" /><span>Transportadora</span><span class="in-choice-card__detail">De 3 a 5 dias úteis</span></label>
+              </fieldset>
+              <dl class="in-dl"><div><dt>Subtotal</dt><dd>R$ 1.200,00</dd></div><div><dt>Frete</dt><dd>R$ 80,00</dd></div><div><dt>Total</dt><dd>R$ 1.280,00</dd></div></dl>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

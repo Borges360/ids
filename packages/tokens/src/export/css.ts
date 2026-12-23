@@ -46,7 +46,10 @@ function emitBlock(theme: Appearance, tokens: TokenDef[]): string {
 export function emitDensityCss(): string {
   const tokens = allTokens().filter((t) => t.density);
   const blocks = (["calm", "focus"] as const).map((density) => {
-    const lines = [`[data-in-density="${density}"] {`];
+    /* O bloco de tema em :root tem especificidade (0,2,0): sem o par em :root a densidade perderia. */
+    const lines = [
+      `:root[data-in-density="${density}"][data-in-density], [data-in-density="${density}"] {`,
+    ];
     for (const token of tokens) {
       const value = token.density?.[density];
       if (value === undefined) continue;
@@ -58,6 +61,18 @@ export function emitDensityCss(): string {
     return lines.join("\n");
   });
   return blocks.join("\n\n");
+}
+
+/** Ponteiro preciso em janela larga: controles compactos só na densidade focus. Toque mantém 44 px. */
+export function emitFinePointerCss(): string {
+  const lines = allTokens()
+    .filter((t) => t.fine)
+    .map((t) => `    ${t.cssVar}: ${formatCssValue(t.fine!.focus)};`);
+  return `@media (pointer: fine) and (min-width: 768px) {
+  :root[data-in-density="focus"][data-in-density], [data-in-density="focus"] {
+${lines.join("\n")}
+  }
+}`;
 }
 
 export function emitCss(theme?: Appearance): string {
@@ -77,7 +92,14 @@ export function emitCss(theme?: Appearance): string {
 }`;
   const auto = `@media (prefers-color-scheme: light) {\n${emitBlock("light", tokens).replace('[data-in-theme="light"]', ':root:not([data-in-theme]), [data-in-theme="auto"]')}\n}`;
   return (
-    [header, themeBlocks, emitDensityCss(), reduced, auto].join("\n\n") + "\n"
+    [
+      header,
+      themeBlocks,
+      auto,
+      emitDensityCss(),
+      emitFinePointerCss(),
+      reduced,
+    ].join("\n\n") + "\n"
   );
 }
 

@@ -490,6 +490,21 @@
       "type": "string | undefined"
     }
   ],
+  "compareValues": [],
+  "useSort": [],
+  "SortHeader": [
+    {
+      "name": "direction",
+      "required": true,
+      "type": "\"none\" | \"ascending\" | \"descending\""
+    },
+    {
+      "name": "onSort",
+      "required": true,
+      "type": "() => void"
+    }
+  ],
+  "ThemeToggle": [],
   "DataTable": [
     {
       "name": "rows",

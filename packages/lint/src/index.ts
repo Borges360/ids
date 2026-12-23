@@ -36,6 +36,8 @@ const color =
   /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|color)\(|^(?:red|blue|green|yellow|black|white|gray|grey|orange|purple|pink|navy|teal|maroon|silver|lime|aqua|fuchsia|olive)$/i;
 const styleProps =
   /^(?:color|background(?:-color)?|border(?:-(?:top|left|right|bottom))?(?:-color)?|fill|stroke|box-shadow|text-shadow|outline(?:-color)?)$/i;
+const skin =
+  /^(?:color|background|border|box-shadow|font|letter-spacing|line-height|padding|(?:min-|max-)?(?:height|block-size)|outline|text-transform)/;
 const tokens = allTokens();
 const vars = new Set(
   tokens.map((t) => t.cssVar.replace(/^var\((.+)\)$/, "$1")),
@@ -93,6 +95,53 @@ export async function lintSource(
         status: severity === "warning" ? "needs_review" : "failed",
       }),
     );
+  /** Orienta sem reprovar quem só atualizou a versão; com --strict, bloqueia. */
+  const guide = (ruleId: string, message: string, offset: number) => {
+    push(ruleId, message, offset, "info");
+    findings.at(-1)!.status = "passed";
+  };
+  const checkRule = (rule: postcss.Rule, base: number) => {
+    const offset = base + (rule.source?.start?.offset ?? 0);
+    const subjects = rule.selectors.map(
+      (selector) => selector.split(/[\s>+~]+(?![^(]*\))/).at(-1) ?? "",
+    );
+    const official = subjects
+      .flatMap((subject) => subject.match(/\.in-[\w-]+/g) ?? [])
+      .find((name) => classes.has(name.slice(1)));
+    const props: string[] = [];
+    rule.each((node) => {
+      if (node.type === "decl") props.push(node.prop);
+    });
+    const visual = props.filter((prop) => skin.test(prop));
+    if (official && visual.length)
+      guide(
+        "IN-COMP-004",
+        `Local override of ${official} (${visual.join(", ")}); it stops this system from following IDS upgrades`,
+        offset,
+      );
+    if (
+      (official && /^\.in-(?:button|input)/.test(official)) ||
+      subjects.some((subject) => /^(?:button|input|select)\b/.test(subject))
+    )
+      if (props.some((prop) => /^(?:min-)?(?:height|block-size)$/.test(prop)))
+        guide(
+          "IN-FORM-001",
+          "Local control height misaligns fields and buttons that share a row",
+          offset,
+        );
+    rule.each((node) => {
+      if (
+        node.type === "decl" &&
+        node.prop === "font-weight" &&
+        /^(?:[7-9]\d\d|1000|bold|bolder)$|font-weight-strong/.test(node.value)
+      )
+        guide(
+          "IN-TYPE-001",
+          "Heavy text weight; product screens use medium or semibold tokens",
+          base + (node.source?.start?.offset ?? 0),
+        );
+    });
+  };
   const checkValue = (value: string, offset: number, visual = true) => {
     if (visual && color.test(value))
       push(
@@ -132,6 +181,7 @@ export async function lintSource(
         styleProps.test(d.prop),
       ),
     );
+    ast.walkRules((rule) => checkRule(rule, base));
     ast.walkComments((c) => {
       if (/inteiro-disable/.test(c.text))
         push(
@@ -165,6 +215,21 @@ export async function lintSource(
         .map((n) => n.attrs?.find((a) => a.name === "for")?.value)
         .filter(Boolean),
     );
+    const used = nodes.flatMap((n) => n.attrs ?? []);
+    if (
+      nodes.some(
+        (n) =>
+          n.tagName === "link" &&
+          n.attrs?.some((a) => a.name === "rel" && a.value === "stylesheet"),
+      ) &&
+      used.some((a) => a.name === "class" && /\bin-/.test(a.value)) &&
+      !used.some((a) => /^data-in-theme-(?:toggle|choice)$/.test(a.name))
+    )
+      guide(
+        "IN-THEME-001",
+        "Page offers no light/dark choice; load theme.js and add data-in-theme-toggle",
+        base,
+      );
     let mains = 0;
     const walk = (n: HtmlNode, parentLabel = false) => {
       const attrs = Object.fromEntries(
@@ -177,6 +242,16 @@ export async function lintSource(
           "Multiple main landmarks in page scope",
           off,
           "warning",
+        );
+      if (
+        n.tagName === "table" &&
+        !/\bin-(?:data-)?table\b/.test(attrs.class ?? "") &&
+        attrs["data-in-sort"] === undefined
+      )
+        guide(
+          "IN-TABLE-001",
+          "Table outside in-table gets no sorting, density or alignment",
+          off,
         );
       if (attrs.style) checkCss("x{" + attrs.style + "}", off);
       if (n.tagName === "style" && n.childNodes)
@@ -339,6 +414,16 @@ export async function lintSource(
                 a.name.getText(ast),
                 a.initializer?.getText(ast).replace(/^['"]|['"]$/g, "") ?? "",
               ]),
+          );
+        if (
+          tag === "table" &&
+          !/\bin-(?:data-)?table\b/.test(attrs.className ?? "") &&
+          !("data-in-sort" in attrs)
+        )
+          guide(
+            "IN-TABLE-001",
+            "Table outside in-table gets no sorting, density or alignment",
+            base + n.getStart(ast),
           );
         if (tag === "main" && ++mains > 1)
           push(
@@ -507,7 +592,10 @@ export async function lintSource(
       );
   if (options.strict)
     for (const item of active)
-      if (item.severity === "warning" && item.status === "needs_review") {
+      if (
+        (item.severity === "warning" && item.status === "needs_review") ||
+        item.severity === "info"
+      ) {
         item.severity = "error";
         item.status = "failed";
       }

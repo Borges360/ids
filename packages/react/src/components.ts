@@ -729,6 +729,96 @@ export interface DataColumn<T> {
   label: string;
   render?: (row: T) => ReactNode;
 }
+export interface SortState<K> {
+  key: K;
+  ascending: boolean;
+}
+/** Vazio fica no fim nos dois sentidos; número e data comparam por valor. */
+export function compareValues(a: unknown, b: unknown, ascending = true) {
+  const empty = (value: unknown) =>
+    value === null ||
+    value === undefined ||
+    value === "" ||
+    (typeof value === "number" && Number.isNaN(value));
+  if (empty(a) || empty(b)) return Number(empty(a)) - Number(empty(b));
+  const av = a instanceof Date ? a.getTime() : a;
+  const bv = b instanceof Date ? b.getTime() : b;
+  const result =
+    typeof av === "number" && typeof bv === "number"
+      ? av - bv
+      : String(av).localeCompare(String(bv), undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
+  return ascending ? result : -result;
+}
+/** Ordenação para tabelas próprias: `rows` ordenadas e `sortProps(key)` para cada SortHeader. */
+export function useSort<T, K extends string>(
+  rows: readonly T[],
+  value: (row: T, key: K) => unknown,
+  initial: SortState<K> | null = null,
+) {
+  const [sort, setSort] = useState<SortState<K> | null>(initial);
+  const sorted = sort
+    ? [...rows].sort((a, b) =>
+        compareValues(value(a, sort.key), value(b, sort.key), sort.ascending),
+      )
+    : [...rows];
+  return {
+    rows: sorted,
+    sort,
+    sortProps: (key: K) => ({
+      direction:
+        sort?.key !== key
+          ? ("none" as const)
+          : sort.ascending
+            ? ("ascending" as const)
+            : ("descending" as const),
+      onSort: () =>
+        setSort({ key, ascending: sort?.key === key ? !sort.ascending : true }),
+    }),
+  };
+}
+export function SortHeader({
+  direction,
+  onSort,
+  children,
+  ...props
+}: ComponentProps<"th"> & {
+  direction: "none" | "ascending" | "descending";
+  onSort: () => void;
+}) {
+  return h(
+    "th",
+    { scope: "col", ...props, "aria-sort": direction },
+    h("button", { type: "button", className: "in-sort", onClick: onSort }, children),
+  );
+}
+/** Alterna claro/escuro. Exige `@inteiro/design-system/theme` carregado no `<head>`. */
+export function ThemeToggle({
+  children = "Tema escuro",
+  className,
+  ...props
+}: ComponentProps<"button">) {
+  useEffect(() => {
+    const theme = (
+      window as unknown as { InteiroTheme?: { sync(): void } }
+    ).InteiroTheme;
+    theme?.sync();
+  }, []);
+  return h(
+    "button",
+    {
+      type: "button",
+      ...props,
+      "data-in-theme-toggle": "",
+      className: ["in-button in-button--ghost in-theme-toggle", className]
+        .filter(Boolean)
+        .join(" "),
+    } as ComponentProps<"button">,
+    children,
+  );
+}
 export function DataTable<T extends Record<string, unknown>>({
   rows,
   columns,
@@ -754,9 +844,6 @@ export function DataTable<T extends Record<string, unknown>>({
 }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [sort, setSort] = useState<{ key: keyof T; ascending: boolean } | null>(
-    null,
-  );
   const limit = Math.max(1, Math.floor(pageSize) || 10);
   const filtered = rows.filter((row) =>
     columns.some((col) =>
@@ -765,18 +852,10 @@ export function DataTable<T extends Record<string, unknown>>({
         .includes(query.toLocaleLowerCase()),
     ),
   );
-  if (sort)
-    filtered.sort((a, b) => {
-      const av = a[sort.key];
-      const bv = b[sort.key];
-      const result =
-        typeof av === "number" && typeof bv === "number"
-          ? av - bv
-          : String(av ?? "").localeCompare(String(bv ?? ""), undefined, {
-              numeric: true,
-            });
-      return result * (sort.ascending ? 1 : -1);
-    });
+  const {
+    rows: ordered,
+    sortProps,
+  } = useSort(filtered, (row, key: keyof T & string) => row[key]);
   const count = Math.max(1, Math.ceil(filtered.length / limit));
   const current = Math.min(page, count);
   return h(
@@ -810,30 +889,9 @@ export function DataTable<T extends Record<string, unknown>>({
             null,
             columns.map((col) =>
               h(
-                "th",
-                {
-                  key: col.key,
-                  scope: "col",
-                  "aria-sort":
-                    sort?.key === col.key
-                      ? sort.ascending
-                        ? "ascending"
-                        : "descending"
-                      : "none",
-                },
-                h(
-                  Button,
-                  {
-                    variant: "text",
-                    onClick: () =>
-                      setSort({
-                        key: col.key,
-                        ascending:
-                          sort?.key === col.key ? !sort.ascending : true,
-                      }),
-                  },
-                  col.label,
-                ),
+                SortHeader,
+                { key: col.key, ...sortProps(col.key) },
+                col.label,
               ),
             ),
           ),
@@ -842,7 +900,7 @@ export function DataTable<T extends Record<string, unknown>>({
           "tbody",
           null,
           filtered.length
-            ? filtered
+            ? ordered
                 .slice((current - 1) * limit, current * limit)
                 .map((row) =>
                   h(

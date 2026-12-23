@@ -4,7 +4,7 @@
   "titulo": "Lista de descrição (pares e métricas)",
   "tipo": "componente",
   "categoria": "display",
-  "status": "aberta",
+  "status": "planejada",
   "sinonimos": [
     "description list",
     "dl",
@@ -16,7 +16,7 @@
   ],
   "resumo": "Lista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-11-29",
+  "atualizadaEm": "2026-12-23",
   "ocorrencias": [
     {
       "projeto": "revisor",

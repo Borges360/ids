@@ -113,7 +113,7 @@ export const GUIDELINES: Guideline[] = [
     id: "accessibility",
     title: "Checklist de acessibilidade",
     sourceSection: "Checklist obrigatório de acessibilidade",
-    body: "Baseline WCAG 2.2 AA. Target primário INTEIRO 44×44. Focus ring 2px offset 2px. Estados são linguagem global.",
+    body: "Baseline WCAG 2.2 AA. Target INTEIRO: 44×44 no toque; 36×36 com mouse em densidade focus (AA pede 24×24). Focus ring 2px offset 2px. Estados são linguagem global.",
     rules: [
       "Texto normal ≥ 4.5:1. Texto grande ≥ 3:1. Componente ≥ 3:1.",
       "Focus visível e distinto de selected.",
@@ -126,6 +126,27 @@ export const GUIDELINES: Guideline[] = [
       "Propriedades lógicas: margin-inline, border-inline-start, text-align: start."
     ],
     avoid: ["Remover outline.", "Erro só com borda vermelha.", "z-index: 999999."]
+  },
+  {
+    id: "system-screens",
+    title: "Telas de sistema e painel",
+    sourceSection: "docs/SYSTEMS.md",
+    body: "Tela de trabalho usa densidade focus e as peças prontas de sistema. Antes de criar um componente local, procure aqui.",
+    rules: [
+      'data-in-density="focus" na raiz; calm é para site.',
+      "Casca: in-system com in-system__sidebar, in-system__topbar e in-system__page.",
+      "Indicadores in-kpi; pares rótulo/valor in-dl; filtros in-toolbar; formulário in-form-grid.",
+      "Toda tabela é in-table e ordena por inteiro.js; paginada no servidor usa data-in-sort=\"server\".",
+      "Em React, DataTable ou useSort com SortHeader.",
+      "Claro/escuro: theme.js no head e data-in-theme-toggle.",
+      "Peso: medium em rótulo e botão, semibold em título. Nada de 700 em tela de trabalho.",
+      "Peça que falta vira demanda (inteiro-demand), não cópia local."
+    ],
+    avoid: [
+      "Redefinir aparência ou altura de classe in-*.",
+      "Título de landing dentro do painel.",
+      "Cartão esticado com vazio embaixo."
+    ]
   },
   {
     id: "density",

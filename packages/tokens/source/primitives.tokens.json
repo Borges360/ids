@@ -2416,8 +2416,8 @@
       },
       "medium": {
         "$type": "fontWeight",
-        "$value": 500,
-        "$description": "Peso 500. Ênfase leve. Recursive wght 300–1000.",
+        "$value": 480,
+        "$description": "Peso 480. Ênfase leve. Recursive wght 300–1000.",
         "$extensions": {
           "dev.inteiro": {
             "id": "font.weight.medium",
@@ -2434,8 +2434,8 @@
       },
       "semibold": {
         "$type": "fontWeight",
-        "$value": 600,
-        "$description": "Peso 600. Labels e títulos médios. Recursive wght 300–1000.",
+        "$value": 560,
+        "$description": "Peso 560. Labels e títulos médios. Recursive engorda cedo: 600 já lê como negrito em tela.",
         "$extensions": {
           "dev.inteiro": {
             "id": "font.weight.semibold",
@@ -2452,8 +2452,8 @@
       },
       "bold": {
         "$type": "fontWeight",
-        "$value": 700,
-        "$description": "Peso 700. Display e h1. Recursive wght 300–1000.",
+        "$value": 640,
+        "$description": "Peso 640. Display e h1. Recursive wght 300–1000.",
         "$extensions": {
           "dev.inteiro": {
             "id": "font.weight.bold",
@@ -2470,8 +2470,8 @@
       },
       "strong": {
         "$type": "fontWeight",
-        "$value": 800,
-        "$description": "Peso 800. Ênfase máxima rara. Recursive wght 300–1000.",
+        "$value": 740,
+        "$description": "Peso 740. Ênfase máxima rara. Recursive wght 300–1000.",
         "$extensions": {
           "dev.inteiro": {
             "id": "font.weight.strong",

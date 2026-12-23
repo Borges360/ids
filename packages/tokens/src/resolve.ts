@@ -56,7 +56,7 @@ export function formatCssValue(value: TokenValue): string {
   }
   if ("fontFamily" in value) {
     const t = value as TypographyValue;
-    return `${t.fontWeight} ${formatCssValue(t.fontSize)}/${formatCssValue(t.lineHeight)} ${t.fontFamily}`;
+    return `${t.fontWeight} ${formatCssValue(t.fontSize)}/${formatCssValue(t.lineHeight)} ${isAlias(t.fontFamily) ? `var(--in-${aliasId(t.fontFamily).replaceAll(".", "-")})` : t.fontFamily}`;
   }
   return String(value);
 }
