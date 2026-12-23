@@ -67,7 +67,7 @@ Evitar:
 - Propriedades lógicas (`margin-inline`, `padding-block`, `inset-inline-start`); RTL quando suportado.
 
 ### Checklist de acessibilidade
-Baseline WCAG 2.2 AA. Target primário INTEIRO 44×44. Focus ring 2px offset 2px. Estados são linguagem global.
+Baseline WCAG 2.2 AA. Target INTEIRO: 44×44 no toque; 36×36 com mouse em densidade focus (AA pede 24×24). Focus ring 2px offset 2px. Estados são linguagem global.
 
 - Texto normal ≥ 4.5:1. Texto grande ≥ 3:1. Componente ≥ 3:1.
 - Focus visível e distinto de selected.
@@ -122,5 +122,5 @@ Evitar:
 ## Medição automatizável (Playwright)
 - `getComputedStyle` em margin/padding/gap/font-size/line-height/border-radius de cada elemento visível; compare com os valores resolvidos dos tokens no tema e densidade correntes.
 - `document.documentElement.scrollWidth > innerWidth` → overflow.
-- `getBoundingClientRect()` de controles interativos < 44×44 → alvo pequeno.
+- `getBoundingClientRect()` de controles interativos < 44×44 (36×36 com mouse, a partir de 768 px, em densidade focus) → alvo pequeno.
 - axe-core por estado; foco percorrido com Tab do início ao fim da página.

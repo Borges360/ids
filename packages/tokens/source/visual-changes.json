@@ -1,7 +1,12 @@
 {
   "schemaVersion": "1.0",
   "release": "2.0.0",
-  "approval": null,
+  "approval": {
+    "by": "Luiz Felipe (Borges360)",
+    "ref": "https://github.com/Borges360/ids/pull/39",
+    "date": "2026-12-23",
+    "note": "PR integrado por ele com esta lista e a regra de 36 px em revisão; no mesmo dia, por voz, dispensou nova confirmação. Registrado pelo Claude."
+  },
   "tokens": {
     "color.background.canvas": {
       "dark": "#111218"

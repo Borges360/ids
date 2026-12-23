@@ -8,10 +8,12 @@ export interface InteractionTarget {
   height: number;
   targetWidth: number;
   targetHeight: number;
+  minimum: number;
   undersized: boolean;
 }
 
-/** INTEIRO's 44px control policy, separate from axe/WCAG exceptions.
+/** INTEIRO's control policy, separate from axe/WCAG exceptions: 44px, or 36px
+ * only with a precise pointer, from 768px, inside `data-in-density="focus"`.
  * Inline prose links are excluded; navigation links and explicit controls are checked.
  * A visible associated label may supply a radio/checkbox's clickable region.
  * This measures target dimensions, not occlusion or keyboard reachability.
@@ -23,8 +25,16 @@ export async function inspectInteractionTargets(
     .locator(
       'button,input:not([type="hidden"]),select,textarea,summary,[role="button"],[role="tab"],nav a[href]',
     )
-    .evaluateAll((elements) =>
-      elements.flatMap((element) => {
+    .evaluateAll((elements) => {
+      // Same condition that switches the control tokens in the generated CSS.
+      const precise = matchMedia(
+        "(pointer: fine) and (min-width: 768px)",
+      ).matches;
+      return elements.flatMap((element) => {
+        const density = element
+          .closest("[data-in-density]")
+          ?.getAttribute("data-in-density");
+        const minimum = precise && density === "focus" ? 36 : 44;
         const rect = element.getBoundingClientRect();
         const visible = (node: Element) => {
           const style = getComputedStyle(node);
@@ -52,7 +62,7 @@ export async function inspectInteractionTargets(
           const labels = Array.from(element.labels ?? []).filter(visible);
           const label = labels.find((label) => {
             const box = label.getBoundingClientRect();
-            return box.width >= 44 && box.height >= 44;
+            return box.width >= minimum && box.height >= minimum;
           });
           if (label) target = label.getBoundingClientRect();
         }
@@ -78,10 +88,12 @@ export async function inspectInteractionTargets(
             height: rect.height,
             targetWidth: target.width,
             targetHeight: target.height,
-            // Allow only subpixel rounding, not a density-dependent smaller target.
-            undersized: target.width < 43.99 || target.height < 43.99,
+            minimum,
+            // Allow only subpixel rounding.
+            undersized:
+              target.width < minimum - 0.01 || target.height < minimum - 0.01,
           },
         ];
-      }),
-    );
+      });
+    });
 }
