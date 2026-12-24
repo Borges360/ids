@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #texto-linhas-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Linhas sobem por trás de uma máscara, uma por vez. 4,5 s. Quando: Frase de abertura ou virada. Limites: Até 90 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="texto-linhas" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Frase","default":"Menos esforço. Mais padrão. Nenhum quadro quebrado.","maxLength":90},{"id":"alinhar","type":"enum","label":"Alinhamento","default":"inicio","options":[{"value":"inicio","label":"Início"},{"value":"centro","label":"Centro"}]},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="texto-linhas-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["texto-linhas"] = window.InteiroPecas.montar("texto-linhas", "#texto-linhas-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

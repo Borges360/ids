@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-ciclo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Etapas em volta de um círculo que se fecha. 6,5 s. Quando: O fim alimenta o começo. Limites: 3 a 6 etapas de até 22 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-ciclo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Cada volta melhora a próxima","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"etapas","type":"string","label":"Etapas: a; b; c","default":"Medir; Aprender; Ajustar; Publicar"},{"id":"centro","type":"string","label":"Texto no centro","default":"Uma semana","maxLength":24},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"","maxLength":30},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-ciclo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-ciclo"] = window.InteiroPecas.montar("diagrama-ciclo", "#diagrama-ciclo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

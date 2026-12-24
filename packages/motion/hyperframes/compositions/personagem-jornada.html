@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #personagem-jornada-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma figura caminha da esquerda para a direita por etapas. 8 s. Quando: Percurso de quem aprende, compra ou usa. Limites: 2 a 4 etapas de até 20 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="personagem-jornada" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O caminho de quem começa","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"variante","type":"enum","label":"Quem","default":"a","options":[{"value":"a","label":"Cabelo curto"},{"value":"b","label":"Coque"},{"value":"c","label":"Cacheado"},{"value":"d","label":"Sem cabelo, óculos"},{"value":"robo","label":"Robô"}]},{"id":"cor","type":"enum","label":"Cor da roupa","default":"violeta","options":[{"value":"violeta","label":"Violeta"},{"value":"menta","label":"Menta"},{"value":"azul","label":"Azul"},{"value":"ambar","label":"Âmbar"},{"value":"neutro","label":"Neutro"}]},{"id":"etapas","type":"string","label":"Etapas: a; b; c","default":"Descobre; Testa; Adota"},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="personagem-jornada-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["personagem-jornada"] = window.InteiroPecas.montar("personagem-jornada", "#personagem-jornada-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-dispersao-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Pontos em dois eixos, com reta de tendência e pontos nomeados. 6,5 s. Quando: Relação entre duas medidas. Limites: 3 a 80 pontos.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-dispersao" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Vídeos mais curtos retêm mais","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"pontos","type":"string","label":"Pontos: x/y ou x/y/nome; …","default":"2/78; 3/74; 4/71/Aula 01; 5/66; 6/68; 7/60; 8/57; 9/59; 10/49; 12/44; 13/46; 15/35/Aula 07; 17/33; 18/29"},{"id":"eixoX","type":"string","label":"Eixo x","default":"Duração (min)","maxLength":28},{"id":"eixoY","type":"string","label":"Eixo y","default":"Retenção (%)","maxLength":28},{"id":"tendencia","type":"boolean","label":"Desenhar tendência","default":true},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-dispersao-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-dispersao"] = window.InteiroPecas.montar("grafico-dispersao", "#grafico-dispersao-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

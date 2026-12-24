@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-barras-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Barras verticais com um item em destaque. 6 s. Quando: Comparar até 12 períodos ou categorias curtas. Limites: 2 a 12 itens (7 no vertical); aceita negativos.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-barras" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Março foi o melhor mês","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"Vendas por mês","maxLength":60},{"id":"dados","type":"string","label":"Dados: rótulo:valor; …","default":"Jan:42; Fev:38; Mar:71; Abr:55; Mai:60; Jun:58"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Mar","maxLength":30},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":" mil","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-barras-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-barras"] = window.InteiroPecas.montar("grafico-barras", "#grafico-barras-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

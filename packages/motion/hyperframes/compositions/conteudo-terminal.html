@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #conteudo-terminal-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Terminal com comando e resposta, linha a linha. 6,5 s. Quando: Mostrar um comando e o que ele devolve. Limites: 1 a 12 linhas; comando começa com $.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="conteudo-terminal" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"linhas","type":"string","label":"Linhas (\\n separa; $ = comando; + = sucesso; ! = erro)","default":"$ npm test\n  38 arquivos, 412 testes\n+ tudo passou\n$ git push\n+ develop atualizada"},{"id":"nome","type":"string","label":"Título da janela","default":"terminal","maxLength":32},{"id":"ritmo","type":"number","label":"Segundos entre linhas","default":0.6,"min":0.1,"max":10},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="conteudo-terminal-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["conteudo-terminal"] = window.InteiroPecas.montar("conteudo-terminal", "#conteudo-terminal-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

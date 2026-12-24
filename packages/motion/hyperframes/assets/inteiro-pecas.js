@@ -1,0 +1,297 @@
+// INTEIRO Motion — base das peças prontas (gráficos, diagramas, personagens, efeitos, 3D).
+// Carregue depois de inteiro-motion.js. Cada arquivo inteiro-<categoria>.js registra as suas peças aqui.
+//
+//   InteiroPecas.criar("grafico-barras", tl, "#palco", 0.2, { titulo: "…", dados: "Jan:12; Fev:18" })
+//
+// Regras que evitam vídeo quebrado:
+//   - a peça se mede pelo contêiner: serve em 16:9, 9:16, 1:1 e 4:5 sem mudar o código;
+//   - todo quadro é função do tempo da timeline: sem Math.random, relógio ou requestAnimationFrame;
+//   - dado inválido ou acima do limite lança erro com o conserto, em vez de desenhar torto.
+(function () {
+  "use strict";
+  const M = window.InteiroMotion;
+  if (!M) throw new Error("INTEIRO Peças: carregue assets/inteiro-motion.js antes de assets/inteiro-pecas.js");
+  const NS = "http://www.w3.org/2000/svg";
+  const registro = {};
+
+  function erro(peca, mensagem) {
+    return new Error(`INTEIRO ${peca}: ${mensagem}`);
+  }
+
+  // ---------- Desenho ----------
+  function el(tag, atributos, pai, texto) {
+    const no = document.createElementNS(NS, tag);
+    for (const chave in atributos) if (atributos[chave] !== undefined && atributos[chave] !== null) no.setAttribute(chave, atributos[chave]);
+    if (texto !== undefined) no.textContent = texto;
+    if (pai) pai.appendChild(no);
+    return no;
+  }
+  function caixa(estilo, pai, texto) {
+    const no = document.createElement("div");
+    Object.assign(no.style, estilo);
+    if (texto !== undefined) no.textContent = texto;
+    if (pai) pai.appendChild(no);
+    return no;
+  }
+
+  const VOZ = {
+    rational: "var(--in-font-voice-rational)",
+    human: "var(--in-font-voice-human)",
+    signal: "var(--in-font-voice-signal)",
+    machine: "var(--in-font-voice-machine)",
+  };
+  /** Texto em SVG. `f` tamanho, `a` âncora, `v` voz, `p` peso. */
+  function txt(pai, x, y, texto, o) {
+    o = o || {};
+    const no = el("text", { x, y, fill: o.cor || cores().texto, "text-anchor": o.a || "start", "font-size": o.f || 32, "font-weight": o.p || 400, opacity: o.o }, pai, texto);
+    no.style.fontFamily = "var(--in-font-family-sans)";
+    no.style.fontVariationSettings = VOZ[o.v || "rational"];
+    if (o.v === "machine") { no.style.fontVariantNumeric = "tabular-nums"; no.style.whiteSpace = "pre"; }
+    return no;
+  }
+  /** Traço que se desenha: nasce escondido; use desenhar() para revelar. */
+  function traco(pai, d, o) {
+    o = o || {};
+    return el("path", { d, fill: "none", stroke: o.cor || cores().neutro, "stroke-width": o.l || 4, "stroke-linecap": o.ponta || "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1, opacity: 0 }, pai);
+  }
+  function desenhar(tl, alvo, at, d, ease) {
+    d = d || M.dur.deliberate;
+    // A ponta redonda de um traço com comprimento zero ainda pinta um ponto: a opacidade o esconde até começar.
+    tl.fromTo(alvo, { opacity: 0 }, { opacity: 1, duration: 0.03, ease: "none" }, at);
+    tl.fromTo(alvo, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: ease || M.ease.standard }, at);
+    return at + d;
+  }
+  function aparecer(tl, alvo, at, d, ate) {
+    d = d || M.dur.normal;
+    tl.fromTo(alvo, { opacity: 0 }, { opacity: ate === undefined ? 1 : ate, duration: d, ease: M.ease.enter }, at);
+    return at + d;
+  }
+  function seta(pai, x0, y0, x1, y1, o) {
+    o = o || {};
+    const a = Math.atan2(y1 - y0, x1 - x0), t = o.t || 18, q = (r) => `${(x1 - t * Math.cos(a + r)).toFixed(1)} ${(y1 - t * Math.sin(a + r)).toFixed(1)}`;
+    return [traco(pai, `M${x0} ${y0} L${x1} ${y1}`, o), traco(pai, `M${q(0.5)} L${x1} ${y1} L${q(-0.5)}`, o)];
+  }
+
+  // ---------- Cores: sempre do catálogo ----------
+  let paleta;
+  function cores() {
+    if (paleta) return paleta;
+    const c = (nome) => M.cor(`color-${nome}`);
+    paleta = Object.freeze({
+      fundo: c("background-canvas"), painel: c("background-surface"), elevado: c("background-raised"), rebaixado: c("background-sunken"),
+      texto: c("text-primary"), texto2: c("text-secondary"), texto3: c("text-tertiary"), inverso: c("text-inverse"),
+      borda: c("border-subtle"), neutro: c("border-interactive"), forte: c("border-strong"),
+      escolha: c("identity-primary"), escolhaSutil: c("identity-subtle"), real: c("identity-commit"),
+      ok: c("status-success"), alerta: c("status-warning"), perigo: c("status-danger"), info: c("status-info"),
+      // Ordem medida: pior par vizinho com ΔE 14,9 para daltonismo no Obsidian. O 02 é o laranja do compromisso e fica fora.
+      series: Object.freeze(["01", "04", "03", "06", "08"].map((n) => c(`dataviz-categorical-${n}`))),
+    });
+    return paleta;
+  }
+
+  // ---------- Tempo ----------
+  /** Desenho contínuo: chama pintar(t) com o tempo local, em segundos. Nunca use relógio. */
+  function quadro(tl, at, duracao, pintar) {
+    const estado = { t: 0 };
+    tl.fromTo(estado, { t: 0 }, { t: duracao, duration: duracao, ease: "none", onUpdate: () => pintar(estado.t) }, at);
+    pintar(0);
+    return at + duracao;
+  }
+  const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
+  /** Progresso 0–1 de um trecho [a, a+d] com a curva pedida. */
+  const trecho = (t, a, d, curva) => (curva || M.ease.standard)(limitar((t - a) / d, 0, 1));
+  const mistura = (a, b, k) => a + (b - a) * k;
+  /** Acaso com semente: o mesmo índice e a mesma semente dão sempre o mesmo número em [0, 1). */
+  function acaso(i, semente) {
+    let a = (Math.imul(i + 1, 374761393) + Math.imul((semente || 0) + 1, 668265263)) | 0;
+    a = Math.imul(a ^ (a >>> 13), 1274126177);
+    a = Math.imul(a ^ (a >>> 15), a | 1);
+    a ^= a + Math.imul(a ^ (a >>> 7), a | 61);
+    return ((a ^ (a >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // ---------- Dados ----------
+  /** Número em pt-BR: 1.200 é mil e duzentos; 12,5 e 12.5 são doze e meio. */
+  function numero(texto, peca) {
+    const s = String(texto).trim().replace("−", "-");
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) return Number(s.replace(/\./g, "").replace(",", "."));
+    if (/^-?\d+([.,]\d+)?$/.test(s)) return Number(s.replace(",", "."));
+    throw erro(peca, `"${texto}" não é número. Use 1200, 1.200 ou 12,5, sem unidade (a unidade vai em prefixo/sufixo).`);
+  }
+  /** "a; b; c" em lista de textos, com limites de quantidade e de tamanho. */
+  function lista(texto, o) {
+    const itens = String(texto || "").split(";").map((s) => s.trim()).filter(Boolean);
+    if (itens.length < (o.min || 1) || itens.length > o.max) throw erro(o.peca, `${o.nome || "itens"} pede de ${o.min || 1} a ${o.max} itens separados por ";" e recebeu ${itens.length}.`);
+    if (o.letras) itens.forEach((s) => { if (s.length > o.letras) throw erro(o.peca, `"${s}" tem ${s.length} letras; o limite é ${o.letras}. Corte palavras.`); });
+    return itens;
+  }
+  /** "Jan:12; Fev:18" ou, com vários valores, "Jan:12/8; Fev:18/9". */
+  function pares(texto, o) {
+    const linhas = lista(texto, { ...o, letras: undefined, nome: o.nome || "dados" }).map((item) => {
+      const corte = item.lastIndexOf(":");
+      if (corte < 1) throw erro(o.peca, `"${item}" está sem valor. Escreva rótulo:valor.`);
+      const rotulo = item.slice(0, corte).trim();
+      if (o.letras && rotulo.length > o.letras) throw erro(o.peca, `o rótulo "${rotulo}" tem ${rotulo.length} letras; o limite é ${o.letras}.`);
+      const valores = item.slice(corte + 1).split("/").map((v) => numero(v, o.peca));
+      return { rotulo, valores, valor: valores[0] };
+    });
+    const n = o.campos || linhas[0].valores.length;
+    linhas.forEach((l) => { if (l.valores.length !== n) throw erro(o.peca, `"${l.rotulo}" tem ${l.valores.length} valor(es) e deveria ter ${n}.`); });
+    return linhas;
+  }
+  /** Formatador pt-BR com as casas decimais que os próprios dados usam (até 2). */
+  function formatador(valores, o) {
+    const casas = o.casas !== undefined ? o.casas : Math.max(0, ...valores.map((v) => (Number.isInteger(v) ? 0 : Math.min(2, (String(v).split(".")[1] || "").length))));
+    const f = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    const fn = (v) => `${v < 0 ? "−" : ""}${o.prefixo || ""}${f.format(Math.abs(v))}${o.sufixo || ""}`;
+    fn.casas = casas;
+    return fn;
+  }
+  /** Marcas redondas do eixo, cobrindo [min, max]. */
+  function escala(min, max, n) {
+    if (min === max) { max += Math.abs(max) || 1; }
+    const bruto = (max - min) / (n || 4), mag = Math.pow(10, Math.floor(Math.log10(bruto)));
+    const passo = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((p) => p >= bruto * 0.999);
+    const de = Math.floor(min / passo + 1e-9) * passo, ate = Math.ceil(max / passo - 1e-9) * passo, marcas = [];
+    for (let v = de; v <= ate + passo / 1e6; v += passo) marcas.push(Number(v.toPrecision(12)));
+    return { min: de, max: ate, marcas };
+  }
+  function achar(rotulos, alvo, peca) {
+    if (!alvo) return -1;
+    const i = rotulos.findIndex((r) => r.toLowerCase() === String(alvo).trim().toLowerCase());
+    if (i < 0) throw erro(peca, `destaque "${alvo}" não está nos dados (${rotulos.join(", ")}).`);
+    return i;
+  }
+
+  // ---------- Medida de texto ----------
+  // Estimativa pela Recursive, por excesso: não depende de a fonte já ter carregado, então o layout é igual em todo render.
+  const largura = (s, f, mono) => {
+    if (mono) return s.length * f * 0.6;
+    let soma = 0;
+    for (const ch of s) soma += /[il.,:;'|! ]/.test(ch) ? 0.32 : /[mwMW%@]/.test(ch) ? 0.88 : /[A-Z0-9]/.test(ch) ? 0.66 : 0.56;
+    return soma * f;
+  };
+  /** Quebra em linhas que cabem em `max` px. */
+  function quebrar(s, f, max, mono) {
+    const linhas = [];
+    String(s).split(/\s+/).filter(Boolean).forEach((palavra) => {
+      const atual = linhas[linhas.length - 1];
+      if (atual !== undefined && largura(`${atual} ${palavra}`, f, mono) <= max) linhas[linhas.length - 1] = `${atual} ${palavra}`;
+      else linhas.push(palavra);
+    });
+    return linhas;
+  }
+  /** Maior tamanho entre `f` e o piso de 28 px em que o texto cabe em `linhas` linhas; se não couber, erro. */
+  function caber(s, f, max, linhas, peca) {
+    const piso = M.tokens.type.floor;
+    for (let tam = f; tam >= piso; tam -= 2) {
+      const q = quebrar(s, tam, max);
+      if (q.length <= linhas && q.every((l) => largura(l, tam) <= max)) return { f: tam, linhas: q };
+    }
+    throw erro(peca, `"${s}" não cabe em ${linhas} linha(s) de ${Math.round(max)} px a ${piso} px. Corte palavras.`);
+  }
+  /** Texto de várias linhas em SVG; `y` é a base da primeira linha. Devolve o grupo. */
+  function bloco(pai, x, y, medido, o) {
+    const g = el("g", { opacity: o && o.o }, pai);
+    medido.linhas.forEach((l, i) => txt(g, x, y + i * medido.f * 1.25, l, { ...o, o: undefined, f: medido.f }));
+    return g;
+  }
+
+  // ---------- Palco ----------
+  function palco(alvo, o, peca) {
+    const no = typeof alvo === "string" ? document.querySelector(alvo) : alvo;
+    if (!no) throw erro(peca, `contêiner ${alvo} não existe.`);
+    const w = no.clientWidth, h = no.clientHeight;
+    if (!w || !h) throw erro(peca, "o contêiner não tem tamanho. Dê largura e altura antes de criar a peça.");
+    const vertical = h > w * 1.05;
+    const T = M.tokens.type, livre = M.tokens.safeBox;
+    const inteiro = no.hasAttribute("data-in-quadro-inteiro");
+    // Quadro inteiro respeita a área segura; dentro de um cartão, só a margem interna.
+    const area = !inteiro ? { x: 24, y: 24, w: w - 48, h: h - 48 }
+      : h > w * 1.5 ? { x: livre.portrait.left * w, y: livre.portrait.top * h, w: (livre.portrait.right - livre.portrait.left) * w, h: (livre.portrait.bottom - livre.portrait.top) * h }
+      : { x: w * 0.0833, y: h * 0.0926, w: w * 0.8334, h: h * 0.8148 };
+    if (getComputedStyle(no).position === "static") no.style.position = "relative";
+    const fundo = o.fundo ? caixa({ position: "absolute", inset: "0", background: "var(--in-color-background-canvas)" }, no) : null;
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h }, no);
+    Object.assign(svg.style, { position: "absolute", inset: "0", overflow: "visible" });
+    return { no, svg, fundo, w, h, vertical, area, tipo: vertical ? T.portrait : T.landscape };
+  }
+  /** Título, subtítulo e fonte. Devolve a área que sobra para a peça e o instante em que o título assentou. */
+  function cabecalho(k, o) {
+    const { p, tl, at, peca } = k, a = p.area, C = cores();
+    let y = a.y, fim = at;
+    if (o.titulo) {
+      const t = caber(o.titulo, p.vertical ? p.tipo.heading : p.tipo.heading, a.w - 28, 2, peca);
+      const alto = t.linhas.length * t.f * 1.2;
+      const costura = el("rect", { x: a.x, y, width: 2, height: alto + (o.subtitulo ? p.tipo.caption * 1.5 : 0), fill: C.escolha }, p.svg);
+      M.costurar(tl, costura, at);
+      const g = bloco(p.svg, a.x + 28, y + t.f * 0.92, t, { p: 600, v: "signal" });
+      fim = M.assentar(tl, g, at + 0.15);
+      y += alto;
+      if (o.subtitulo) {
+        const s = caber(o.subtitulo, p.tipo.caption, a.w - 28, 1, peca);
+        M.assentar(tl, txt(p.svg, a.x + 28, y + s.f * 1.05, o.subtitulo, { f: s.f, cor: C.texto2 }), at + 0.3);
+        y += p.tipo.caption * 1.5;
+      }
+      y += p.vertical ? 48 : 40;
+    }
+    let base = a.y + a.h;
+    if (o.fonte) {
+      const s = caber(o.fonte, M.tokens.type.floor, a.w, 1, peca);
+      aparecer(tl, txt(p.svg, a.x, base - 4, o.fonte, { f: s.f, cor: C.texto3 }), at + 0.6);
+      base -= s.f + 28;
+    }
+    return { x: a.x, y, w: a.w, h: base - y, fim };
+  }
+
+  // ---------- Registro ----------
+  function registrar(id, fabrica) {
+    if (registro[id]) throw erro(id, "peça registrada duas vezes.");
+    registro[id] = fabrica;
+  }
+  /** Cria a peça dentro de `alvo`. Devolve o instante em que a entrada termina. */
+  function criar(id, tl, alvo, at, opcoes) {
+    const fabrica = registro[id];
+    if (!fabrica) throw erro(id, `peça desconhecida. Existem: ${Object.keys(registro).sort().join(", ")}.`);
+    const o = { ...opcoes };
+    return fabrica({ tl, at: at || 0, p: palco(alvo, o, id), C: cores(), peca: id, dur: Number(o.segundos) || 8 }, o);
+  }
+  /** Usado pelas composições geradas: lê as variáveis da cena e devolve a timeline pronta. */
+  function montar(id, alvo, valores) {
+    const no = document.querySelector(alvo);
+    const raiz = no.closest("[data-composition-variables]");
+    const declaradas = raiz ? JSON.parse(raiz.getAttribute("data-composition-variables")) : [];
+    const o = Object.fromEntries(declaradas.map((v) => [v.id, v.default]));
+    // A cena assume o tamanho e a duração de quem a monta: a mesma composição serve em qualquer formato.
+    // Em execução a raiz perde o data-composition-id; o host é o primeiro ancestral que ainda o tem.
+    const host = raiz && raiz.parentElement && raiz.parentElement.closest("[data-composition-id]");
+    if (host && Number(host.getAttribute("data-width"))) {
+      raiz.style.width = `${host.getAttribute("data-width")}px`;
+      raiz.style.height = `${host.getAttribute("data-height")}px`;
+    }
+    // Os valores do host só são visíveis dentro do script da composição; por isso chegam como argumento.
+    Object.assign(o, valores || {});
+    const tl = window.gsap.timeline({ paused: true });
+    try {
+    declaradas.forEach((v) => {
+      if (v.type === "number") o[v.id] = limitar(Number(o[v.id]), v.min === undefined ? -Infinity : v.min, v.max === undefined ? Infinity : v.max);
+      if (v.type === "boolean") o[v.id] = o[v.id] === true || o[v.id] === "true";
+      if (v.type === "enum" && !v.options.some((x) => x.value === o[v.id])) throw erro(id, `${v.id} = "${o[v.id]}" não existe. Opções: ${v.options.map((x) => x.value).join(", ")}.`);
+      if (v.type === "string" && v.maxLength && String(o[v.id]).length > v.maxLength) throw erro(id, `${v.id} tem ${String(o[v.id]).length} letras; o limite é ${v.maxLength}.`);
+    });
+    o.segundos = Number(host && host.getAttribute("data-duration")) || 8;
+    criar(id, tl, alvo, 0, o);
+    } catch (e) {
+      // Falha visível: o motivo aparece no quadro e no `hyperframes check`, em vez de uma cena vazia.
+      console.error(e.message);
+      no.replaceChildren();
+      caixa({ position: "absolute", inset: "0", display: "flex", alignItems: "center", padding: "14%", boxSizing: "border-box", background: "var(--in-color-background-canvas)", color: "var(--in-color-status-danger)", fontFamily: "var(--in-font-family-sans)", fontSize: "40px", lineHeight: "1.4" }, no, e.message);
+    }
+    return tl;
+  }
+
+  window.InteiroPecas = Object.freeze({
+    criar, montar, registrar, registro, erro, el, caixa, txt, traco, desenhar, aparecer, seta, cores, quadro, limitar, trecho, mistura, acaso,
+    numero, lista, pares, formatador, escala, achar, largura, quebrar, caber, bloco, cabecalho,
+  });
+})();

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #personagem-grupo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma multidão em que parte se destaca. 6 s. Quando: Transformar uma proporção em gente. Limites: 5 a 100 pessoas.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="personagem-grupo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"3 em cada 10 desistem no primeiro dia","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"total","type":"number","label":"Pessoas","default":10,"min":5,"max":100},{"id":"destacadas","type":"number","label":"Em destaque","default":3,"min":0,"max":100},{"id":"legenda","type":"string","label":"Leitura","default":"desistem no primeiro dia","maxLength":50},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="personagem-grupo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["personagem-grupo"] = window.InteiroPecas.montar("personagem-grupo", "#personagem-grupo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

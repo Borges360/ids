@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fundo-ondas-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Linhas finas que ondulam da esquerda para a direita. 8 s. Quando: Fundo de abertura, áudio ou sinal. Limites: Decorativo, sem texto.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="fundo-ondas" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"linhas","type":"number","label":"Linhas","default":14,"min":4,"max":30},{"id":"intensidade","type":"number","label":"Intensidade (%)","default":85,"min":10,"max":100},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="fundo-ondas-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["fundo-ondas"] = window.InteiroPecas.montar("fundo-ondas", "#fundo-ondas-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

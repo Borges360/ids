@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-barras-agrupadas-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Duas ou três séries lado a lado em cada grupo. 6 s. Quando: Comparar séries no mesmo período, como receita e despesa. Limites: 2 a 3 séries; 2 a 8 grupos (4 no vertical).
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-barras-agrupadas" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"A receita passou a despesa em março","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"series","type":"string","label":"Séries: nome; nome","default":"Receita; Despesa"},{"id":"dados","type":"string","label":"Dados: grupo:v1/v2; …","default":"Jan:32/38; Fev:36/37; Mar:45/36; Abr:52/39"},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"R$ ","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":" mil","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-barras-agrupadas-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-barras-agrupadas"] = window.InteiroPecas.montar("grafico-barras-agrupadas", "#grafico-barras-agrupadas-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

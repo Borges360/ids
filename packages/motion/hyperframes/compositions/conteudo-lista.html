@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #conteudo-lista-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Itens que entram um a um; o anterior recua. 6 s. Quando: Resumo, passos ou agenda. Limites: 1 a 6 itens de até 60 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="conteudo-lista" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Três coisas antes de publicar","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"itens","type":"string","label":"Itens: a; b; c","default":"Conferir os números na fonte; Assistir uma vez sem som; Ler o título em voz alta"},{"id":"marca","type":"enum","label":"Marca","default":"numero","options":[{"value":"numero","label":"Número"},{"value":"ponto","label":"Traço"},{"value":"feito","label":"Feito"}]},{"id":"ritmo","type":"number","label":"Segundos entre itens","default":0.9,"min":0.2,"max":10},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="conteudo-lista-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["conteudo-lista"] = window.InteiroPecas.montar("conteudo-lista", "#conteudo-lista-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

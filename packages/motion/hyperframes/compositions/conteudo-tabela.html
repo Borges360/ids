@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #conteudo-tabela-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Tabela com uma linha em destaque. 6 s. Quando: Comparar opções em poucos critérios. Limites: 2 a 5 colunas (3 no vertical); 1 a 6 linhas.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="conteudo-tabela" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O menor ganhou no custo","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"colunas","type":"string","label":"Colunas: a; b; c","default":"Modelo; Acerto; Custo"},{"id":"linhas","type":"string","label":"Linhas: a/b/c; …","default":"Grande/94%/R$ 12; Médio/91%/R$ 4; Pequeno/89%/R$ 1"},{"id":"destaque","type":"string","label":"Primeira célula da linha em destaque","default":"Pequeno","maxLength":30},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="conteudo-tabela-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["conteudo-tabela"] = window.InteiroPecas.montar("conteudo-tabela", "#conteudo-tabela-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

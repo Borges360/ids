@@ -6,6 +6,7 @@ import {
   getComponentContract,
   getDemands,
   getMotion,
+  getObjects,
   getSkill,
   getTerminalGuide,
   getPiTheme,
@@ -163,6 +164,42 @@ export const MCP_TOOLS = [
     },
   },
   {
+    name: "inteiro_get_objects",
+    description:
+      "Catálogo de 250 objetos 3D e 250 elementos 2D animados para vídeo e página: hardware, IA, escrita, mercado, gráficos, transições, cenários. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (importar, página, vídeo HyperFrames e CLI). options aplica texto, valor, tema e cores ao código.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "string", maxLength: 80 },
+        query: { type: "string", maxLength: 120 },
+        dimension: { type: "string", enum: ["3d", "2d"] },
+        theme: { type: "string", enum: ["geral", "escrita", "mercado", "tecnologia"] },
+        category: { type: "string", maxLength: 60 },
+        options: {
+          type: "object",
+          properties: {
+            texto: { type: "string", maxLength: 600 },
+            valor: { type: "number" },
+            tema: { type: "string", enum: ["papel", "noite", "violeta"] },
+            cores: { type: "object", additionalProperties: { type: "string", maxLength: 40 } },
+            fundo: { type: "boolean" },
+            velocidade: { type: "number" },
+            giro: { type: "number" },
+            inclinacao: { type: "number" },
+            aproximar: { type: "number" },
+            proporcao: { type: "number" },
+            imagemA: { type: "string", maxLength: 400 },
+            imagemB: { type: "string", maxLength: 400 },
+          },
+          additionalProperties: false,
+        },
+        limit: { type: "integer", minimum: 1, maximum: 100 },
+        offset: { type: "integer", minimum: 0 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
     name: "inteiro_suggest_tokens",
     description: "Sugere tokens a partir de um contexto em linguagem natural.",
     inputSchema: {
@@ -293,6 +330,17 @@ export function callMcpTool(
         ...(args.text !== undefined ? { text: String(args.text) } : {}),
         ...(args.density === "calm" || args.density === "focus" ? { density: args.density } : {}),
         ...(args.last !== undefined ? { last: args.last === true } : {}),
+      });
+    case "inteiro_get_objects":
+      return getObjects({
+        ...(args.id !== undefined ? { id: String(args.id) } : {}),
+        ...(args.query !== undefined ? { query: String(args.query) } : {}),
+        ...(args.dimension === "3d" || args.dimension === "2d" ? { dimension: args.dimension } : {}),
+        ...(args.theme === "geral" || args.theme === "escrita" || args.theme === "mercado" || args.theme === "tecnologia" ? { theme: args.theme } : {}),
+        ...(args.category !== undefined ? { category: String(args.category) } : {}),
+        ...(args.options && typeof args.options === "object" ? { options: args.options as NonNullable<Parameters<typeof getObjects>[0]>["options"] & object } : {}),
+        ...(args.limit !== undefined ? { limit: Number(args.limit) } : {}),
+        ...(args.offset !== undefined ? { offset: Number(args.offset) } : {}),
       });
     case "inteiro_suggest_tokens":
       return suggestTokens(String(args.context));

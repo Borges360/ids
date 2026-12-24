@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-cubo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Blocos soltos se encaixam num cubo; um deles é a escolha. 7 s. Quando: Partes que formam um sistema. Limites: 2 a 5 blocos por lado.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-cubo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Peças pequenas, um sistema só","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"lado","type":"number","label":"Blocos por lado","default":3,"min":2,"max":5},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-cubo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-cubo"] = window.InteiroPecas.montar("cena-3d-cubo", "#cena-3d-cubo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

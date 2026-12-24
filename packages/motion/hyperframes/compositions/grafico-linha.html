@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-linha-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Linha que se desenha da esquerda para a direita, com o nome no fim. 6,5 s. Quando: Mudança ao longo do tempo. Limites: 1 a 4 séries; 2 a 60 pontos.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-linha" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O tempo de resposta caiu pela metade","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"series","type":"string","label":"Séries (vazio = uma só)","default":""},{"id":"dados","type":"string","label":"Dados: rótulo:valor ou rótulo:v1/v2; …","default":"Jan:820; Fev:790; Mar:760; Abr:610; Mai:540; Jun:470; Jul:430; Ago:410"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"","maxLength":30},{"id":"zero","type":"boolean","label":"Eixo começa no zero","default":true},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":" ms","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-linha-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-linha"] = window.InteiroPecas.montar("grafico-linha", "#grafico-linha-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

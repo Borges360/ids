@@ -62,6 +62,15 @@ export const typeScale = Object.freeze({
   portrait: { display: 104, title: 84, heading: 60, body: 46, caption: 36, legend: 54, label: 30 },
 });
 
+/** Menor texto permitido em vídeo, em px a 1080 de altura (ou de largura, no vertical). */
+export const typeFloor = 28;
+
+/**
+ * Faixa do 9:16 que TikTok, Reels e Shorts deixam livre ao mesmo tempo, em fração do quadro.
+ * As peças prontas põem todo o texto aqui dentro; é mais estreita que o titleSafe, que é orientação geral.
+ */
+export const safeBox = Object.freeze({ portrait: { left: 0.112, right: 0.822, top: 0.151, bottom: 0.649 } });
+
 /**
  * Formatos de entrega. `titleSafe` é a fração do quadro onde texto pode ficar.
  * Em vertical, `reserved` marca topo e base ocupados pela interface das plataformas (orientação, não contrato).
@@ -90,6 +99,12 @@ export const transitions = Object.freeze([
   { id: "encontro", frames: 36, limit: null },
   { id: "respiro", frames: 39, limit: null },
   { id: "compromisso", frames: 36, limit: 1 },
+  { id: "iris", frames: 36, limit: null },
+  { id: "persiana", frames: 36, limit: null },
+  { id: "mosaico", frames: 36, limit: null },
+  { id: "pilha", frames: 36, limit: null },
+  { id: "dobra", frames: 36, limit: null },
+  { id: "varredura", frames: 36, limit: null },
 ]);
 
 /** Eixos da Recursive animáveis em vídeo, e o teto de cada um. */
@@ -141,5 +156,7 @@ export function runtimeTokens() {
     settleDistance: { ...settleDistance },
     voices: JSON.parse(JSON.stringify(voices)),
     safety: { ...safety },
+    type: { ...JSON.parse(JSON.stringify(typeScale)), floor: typeFloor },
+    safeBox: JSON.parse(JSON.stringify(safeBox)),
   };
 }

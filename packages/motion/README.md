@@ -6,7 +6,9 @@ A identidade INTEIRO em movimento: vídeo, motion graphics e transições. Viole
 |---|---|---|
 | Vocabulário | `src/video-motion.js` | Durações em quadros, easings do catálogo, intervalos, tempo de leitura, escala tipográfica, formatos, limites de acessibilidade e loudness. Fonte única. |
 | Tokens de vídeo | `css/video-tokens.css` | `--in-video-*` para páginas, prévias e apresentações. Gerado. |
-| Kit HyperFrames | `hyperframes/` | 9 cenas e sobreposições, 4 transições e o runtime `InteiroMotion` (GSAP). Ver `hyperframes/LEIAME.md`. |
+| Kit HyperFrames | `hyperframes/` | Cenas, sobreposições, gráficos, personagens, objetos e transições e o runtime `InteiroMotion` (GSAP). Ver `hyperframes/LEIAME.md`. |
+| Objetos | `src/objetos.js`, `hyperframes/assets/objetos/` | 250 objetos 3D (Three.js fixado em `assets/vendor/`) e 250 elementos 2D (SVG), todos animados por instante. `src/objetos.js` é o manifesto; o desenho de cada item fica no arquivo do tema. |
+| Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 500 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
 | Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`. |
 
 ```bash
@@ -18,3 +20,24 @@ node scripts/generate-motion.mjs --to <dir> # entrega o kit com fontes ao estúd
 A especificação completa está na documentação, seção **Motion**: visão geral, linguagem, tipografia cinética, transições, elementos gráficos, produção e entrega.
 
 Durações de vídeo ficam perto de 2,5× o token de UI equivalente, arredondadas a quadros inteiros a 30 fps. Os easings são os mesmos da interface; o gerador falha se divergirem.
+
+## Objetos 3D e 2D
+
+```bash
+npx inteiro motion list --query memória
+npx inteiro motion show 3d-tecnologia-pente-de-memoria
+npx inteiro motion init --out meu-video
+npx inteiro motion add 3d-tecnologia-pente-de-memoria --id pente --out meu-video --tema noite
+```
+
+`criar(id, opcoes)` monta o item e `pintar(alvo, objeto, segundos)` desenha um instante. O mesmo instante dá sempre o mesmo quadro, por isso o item serve tanto a uma página quanto a um renderizador de vídeo.
+
+Para acrescentar um item: inclua a linha no manifesto (`src/objetos.js`), escreva o desenho no arquivo do tema e rode o gerador, que falha se os dois divergirem. Cor literal só entra em `paleta.js`.
+
+### Exceções à linguagem da marca
+
+Valem só dentro do desenho de um item do catálogo:
+
+- **Cor é material.** Laranja, verde e vermelho descrevem o objeto. Na interface e nas cenas da marca, o laranja continua reservado à ação que torna real.
+- **Digitar, estourar, tremer, quicar e piscar** existem quando o item representa isso. Textos, transições e cenas da marca seguem sem esses efeitos.
+- O limite de três clarões por segundo (`safety`) não tem exceção.

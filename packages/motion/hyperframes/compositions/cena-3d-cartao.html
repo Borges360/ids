@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-cartao-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Cartão que gira e mostra o outro lado. 5,5 s. Quando: Pergunta e resposta, mito e fato. Limites: Até 60 letras por lado.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-cartao" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"rotuloFrente","type":"string","label":"Rótulo da frente","default":"Pergunta","maxLength":20},{"id":"frente","type":"string","label":"Frente","default":"Quanto padrão um vídeo precisa?","maxLength":60},{"id":"rotuloVerso","type":"string","label":"Rótulo do verso","default":"Resposta","maxLength":20},{"id":"verso","type":"string","label":"Verso","default":"O bastante para ninguém notar.","maxLength":60},{"id":"virar","type":"number","label":"Instante em que vira (s)","default":2.4,"min":0.8,"max":30},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-cartao-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-cartao"] = window.InteiroPecas.montar("cena-3d-cartao", "#cena-3d-cartao-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

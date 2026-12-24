@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #transicao-iris-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Um círculo fecha sobre a cena e abre na próxima. 1,2 s. Quando: Fechar um assunto num ponto. Limites: Corte no meio.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="transicao-iris" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"x","type":"number","label":"Centro x (%)","default":50,"min":0,"max":100},{"id":"y","type":"number","label":"Centro y (%)","default":50,"min":0,"max":100}]'>
+    <div id="transicao-iris-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["transicao-iris"] = window.InteiroPecas.montar("transicao-iris", "#transicao-iris-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

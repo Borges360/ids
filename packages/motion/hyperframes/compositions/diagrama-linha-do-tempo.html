@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-linha-do-tempo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Marcos sobre um eixo que se desenha. 6,5 s. Quando: História, versões ou plano com datas. Limites: 2 a 6 marcos de até 40 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-linha-do-tempo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Como chegamos aqui","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"marcos","type":"string","label":"Marcos: data: texto; …","default":"2017: Transformer; 2020: Modelos grandes; 2022: Conversa para todos; 2024: Agentes com ferramentas"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"2024","maxLength":30},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-linha-do-tempo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-linha-do-tempo"] = window.InteiroPecas.montar("diagrama-linha-do-tempo", "#diagrama-linha-do-tempo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

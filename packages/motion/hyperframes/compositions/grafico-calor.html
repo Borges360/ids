@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-calor-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Matriz em que a intensidade do violeta mostra o valor. 6 s. Quando: Padrão em duas dimensões, como dia e hora. Limites: 2 a 12 colunas (7 no vertical); 2 a 8 linhas.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-calor" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"A audiência se concentra à noite","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"colunas","type":"string","label":"Colunas: a; b; c","default":"6h; 9h; 12h; 15h; 18h; 21h"},{"id":"dados","type":"string","label":"Linhas: rótulo:v1/v2/…; …","default":"Seg:4/9/18/14/33/52; Ter:5/10/20/15/36/58; Qua:4/11/22/16/38/61; Qui:6/10/19/17/35/55; Sex:3/8/16/13/27/40"},{"id":"valores","type":"boolean","label":"Escrever os valores","default":true},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":"","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-calor-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-calor"] = window.InteiroPecas.montar("grafico-calor", "#grafico-calor-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-cascata-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Entradas e saídas que levam a um total. 6,5 s. Quando: Explicar como um número foi formado. Limites: 2 a 9 etapas (5 no vertical), mais o total.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-cascata" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O que sobrou do mês, em mil reais","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Etapas: rótulo:valor (saída negativa); …","default":"Renda:9; Extra:2; Casa:-4; Feira:-3"},{"id":"total","type":"string","label":"Nome do total","default":"Saldo","maxLength":14},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":"","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-cascata-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-cascata"] = window.InteiroPecas.montar("grafico-cascata", "#grafico-cascata-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

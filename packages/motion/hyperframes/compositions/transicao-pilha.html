@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #transicao-pilha-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Três painéis em tons passam em sequência. 1,2 s. Quando: Entrar numa nova parte do vídeo. Limites: Corte no meio.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="transicao-pilha" data-width="1920" data-height="1080"
+    data-composition-variables='[]'>
+    <div id="transicao-pilha-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["transicao-pilha"] = window.InteiroPecas.montar("transicao-pilha", "#transicao-pilha-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

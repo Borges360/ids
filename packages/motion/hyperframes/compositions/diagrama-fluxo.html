@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-fluxo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Passos ligados por setas, um de cada vez. 6 s. Quando: Explicar um processo em ordem. Limites: 2 a 5 passos de até 32 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-fluxo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Do pedido à entrega","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"passos","type":"string","label":"Passos: a; b; c","default":"Pedido chega; Fila organiza; Agente executa; Pessoa revisa"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Agente executa","maxLength":30},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-fluxo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-fluxo"] = window.InteiroPecas.montar("diagrama-fluxo", "#diagrama-fluxo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

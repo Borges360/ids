@@ -1,0 +1,142 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import { beforeAll, describe, expect, it } from "vitest";
+import { arquivosDeObjeto, codigoDeObjeto, objetos } from "../packages/motion/src/objetos.js";
+import { indiceHtml, pecas } from "../packages/motion/src/pecas.js";
+import { getObjects } from "../packages/agent-core/src/objects.ts";
+// @ts-expect-error módulo .js sem tipos
+import { objetoEnglishSections, objetoPages } from "../apps/demo/content/objetos.js";
+
+const root = new URL("../", import.meta.url);
+const read = (path: string) => readFileSync(new URL(path, root), "utf8");
+const assets = "packages/motion/hyperframes/assets/";
+const arquivos = [...new Set([...arquivosDeObjeto["3d"], ...arquivosDeObjeto["2d"]])];
+const INSTANTES = [0, 0.4, 0.8, 1.2, 1.7, 2.3, 3, 3.8];
+/* eslint-disable @typescript-eslint/no-explicit-any */
+let motor3d: any, motor2d: any;
+
+/** Retrato numérico de uma cena 3D: posições, vértices, cores e textos. Falha com número inválido. */
+function retrato(o: any) {
+  o.raiz.updateMatrixWorld(true);
+  const partes: unknown[] = [];
+  o.raiz.traverse((m: any) => {
+    for (const v of m.matrixWorld.elements) if (!Number.isFinite(v)) throw new Error("posição inválida");
+    partes.push(m.visible, m.matrixWorld.elements.map((v: number) => v.toFixed(4)).join());
+    const p = m.geometry?.attributes.position;
+    if (p) partes.push(p.count, m.geometry.drawRange.count, Array.from({ length: Math.min(24, p.count) }, (_, i) => p.array[Math.floor((i * p.array.length) / 24)].toFixed(3)).join());
+    if (m.material?.color) partes.push(m.material.color.getHexString(), m.material.opacity);
+    if (m.userData.dado) partes.push(m.userData.dado);
+  });
+  return partes.join("|");
+}
+
+describe("catálogo de objetos 3D e 2D", () => {
+  beforeAll(() => {
+    (globalThis as any).self = globalThis;
+    for (const file of arquivos) vm.runInThisContext(read(assets + file), { filename: file });
+    motor3d = (globalThis as any).InteiroObjetos3D;
+    motor2d = (globalThis as any).InteiroObjetos2D;
+  });
+
+  it("tem 250 itens por dimensão, com id único e desenho próprio", () => {
+    for (const [d, motor] of [["3d", motor3d], ["2d", motor2d]] as const) {
+      const ids = objetos.filter((o) => o.dimensao === d).map((o) => o.id);
+      expect(ids).toHaveLength(250);
+      expect([...motor.ids()].sort()).toEqual([...ids].sort());
+    }
+    expect(new Set(objetos.map((o) => o.id)).size).toBe(500);
+  });
+
+  it("todo objeto 3D se move e repete o mesmo quadro no mesmo instante", { timeout: 60_000 }, () => {
+    const ruins: string[] = [];
+    for (const { id } of objetos.filter((o) => o.dimensao === "3d")) {
+      const o = motor3d.criar(id);
+      const quadros = INSTANTES.map((t) => retrato(o.pose(t)));
+      if (new Set(quadros).size < 3) ruins.push(`${id}: parado`);
+      o.pose(3.8);
+      if (retrato(o.pose(1.2)) !== quadros[3]) ruins.push(`${id}: quadro muda conforme a ordem`);
+      o.destruir();
+    }
+    expect(ruins).toEqual([]);
+  });
+
+  it.each([4 / 3, 16 / 9, 9 / 16])("todo elemento 2D se move, repete o quadro e desenha números válidos (proporção %f)", (proporcao) => {
+    const ruins: string[] = [];
+    for (const { id } of objetos.filter((o) => o.dimensao === "2d")) {
+      const o = motor2d.criar(id, { proporcao, tema: "noite" });
+      const quadros = INSTANTES.map((t) => o.svg(t).replace(/in2d-[\d-]+/g, "id"));
+      if (quadros.some((q) => /NaN|undefined|Infinity|\[object/.test(q))) ruins.push(`${id}: valor inválido`);
+      if (new Set(quadros).size < 3) ruins.push(`${id}: parado`);
+      if (o.svg(1.2).replace(/in2d-[\d-]+/g, "id") !== quadros[3]) ruins.push(`${id}: quadro muda conforme a ordem`);
+    }
+    expect(ruins).toEqual([]);
+  });
+
+  it("texto e número extremos não quebram nem injetam marcação", { timeout: 60_000 }, () => {
+    const ruins: string[] = [];
+    const casos = [{ texto: "A" }, { texto: '<img src=x onerror="1">&' }, { texto: "Um texto muito comprido que ninguém deveria pôr aqui mas alguém vai pôr".repeat(2) }, { valor: 0 }, { valor: -999 }, { valor: 1e9 }];
+    for (const { id, dimensao } of objetos)
+      for (const caso of casos)
+        try {
+          const o = (dimensao === "3d" ? motor3d : motor2d).criar(id, caso);
+          for (const t of [0.5, 1.5, 3.5]) {
+            if (dimensao === "3d") retrato(o.pose(t));
+            else if (/NaN|undefined|Infinity|<img/.test(o.svg(t))) throw new Error("saída inválida");
+          }
+          o.destruir();
+        } catch (erro) {
+          ruins.push(`${id} ${JSON.stringify(caso).slice(0, 30)}: ${(erro as Error).message}`);
+        }
+    expect(ruins).toEqual([]);
+  });
+
+  it("cor literal só existe na paleta", () => {
+    for (const file of arquivos.filter((f) => f.startsWith("objetos/") && !f.endsWith("paleta.js"))) expect(read(assets + file), file).not.toMatch(/["'`]#[0-9a-f]{3,8}["'`]|rgba?\(/i);
+  });
+
+  it("o código devolvido carrega o arquivo do tema e escapa os valores", () => {
+    const c = codigoDeObjeto("2d-mercado-candle", { texto: "D'água & <b>", cores: { principal: "teal" } });
+    expect(c.importar).toContain("objetos/2d-mercado.js");
+    expect(c.importar).not.toContain("three");
+    expect(c.video).toContain("D&#39;água &amp; <b>");
+    expect(c.pagina).not.toContain("</b>");
+    expect(codigoDeObjeto("3d-geral-lampada").importar).toContain("three.min.js");
+    // Dois itens no mesmo vídeo não podem dividir id, e a composição é a que a CLI cria.
+    const outro = codigoDeObjeto("3d-geral-lampada", { tema: "noite", giro: -10, cores: { principal: "teal" } });
+    expect(outro.video).toContain('data-composition-id="geral-lampada" data-composition-src="compositions/geral-lampada.html"');
+    expect(outro.cli).toContain('--id geral-lampada --out meu-video --tema noite "--giro=-10" --cores principal:teal'.replace("principal:teal", '"principal:teal"'));
+    expect(() => codigoDeObjeto("3d-nada")).toThrow();
+    const html = indiceHtml([{ peca: pecas.find((p) => p.id === "elemento-2d")!, valores: { objeto: "2d-mercado-candle" } }]);
+    expect(html).toContain("objetos/2d-mercado.js");
+    expect(html).not.toContain("three.min.js");
+  });
+
+  it("o MCP responde curto na busca e completo no id", () => {
+    const mapa = getObjects() as any;
+    expect(mapa.total).toBe(500);
+    expect(JSON.stringify(mapa).length).toBeLessThan(6000);
+    const busca = getObjects({ query: "memória", dimension: "3d" }) as any;
+    expect(busca.objetos.map((o: any) => o.id)).toContain("3d-tecnologia-pente-de-memoria");
+    const pagina = getObjects({ dimension: "2d", theme: "geral", limit: 40, offset: 80 }) as any;
+    expect(pagina).toMatchObject({ total: 100, offset: 80 });
+    expect(pagina.objetos).toHaveLength(20);
+    const item = getObjects({ id: "3d-tecnologia-pente-de-memoria", options: { texto: "16 GB" } }) as any;
+    expect(item.codigo.pagina).toContain("16 GB");
+    expect(item.opcoes.map((o: any) => o.id)).not.toContain("proporcao");
+    expect((getObjects({ id: "3d-memoria" }) as any).near.length).toBeGreaterThan(0);
+    for (const { id } of objetos) expect((getObjects({ id }) as any).codigo.video).toContain(id);
+  });
+
+  it("a página mostra todos os itens nos dois idiomas", () => {
+    for (const d of ["3d", "2d"]) {
+      const html = objetoPages.find((p: any) => p.id === `${d}/catalog`).sections[0].html;
+      for (const o of objetos.filter((x) => x.dimensao === d)) expect(html).toContain(`data-obj="${o.id}"`);
+    }
+    for (const page of objetoPages) expect(objetoEnglishSections[page.id].map((s: any) => s.id)).toEqual(page.sections.map((s: any) => s.id));
+  });
+
+  it("não cita os projetos de origem", () => {
+    const nomes = new RegExp(["micro" + "arq", "lex" + "oma", "\\bquan" + "tiza(?!\\p{L})"].join("|"), "iu");
+    for (const path of ["packages/motion/objetos.catalog.json", "packages/motion/src/objetos.js", "packages/motion/src/pecas.js", "apps/demo/content/objetos.js", ...arquivos.filter((f) => f.startsWith("objetos/")).map((f) => assets + f)]) expect(read(path), path).not.toMatch(nomes);
+  });
+});

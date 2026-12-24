@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #transicao-persiana-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Faixas verticais cobrem e descobrem, da esquerda para a direita. 1,2 s. Quando: Mudar de bloco dentro do mesmo tema. Limites: Corte no meio.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="transicao-persiana" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"faixas","type":"number","label":"Faixas","default":6,"min":3,"max":12}]'>
+    <div id="transicao-persiana-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["transicao-persiana"] = window.InteiroPecas.montar("transicao-persiana", "#transicao-persiana-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

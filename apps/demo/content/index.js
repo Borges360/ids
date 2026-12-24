@@ -7,6 +7,7 @@ import { startPages } from "./start.js";
 import { libraryPages } from "./library.js";
 import { terminalPages } from "./terminal.js";
 import { motionPages } from "./motion.js";
+import { objetoPages } from "./objetos.js";
 
 /** @typedef {{ id: string, title: string, lede: string, keywords?: string[], status: string, source: string, sections: { id: string, title: string, html: string }[] }} DocPage */
 
@@ -19,6 +20,7 @@ export const pages = [
   ...libraryPages,
   ...terminalPages,
   ...motionPages,
+  ...objetoPages,
   ...patternPages,
   ...practicePages,
   ...qualityPages
@@ -99,6 +101,22 @@ export const nav = [
       { id: "motion/transitions", label: "Transições" },
       { id: "motion/graphics", label: "Elementos gráficos" },
       { id: "motion/production", label: "Produção e entrega" }
+    ]
+  },
+  {
+    id: "3d",
+    label: "3D",
+    items: [
+      { id: "3d/catalog", label: "Catálogo" },
+      { id: "3d/usage", label: "Como usar" }
+    ]
+  },
+  {
+    id: "2d",
+    label: "2D",
+    items: [
+      { id: "2d/catalog", label: "Catálogo" },
+      { id: "2d/usage", label: "Como usar" }
     ]
   },
   {

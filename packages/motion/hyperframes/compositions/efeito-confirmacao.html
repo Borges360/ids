@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #efeito-confirmacao-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Círculo e visto que se desenham: algo se tornou real. 3,5 s. Quando: Concluído, publicado ou aprovado. Usa o laranja: uma vez por peça. Limites: Até 36 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="efeito-confirmacao" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Texto","default":"Publicado","maxLength":36},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="efeito-confirmacao-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["efeito-confirmacao"] = window.InteiroPecas.montar("efeito-confirmacao", "#efeito-confirmacao-palco", window.__hyperframes.getVariables());
+  </script>
+</template>
