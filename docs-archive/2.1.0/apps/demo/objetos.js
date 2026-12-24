@@ -1,0 +1,238 @@
+// Anima o catálogo 3D e 2D: só o que está na tela, com um relógio único e orçamento de tempo por quadro.
+import { arquivosDeObjeto, codigoDeObjeto, objetos, opcoesDeObjeto } from "./content/objetos-data.js";
+import { esc } from "./content/format.js";
+
+const KIT = new URL("./kit/", import.meta.url);
+const ORCAMENTO = 9; // ms de desenho por quadro; o que não couber fica para o próximo
+const PARADO = 2.4; // instante mostrado a quem pediu menos movimento
+const PROPORCOES = [["4/3", 4 / 3], ["16/9", 16 / 9], ["1/1", 1], ["9/16", 9 / 16]];
+const carregados = new Map();
+let encerrar = null;
+
+function script(arquivo) {
+  if (!carregados.has(arquivo)) {
+    carregados.set(arquivo, new Promise((resolve, reject) => {
+      const no = document.createElement("script");
+      no.src = new URL(arquivo, KIT).href;
+      no.onload = resolve;
+      no.onerror = () => { carregados.delete(arquivo); no.remove(); reject(new Error(arquivo)); };
+      document.head.append(no);
+    }));
+  }
+  return carregados.get(arquivo);
+}
+async function motor(d) {
+  for (const arquivo of arquivosDeObjeto[d]) await script(arquivo);
+  const m = d === "3d" ? window.InteiroObjetos3D : window.InteiroObjetos2D;
+  await m.fontes;
+  return m;
+}
+
+/** Superfície de desenho: canvas no 3D, um nó com SVG no 2D. */
+function superficie(d, pai, proporcao = 4 / 3) {
+  const no = document.createElement(d === "3d" ? "canvas" : "div");
+  pai.replaceChildren(no);
+  if (d === "3d") {
+    const w = Math.max(160, pai.clientWidth), escala = Math.min(1.5, window.devicePixelRatio || 1);
+    no.width = Math.round(w * escala);
+    no.height = Math.round((w / proporcao) * escala);
+  }
+  return no;
+}
+
+/** Liga a página do catálogo. Devolve nada; a próxima chamada desliga a anterior. */
+export function bindObjetos(article, locale) {
+  encerrar?.();
+  encerrar = null;
+  const raiz = article.querySelector("[data-obj-catalogo]");
+  if (!raiz) return;
+  const d = raiz.dataset.objCatalogo, t = (pt, en) => (locale === "en" ? en : pt);
+  const busca = raiz.querySelector("[data-obj-busca]"), filtroTema = raiz.querySelector("[data-obj-filtro-tema]"), paleta = raiz.querySelector("[data-obj-paleta]");
+  const pausa = raiz.querySelector("[data-obj-pausa]"), contagem = raiz.querySelector("[data-obj-contagem]"), vazio = raiz.querySelector("[data-obj-vazio]"), aviso = raiz.querySelector("[data-obj-erro]");
+  const cartoes = [...raiz.querySelectorAll("[data-obj]")], vivos = new Map(), visiveis = new Set();
+  let m = null, tocando = !matchMedia("(prefers-reduced-motion: reduce)").matches, relogio = 0, antes = 0, quadro = 0, fila = 0, detalhe = null;
+
+  const falhou = (erro) => {
+    console.error(erro);
+    aviso.hidden = false;
+    aviso.textContent = t("Não foi possível carregar as animações. Recarregue a página para tentar de novo.", "The animations could not be loaded. Reload the page to try again.");
+  };
+  const solta = (cartao) => { vivos.get(cartao)?.objeto.destruir(); vivos.delete(cartao); };
+  function monta(cartao) {
+    const pai = cartao.querySelector(".obj-tela");
+    const item = { objeto: m.criar(cartao.dataset.obj, { tema: paleta.value }), alvo: superficie(d, pai) };
+    vivos.set(cartao, item);
+    m.pintar(item.alvo, item.objeto, tocando ? relogio % item.objeto.duracao : PARADO);
+  }
+  const observador = new IntersectionObserver((entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (isIntersecting) visiveis.add(target);
+      else { visiveis.delete(target); solta(target); }
+    }
+    pede();
+  }, { rootMargin: "120px 0px" });
+
+  function passo(agora) {
+    quadro = 0;
+    if (!raiz.isConnected) return encerrar?.();
+    if (tocando && antes) relogio += Math.min(0.1, (agora - antes) / 1000);
+    antes = agora;
+    const limite = performance.now() + ORCAMENTO;
+    let falta = false;
+    if (m && !detalhe) {
+      const lista = [...visiveis];
+      // Rodízio: começa de onde o quadro anterior parou, para nenhum cartão ficar sem vez.
+      for (let i = 0; i < lista.length; i += 1) {
+        if (performance.now() > limite) { falta = true; fila += i; break; }
+        const cartao = lista[(fila + i) % lista.length], item = vivos.get(cartao);
+        if (!item) monta(cartao);
+        else if (tocando) m.pintar(item.alvo, item.objeto, relogio % item.objeto.duracao);
+      }
+    }
+    detalhe?.passo(agora);
+    if (falta || tocando || detalhe) pede();
+  }
+  function pede() { if (!quadro && m) quadro = requestAnimationFrame(passo); }
+
+  function filtra() {
+    const simples = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const palavras = simples(busca.value).split(/\s+/).filter(Boolean);
+    let total = 0;
+    for (const secao of raiz.querySelectorAll("[data-obj-tema]")) {
+      const temaOk = !filtroTema.value || filtroTema.value === secao.dataset.objTema;
+      let naSecao = 0;
+      for (const categoria of secao.querySelectorAll("[data-obj-categoria]")) {
+        let n = 0;
+        for (const item of categoria.querySelectorAll("[data-obj-item]")) {
+          const ok = temaOk && palavras.every((p) => simples(item.dataset.busca).includes(p));
+          item.hidden = !ok;
+          if (ok) n += 1;
+        }
+        categoria.hidden = !n;
+        naSecao += n;
+      }
+      secao.hidden = !naSecao;
+      total += naSecao;
+    }
+    vazio.hidden = total > 0;
+    contagem.textContent = t(`${total} de ${cartoes.length} itens`, `${total} of ${cartoes.length} items`);
+  }
+  function rotuloPausa() {
+    pausa.textContent = tocando ? t("Pausar", "Pause") : t("Reproduzir", "Play");
+    pausa.setAttribute("aria-pressed", String(!tocando));
+  }
+
+  // ---------- Painel de um item ----------
+  function abre(id) {
+    const info = objetos.find((o) => o.id === id), dialogo = document.createElement("dialog"), base = m.criar(id);
+    base[d === "3d" ? "pose" : "svg"](1);
+    const padroes = base.k.padroes, giroPadrao = Math.round(base.giro ?? 0), C = base.k.C;
+    base.destruir();
+    const ops = { tema: paleta.value }, tem = (o) => opcoesDeObjeto.some((x) => x.id === o && x.em.includes(d));
+    const campo = (rotulo, controle, extra = "") => `<label class="in-field ${extra}"><span class="in-field__label">${rotulo}</span>${controle}</label>`;
+    const faixa = (nome, min, max, passoDe, valor) => `<input type="range" data-op="${nome}" min="${min}" max="${max}" step="${passoDe}" value="${valor}" />`;
+    const trecho = (chave, titulo) => `<section><h3 class="obj-sub">${titulo}</h3><figure class="code"><figcaption><span class="in-voice-machine">${chave === "mcp" ? "inteiro_get_objects" : chave === "cli" ? "Terminal" : "HTML"}</span><button type="button" class="copy" data-copy>${t("Copiar", "Copy")}</button></figcaption><pre tabindex="0"><code data-obj-codigo="${chave}"></code></pre></figure></section>`;
+    dialogo.className = "in-dialog obj-painel";
+    dialogo.setAttribute("aria-labelledby", "obj-titulo");
+    dialogo.innerHTML = `<div class="obj-topo"><div><h2 id="obj-titulo" lang="pt-BR">${esc(info.nome)}</h2><p lang="pt-BR">${esc(info.uso)} · ${esc(info.movimento)}</p><p class="in-voice-machine obj-id">${esc(id)} <button type="button" class="copy" data-copy-text="${esc(id)}">${t("Copiar id", "Copy id")}</button></p></div><button type="button" class="in-button in-button--secondary" data-obj-fecha>${t("Fechar", "Close")}</button></div>
+<div class="obj-palco"><div class="obj-tela obj-tela--grande" role="img" aria-label="${esc(info.nome)}"></div><div class="obj-tempo"><button type="button" class="in-button in-button--secondary" data-obj-toca></button><label><span class="visually-hidden">${t("Instante", "Time")}</span><input type="range" data-obj-instante min="0" max="4" step="0.01" value="0" /></label><output class="in-voice-machine" data-obj-relogio>0,0 s</output></div></div>
+<div class="obj-lado"><h3 class="obj-sub">${t("Personalizar", "Customize")}</h3><div class="obj-campos">
+${padroes.texto !== undefined ? campo(t("Texto", "Text"), `<input class="in-input" type="text" data-op="texto" lang="pt-BR" value="${esc(padroes.texto)}" />`, "obj-largo") : ""}
+${padroes.valor !== undefined ? campo(t("Número", "Number"), `<input class="in-input" type="number" step="any" data-op="valor" value="${padroes.valor}" />`) : ""}
+${campo(t("Tema", "Theme"), `<select class="in-input" data-op="tema">${[["papel", t("Papel", "Paper")], ["noite", t("Noite", "Night")], ["violeta", t("Violeta", "Violet")]].map(([v, n]) => `<option value="${v}"${v === ops.tema ? " selected" : ""}>${n}</option>`).join("")}</select>`)}
+${tem("proporcao") ? campo(t("Proporção", "Aspect ratio"), `<select class="in-input" data-op="proporcao">${PROPORCOES.map(([n], i) => `<option value="${i}">${n}</option>`).join("")}</select>`) : ""}
+${campo(t("Velocidade", "Speed"), faixa("velocidade", 0.25, 2, 0.05, 1))}
+${tem("giro") ? campo(t("Giro", "Rotation"), faixa("giro", -180, 180, 1, giroPadrao)) + campo(t("Altura da câmera", "Camera height"), faixa("inclinacao", -10, 80, 1, 22)) + campo(t("Aproximação", "Zoom"), faixa("aproximar", 0.6, 2, 0.05, 1)) : ""}
+${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de destaque", "Accent color")], ["apoio", t("Cor de apoio", "Support color")]].map(([c, n]) => campo(n, `<input type="color" data-cor="${c}" value="${C[c].toLowerCase()}" />`)).join("")}
+<label class="obj-marca"><input type="checkbox" data-op="fundo" checked /> ${t("Mostrar fundo", "Show background")}</label></div><p class="in-field-help" data-obj-aviso role="alert"></p><button type="button" class="in-button in-button--secondary" data-obj-padrao>${t("Voltar ao padrão", "Reset")}</button></div>
+<div class="obj-codigos">${trecho("importar", t("Importar", "Import"))}${trecho("pagina", t("Implementar numa página", "Use on a page"))}${trecho("video", t("Implementar num vídeo", "Use in a video"))}${trecho("cli", t("Pela CLI", "With the CLI"))}${trecho("mcp", t("Pelo MCP", "Through MCP"))}</div>`;
+    article.append(dialogo);
+    const q = (s) => dialogo.querySelector(s), palco = q(".obj-tela--grande"), toca = q("[data-obj-toca]"), instante = q("[data-obj-instante]"), saida = q("[data-obj-relogio]"), avisoPainel = q("[data-obj-aviso]");
+    let objeto = null, alvo = null, agoraT = tocando ? 0 : PARADO, toca1 = tocando, ultimo = 0;
+    const segundos = (v) => `${v.toFixed(1).replace(".", locale === "en" ? "." : ",")} s`;
+    const pinta = () => { m.pintar(alvo, objeto, agoraT); instante.value = String(agoraT); saida.textContent = segundos(agoraT); };
+    const rotulo = () => { toca.textContent = toca1 ? t("Pausar", "Pause") : t("Reproduzir", "Play"); };
+    function escolhas() {
+      const o = {}, cores = {};
+      for (const c of dialogo.querySelectorAll("[data-op]")) {
+        const nome = c.dataset.op, bruto = c.type === "checkbox" ? c.checked : c.value;
+        if (nome === "texto" && bruto !== String(padroes.texto) && bruto !== "") o.texto = bruto;
+        if (nome === "valor" && bruto !== "" && Number(bruto) !== padroes.valor) o.valor = Number(bruto);
+        if (nome === "tema" && bruto !== "papel") o.tema = bruto;
+        if (nome === "proporcao" && bruto !== "0") o.proporcao = Math.round(PROPORCOES[Number(bruto)][1] * 1000) / 1000;
+        if (nome === "fundo" && !bruto) o.fundo = false;
+        const padrao = { velocidade: 1, giro: giroPadrao, inclinacao: 22, aproximar: 1 }[nome];
+        if (padrao !== undefined && Number(bruto) !== padrao) o[nome] = Number(bruto);
+      }
+      for (const c of dialogo.querySelectorAll("[data-cor]")) if (c.value.toLowerCase() !== C[c.dataset.cor].toLowerCase()) cores[c.dataset.cor] = c.value;
+      if (Object.keys(cores).length) o.cores = cores;
+      return o;
+    }
+    function aplica() {
+      const o = escolhas();
+      let novo;
+      try {
+        novo = m.criar(id, o);
+        novo[d === "3d" ? "pose" : "svg"](1);
+      } catch (erro) {
+        avisoPainel.textContent = t("Este valor não serve para o item. Mantenha o formato do padrão.", "This value does not fit the item. Keep the default's format.");
+        console.warn(erro);
+        return;
+      }
+      avisoPainel.textContent = "";
+      objeto?.destruir();
+      objeto = novo;
+      palco.toggleAttribute("data-transparente", o.fundo === false);
+      const p = d === "2d" ? (o.proporcao ?? 4 / 3) : 4 / 3;
+      palco.style.aspectRatio = String(p);
+      if (!alvo || d === "2d") alvo = superficie(d, palco, p);
+      instante.max = String(objeto.duracao);
+      agoraT = Math.min(agoraT, objeto.duracao);
+      pinta();
+      const c = codigoDeObjeto(id, o);
+      const mcp = JSON.stringify({ id, ...(Object.keys(o).length ? { options: o } : {}) }, null, 2);
+      for (const no of dialogo.querySelectorAll("[data-obj-codigo]")) no.textContent = no.dataset.objCodigo === "mcp" ? mcp : c[no.dataset.objCodigo];
+    }
+    dialogo.addEventListener("input", (e) => {
+      if (e.target === instante) { toca1 = false; rotulo(); agoraT = Number(instante.value); pinta(); } else aplica();
+    });
+    dialogo.addEventListener("submit", (e) => e.preventDefault());
+    toca.addEventListener("click", () => { toca1 = !toca1; ultimo = 0; rotulo(); });
+    q("[data-obj-fecha]").addEventListener("click", () => dialogo.close());
+    q("[data-obj-padrao]").addEventListener("click", () => {
+      for (const c of dialogo.querySelectorAll("[data-op], [data-cor]")) {
+        if (c.tagName === "SELECT") c.selectedIndex = 0;
+        else if (c.type === "checkbox") c.checked = c.defaultChecked;
+        else c.value = c.defaultValue;
+      }
+      aplica();
+    });
+    dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
+    dialogo.addEventListener("close", () => { objeto?.destruir(); detalhe = null; dialogo.remove(); antes = 0; pede(); });
+    detalhe = { passo(agora) { if (toca1 && ultimo) { agoraT = (agoraT + Math.min(0.1, (agora - ultimo) / 1000)) % objeto.duracao; pinta(); } ultimo = agora; }, fecha: () => dialogo.close() };
+    rotulo();
+    dialogo.showModal();
+    aplica();
+    pede();
+  }
+
+  raiz.addEventListener("click", (e) => { const cartao = e.target.closest("[data-obj]"); if (cartao && m) abre(cartao.dataset.obj); });
+  busca.addEventListener("input", filtra);
+  filtroTema.addEventListener("change", filtra);
+  paleta.addEventListener("change", () => { for (const c of [...vivos.keys()]) solta(c); pede(); });
+  pausa.addEventListener("click", () => { tocando = !tocando; antes = 0; rotuloPausa(); pede(); });
+  encerrar = () => {
+    encerrar = null;
+    cancelAnimationFrame(quadro);
+    observador.disconnect();
+    detalhe?.fecha();
+    for (const c of [...vivos.keys()]) solta(c);
+  };
+  filtra();
+  rotuloPausa();
+  motor(d).then((pronto) => {
+    if (!raiz.isConnected) return;
+    m = pronto;
+    for (const c of cartoes) observador.observe(c);
+  }).catch(falhou);
+}
