@@ -297,7 +297,7 @@ export async function resolveContext(
     missing.push("pattern-unavailable");
   const payload = {
     schemaVersion: "1.0",
-    inteiroVersion: "2.0.1",
+    inteiroVersion: "2.0.2",
     createdAt: new Date().toISOString(),
     configId: config.project.id,
     requestId: randomUUID(),

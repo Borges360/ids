@@ -72,6 +72,8 @@ const packageNames = [
   "tokens",
   "contracts",
   "composition",
+  "motion",
+  "pi-theme",
   "agent-core",
   "lint",
   "evaluation",
@@ -281,7 +283,7 @@ export async function planWorkerBootstrap(
   for (const pkg of manifest.packages) {
     if (
       !packageNames.includes(pkg.name) ||
-      pkg.version !== "2.0.1" ||
+      pkg.version !== "2.0.2" ||
       !/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.tgz$/.test(pkg.filename) ||
       typeof pkg.integrity !== "string"
     )
