@@ -137,6 +137,10 @@ const itemLabels = Object.freeze({
     "motion/transitions": "Transitions",
     "motion/graphics": "Graphic elements",
     "motion/production": "Production and delivery",
+    "3d/catalog": "Catalog",
+    "3d/usage": "How to use",
+    "2d/catalog": "Catalog",
+    "2d/usage": "How to use",
     "practice/identity": "In practice",
     "a11y/guide": "Requirements",
     "engineering/guide": "Architecture",
@@ -147,6 +151,22 @@ const itemLabels = Object.freeze({
 });
 
 const englishPages = Object.freeze({
+  "3d/catalog": [
+    "3D objects",
+    "250 animated objects, outlined and cel-shaded, for video and pages.",
+  ],
+  "3d/usage": [
+    "Using 3D objects",
+    "Import, customize and implement a catalog item, by hand or through an agent.",
+  ],
+  "2d/catalog": [
+    "2D elements",
+    "250 animated flat elements: text, charts, diagrams, transitions and backgrounds.",
+  ],
+  "2d/usage": [
+    "Using 2D elements",
+    "Import, customize and implement a catalog item, by hand or through an agent.",
+  ],
   "motion/overview": [
     "INTEIRO Motion",
     "The identity in motion: video, motion graphics and transitions. Motion only enters when there is tension to resolve; everything else stays still.",

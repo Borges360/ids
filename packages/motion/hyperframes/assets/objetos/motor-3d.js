@@ -57,6 +57,11 @@
       /** Linhas de texto fingidas numa face: n barras, com a última mais curta. */
       linhas: (n, w, h, x, y, z, p, c) => { const q = k.g(x, y, z, p); q.barras = Array.from({ length: n }, (_, i) => { const l = w * (i === n - 1 ? 0.55 : 0.86 + 0.14 * tempo.ac(i, 4)), M = new T.Mesh(new T.PlaneGeometry(l, Math.min(0.09, (h / n) * 0.42)), plano(c || "corpo")); M.position.set(-w / 2 + l / 2, h / 2 - ((i + 0.5) * h) / n, 0); M.userData.l = l; q.add(M); lixo.push(M.geometry); return M; }); q.ate = (e) => q.barras.forEach((M, i) => { const v = lim(e * n - i); M.visible = v > 0.001; M.scale.x = Math.max(0.001, v); M.position.x = -w / 2 + (M.userData.l * v) / 2; }); return q; },
       /** Placa plana sem contorno (tinta impressa). */ pl: (w, h, c, x, y, z, p) => { const G = new T.PlaneGeometry(w, h), M = new T.Mesh(G, plano(c)); lixo.push(G); M.position.set(x, y, z); (p || raiz).add(M); return M; },
+      // Dois números no formato "de → para". Um número só vale como chegada; sem número, fica o padrão.
+      par: (padrao) => {
+        const ler = (s) => (s.match(/-?\d+(?:[.,]\d+)?/g) || []).map((n) => parseFloat(n.replace(",", "."))), n = ler(k.txt(padrao));
+        return n.length > 1 ? n.slice(0, 2) : n.length ? [0, n[0]] : ler(padrao);
+      },
       padroes: {}, txt: (padrao) => (k.padroes.texto === undefined && (k.padroes.texto = padrao), op.texto === undefined || op.texto === "" ? padrao : String(op.texto)), val: (padrao) => (k.padroes.valor === undefined && (k.padroes.valor = padrao), op.valor === undefined || op.valor === null || op.valor === "" || !Number.isFinite(Number(op.valor)) ? padrao : Number(op.valor)),
     };
     k.fonte = FONTE; k.lixo = lixo; k.textos = textos; return k;

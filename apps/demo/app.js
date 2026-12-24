@@ -1,6 +1,7 @@
 import { catalogErrors, nav, pageById, pages } from "./content/index.js";
 import { englishSections, localizedSections } from "./content/english.js";
 import { IDS_VERSION } from "./version.js";
+import { bindObjetos } from "./objetos.js";
 import {
   demoGroupLabel,
   demoItemLabel,
@@ -251,6 +252,7 @@ function refreshLocaleChrome() {
     };
     renderPage(page, group);
     buildToc();
+    bindObjetos(article, activeLocale);
     if (filterValue !== undefined) {
       article.querySelector("[data-filter-input]").value = filterValue;
       bindFilter();
@@ -739,6 +741,7 @@ function show(route, { focusTitle = false } = {}) {
   buildToc();
   bindPlaygrounds();
   bindMotion();
+  bindObjetos(article, activeLocale);
   bindContrast();
   bindFilter();
   bindForm();
