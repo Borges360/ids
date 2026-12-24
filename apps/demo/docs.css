@@ -297,7 +297,7 @@ kbd {
   font-weight: var(--in-type-title-weight);
 }
 .doc p, .doc li { max-inline-size: 42rem; line-height: var(--in-type-body-md-line-height); }
-.doc :is(ul, ol):not([class*="in-"]) { display: flex; flex-direction: column; gap: var(--in-space-200); padding-inline-start: var(--in-space-500); }
+.doc :is(ul, ol):where(:not([class*="in-"])) { display: flex; flex-direction: column; gap: var(--in-space-200); padding-inline-start: var(--in-space-500); }
 .meta, .gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--in-space-400); margin: 0; }
 .meta div, .gloss { padding-block-start: var(--in-space-300); border-block-start: var(--in-border-hairline) solid var(--in-color-border-subtle); }
 .meta dt, .gloss dt { font-size: var(--in-type-caption-size); color: var(--in-color-text-tertiary); }
