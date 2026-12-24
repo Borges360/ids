@@ -7,9 +7,9 @@ import { startPages } from "./start.js";
 import { libraryPages } from "./library.js";
 import { terminalPages } from "./terminal.js";
 import { motionPages } from "./motion.js";
-import { objetoPages } from "./objetos.js";
+import { itemPorEndereco, menuDeObjetos, menuDoCastor, objetoPages } from "./objetos.js";
 
-/** @typedef {{ id: string, title: string, lede: string, keywords?: string[], status: string, source: string, sections: { id: string, title: string, html: string }[] }} DocPage */
+/** @typedef {{ id: string, title: string, titleEn?: string, lede: string, ledeEn?: string, keywords?: string[], status: string, source: string, sections: { id: string, title: string, html: string }[] }} DocPage */
 
 /** @type {DocPage[]} */
 export const pages = [
@@ -104,20 +104,19 @@ export const nav = [
     ]
   },
   {
+    id: "castor",
+    label: "Castor",
+    items: menuDoCastor
+  },
+  {
     id: "3d",
     label: "3D",
-    items: [
-      { id: "3d/catalog", label: "Catálogo" },
-      { id: "3d/usage", label: "Como usar" }
-    ]
+    items: menuDeObjetos("3d")
   },
   {
     id: "2d",
     label: "2D",
-    items: [
-      { id: "2d/catalog", label: "Catálogo" },
-      { id: "2d/usage", label: "Como usar" }
-    ]
+    items: menuDeObjetos("2d")
   },
   {
     id: "practice",
@@ -181,7 +180,7 @@ export function catalogErrors() {
           for (const section of targetPage.sections) {
             for (const match of section.html.matchAll(/\sid="([^"]+)"/g)) known.add(match[1]);
           }
-          if (!known.has(parts[2])) errors.push(`âncora quebrada ${href} em ${page.id}`);
+          if (!known.has(parts[2]) && !itemPorEndereco(href)) errors.push(`âncora quebrada ${href} em ${page.id}`);
         }
       }
     }

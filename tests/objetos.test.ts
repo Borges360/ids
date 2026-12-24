@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { arquivosDeObjeto, codigoDeObjeto, objetos } from "../packages/motion/src/objetos.js";
+import { arquivosDeObjeto, arquivosDoObjeto, codigoDeObjeto, gruposDeTemas, objetos, opcoesDeObjeto, temas, tracosDoObjeto } from "../packages/motion/src/objetos.js";
 import { indiceHtml, pecas } from "../packages/motion/src/pecas.js";
 import { getObjects } from "../packages/agent-core/src/objects.ts";
 // @ts-expect-error módulo .js sem tipos
-import { objetoEnglishSections, objetoPages } from "../apps/demo/content/objetos.js";
+import { buscaObjetos, cartoesDeObjeto, enderecoDeObjeto, objetoEnglishSections, objetoPages } from "../apps/demo/content/objetos.js";
 
 const root = new URL("../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -38,13 +38,21 @@ describe("catálogo de objetos 3D e 2D", () => {
     motor2d = (globalThis as any).InteiroObjetos2D;
   });
 
-  it("tem 250 itens por dimensão, com id único e desenho próprio", () => {
+  it("tem 604 itens por dimensão, com id único e desenho próprio", () => {
     for (const [d, motor] of [["3d", motor3d], ["2d", motor2d]] as const) {
       const ids = objetos.filter((o) => o.dimensao === d).map((o) => o.id);
-      expect(ids).toHaveLength(250);
+      expect(ids).toHaveLength(604);
       expect([...motor.ids()].sort()).toEqual([...ids].sort());
     }
-    expect(new Set(objetos.map((o) => o.id)).size).toBe(500);
+    expect(new Set(objetos.map((o) => o.id)).size).toBe(1208);
+  });
+
+  it("todo tema tem grupo, nomes, itens nas duas dimensões e uma capa que existe", () => {
+    for (const [id, tema] of Object.entries(temas)) {
+      expect(Object.keys(gruposDeTemas), id).toContain(tema.grupo);
+      expect(tema.nome && tema.en, id).toBeTruthy();
+      for (const d of ["3d", "2d"] as const) expect(objetos.map((o) => o.id), id).toContain(`${d}-${id}-${tema.capa[d]}`);
+    }
   });
 
   it("todo objeto 3D se move e repete o mesmo quadro no mesmo instante", { timeout: 60_000 }, () => {
@@ -96,24 +104,92 @@ describe("catálogo de objetos 3D e 2D", () => {
 
   it("o código devolvido carrega o arquivo do tema e escapa os valores", () => {
     const c = codigoDeObjeto("2d-mercado-candle", { texto: "D'água & <b>", cores: { principal: "teal" } });
-    expect(c.importar).toContain("objetos/2d-mercado.js");
-    expect(c.importar).not.toContain("three");
+    expect(c.manual).toContain("objetos/2d-mercado.js");
+    expect(c.manual).not.toContain("three");
     expect(c.video).toContain("D&#39;água &amp; <b>");
     expect(c.pagina).not.toContain("</b>");
-    expect(codigoDeObjeto("3d-geral-lampada").importar).toContain("three.min.js");
+    expect(codigoDeObjeto("3d-geral-lampada").manual).toContain("three.min.js");
     // Dois itens no mesmo vídeo não podem dividir id, e a composição é a que a CLI cria.
     const outro = codigoDeObjeto("3d-geral-lampada", { tema: "noite", giro: -10, cores: { principal: "teal" } });
     expect(outro.video).toContain('data-composition-id="geral-lampada" data-composition-src="compositions/geral-lampada.html"');
-    expect(outro.cli).toContain('--id geral-lampada --out meu-video --tema noite "--giro=-10" --cores principal:teal'.replace("principal:teal", '"principal:teal"'));
+    expect(outro.cli).toContain('--id geral-lampada --out meu-video --inserir --inicio 0 --tema noite "--giro=-10" --cores principal:teal'.replace("principal:teal", '"principal:teal"'));
     expect(() => codigoDeObjeto("3d-nada")).toThrow();
     const html = indiceHtml([{ peca: pecas.find((p) => p.id === "elemento-2d")!, valores: { objeto: "2d-mercado-candle" } }]);
     expect(html).toContain("objetos/2d-mercado.js");
     expect(html).not.toContain("three.min.js");
   });
 
+  it("a lista de arquivos do elemento simples é a mesma do pacote, e o código usa um arquivo só", () => {
+    vm.runInThisContext(read(`${assets}inteiro-elemento.js`));
+    const elemento = (globalThis as any).InteiroObjeto;
+    for (const o of objetos) expect(elemento.arquivos(o.id), o.id).toEqual(arquivosDoObjeto(o));
+    const nomes = new Set<string>(elemento.parametros);
+    for (const o of opcoesDeObjeto) expect([...nomes]).toContain(o.id);
+    for (const o of objetos) {
+      const c = codigoDeObjeto(o.id);
+      expect(c.pagina.match(/<script src/g), o.id).toHaveLength(1);
+      for (const nome of Object.keys(c.parametros)) expect([...nomes], o.id).toContain(nome);
+    }
+  });
+
+  it("todo traço oferecido funciona, e um desconhecido é recusado", () => {
+    for (const o of objetos.filter((x) => x.dimensao === "2d" || x.tema === "castor" || x.tema === "geral")) {
+      const motor = o.dimensao === "3d" ? motor3d : motor2d;
+      for (const traco of tracosDoObjeto(o)) {
+        const x = motor.criar(o.id, { traco });
+        if (o.dimensao === "2d") expect(x.svg(1.2), `${o.id} ${traco}`).not.toMatch(/NaN|undefined|\u0001/);
+        x.destruir();
+      }
+      expect(() => { const x = motor.criar(o.id, { traco: "neon" }); if (o.dimensao === "2d") x.svg(0); }, o.id).toThrow(/neon/);
+    }
+  });
+
+  it("todo elemento geral 2D muda com o traço INTEIRO", () => {
+    const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
+    const iguais = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral").filter((o) => {
+      const a = motor2d.criar(o.id), b = motor2d.criar(o.id, { traco: "liso" });
+      return [0.6, 1.4, 2.2, 3, 3.7].every((t) => limpo(a.svg(t)) === limpo(b.svg(t)));
+    });
+    expect(iguais.map((o) => o.id)).toEqual([]);
+  });
+
+  it("as animações do castor voltam ao começo sem salto e só usam acessórios que existem", () => {
+    const { ANIMACOES, ADERECOS, pose } = (globalThis as any).InteiroCastorPoses;
+    expect(Object.keys(ANIMACOES)).toHaveLength(54);
+    for (const d of ["3d", "2d"]) expect(objetos.filter((o) => o.id.startsWith(`${d}-castor-`)).map((o) => o.id.slice(10)).sort()).toEqual(Object.keys(ANIMACOES).sort());
+    for (const [nome, a] of Object.entries(ANIMACOES) as any[]) {
+      const ini = pose(nome, 0), fim = pose(nome, a.dur - 1e-4);
+      for (const canal of Object.keys(ini).filter((c) => c !== "itens")) ini[canal].forEach((v: number, i: number) => expect(Math.abs(v - fim[canal][i]), `${nome} ${canal}`).toBeLessThan(0.04));
+      for (let t = 0; t < a.dur; t += 0.2) for (const q of pose(nome, t).itens) { expect(ADERECOS[q.n], `${nome} ${q.n}`).toBeTruthy(); expect([...q.p, ...q.g, q.e].every(Number.isFinite), `${nome} ${q.n}`).toBe(true); }
+    }
+  });
+
+  it("sem fundo, o acabamento de tela cheia fica recortado ao que o item pinta", () => {
+    const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id).k.cheio);
+    expect(cheios.length).toBeGreaterThan(15);
+    for (const o of cheios) {
+      expect(motor2d.criar(o.id, { fundo: false }).svg(2), o.id).toMatch(/<g mask="url\(#in2d-t[^"]*\)">/);
+      expect(motor2d.criar(o.id).svg(2), o.id).not.toContain("mask-type");
+    }
+  });
+
+  it("a lista de parâmetros mostra os padrões reais e não prende cores que variam com o tema", () => {
+    const { objetos: catalogo } = JSON.parse(read("packages/motion/objetos.catalog.json"));
+    const { temas: paletas } = (globalThis as any).InteiroPaleta;
+    for (const o of catalogo) {
+      const p = codigoDeObjeto(o.id, {}, o).parametros as any;
+      expect(p.texto, o.id).toBe(o.texto);
+      if (o.giro !== undefined) expect(p.giro, o.id).toBe(o.giro);
+      for (const [c, v] of Object.entries(p.cores ?? {})) for (const t of Object.values(paletas) as any[]) expect(t[c], `${o.id} ${c}`).toBe(v);
+    }
+    const uso = objetoPages.find((p: any) => p.id === "castor/usage")!.sections.map((s: any) => s.html).join("");
+    expect(uso).toContain(`giro: ${catalogo.find((o: any) => o.id === "3d-castor-acenar").giro},`);
+    expect(objetoPages.find((p: any) => p.id === "2d/usage")!.sections.map((s: any) => s.html).join("")).toContain("texto: ");
+  });
+
   it("o MCP responde curto na busca e completo no id", () => {
     const mapa = getObjects() as any;
-    expect(mapa.total).toBe(500);
+    expect(mapa.total).toBe(1208);
     expect(JSON.stringify(mapa).length).toBeLessThan(6000);
     const busca = getObjects({ query: "memória", dimension: "3d" }) as any;
     expect(busca.objetos.map((o: any) => o.id)).toContain("3d-tecnologia-pente-de-memoria");
@@ -127,16 +203,33 @@ describe("catálogo de objetos 3D e 2D", () => {
     for (const { id } of objetos) expect((getObjects({ id }) as any).codigo.video).toContain(id);
   });
 
-  it("a página mostra todos os itens nos dois idiomas", () => {
+  it("o site tem uma página por tema, com lugar para todos os itens, e o índice leva a todas", () => {
+    const pagina = (id: string) => objetoPages.find((p: any) => p.id === id)?.sections[0].html as string;
     for (const d of ["3d", "2d"]) {
-      const html = objetoPages.find((p: any) => p.id === `${d}/catalog`).sections[0].html;
-      for (const o of objetos.filter((x) => x.dimensao === d)) expect(html).toContain(`data-obj="${o.id}"`);
+      const cartoes = cartoesDeObjeto(objetos.filter((o) => o.dimensao === d));
+      for (const tema of Object.keys(temas)) expect(pagina(`${d}/catalog`)).toContain(`href="#/${d}/${tema}"`);
+      for (const o of objetos.filter((x) => x.dimensao === d)) {
+        expect(cartoes).toContain(`data-obj="${o.id}"`);
+        expect(pagina(`${d}/${o.tema}`), o.id).toContain(`data-obj-categoria="${o.categoria}"`);
+      }
+    }
+    expect(new Set(objetos.map((o) => enderecoDeObjeto(o))).size).toBe(objetos.length);
+    // O nome do item divide o endereço com as âncoras da página.
+    for (const page of objetoPages.filter((p: any) => temas[p.id.slice(3) as keyof typeof temas])) {
+      const ancoras = [...page.sections[0].html.matchAll(/\sid="([^"]+)"/g)].map((m: any) => m[1]).concat("itens", "titulo");
+      for (const o of objetos.filter((x) => `${x.dimensao}/${x.tema}` === page.id)) expect(ancoras, o.id).not.toContain(enderecoDeObjeto(o).split("/")[3]);
     }
     for (const page of objetoPages) expect(objetoEnglishSections[page.id].map((s: any) => s.id)).toEqual(page.sections.map((s: any) => s.id));
   });
 
+  it("a busca do site ignora acento e põe o nome na frente", () => {
+    expect(buscaObjetos("pendulo")[0].nome).toMatch(/^Pêndulo/);
+    expect(buscaObjetos("DNA hélice").map((o: any) => o.id)).toContain("3d-biologia-dupla-helice-de-dna");
+    expect(buscaObjetos("zzzz")).toEqual([]);
+  });
+
   it("não cita os projetos de origem", () => {
     const nomes = new RegExp(["micro" + "arq", "lex" + "oma", "\\bquan" + "tiza(?!\\p{L})"].join("|"), "iu");
-    for (const path of ["packages/motion/objetos.catalog.json", "packages/motion/src/objetos.js", "packages/motion/src/pecas.js", "apps/demo/content/objetos.js", ...arquivos.filter((f) => f.startsWith("objetos/")).map((f) => assets + f)]) expect(read(path), path).not.toMatch(nomes);
+    for (const path of ["packages/motion/objetos.catalog.json", "packages/motion/src/objetos.js", "packages/motion/src/objetos-itens.js", "packages/motion/src/pecas.js", "apps/demo/content/objetos.js", ...arquivos.filter((f) => f.startsWith("objetos/")).map((f) => assets + f)]) expect(read(path), path).not.toMatch(nomes);
   });
 });

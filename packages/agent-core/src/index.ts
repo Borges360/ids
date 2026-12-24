@@ -24,7 +24,7 @@ export type { VisualReviewRoute } from "./visual-review.ts";
 export { COMPONENTS, getComponentContract } from "./library.ts";
 export { getMotion, MOTION_DELIVERY, MOTION_PRINCIPLES, MOTION_RUNTIME } from "./motion.ts";
 export type { MotionComposition, MotionRequest } from "./motion.ts";
-export { getObjects } from "./objects.ts";
+export { getObjects, OBJECT_COUNTS, OBJECT_THEMES } from "./objects.ts";
 export type { CatalogObject, ObjectsRequest } from "./objects.ts";
 export { getPiTheme, PI_THEME_NAMES, resolvePiThemeName } from "./pi-theme.ts";
 export { getDemandProcess, getDemands, getSkill, getTerminalGuide } from "./knowledge.ts";

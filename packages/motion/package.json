@@ -17,6 +17,10 @@
       "types": "./src/objetos.d.ts",
       "default": "./src/objetos.js"
     },
+    "./elemento": {
+      "types": "./src/elemento.d.ts",
+      "default": "./src/elemento.js"
+    },
     "./kit.catalog.json": "./kit.catalog.json",
     "./objetos.catalog.json": "./objetos.catalog.json",
     "./css": "./css/video-tokens.css",
