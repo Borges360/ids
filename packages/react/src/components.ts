@@ -630,16 +630,19 @@ export interface NavItem {
   label: string;
   current?: boolean;
 }
+interface NavigationProps {
+  items: NavItem[];
+  label?: string;
+  className?: string;
+}
 export function Navigation({
   items,
   label = "Principal",
-}: {
-  items: NavItem[];
-  label?: string;
-}) {
+  className,
+}: NavigationProps) {
   return h(
     "nav",
-    { "aria-label": label, className: "in-navigation" },
+    { "aria-label": label, className: cx("in-navigation", className) },
     items.map((item) =>
       h(
         "a",
@@ -653,7 +656,12 @@ export function Navigation({
     ),
   );
 }
-export const SideNav = Navigation;
+export function SideNav({ className, ...props }: NavigationProps) {
+  return h(Navigation, {
+    ...props,
+    className: cx("in-navigation--side", className),
+  });
+}
 export function Breadcrumbs({
   items,
   label = "Caminho de navegação",

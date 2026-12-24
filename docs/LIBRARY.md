@@ -741,6 +741,7 @@ import { Navigation } from "@inteiro/react";
 |---|---|---|
 | items | sim | `NavItem[]` |
 | label | não | `string \| undefined` |
+| className | não | `string \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -759,6 +760,7 @@ import { SideNav } from "@inteiro/react";
 |---|---|---|
 | items | sim | `NavItem[]` |
 | label | não | `string \| undefined` |
+| className | não | `string \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
