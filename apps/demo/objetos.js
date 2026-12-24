@@ -75,7 +75,7 @@ export function bindObjetos(article, locale) {
     const o = POR_ID.get(id);
     if (pedidos.has(o.tema)) return;
     pedidos.add(o.tema);
-    carregaTema(o.dimensao, o.tema).then(pede).catch((erro) => { pedidos.delete(o.tema); falhou(erro); });
+    carregaTema(o.dimensao, o.tema).then(pede).catch(falhou); // Sem nova tentativa aqui: o relógio pediria o arquivo a cada quadro.
   }
   function monta(cartao) {
     if (!temaPronto(cartao.dataset.objVivo)) return pedeTema(cartao.dataset.objVivo);
