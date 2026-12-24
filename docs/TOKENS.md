@@ -1,6 +1,6 @@
 # Tokens INTEIRO
 
-Especificação de intercâmbio: DTCG 2025.10. Prefixo CSS: `--in-`. Versão 2.0.2.
+Especificação de intercâmbio: DTCG 2025.10. Prefixo CSS: `--in-`. Versão 2.1.0.
 
 ## Números
 

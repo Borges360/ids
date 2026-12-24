@@ -24,7 +24,7 @@
             "consumerFacing": true,
             "intent": "Interior e silêncio. Fundo sobre o qual a hierarquia se revela.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -50,7 +50,7 @@
             "consumerFacing": true,
             "intent": "Camada imediatamente acima do canvas, sem flutuação teatral.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -76,7 +76,7 @@
             "consumerFacing": true,
             "intent": "Elevação por diferença de superfície + borda, não por sombra enorme.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -102,7 +102,7 @@
             "consumerFacing": true,
             "intent": "Recuo perceptivo para conteúdo não editável ou agrupado.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -130,7 +130,7 @@
             "consumerFacing": true,
             "intent": "Voz racional da interface. Humano, não frio.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -156,7 +156,7 @@
             "consumerFacing": true,
             "intent": "Hierarquia por cor semântica, não por opacity.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -182,7 +182,7 @@
             "consumerFacing": true,
             "intent": "Ainda deve ser legível. Densidade permitida; desordem não.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -208,7 +208,7 @@
             "consumerFacing": true,
             "intent": "Garante contraste sobre identity e commit.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -236,7 +236,7 @@
             "consumerFacing": true,
             "intent": "A estrutura deve ser silenciosa.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -262,7 +262,7 @@
             "consumerFacing": true,
             "intent": "Sinaliza que o objeto é acionável sem gritar.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -288,7 +288,7 @@
             "consumerFacing": true,
             "intent": "Aumento de contraste sob intenção, não decoração.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -308,7 +308,7 @@
             "consumerFacing": true,
             "intent": "Violeta = estou escolhendo. Seleção, identidade, foco.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -326,7 +326,7 @@
             "consumerFacing": true,
             "intent": "Hover comunica affordance, não urgência.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -344,7 +344,7 @@
             "consumerFacing": true,
             "intent": "Laranja = estou tornando real. Deploy, publicar, aplicar.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -362,7 +362,7 @@
             "consumerFacing": true,
             "intent": "Hover de commit, não de primary.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -388,7 +388,7 @@
             "consumerFacing": true,
             "intent": "Seleção/contexto INTEIRO sem Costura decorativa.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -408,7 +408,7 @@
             "consumerFacing": true,
             "intent": "Confirmação factual, não celebração.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -426,7 +426,7 @@
             "consumerFacing": true,
             "intent": "Cautela sem ruptura. Não é laranja de commit.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -444,7 +444,7 @@
             "consumerFacing": true,
             "intent": "Excluir, falha, invalid.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -462,7 +462,7 @@
             "consumerFacing": true,
             "intent": "Dado que entra no sistema, não identidade.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -488,7 +488,7 @@
             "consumerFacing": true,
             "intent": "Estado sem gritar. Resolução em segundo plano perceptivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -514,7 +514,7 @@
             "consumerFacing": true,
             "intent": "Atenção contida.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -540,7 +540,7 @@
             "consumerFacing": true,
             "intent": "Ruptura visível sem inundar a tela de vermelho.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -566,7 +566,7 @@
             "consumerFacing": true,
             "intent": "Informação externa, silenciada.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -586,7 +586,7 @@
             "consumerFacing": true,
             "intent": "Foco ≠ seleção. Navegação atual deve ser distinguível.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -606,7 +606,7 @@
             "consumerFacing": true,
             "intent": "Seleção é estado persistente, distinto de foco.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -635,7 +635,7 @@
             "consumerFacing": true,
             "intent": "Modal e command palette precisam de recuo do contexto.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -656,7 +656,7 @@
               "consumerFacing": true,
               "intent": "Primary = escolher. Nunca quatro botões violet na mesma fileira.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -674,7 +674,7 @@
               "consumerFacing": true,
               "intent": "Affordance, não urgência.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -692,7 +692,7 @@
               "consumerFacing": true,
               "intent": "Foreground escuro no dark sobre violeta; claro no light.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -712,7 +712,7 @@
               "consumerFacing": true,
               "intent": "Publicar, deploy, aplicar mudança externa.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -730,7 +730,7 @@
               "consumerFacing": true,
               "intent": "A decisão se aproxima.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -748,7 +748,7 @@
               "consumerFacing": true,
               "intent": "Foreground escuro no dark; branco no light.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -768,7 +768,7 @@
               "consumerFacing": true,
               "intent": "Excluir, ruptura.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -786,7 +786,7 @@
               "consumerFacing": true,
               "intent": "Legível sobre rupture.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -806,7 +806,7 @@
               "consumerFacing": true,
               "intent": "Disabled é estado real, distinto de readonly.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -824,7 +824,7 @@
               "consumerFacing": true,
               "intent": "Ainda precisa ser perceptível como desabilitado, não invisível.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -846,7 +846,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -864,7 +864,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -882,7 +882,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -900,7 +900,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -918,7 +918,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -936,7 +936,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -962,7 +962,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -988,7 +988,7 @@
               "consumerFacing": true,
               "intent": "Cores não carregam significado sozinhas. Séries críticas precisam de label, posição, marker, pattern ou forma.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -1009,7 +1009,7 @@
           "consumerFacing": false,
           "intent": "Exemplo de depreciação DTCG para o pipeline de migração.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -1028,7 +1028,7 @@
             "consumerFacing": true,
             "intent": "Alias semântico de color.text.primary.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1046,7 +1046,7 @@
             "consumerFacing": true,
             "intent": "Alias semântico de color.text.secondary.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1066,7 +1066,7 @@
             "consumerFacing": true,
             "intent": "Alias semântico de color.background.raised.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1084,7 +1084,7 @@
             "consumerFacing": true,
             "intent": "Alias semântico de color.focus.ring.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1102,7 +1102,7 @@
             "consumerFacing": true,
             "intent": "Alias semântico de color.action.disabled.foreground.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1127,7 +1127,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1148,7 +1148,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1166,7 +1166,7 @@
             "consumerFacing": true,
             "intent": "Grade fluida de doze colunas.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1186,7 +1186,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1204,7 +1204,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1222,7 +1222,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1245,7 +1245,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1266,7 +1266,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1287,7 +1287,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1310,7 +1310,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1331,7 +1331,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1352,7 +1352,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1373,7 +1373,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1394,7 +1394,7 @@
             "consumerFacing": true,
             "intent": "Breakpoints e colunas descrevem capacidade espacial, não um dispositivo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1418,7 +1418,7 @@
           "consumerFacing": true,
           "intent": "Breakpoints descrevem capacidade espacial.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -1439,7 +1439,7 @@
           "consumerFacing": true,
           "intent": "Breakpoints descrevem capacidade espacial.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -1460,7 +1460,7 @@
           "consumerFacing": true,
           "intent": "Breakpoints descrevem capacidade espacial.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -1481,7 +1481,7 @@
           "consumerFacing": true,
           "intent": "Breakpoints descrevem capacidade espacial.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -1502,7 +1502,7 @@
           "consumerFacing": true,
           "intent": "Breakpoints descrevem capacidade espacial.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -1523,7 +1523,7 @@
           "consumerFacing": true,
           "intent": "Breakpoints descrevem capacidade espacial.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     }
@@ -1544,7 +1544,7 @@
             "consumerFacing": true,
             "intent": "Pensamento estruturado",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1562,7 +1562,7 @@
             "consumerFacing": true,
             "intent": "Interioridade",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1580,7 +1580,7 @@
             "consumerFacing": true,
             "intent": "Convicção",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -1598,7 +1598,7 @@
             "consumerFacing": true,
             "intent": "Precisão",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -1636,7 +1636,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1657,7 +1657,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1678,7 +1678,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1696,7 +1696,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1717,7 +1717,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -1752,7 +1752,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1773,7 +1773,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1794,7 +1794,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1812,7 +1812,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1833,7 +1833,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -1870,7 +1870,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1891,7 +1891,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1912,7 +1912,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1930,7 +1930,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -1951,7 +1951,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -1986,7 +1986,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2007,7 +2007,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2028,7 +2028,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2046,7 +2046,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2067,7 +2067,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -2102,7 +2102,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2123,7 +2123,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2144,7 +2144,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2162,7 +2162,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2183,7 +2183,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -2219,7 +2219,7 @@
             "consumerFacing": true,
             "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2240,7 +2240,7 @@
             "consumerFacing": true,
             "intent": "Métrica extraída do composto tipográfico.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2261,7 +2261,7 @@
             "consumerFacing": true,
             "intent": "Ritmo vertical do tipo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2279,7 +2279,7 @@
             "consumerFacing": true,
             "intent": "Peso do estilo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2300,7 +2300,7 @@
             "consumerFacing": true,
             "intent": "Tracking óptico da hierarquia.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -2336,7 +2336,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2357,7 +2357,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2378,7 +2378,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2396,7 +2396,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2417,7 +2417,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -2452,7 +2452,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2473,7 +2473,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2494,7 +2494,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2512,7 +2512,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2533,7 +2533,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -2568,7 +2568,7 @@
               "consumerFacing": true,
               "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2589,7 +2589,7 @@
               "consumerFacing": true,
               "intent": "Métrica extraída do composto tipográfico.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2610,7 +2610,7 @@
               "consumerFacing": true,
               "intent": "Ritmo vertical do tipo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2628,7 +2628,7 @@
               "consumerFacing": true,
               "intent": "Peso do estilo.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         },
@@ -2649,7 +2649,7 @@
               "consumerFacing": true,
               "intent": "Tracking óptico da hierarquia.",
               "spec": "2025.10",
-              "version": "2.0.2"
+              "version": "2.1.0"
             }
           }
         }
@@ -2685,7 +2685,7 @@
             "consumerFacing": true,
             "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2706,7 +2706,7 @@
             "consumerFacing": true,
             "intent": "Métrica extraída do composto tipográfico.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2727,7 +2727,7 @@
             "consumerFacing": true,
             "intent": "Ritmo vertical do tipo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2745,7 +2745,7 @@
             "consumerFacing": true,
             "intent": "Peso do estilo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2766,7 +2766,7 @@
             "consumerFacing": true,
             "intent": "Tracking óptico da hierarquia.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -2801,7 +2801,7 @@
             "consumerFacing": true,
             "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2822,7 +2822,7 @@
             "consumerFacing": true,
             "intent": "Métrica extraída do composto tipográfico.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2843,7 +2843,7 @@
             "consumerFacing": true,
             "intent": "Ritmo vertical do tipo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2861,7 +2861,7 @@
             "consumerFacing": true,
             "intent": "Peso do estilo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2882,7 +2882,7 @@
             "consumerFacing": true,
             "intent": "Tracking óptico da hierarquia.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -2917,7 +2917,7 @@
             "consumerFacing": true,
             "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2938,7 +2938,7 @@
             "consumerFacing": true,
             "intent": "Métrica extraída do composto tipográfico.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2959,7 +2959,7 @@
             "consumerFacing": true,
             "intent": "Ritmo vertical do tipo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2977,7 +2977,7 @@
             "consumerFacing": true,
             "intent": "Peso do estilo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -2998,7 +2998,7 @@
             "consumerFacing": true,
             "intent": "Tracking óptico da hierarquia.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -3033,7 +3033,7 @@
             "consumerFacing": true,
             "intent": "Hierarquia rigorosa. Densidade permitida; desordem não.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -3054,7 +3054,7 @@
             "consumerFacing": true,
             "intent": "Métrica extraída do composto tipográfico.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -3075,7 +3075,7 @@
             "consumerFacing": true,
             "intent": "Ritmo vertical do tipo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -3093,7 +3093,7 @@
             "consumerFacing": true,
             "intent": "Peso do estilo.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       },
@@ -3114,7 +3114,7 @@
             "consumerFacing": true,
             "intent": "Tracking óptico da hierarquia.",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -3135,7 +3135,7 @@
           "consumerFacing": true,
           "intent": "O dark mode usa sobretudo diferença de superfície + borda; não sombras enormes.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3180,7 +3180,7 @@
           "consumerFacing": true,
           "intent": "O dark mode usa sobretudo diferença de superfície + borda; não sombras enormes.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3225,7 +3225,7 @@
           "consumerFacing": true,
           "intent": "O dark mode usa sobretudo diferença de superfície + borda; não sombras enormes.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3270,7 +3270,7 @@
           "consumerFacing": true,
           "intent": "O dark mode usa sobretudo diferença de superfície + borda; não sombras enormes.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3315,7 +3315,7 @@
           "consumerFacing": true,
           "intent": "O dark mode usa sobretudo diferença de superfície + borda; não sombras enormes.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     }
@@ -3335,7 +3335,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3353,7 +3353,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3371,7 +3371,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3389,7 +3389,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3407,7 +3407,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3425,7 +3425,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3443,7 +3443,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3461,7 +3461,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3479,7 +3479,7 @@
           "consumerFacing": true,
           "intent": "Camadas previsíveis. Não existe z-index: 999999.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3497,7 +3497,7 @@
           "consumerFacing": true,
           "intent": "Dica acima das camadas interativas.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     }
@@ -3521,7 +3521,7 @@
             "consumerFacing": true,
             "intent": "Mais conservador que o mínimo AA da WCAG 2.2 (24×24).",
             "spec": "2025.10",
-            "version": "2.0.2"
+            "version": "2.1.0"
           }
         }
       }
@@ -3542,7 +3542,7 @@
           "consumerFacing": true,
           "intent": "Alias semântico de space.200.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3560,7 +3560,7 @@
           "consumerFacing": true,
           "intent": "Alias semântico de space.400.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3578,7 +3578,7 @@
           "consumerFacing": true,
           "intent": "Alias semântico de space.600.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     }
@@ -3598,7 +3598,7 @@
           "consumerFacing": true,
           "intent": "Alias semântico de layout.content.reading.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     },
@@ -3616,7 +3616,7 @@
           "consumerFacing": true,
           "intent": "Alias semântico de layout.content.standard.",
           "spec": "2025.10",
-          "version": "2.0.2"
+          "version": "2.1.0"
         }
       }
     }
