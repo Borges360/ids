@@ -1,0 +1,79 @@
+# Sistemas e painéis
+
+Use este guia para telas de trabalho: listas, formulários, administração, painéis. Páginas públicas continuam no [guia da biblioteca](LIBRARY.md).
+
+A página de referência é [`sistema.html`](../packages/design-system/examples/sistema.html). Copie a estrutura dela para começar uma tela nova.
+
+## Instalar
+
+Sem npm (Java, PHP, HTML), a partir do repositório do IDS:
+
+```bash
+node packages/cli/src/cli.ts vendor --out <sistema>/static/vendor/inteiro
+```
+
+A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`, `inteiro.js` e `inteiro.json` (versão e hashes). Os nomes não mudam entre versões: para atualizar, rode o mesmo comando. No CI, `vendor --out <pasta> --check` acusa cópia editada ou desatualizada.
+
+```html
+<html lang="pt-BR" data-in-theme="auto" data-in-density="focus">
+  <head>
+    <link rel="stylesheet" href="/vendor/inteiro/fonts.css">
+    <link rel="stylesheet" href="/vendor/inteiro/tokens.css">
+    <link rel="stylesheet" href="/vendor/inteiro/components.css">
+    <script src="/vendor/inteiro/theme.js"></script>
+    <script src="/vendor/inteiro/inteiro.js" defer></script>
+  </head>
+```
+
+`theme.js` fica no `<head>` sem `defer`, para a página não piscar. Com npm, importe `@inteiro/design-system/js`; o `theme` ainda precisa de um `<script>` no `<head>`.
+
+`data-in-density="focus"` é o que dá cara de sistema: controles de 36 px com mouse e 44 px no toque, títulos menores, tabela mais densa. `calm` é para site.
+
+## Tema claro e escuro
+
+```html
+<button class="in-button in-button--ghost in-theme-toggle" type="button" data-in-theme-toggle>Tema escuro</button>
+```
+
+A escolha fica salva em `inteiro.theme`. Para manter a chave que o sistema já usa: `<html data-in-theme-key="minha.chave">`. Para oferecer as cinco opções, use `<select data-in-theme-choice>` com `auto`, `light`, `dark`, `contrast-light` e `contrast-dark`. Em React: `ThemeToggle`.
+
+## Tabelas
+
+Toda `table.in-table` ordena por todas as colunas, sem marcação extra. O script entende dinheiro, percentual, data, duração e abreviações em pt-BR. Vazio fica no fim nos dois sentidos.
+
+| Situação | O que fazer |
+| --- | --- |
+| O texto não ordena bem ("ontem", "alta") | `<td data-in-value="3">` com número, ou `<time datetime>` |
+| Coluna que não deve ordenar | `<th data-in-sort="off">` |
+| Lista paginada no servidor | `<table data-in-sort="server">`, com link `class="in-sort"` e `aria-sort` no `<th>` |
+| Tabela em React | `DataTable`, ou `useSort` com `SortHeader` |
+
+O script não toca em calendário, coluna de ações, tabela com célula mesclada, tabela do React e tabela ao lado de uma paginação. Nesse último caso, ordenar só a página visível daria a impressão de ordenar a lista toda.
+
+## Peças
+
+| Peça | Classe |
+| --- | --- |
+| Casca com menu lateral e gaveta no celular | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
+| Navegação | `in-nav-group`, `in-nav-item` com `aria-current="page"` |
+| Título da página e do painel | `in-page-head`, `in-panel-head`, `in-eyebrow` |
+| Indicadores | `in-kpis`, `in-kpi`, `in-delta` com `data-in-trend="good"` ou `"bad"` |
+| Formulário em colunas alinhadas | `in-form-grid`, `in-form-foot`, `in-fieldset` |
+| Filtros acima da tabela | `in-toolbar` |
+| Escolha em cartão | `in-choice-card` |
+| Senha com mostrar | `in-password`, `data-in-reveal="<id>"` |
+| Pares rótulo e valor | `in-dl`, `in-dl--metrics` |
+| Seleção e ações em lote | `data-in-select-all="<id da barra>"`, `in-bulk-bar`, `data-in-select-count` |
+| Entrada suave do conteúdo | `in-enter` |
+
+## O que o lint aponta
+
+`inteiro lint` orienta sem reprovar. Com `--strict`, bloqueia.
+
+| Regra | Aponta |
+| --- | --- |
+| `IN-COMP-004` | Aparência de uma classe `in-*` redefinida no sistema; aquela peça deixa de acompanhar o IDS |
+| `IN-FORM-001` | Altura própria em campo ou botão, que desalinha a linha |
+| `IN-TABLE-001` | Tabela fora de `in-table` |
+| `IN-THEME-001` | Página sem escolha de tema |
+| `IN-TYPE-001` | Texto com peso 700 ou mais |
