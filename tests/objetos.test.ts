@@ -80,10 +80,10 @@ describe("catálogo de objetos 3D e 2D", () => {
     expect(ruins).toEqual([]);
   });
 
-  it("texto e número extremos não quebram nem injetam marcação", { timeout: 60_000 }, () => {
+  it("texto e número extremos não quebram nem injetam marcação", { timeout: 60_000 }, async () => {
     const ruins: string[] = [];
     const casos = [{ texto: "A" }, { texto: '<img src=x onerror="1">&' }, { texto: "Um texto muito comprido que ninguém deveria pôr aqui mas alguém vai pôr".repeat(2) }, { valor: 0 }, { valor: -999 }, { valor: 1e9 }];
-    for (const { id, dimensao } of objetos)
+    for (const { id, dimensao } of objetos) {
       for (const caso of casos)
         try {
           const o = (dimensao === "3d" ? motor3d : motor2d).criar(id, caso);
@@ -95,6 +95,8 @@ describe("catálogo de objetos 3D e 2D", () => {
         } catch (erro) {
           ruins.push(`${id} ${JSON.stringify(caso).slice(0, 30)}: ${(erro as Error).message}`);
         }
+      await new Promise(setImmediate); // sem esta pausa, nada do que foi criado sai da memória até o fim do teste
+    }
     expect(ruins).toEqual([]);
   });
 
