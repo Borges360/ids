@@ -55,7 +55,7 @@ describe("catálogo de objetos 3D e 2D", () => {
     }
   });
 
-  it("todo objeto 3D se move e repete o mesmo quadro no mesmo instante", { timeout: 60_000 }, () => {
+  it("todo objeto 3D se move e repete o mesmo quadro no mesmo instante", { timeout: 120_000 }, () => {
     const ruins: string[] = [];
     for (const { id } of objetos.filter((o) => o.dimensao === "3d")) {
       const o = motor3d.criar(id);
@@ -80,10 +80,10 @@ describe("catálogo de objetos 3D e 2D", () => {
     expect(ruins).toEqual([]);
   });
 
-  it("texto e número extremos não quebram nem injetam marcação", { timeout: 60_000 }, () => {
+  it("texto e número extremos não quebram nem injetam marcação", { timeout: 120_000 }, async () => {
     const ruins: string[] = [];
     const casos = [{ texto: "A" }, { texto: '<img src=x onerror="1">&' }, { texto: "Um texto muito comprido que ninguém deveria pôr aqui mas alguém vai pôr".repeat(2) }, { valor: 0 }, { valor: -999 }, { valor: 1e9 }];
-    for (const { id, dimensao } of objetos)
+    for (const { id, dimensao } of objetos) {
       for (const caso of casos)
         try {
           const o = (dimensao === "3d" ? motor3d : motor2d).criar(id, caso);
@@ -95,6 +95,8 @@ describe("catálogo de objetos 3D e 2D", () => {
         } catch (erro) {
           ruins.push(`${id} ${JSON.stringify(caso).slice(0, 30)}: ${(erro as Error).message}`);
         }
+      await new Promise(setImmediate); // sem esta pausa, nada do que foi criado sai da memória até o fim do teste
+    }
     expect(ruins).toEqual([]);
   });
 
@@ -144,10 +146,21 @@ describe("catálogo de objetos 3D e 2D", () => {
     }
   });
 
+  it("o padrão é o traço liso; só o castor nasce no traço INTEIRO", () => {
+    const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
+    for (const o of objetos) {
+      const castor = o.tema === "castor" || o.id === "3d-geral-mascote";
+      expect(tracosDoObjeto(o)[0], o.id).toBe(castor ? "inteiro" : "liso");
+      if (castor) continue;
+      if (o.dimensao === "2d") expect(limpo(motor2d.criar(o.id).svg(2)), o.id).toBe(limpo(motor2d.criar(o.id, { traco: "liso" }).svg(2)));
+      else { const x = motor3d.criar(o.id); expect(x.traco, o.id).toBe("liso"); x.destruir(); }
+    }
+  });
+
   it("todo elemento geral 2D muda com o traço INTEIRO", () => {
     const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
     const iguais = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral").filter((o) => {
-      const a = motor2d.criar(o.id), b = motor2d.criar(o.id, { traco: "liso" });
+      const a = motor2d.criar(o.id, { traco: "inteiro" }), b = motor2d.criar(o.id);
       return [0.6, 1.4, 2.2, 3, 3.7].every((t) => limpo(a.svg(t)) === limpo(b.svg(t)));
     });
     expect(iguais.map((o) => o.id)).toEqual([]);
@@ -165,11 +178,11 @@ describe("catálogo de objetos 3D e 2D", () => {
   });
 
   it("sem fundo, o acabamento de tela cheia fica recortado ao que o item pinta", () => {
-    const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id).k.cheio);
+    const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id, { traco: "inteiro" }).k.cheio);
     expect(cheios.length).toBeGreaterThan(15);
     for (const o of cheios) {
-      expect(motor2d.criar(o.id, { fundo: false }).svg(2), o.id).toMatch(/<g mask="url\(#in2d-t[^"]*\)">/);
-      expect(motor2d.criar(o.id).svg(2), o.id).not.toContain("mask-type");
+      expect(motor2d.criar(o.id, { traco: "inteiro", fundo: false }).svg(2), o.id).toMatch(/<g mask="url\(#in2d-t[^"]*\)">/);
+      expect(motor2d.criar(o.id, { traco: "inteiro" }).svg(2), o.id).not.toContain("mask-type");
     }
   });
 

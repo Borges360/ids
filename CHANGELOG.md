@@ -4,9 +4,9 @@
 
 - **Castor**, o mascote oficial, com seção própria na documentação: 54 animações iguais em 3D e 2D (presença, conversa, resultado, sentimentos, reações e ações), nove traços em 3D e quatro em 2D. O item `3d-geral-mascote` passa a ser o castor. O catálogo vai a 604 por dimensão, 1.208 no total.
 - Uso mais simples dos objetos: um arquivo (`inteiro-elemento.js`), a tag `<inteiro-objeto>` ou `InteiroObjeto.montar()` com uma lista de parâmetros no início. No pacote, `@inteiro/motion/elemento`, com tipos. `inteiro motion add --inserir` põe a cena e os scripts no `index.html` do vídeo. `criar` e `pintar` continuam para quem controla cada quadro.
-- Traço INTEIRO nos 200 itens gerais, com a mesma linguagem do castor, e opção `traco` em todo o catálogo. **Muda a aparência padrão do tema `geral`**; `traco: "liso"` devolve a anterior.
+- Opção `traco` em todo o catálogo de objetos, com a mesma linguagem do castor. O padrão continua `liso`, o traço de sempre; `traco: "inteiro"` e os demais são escolha de quem usa. Só o castor nasce em `inteiro`.
 - MCP `inteiro_get_objects`: o código por id traz `componente`, `pacote` e `manual`; `pagina` usa a lista de parâmetros; aceita `traco` em `options`.
-- Identidade nos objetos 3D e 2D: base neutra, violeta no ponto de atenção e laranja só no instante da ação; outras cores ficam onde informam ou são material. A Costura aparece em nove itens em que as partes se unem, como ponte, cadeado e conector MCP. No tema `violeta`, o metal fica mais escuro para aparecer sobre o lilás. **Muda a aparência padrão de itens já publicados**; ids, opções e temas continuam iguais.
+- No tema `violeta` dos objetos 3D e 2D, o metal fica mais escuro para aparecer sobre o lilás.
 - Dez temas novos no catálogo de objetos: segurança digital, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia e história. São mais 300 objetos 3D e 300 elementos 2D; o catálogo passa a 550 por dimensão.
 - Documentação: as seções **3D** e **2D** ganham um índice de temas por área, uma página por tema, busca em todos os temas e link direto para cada item, que também aparece na busca do site. Os desenhos de um tema só são carregados quando um item dele aparece. Menu, páginas, MCP e CLI leem os temas do manifesto.
 - Catálogo de 250 objetos 3D e 250 elementos 2D animados em `@inteiro/motion`, com seções **3D** e **2D** na documentação (prévia, personalização e código de cada item), ferramenta MCP `inteiro_get_objects` e comandos `inteiro motion list|show|init|add`. O Three.js é usado por cópia fixada, sem CDN.
@@ -14,6 +14,7 @@
 - `pack:p0` passa a gerar `@inteiro/motion` e `@inteiro/pi-theme`, exigidos pelo `agent-core` desde a 2.0, e para quando falta um pacote ou um arquivo exportado. O preparo offline do `@inteiro/evaluation` aceita os dois.
 
 ### Fixed
+- Site: as páginas usam a largura padrão do INTEIRO (1120 px) em vez de 768 px, com o texto corrido no limite de leitura de antes. Os catálogos 3D e 2D usam até 1440 px, com 4 colunas em telas de 1366 px, 7 em 1920 px e 8 em 2560 px. As amostras de cor voltam a aparecer em grade.
 - Site: catálogo, biblioteca e demais páginas de componentes mostram cada um dos 55 componentes funcionando, ao lado do código. Um teste reprova componente sem exemplo visual.
 - Ordenação de tabela: a coluna de ações não ganha mais botão, inclusive quando o título é só para leitor de tela (`.in-sr-only`).
 - `Switch` tem aparência de interruptor, `SideNav` é vertical, `Breadcrumbs` mostra separador.

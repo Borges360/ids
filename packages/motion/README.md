@@ -45,25 +45,17 @@ Para acrescentar um item: inclua a linha no manifesto (`src/objetos-itens.js`), 
 
 Para acrescentar um tema: inclua-o em `temas`, com nome, grupo e o item de capa de cada dimensão, e o id em `TemaDeObjeto` (`src/objetos.d.ts`); crie `3d-<tema>.js` e `2d-<tema>.js`. Menu, páginas e busca do site, MCP e CLI leem o manifesto. Cor literal só entra em `paleta.js`.
 
-### Identidade nos desenhos
-
-- **Cor tem papel.** A base é neutra: osso, grafite e metal. Violeta marca o ponto de atenção ou o que foi escolhido. Laranja aparece no instante em que a ação se torna real, não o tempo todo.
-- **Outras cores só quando informam**, como bandeira, pH, risco, sangue arterial e venoso, espectro, alta e baixa, certo e errado, ou quando são o material real: cobre, planeta, folha, fogo.
-- **A Costura une, fecha ou sustenta.** É a linha violeta que surge quando as partes se juntam: `k.costura(pontos, e)` em 2D e `k.costura(a, b)` em 3D, com `.vai(e)` para crescer. Sem junção, sem Costura.
-- **Séries sem significado próprio** usam `k.cs` (2D), que é violeta e neutros. `medidor` sem cores mostra o valor em violeta sobre metal; passe faixas coloridas só quando elas forem risco.
-- Texto sobre um preenchimento usa `k.sobre(cor)` em 2D. Confira cada item nos temas `papel` e `noite`.
-
 ### Exceções à linguagem da marca
 
 Valem só dentro do desenho de um item do catálogo:
 
-- **Cor que informa ou é material real** pode fugir da regra acima. Um item que só quer parecer alegre, não.
+- **Cor é material.** Laranja, verde e vermelho descrevem o objeto. Na interface e nas cenas da marca, o laranja continua reservado à ação que torna real. Confira cada item nos temas `papel` e `noite`.
 - **Digitar, estourar, tremer, quicar e piscar** existem quando o item representa isso. Textos, transições e cenas da marca seguem sem esses efeitos.
 - O limite de três clarões por segundo (`safety`) não tem exceção.
 
 ### Traço
 
-`traco-3d.js` e `traco-2d.js` dão aos itens a linguagem do castor: gravura à esquerda, cor lavada à direita, contorno que engrossa e sombra violeta. O tema `geral` nasce em `inteiro`; os demais, em `liso`, e aceitam `traco: "inteiro"`. O desenho do item não muda: o acabamento é aplicado às formas com contorno. No 2D, também aos traços grossos, às letras grandes e, nos fundos e transições, à borda esquerda da tela. Texto corrido e imagens de quem usa ficam intactos.
+`traco-3d.js` e `traco-2d.js` dão aos itens a linguagem do castor: gravura à esquerda, cor lavada à direita, contorno que engrossa e sombra violeta. Todos os itens nascem em `liso` e aceitam `traco: "inteiro"`; só o castor, com o item `3d-geral-mascote`, nasce em `inteiro`. O desenho do item não muda: o acabamento é aplicado às formas com contorno. No 2D, também aos traços grossos, às letras grandes e, nos fundos e transições, à borda esquerda da tela. Texto corrido e imagens de quem usa ficam intactos.
 
 ### Castor
 

@@ -145,8 +145,8 @@ function uso(d, t) {
       "The answer by id brings the item's options and ready page, package and video code, with the options applied.",
     )}</p>` },
     { id: "cuidados", title: t("Cuidados", "Guidelines"), html: `<ul><li>${t(
-      "Violeta marca o ponto de atenção e laranja, a ação que torna real; o resto fica neutro. Outras cores aparecem só quando informam (risco, bandeira, certo e errado) ou são o material real do objeto. Ao trocar cores, mantenha esses papéis.",
-      "Violet marks the point of attention and orange the action that makes it real; everything else stays neutral. Other colors appear only when they inform (risk, flags, right and wrong) or are the object's real material. Keep these roles when you change colors.",
+      "Nestes itens a cor descreve o objeto: laranja, verde e vermelho são material. Fora do desenho, na interface e nas cenas da marca, o laranja continua reservado à ação que torna real.",
+      "In these items color describes the object: orange, green and red are material. Outside the drawing, in the interface and in brand scenes, orange stays reserved for the action that makes it real.",
     )}</li><li>${t(
       "Digitar, estourar, tremer e piscar existem aqui porque o item representa isso. Os textos e transições da marca seguem a linguagem de movimento, sem esses efeitos.",
       "Typing, bursting, shaking and blinking exist here because the item represents them. Brand text and transitions follow the motion language, without these effects.",

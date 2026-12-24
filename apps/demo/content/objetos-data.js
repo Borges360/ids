@@ -35,8 +35,7 @@ const ehCastor = (o) => o.tema === "castor" || o.id === "3d-geral-mascote";
 /** Traços que o item aceita; o primeiro é o padrão dele. */
 export const tracosDoObjeto = (o) => {
   if (ehCastor(o)) return o.dimensao === "3d" ? TRACOS_3D : ["inteiro", "linha", "gravura", "aquarela"];
-  const todos = o.dimensao === "3d" ? [...TRACOS_3D, "liso"] : ["inteiro", "liso"];
-  return o.tema === "geral" ? todos : ["liso", ...todos.filter((t) => t !== "liso")];
+  return o.dimensao === "3d" ? ["liso", ...TRACOS_3D] : ["liso", "inteiro"];
 };
 
 /** Opções aceitas por criar(id, opcoes). `em` diz em qual dimensão a opção vale. */

@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/react",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "INTEIRO — biblioteca React acessível e templates",
   "type": "module",
   "exports": {
@@ -13,7 +13,7 @@
     "react": ">=18"
   },
   "dependencies": {
-    "@inteiro/tokens": "2.2.0"
+    "@inteiro/tokens": "2.2.1"
   },
   "scripts": {
     "build": "node ../../scripts/build-react.mjs"

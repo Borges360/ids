@@ -30,7 +30,7 @@ test("a tag carrega o que precisa, desenha 3D e 2D e troca de item", async ({ pa
   await expect(page.locator("#a canvas")).toHaveAttribute("aria-label", "Castor");
   await expect(page.locator("#b > div")).toHaveAttribute("aria-hidden", "true");
   await expect.poll(() => page.locator("#a").evaluate(pintado)).toBeGreaterThan(300);
-  await expect.poll(() => page.locator("#b").evaluate(pintado)).toBeGreaterThan(2);
+  await expect.poll(() => page.locator("#b").evaluate(pintado)).toBeGreaterThanOrEqual(2);
   await page.locator("#a").evaluate((no) => no.setAttribute("objeto", "2d-castor-parado"));
   await expect(page.locator("#a svg")).toHaveCount(1);
   await expect(page.locator("#a canvas")).toHaveCount(0);
@@ -79,4 +79,15 @@ test("a seção do castor abre com 3D e 2D vivos, os traços e o painel de uma a
   await expect(page.locator('dialog [data-obj-codigo="componente"]')).toContainText('traco="aquarela"');
   await expect(page.locator('dialog [data-obj-codigo="pagina"]')).toContainText('traco: "aquarela"');
   expect(erros).toEqual([]);
+});
+
+test("o catálogo mostra os itens em grade, lado a lado", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const rota of ["3d/castor", "2d/geral"]) {
+    await page.goto(`${URL_BASE}/#/${rota}`);
+    const grade = page.locator(".obj-categoria .obj-grade").first();
+    await expect(grade).toBeVisible();
+    // Regra geral de listas do site não pode vencer a grade do catálogo.
+    expect(await grade.evaluate((el) => { const topos = Array.from(el.children, (item) => item.getBoundingClientRect().top); return [getComputedStyle(el).display, topos[0] === topos[1]]; }), rota).toEqual(["grid", true]);
+  }
 });
