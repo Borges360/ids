@@ -22,7 +22,7 @@ const BASE = {
   "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js"],
   "2d": ["objetos/paleta.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
 };
-const DO_CASTOR = { "3d": ["objetos/castor-poses.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js"] };
+const DO_CASTOR = { "3d": ["objetos/castor-poses.js", "objetos/castor-gestos.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js", "objetos/castor-gestos.js"] };
 /** Todos os arquivos de cada dimensão, em ordem de carga, a partir de assets/. */
 export const arquivosDeObjeto = Object.freeze(Object.fromEntries(["3d", "2d"].map((d) => [d, [...BASE[d], ...DO_CASTOR[d], ...Object.keys(temasDeObjeto).map((t) => `objetos/${d}-${t}.js`)]])));
 /** Só os arquivos que um item usa. */

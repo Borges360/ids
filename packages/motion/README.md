@@ -67,4 +67,4 @@ Valem só dentro do desenho de um item do catálogo:
 
 ### Castor
 
-O mascote oficial. `castor-poses.js` guarda as doze animações, sem desenho; `castor.js` (3D) e `2d-castor.js` leem as mesmas poses. As cores do pelo e da tinta no 3D ficam no shader, como `vec3`; no 2D, em `InteiroPaleta.castor`.
+O mascote oficial. `castor-poses.js` guarda as doze animações de base e `castor-gestos.js`, os sentimentos, as reações e as ações, com os acessórios (livro, martelo, coração). Nenhum dos dois desenha: `castor.js` (3D) e `2d-castor.js` leem as mesmas poses. Acessório novo é uma entrada em `ADERECOS`, feita de placas, bolas e fios, e vale para as duas dimensões. As cores do pelo e da tinta no 3D ficam no shader, como `vec3`; no 2D, em `InteiroPaleta.castor`.

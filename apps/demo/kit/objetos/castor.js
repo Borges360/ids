@@ -1,4 +1,4 @@
-// Castor INTEIRO, o mascote — forma, traço e movimento em 3D. Depende de three.js r128 e de castor-poses.js.
+// Castor INTEIRO, o mascote — forma, traço e movimento em 3D. Depende de three.js r128, castor-poses.js e castor-gestos.js.
 // A forma é desenhada em dois buffers (normal + profundidade e posição + região) e o traço é decidido depois, sobre essa imagem:
 // por isso qualquer pose funciona em qualquer traço. As cores do pelo e da tinta ficam no traço, porque são a identidade do personagem;
 // só o quadrado (destaque) e a sombra (principal) vêm da paleta.
@@ -35,6 +35,7 @@ float tailp(vec4 b){if(b.w<6.5||b.w>7.5||b.x<.45)return 0.;vec2 q=vec2(b.x+b.y,b
 bool sol(float i){return (i>2.6&&i<3.5)||(i>5.8&&i<6.5);}
 bool wh(float i){return (i>3.6&&i<5.8);}
 bool dc(float i){return i>7.6&&i<8.6;}
+vec3 dq(float i){return i>8.15?VIO:ORA;}
 float ln(float x,float w){float f=abs(fract(x)-.5)*2.;float a=fwidth(x)*2.;return 1.-smoothstep(w-a*.5,w+a*.5,1.-f);}
 float eng(vec4 b,vec4 a,float t){float ph=b.w>8.6?b.y*9.+b.x*.6:(b.w>6.5&&b.w<7.5?b.x*15.+b.y*b.y*6.:b.w>1.2&&b.w<1.5?(b.y+.3*b.z+.12*b.x)*17.:(b.y+.16*b.z*b.z+.10*b.x*b.x+.5*b.z*smoothstep(.34,.14,b.y)*smoothstep(.62,.8,b.z))*17.);float w=clamp((1.-t)*1.12-.06,0.,.93);w*=clamp(fwidth(ph)*K/.055,.0,1.);return ln(ph,w)*smoothstep(0.,.07,w);}
 float hat(vec2 p,vec4 a,float t){vec2 q=p/K+a.xy*5.;q+=vec2(ns(q*.03),ns(q*.03+9.))*7.;float o=0.,m=.75+.35*ns(p/K*.12);
@@ -42,13 +43,13 @@ float hat(vec2 p,vec4 a,float t){vec2 q=p/K+a.xy*5.;q+=vec2(ns(q*.03),ns(q*.03+9
   float g=smoothstep(th+.05,th-.09,t+(br-.5)*.2);o=max(o,ln(dot(q,vec2(-d.y,d.x))/5.2,.26*m*g)*step(.02,g));}return o;}
 float dots(vec2 p,float t){float o=0.;for(int l=0;l<2;l++){float c=(l==0?5.2:3.9)*K;vec2 g=p/c+float(l)*17.3,i=floor(g);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 n=i+vec2(x,y);vec2 j=vec2(h1(n+3.1),h1(n+8.7));float r=(l==0?.5:.4)*sqrt(clamp(1.-t,0.,1.))*(.72+.5*h1(n));if(h1(n+1.7)<(1.-t)*(l==0?1.5:.9)){float d=length(g-n-.18-.64*j);o=max(o,1.-smoothstep(r-.16,r+.1,d));}}}return o;}
 vec2 wob(vec2 p,float a,float sd,float f){vec2 q=p/K*f;return p+(vec2(fb(q+sd),fb(q+sd+31.))-.5)*a*K;}
-vec3 fur(vec4 b){float i=b.w;vec3 c=PAP;if(i>.5&&i<1.5){c=vec3(.66,.41,.25);float k=1.-smoothstep(.05,.24,length(vec2(abs(b.x)-.72,b.y-2.17)));if(b.z>.2)c=mix(c,vec3(.9,.38,.24),k*.6);}if(i>1.5&&i<2.5)c=vec3(.95,.82,.65);if(i>6.5&&i<7.5)c=vec3(.42,.27,.22);if(wh(i))c=vec3(1.,.99,.96);if(sol(i))c=vec3(.15,.11,.13);if(dc(i))c=ORA;return c;}
+vec3 fur(vec4 b){float i=b.w;vec3 c=PAP;if(i>.5&&i<1.5){c=vec3(.66,.41,.25);float k=1.-smoothstep(.05,.24,length(vec2(abs(b.x)-.72,b.y-2.17)));if(b.z>.2)c=mix(c,vec3(.9,.38,.24),k*.6);}if(i>1.5&&i<2.5)c=vec3(.95,.82,.65);if(i>6.5&&i<7.5)c=vec3(.42,.27,.22);if(wh(i))c=vec3(1.,.99,.96);if(sol(i))c=vec3(.15,.11,.13);if(dc(i))c=dq(i);return c;}
 vec3 wash(vec2 p,float loose){vec2 q=wob(p,9.*loose,4.,.022);vec4 b=B(q),a=A(q);float t=tone(q,a,b);vec3 c=fur(b);float n=fb(p/K*.011),g=fb(p/K*.35);
  if(b.w<.5){return PAP;}if(b.w>8.6)return mix(SOM,PAP,smoothstep(.3,1.,t+(n-.5)*.5));
  float pig=smoothstep(.62,.5,t+(n-.5)*.35)*.5+smoothstep(.36,.26,t+(n-.5)*.3)*.5;c*=mix(vec3(1.),vec3(.62,.52,.62),pig*(wh(b.w)||dc(b.w)?.35:1.));
  float e=0.;for(int j=0;j<8;j++){float an=float(j)*.785;if(abs(ob(B(q+vec2(cos(an),sin(an))*3.4*K).w)-ob(b.w))>.4)e+=.125;}c*=1.-.32*e;
  c=mix(c,PAP,.05+.2*smoothstep(.5,.9,n)*(sol(b.w)?0.:1.));return c*(.95+.09*g);}
-vec3 base(vec3 c,vec4 b,vec3 ink){if(sol(b.w))return ink;if(dc(b.w))return ORA;return c;}
+vec3 base(vec3 c,vec4 b,vec3 ink){if(sol(b.w))return ink;if(dc(b.w))return dq(b.w);return c;}
 vec3 sty(float s,vec2 p){vec4 a=A(p),b=B(p);float t=tone(p,a,b);vec3 c=PAP;
  float an=dot(p-R*.5,normalize(vec2(1.,-.55)))/(R.y*.36);float g=smoothstep(-.85,.95,an+.07*sin(time*.5));
  if(s<.5){ // Inteiro
@@ -64,13 +65,13 @@ vec3 sty(float s,vec2 p){vec4 a=A(p),b=B(p);float t=tone(p,a,b);vec3 c=PAP;
  if(s<3.5){float fr=floor(time*4.);vec3 gph=vec3(.24,.22,.27);float o=0.;for(int j=0;j<3;j++){float f=float(j);vec2 q=wob(p,(6.+5.*f),f*13.+mod(fr,4.)*3.7,.016+.006*f);vec2 e=edge(q,(.95)*K);o=max(o,max(e.x,e.y*.5)*(.95-.2*f)*(.5+.75*ns(p/K*.09+f*5.)));}
   float con=0.;for(int j=0;j<2;j++){vec4 k=j==0?c0:c1;vec2 d=(wob(p,4.,float(j)*5.,.01)-k.xy)/k.zw;float l=length(d);float w=fwidth(l);con=max(con,1.-smoothstep(w*.4,w*1.5,abs(l-1.)));con=max(con,1.-smoothstep(w*.4,w*1.3,abs(l-1.04-.03*sin(atan(d.y,d.x)*2.))));if(l<1.12){con=max(con,.8*(1.-smoothstep(w*.3,w*1.2,abs(d.x-.0-.18*(1.-d.y*d.y)*-1.))));con=max(con,.8*(1.-smoothstep(w*.3,w*1.2,abs(d.y+.12*(1.-d.x*d.x)))));}}
   c=mix(c,VIO,con*.45);vec2 q=p/K;float sh=ln((q.x*.72+q.y*.7+ns(q*.03)*8.)/5.5,.3)*smoothstep(.62,.38,t)*(.35+.5*ns(q*.1));if(b.w<.5||wh(b.w))sh=0.;c=mix(c,gph,sh);
-  if(sol(b.w))c=mix(c,gph,.55+.4*ns(q*.5));if(dc(b.w))c=mix(PAP,ORA,.45+.55*smoothstep(.2,.6,ns(vec2(q.x*.7+q.y*.7,q.y*.03-q.x*.03)*.6)));return mix(c,gph,clamp(o*1.15,0.,1.));}
+  if(sol(b.w))c=mix(c,gph,.55+.4*ns(q*.5));if(dc(b.w))c=mix(PAP,dq(b.w),.45+.55*smoothstep(.2,.6,ns(vec2(q.x*.7+q.y*.7,q.y*.03-q.x*.03)*.6)));return mix(c,gph,clamp(o*1.15,0.,1.));}
  if(s<4.5){vec3 sep=vec3(.17,.1,.12);c=vec3(.95,.92,.85);vec2 e=edge(p,1.5*K);if(b.w>.5&&!wh(b.w)&&!dc(b.w))c=mix(c,sep,eng(b,a,t));if(t<.3&&b.w<8.&&b.w>.5){float ph=(b.x*.8-b.y*.6+b.z*.5)*17.;c=mix(c,sep,ln(ph,.38)*smoothstep(.32,.2,t));}c=base(c,b,sep);return mix(c,sep,e.x);}
  if(s<5.5){vec2 e=edge(wob(p,2.5,3.,.04),1.4*K);float o=(b.w<.5||wh(b.w)||dc(b.w))?0.:hat(p,a,t);c=mix(c,INK,o);c=base(c,b,INK);return mix(c,INK,max(e.x,e.y*.6));}
  if(s<6.5){vec3 bg=vec3(.048,.052,.072);c=bg;if(b.w>.5&&b.w<8.6){float f=a.w*11.;if(b.w>2.6&&b.w<7.5&&!(b.w>6.5))f=0.;vec3 lc=mix(vec3(.66,.55,.98),PAP,smoothstep(.2,.9,t));
    float w=fwidth(f);float l=(1.-smoothstep(.6*w,1.7*w,abs(fract(f+.5)-.5)))*step(w,.8);float f5=f/5.;float w5=fwidth(f5);float l5=(1.-smoothstep(1.*w5,2.4*w5,abs(fract(f5+.5)-.5)))*step(w5,.4);c=mix(c,lc,max(l*.62,l5));}
-  if(sol(b.w))c=PAP;if(b.w>3.6&&b.w<4.5)c=PAP;if(b.w>4.6&&b.w<5.8)c=PAP;if(dc(b.w))c=ORA;vec2 e=edge(p,1.3*K);if(b.w>4.6&&b.w<5.8&&e.x>.5)return bg;return mix(c,PAP,e.x*(sol(b.w)||dc(b.w)?0.:1.));}
- if(s<7.5){float o=(b.w<.5||wh(b.w)||dc(b.w))?0.:dots(p,t*1.02);vec2 e=edge(p,2.*K);float ed=dots(p+3.,1.-max(e.x*.95,e.y*.5));c=mix(c,INK,max(o,ed));if(sol(b.w))c=INK;if(dc(b.w))c=mix(PAP,ORA,dots(p,.12)*.5+.5);if(wh(b.w))c=mix(vec3(1.),INK,max(e.x*.8,0.));return c;}
+  if(sol(b.w))c=PAP;if(b.w>3.6&&b.w<4.5)c=PAP;if(b.w>4.6&&b.w<5.8)c=PAP;if(dc(b.w))c=dq(b.w);vec2 e=edge(p,1.3*K);if(b.w>4.6&&b.w<5.8&&e.x>.5)return bg;return mix(c,PAP,e.x*(sol(b.w)||dc(b.w)?0.:1.));}
+ if(s<7.5){float o=(b.w<.5||wh(b.w)||dc(b.w))?0.:dots(p,t*1.02);vec2 e=edge(p,2.*K);float ed=dots(p+3.,1.-max(e.x*.95,e.y*.5));c=mix(c,INK,max(o,ed));if(sol(b.w))c=INK;if(dc(b.w))c=mix(PAP,dq(b.w),dots(p,.12)*.5+.5);if(wh(b.w))c=mix(vec3(1.),INK,max(e.x*.8,0.));return c;}
  c=wash(p,1.);vec2 e=edge(wob(p,8.,9.,.02),.9*K);c=mix(c,vec3(.26,.17,.2),max(e.x,e.y*.3)*(.35+.6*ns(p/K*.05)));return c;}
 void main(){vec2 p=vUv*R;float d=length((p-R*.5)/R.y)+(fb(p/K*.018)-.5)*.35;float s=d<W*1.5-.25?S1:S0;vec3 c=sty(s,p);float al=1.;if(uT>.5){float i=B(p).w;vec3 f=s>1.5&&s<2.5?vec3(.985,.98,.965):s>3.5&&s<4.5?vec3(.95,.92,.85):s>5.5&&s<6.5?vec3(.048,.052,.072):PAP;if(i<.5||i>8.6){al=clamp(length(c-f)*(s>5.5&&s<6.5?1.4:1.15),0.,1.);c=al>.01?clamp((c-f*(1.-al))/al,0.,1.):vec3(0.);}}gl_FragColor=vec4(c*al,al);}`;
 
@@ -148,13 +149,23 @@ function resolve(b, m, dedo) { alvoM.set(m[0], m[1], m[2]); v1.copy(alvoM).sub(b
 var quad = put(new T.ExtrudeGeometry(rr(.17, .17, .035), { depth: .2, bevelEnabled: false }).translate(0, 0, -.1), 8, corpo);
 var chao = put(new T.CircleGeometry(2.1, 64), 9, root); chao.rotation.x = -Math.PI / 2; chao.position.set(.1, 0, -.05);
 
-function aplica(p, t) { var h = p.pulo[0], sq = p.achata[0]; root.rotation.y = eu.giro + p.giro[0]; root.position.x = -.36 * Math.cos(p.giro[0]);
+// acessórios: cada cópia é montada uma vez e guardada; a cada quadro só muda de lugar
+var ONDE = { corpo: corpo, cabeca: rosto, chao: root }, ID = { destaque: 8, principal: 8.3, claro: 5.2, tinta: 3, pelo: 1.3 }, guardados = {};
+function parte(q, pai) { var no = new T.Group(), id = ID[q.cor], g = q.g || [0, 0, 0], p = q.p || [0, 0, 0]; pai.add(no); no.position.set(p[0], p[1], p[2]); no.rotation.set(g[0], g[1], g[2]);
+  if (q.f === 'placa') put(new T.ExtrudeGeometry(new T.Shape(q.pts.map(function (v) { return new T.Vector2(v[0], v[1]); })), { depth: q.d, bevelEnabled: false }).translate(0, 0, -q.d / 2), id, no);
+  else if (q.f === 'bola') put(new T.SphereGeometry(1, 24, 16), id, no).scale.set(q.r[0], q.r[1], q.r[2]);
+  else q.pts.forEach(function (v, i) { put(new T.SphereGeometry(q.r, 14, 10), id, no).position.set(v[0], v[1], v[2]); if (!i) return; var a = new T.Vector3().fromArray(q.pts[i - 1]), d = new T.Vector3().fromArray(v).sub(a), m = put(new T.CylinderGeometry(q.r, q.r, d.length(), 14, 1, true), id, no); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(EY, d.normalize()); }); }
+function acessorios(itens) { var n = {}; Object.keys(guardados).forEach(function (k) { if (guardados[k].parent) guardados[k].parent.remove(guardados[k]); });
+  itens.forEach(function (q) { var k = q.n + '/' + q.onde + '/' + (n[q.n] = (n[q.n] || 0) + 1), no = guardados[k];
+    if (!no) { no = guardados[k] = new T.Group(); P.ADERECOS[q.n].forEach(function (x) { parte(x, no); }); }
+    ONDE[q.onde].add(no); no.position.set(q.p[0], q.p[1], q.p[2]); no.rotation.set(q.g[0], q.g[1], q.g[2]); no.scale.setScalar(q.e); }); }
+function aplica(p, t) { acessorios(p.itens); var h = p.pulo[0], sq = p.achata[0]; root.rotation.y = eu.giro + p.giro[0]; root.position.x = -.36 * Math.cos(p.giro[0]);
   corpo.position.y = h + p.corpo[3]; corpo.rotation.set(p.corpo[0], p.corpo[2], p.corpo[1]); var w = 1 / Math.sqrt(sq), re = 1 + .006 * Math.sin(t * 1.6); corpo.scale.set(w, sq * re, w);
   uCab.value.set(p.cab[0], p.cab[1], p.cab[2]); cab.rotation.set(p.cab[1], p.cab[0], p.cab[2]);
   [p.peE, p.peD].forEach(function (q, i) { pes[i].position.set((i ? 1 : -1) * .56, h + q[0], .62 + q[1]); pes[i].rotation.x = q[2]; });
   resolve(braco[0], p.maoE, 0); resolve(braco[1], p.maoD, p.dedo[0]);
   quad.position.set(p.quad[0], p.quad[1], p.quad[2]); quad.scale.setScalar(Math.max(.001, p.quad[3])); quad.visible = p.quad[3] > .02; quad.rotation.z = p.quad[4];
-  var pis = P.piscada(t), fz = p.feliz[0] > .5; olhos.forEach(function (o) { o.aberto.visible = !fz; o.feliz.visible = fz; o.aberto.scale.set(Math.sqrt(p.olho[0]), p.olho[0] * pis * (1 - .7 * Math.min(1, p.feliz[0] * 2)), 1); });
+  var pis = P.piscada(t), fz = p.feliz[0] > .5; olhos.forEach(function (o, i) { var fecha = !fz && p.pisca[i] > .7; o.aberto.visible = !fz && !fecha; o.feliz.visible = fz || fecha; o.feliz.rotation.z = fecha ? Math.PI : 0; o.feliz.position.y = fecha ? .045 : -.035; o.aberto.scale.set(Math.sqrt(p.olho[0]), p.olho[0] * pis * (1 - .9 * p.pisca[i]) * (1 - .7 * Math.min(1, p.feliz[0] * 2)), 1); });
   sobr.forEach(function (o, i) { var y = p.sobr[i], a = p.sobr[2 + i], m = lim((Math.abs(y) + Math.abs(a)) * 30); o.g.visible = m > .05; o.g.scale.setScalar(Math.max(.01, m)); o.g.position.y = y - .02; o.g.rotation.z = a * (i ? 1 : -1); });
   var bo = eu.boca === null ? p.boca[0] : eu.boca; boca.visible = bo > .03; boca.scale.set(.13 + .03 * bo, .06 + .15 * bo, .09); boca.position.y = 1.76 - .1 * bo;
   cauda.rotation.set(0, p.cauda[1], p.cauda[0]); var cs = 1 - .3 * lim(h); chao.scale.set(cs, .72 * cs, 1); }
@@ -188,7 +199,7 @@ var f = figura(op.giro), tr = tracador(r), U = tr.U; U.uT.value = transp ? 1 : 0
 function ajusta() { var w = alvo.clientWidth || 640, h = alvo.clientHeight || 600, k = kFixo || Math.min(Math.max(1.5, Math.min(2, raiz.devicePixelRatio || 1)), 1900 / w); tr.tamanho(f, w, h, k); }
 var anim = ANIMACOES[op.animacao] ? op.animacao : 'parado', t0 = null, atual = null, vivo = true, ult = 0, id = 0, pose = P.pose;
 function laco(ms) { id = raiz.requestAnimationFrame(laco); if (!vivo || ms - ult < 28) return; var dt = Math.min(.06, (ms - ult) / 1000); ult = ms; if (t0 === null) t0 = ms; var t = (ms - t0) / 1000, p = pose(anim, t);
-  if (!atual) atual = p; else { var k = 1 - Math.exp(-dt * 16); for (var n in p) for (var i = 0; i < p[n].length; i++) atual[n][i] += (p[n][i] - atual[n][i]) * k; }
+  if (!atual) atual = p; else { var k = 1 - Math.exp(-dt * 16); atual.itens = p.itens; for (var n in p) if (n !== 'itens') for (var i = 0; i < p[n].length; i++) atual[n][i] += (p[n][i] - atual[n][i]) * k; }
   U.time.value = ms / 1000; U.W.value = Math.min(1, U.W.value + dt / .9); f.aplica(atual, ms / 1000); tr.desenha(f); }
 var traco = TRACOS[op.traco] ? op.traco : 'inteiro'; U.S0.value = U.S1.value = TRACOS[traco].n;
 var api = {

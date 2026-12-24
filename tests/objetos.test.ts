@@ -38,13 +38,13 @@ describe("catálogo de objetos 3D e 2D", () => {
     motor2d = (globalThis as any).InteiroObjetos2D;
   });
 
-  it("tem 562 itens por dimensão, com id único e desenho próprio", () => {
+  it("tem 604 itens por dimensão, com id único e desenho próprio", () => {
     for (const [d, motor] of [["3d", motor3d], ["2d", motor2d]] as const) {
       const ids = objetos.filter((o) => o.dimensao === d).map((o) => o.id);
-      expect(ids).toHaveLength(562);
+      expect(ids).toHaveLength(604);
       expect([...motor.ids()].sort()).toEqual([...ids].sort());
     }
-    expect(new Set(objetos.map((o) => o.id)).size).toBe(1124);
+    expect(new Set(objetos.map((o) => o.id)).size).toBe(1208);
   });
 
   it("todo tema tem grupo, nomes, itens nas duas dimensões e uma capa que existe", () => {
@@ -153,6 +153,17 @@ describe("catálogo de objetos 3D e 2D", () => {
     expect(iguais.map((o) => o.id)).toEqual([]);
   });
 
+  it("as animações do castor voltam ao começo sem salto e só usam acessórios que existem", () => {
+    const { ANIMACOES, ADERECOS, pose } = (globalThis as any).InteiroCastorPoses;
+    expect(Object.keys(ANIMACOES)).toHaveLength(54);
+    for (const d of ["3d", "2d"]) expect(objetos.filter((o) => o.id.startsWith(`${d}-castor-`)).map((o) => o.id.slice(10)).sort()).toEqual(Object.keys(ANIMACOES).sort());
+    for (const [nome, a] of Object.entries(ANIMACOES) as any[]) {
+      const ini = pose(nome, 0), fim = pose(nome, a.dur - 1e-4);
+      for (const canal of Object.keys(ini).filter((c) => c !== "itens")) ini[canal].forEach((v: number, i: number) => expect(Math.abs(v - fim[canal][i]), `${nome} ${canal}`).toBeLessThan(0.04));
+      for (let t = 0; t < a.dur; t += 0.2) for (const q of pose(nome, t).itens) { expect(ADERECOS[q.n], `${nome} ${q.n}`).toBeTruthy(); expect([...q.p, ...q.g, q.e].every(Number.isFinite), `${nome} ${q.n}`).toBe(true); }
+    }
+  });
+
   it("sem fundo, o acabamento de tela cheia fica recortado ao que o item pinta", () => {
     const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id).k.cheio);
     expect(cheios.length).toBeGreaterThan(15);
@@ -178,7 +189,7 @@ describe("catálogo de objetos 3D e 2D", () => {
 
   it("o MCP responde curto na busca e completo no id", () => {
     const mapa = getObjects() as any;
-    expect(mapa.total).toBe(1124);
+    expect(mapa.total).toBe(1208);
     expect(JSON.stringify(mapa).length).toBeLessThan(6000);
     const busca = getObjects({ query: "memória", dimension: "3d" }) as any;
     expect(busca.objetos.map((o: any) => o.id)).toContain("3d-tecnologia-pente-de-memoria");

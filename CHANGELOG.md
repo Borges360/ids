@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Castor**, o mascote oficial, com seção própria na documentação: doze animações iguais em 3D e 2D, nove traços em 3D e quatro em 2D. O item `3d-geral-mascote` passa a ser o castor. O catálogo vai a 562 por dimensão, 1.124 no total.
+- **Castor**, o mascote oficial, com seção própria na documentação: 54 animações iguais em 3D e 2D (presença, conversa, resultado, sentimentos, reações e ações), nove traços em 3D e quatro em 2D. O item `3d-geral-mascote` passa a ser o castor. O catálogo vai a 604 por dimensão, 1.208 no total.
 - Uso mais simples dos objetos: um arquivo (`inteiro-elemento.js`), a tag `<inteiro-objeto>` ou `InteiroObjeto.montar()` com uma lista de parâmetros no início. No pacote, `@inteiro/motion/elemento`, com tipos. `inteiro motion add --inserir` põe a cena e os scripts no `index.html` do vídeo. `criar` e `pintar` continuam para quem controla cada quadro.
 - Traço INTEIRO nos 200 itens gerais, com a mesma linguagem do castor, e opção `traco` em todo o catálogo. **Muda a aparência padrão do tema `geral`**; `traco: "liso"` devolve a anterior.
 - MCP `inteiro_get_objects`: o código por id traz `componente`, `pacote` e `manual`; `pagina` usa a lista de parâmetros; aceita `traco` em `options`.

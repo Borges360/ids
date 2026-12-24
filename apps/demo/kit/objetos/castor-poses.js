@@ -23,10 +23,11 @@ function janela(a, b, c, d, t) { return suave(a, b, t) * (1 - suave(c, d, t)); }
 // ---------------------------------------------------------------- pose
 // maoE/maoD: alvo de cada mão (os braços se resolvem sozinhos). cab: giro, inclinação, tombo.
 // corpo: inclina para a frente, balança, gira, sobe. peE/peD: altura, avanço, ponta.
-// quad: x, y, z, escala, giro do quadrado laranja.
+// quad: x, y, z, escala, giro do quadrado laranja. pisca: quanto cada olho fecha. itens: acessórios em cena (castor-gestos.js).
 function base() { return {
   maoE: [-.31, 1.1, 1.12], maoD: [.31, 1.1, 1.12], cab: [0, 0, 0], corpo: [0, 0, 0, 0], peE: [0, 0, 0], peD: [0, 0, 0],
-  quad: [0, 1.12, 1.17, 1, 0], olho: [1], feliz: [0], boca: [0], sobr: [0, 0, 0, 0], dedo: [0], cauda: [.46, .1], achata: [1], giro: [0], pulo: [0]
+  quad: [0, 1.12, 1.17, 1, 0], olho: [1], feliz: [0], boca: [0], sobr: [0, 0, 0, 0], dedo: [0], cauda: [.46, .1], achata: [1], giro: [0], pulo: [0],
+  pisca: [0, 0], itens: []
 }; }
 var ANIMACOES = {
   parado: { nome: 'Parado', dur: 6, uso: 'espera, respiração e piscada; fundo de qualquer narração', f: function (t, p) {
@@ -76,5 +77,5 @@ var ANIMACOES = {
 function pose(nome, t) { var a = ANIMACOES[nome], p; if (!a) throw new Error('INTEIRO Castor: a animação "' + nome + '" não existe. Opções: ' + Object.keys(ANIMACOES).join(', ') + '.'); p = base(); a.f(((t % a.dur) + a.dur) % a.dur, p); return p; }
 /** Abertura dos olhos no instante t: 1 aberto, 0.1 fechado. */
 function piscada(t) { var b = t % 4.2; return 1 - (suave(3.9, 3.97, b) - suave(4.02, 4.12, b)) * .9; }
-raiz.InteiroCastorPoses = Object.freeze({ TRACOS: TRACOS, ANIMACOES: ANIMACOES, pose: pose, piscada: piscada, lim: lim, suave: suave });
+raiz.InteiroCastorPoses = Object.freeze({ TRACOS: TRACOS, ANIMACOES: ANIMACOES, ADERECOS: {}, pose: pose, piscada: piscada, lim: lim, suave: suave, janela: janela });
 })(typeof window === "undefined" ? globalThis : window);

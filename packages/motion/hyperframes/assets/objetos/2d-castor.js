@@ -2,7 +2,7 @@
 // As medidas dos volumes são as de castor.js. O contorno do corpo é a soma suave das elipses projetadas, por isso acompanha qualquer pose.
 (function (g) {
   "use strict";
-  const { ANIMACOES, pose, piscada } = g.InteiroCastorPoses, { lim } = g.InteiroPaleta.tempo, P = g.InteiroPaleta.castor;
+  const { ANIMACOES, ADERECOS, pose, piscada } = g.InteiroCastorPoses, { lim } = g.InteiroPaleta.tempo, P = g.InteiroPaleta.castor;
   const U = 70, CHAO = 266, OSSO = 0.55, { sin, cos, sqrt, hypot, PI, abs, max, min } = Math;
   /** cor: quanto o pelo tinge (0 a 1; "meio" vai do papel à cor). linha: alcance da gravura, da esquerda para a direita. */
   const TRACOS = { inteiro: { cor: "meio", linha: 0.62 }, linha: { cor: 0, linha: 0 }, gravura: { cor: 0, linha: 1.05 }, aquarela: { cor: 1, linha: 0 } };
@@ -86,21 +86,32 @@
 
       // Rosto. Cada traço some quando vira para trás.
       const virado = ap(cab, [0, 0, 1]), lado = (s) => ap(cab, [s * 0.42, 0.1, 0.9])[2];
-      const olho = (s) => { const q = TF([s * 0.4, 2.46, 0.08 + 0.8 * sqrt(1 - (0.4 / 0.98) ** 2 - (0.18 / 0.72) ** 2) + 0.02]), v = lim(lado(s) * 1.6 - 0.3), a = p.olho[0]; if (v < 0.05) return ""; if (p.feliz[0] > 0.5) return k.tr(`M${n(q[0] - 7 * v)} ${n(q[1] + 3)}Q${n(q[0])} ${n(q[1] - 9)} ${n(q[0] + 7 * v)} ${n(q[1] + 3)}`, TINTA, 3.6); const h = 8.6 * a * piscada(t) * (1 - 0.7 * min(1, p.feliz[0] * 2)); return k.el(q[0], q[1], 7.2 * sqrt(a) * v, max(1.2, h), TINTA, { b: 0 }) + (h > 4 ? k.c(q[0] - 2.2 * v, q[1] - h * 0.38, 2.3, P.dente, { b: 0 }) : ""); };
+      const olho = (s, j) => { const q = TF([s * 0.4, 2.46, 0.08 + 0.8 * sqrt(1 - (0.4 / 0.98) ** 2 - (0.18 / 0.72) ** 2) + 0.02]), v = lim(lado(s) * 1.6 - 0.3), a = p.olho[0]; if (v < 0.05) return ""; if (p.feliz[0] > 0.5) return k.tr(`M${n(q[0] - 7 * v)} ${n(q[1] + 3)}Q${n(q[0])} ${n(q[1] - 9)} ${n(q[0] + 7 * v)} ${n(q[1] + 3)}`, TINTA, 3.6); if (p.pisca[j] > 0.7) return k.tr(`M${n(q[0] - 7 * v)} ${n(q[1] - 2)}Q${n(q[0])} ${n(q[1] + 8)} ${n(q[0] + 7 * v)} ${n(q[1] - 2)}`, TINTA, 3.4); const h = 8.6 * a * piscada(t) * (1 - 0.9 * p.pisca[j]) * (1 - 0.7 * min(1, p.feliz[0] * 2)); return k.el(q[0], q[1], 7.2 * sqrt(a) * v, max(1.2, h), TINTA, { b: 0 }) + (h > 4 ? k.c(q[0] - 2.2 * v, q[1] - h * 0.38, 2.3, P.dente, { b: 0 }) : ""); };
       const sobrancelha = (s, i) => { const y = p.sobr[i], a = p.sobr[2 + i], m = lim((abs(y) + abs(a)) * 30), v = lim(lado(s) * 1.6 - 0.3); if (m < 0.05 || v < 0.1) return ""; const q = TF([s * 0.41, 2.7 + y, 0.62]); return k.g(k.li([[-5.5, 0], [5.5, 0]], TINTA, 3.4), { x: q[0], y: q[1], rot: (-a * s * 180) / PI, e: [m * v, m] }); };
       const nz = TF([0, 2.27, 1.12]), dt = [-1, 1].map((s) => TF([s * 0.093, 1.76, 0.98])), bo = p.boca[0], bc = TF([0, 1.76 - 0.1 * bo, 0.92]), dw = 11.5 * max(0.55, abs(virado[2]));
       const corado = T.cor === 1 ? [-1, 1].map((s) => { const q = TF([s * 0.66, 2.17, 0.55]), v = lim(lado(s) * 1.6 - 0.3); return k.el(q[0], q[1], 11 * v, 9, P.bochecha, { b: 0, a: 0.32 }); }).join("") : "";
-      const rosto = corado + k.d(focinho, P.papel, { b: 0 }) + clara(focinho, P.barriga) + (bo > 0.03 ? k.el(bc[0], bc[1], (0.13 + 0.03 * bo) * U, (0.06 + 0.15 * bo) * U, TINTA, { b: 0 }) : "") + dt.map((q) => k.r(q[0] - dw / 2, q[1] - 8.4, dw, 16.8, P.dente, { r: 2.6, b: 1.8, bc: TINTA })).join("") + [-1, 1].map((s, i) => olho(s) + sobrancelha(s, i)).join("") + k.el(nz[0], nz[1], 12.6, 8, TINTA, { b: 0 }) + k.el(nz[0] - 3, nz[1] - 3.2, 3.4, 1.5, P.dente, { b: 0, a: 0.55 });
+      const rosto = corado + k.d(focinho, P.papel, { b: 0 }) + clara(focinho, P.barriga) + (bo > 0.03 ? k.el(bc[0], bc[1], (0.13 + 0.03 * bo) * U, (0.06 + 0.15 * bo) * U, TINTA, { b: 0 }) : "") + dt.map((q) => k.r(q[0] - dw / 2, q[1] - 8.4, dw, 16.8, P.dente, { r: 2.6, b: 1.8, bc: TINTA })).join("") + [-1, 1].map((s, i) => olho(s, i) + sobrancelha(s, i)).join("") + k.el(nz[0], nz[1], 12.6, 8, TINTA, { b: 0 }) + k.el(nz[0] - 3, nz[1] - 3.2, 3.4, 1.5, P.dente, { b: 0, a: 0.55 });
 
       // O quadrado laranja: a decisão nas mãos.
       let quadrado = "";
       if (p.quad[3] > 0.02) { const e = p.quad[3], M = vezes(corpo, mz(p.quad[4])), o = noCorpo([p.quad[0], p.quad[1], p.quad[2]]), v = (x, y, z) => { const q = ap(M, [x * 0.17 * e, y * 0.17 * e, z * 0.1 * e]); return tela([q[0] + o[0], q[1] + o[1], 0]); }, face = (q, a) => k.d(linha(q, true), "destaque", { b: 2.2, bc: TINTA }) + (a ? k.d(linha(q, true), TINTA, { b: 0, a }) : ""), l = M[2] > 0 ? 1 : -1; quadrado = face([v(-l, -1, 1), v(-l, -1, -1), v(-l, 1, -1), v(-l, 1, 1)], 0.28) + face([v(-1, 1, 1), v(1, 1, 1), v(1, 1, -1), v(-1, 1, -1)]) + face([v(-1, -1, 1), v(1, -1, 1), v(1, 1, 1), v(-1, 1, 1)]); }
 
+      // Acessórios: as mesmas partes do 3D, projetadas. Quem está mais longe é desenhado antes.
+      const TOM = { destaque: "destaque", principal: "principal", claro: P.dente, tinta: TINTA, pelo: T.cor === 0 ? P.papel : P.pelo }, area = (q) => q.reduce((s, a, i) => { const b = q[(i + 1) % q.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0);
+      const acessorio = (q) => { const [F, M0] = { corpo: [noCorpo, corpo], cabeca: [naCabeca, cab], chao: [noChao, raiz] }[q.onde], G = vezes(mx(q.g[0]), my(q.g[1]), mz(q.g[2]));
+        return ADERECOS[q.n].map((r) => { const g1 = r.g || [0, 0, 0], H = vezes(mx(g1[0]), my(g1[1]), mz(g1[2])), o = r.p || [0, 0, 0], mundo = (v) => { const a = ap(H, v).map((c, i) => c + o[i]), b = ap(G, a); return F(b.map((c, i) => c * q.e + q.p[i])); }, pt = (v) => tela(mundo(v)), cor = TOM[r.cor], z = mundo([0, 0, 0])[2]; let s = "";
+          if (r.f === "fio") { const pts = r.pts.map(pt), e = r.r * 2 * U * q.e; s = (r.cor === "tinta" ? "" : k.li(pts, TINTA, e + 4.4)) + k.li(pts, cor, max(e, 1.6)); }
+          else if (r.f === "bola") { const c = mundo([0, 0, 0]), el = elipse(vezes(M0, G, H), c, r.r.map((v) => v * q.e)), D = el.a * el.d - el.b * el.b, a = el.d / D, b = -el.b / D, l = sqrt(a), m = b / l, h = sqrt(max(0, el.a / D - m * m)); s = k.d(fecho(Array.from({ length: 20 }, (_, j) => { const u = (j / 20) * PI * 2; return tela([el.x + l * cos(u), el.y + m * cos(u) + h * sin(u), 0]); })), cor, { b: 2.2, bc: TINTA }); }
+          else { const lado2 = (d) => r.pts.map((v) => pt([v[0], v[1], d])), A = lado2(r.d / 2), B = lado2(-r.d / 2), sinal = area(r.pts), frente = area(A) * sinal < 0, face = frente ? A : B, bordas = A.map((v, i) => { const j = (i + 1) % A.length; return [v, B[i], B[j], A[j]]; }).filter((v) => area(v) * sinal < 0).map((v) => linha(v, true)).join(""), d = linha(face, true), X = face.map((v) => v[0]), Y = face.map((v) => v[1]), a0 = min(...X), a1 = max(...X), b0 = min(...Y), b1 = max(...Y);
+            s = (bordas ? k.d(bordas, TINTA, { b: 4.4, bc: TINTA }) + k.d(bordas, cor, { b: 0.6, bc: cor }) + (r.cor === "tinta" ? "" : k.d(bordas, TINTA, { b: 0, a: 0.24 })) : "") + k.d(d, cor, { b: 2.2, bc: TINTA }) + (r.cor !== "tinta" && T.linha && min(a1 - a0, b1 - b0) > 22 ? gravura(d, a0, b0, a1, b1, 4.6, 0, 1.5, min(0.62, T.linha * 0.7)) : ""); }
+          return { z, s }; }).sort((a, b) => a.z - b.z).map((a) => a.s).join(""); };
+      const itens = (c) => p.itens.filter((q) => q.camada === c).map(acessorio).join("");
+
       // Sombra no chão: gravura de um lado, aquarela violeta do outro.
       const trocou = k.C.principal !== g.InteiroPaleta.temas.papel.principal, sx = 200 + (base[0] + 0.12) * U, cs = 1 - 0.3 * lim(salto), rx = 118 * cs, sombraC = trocou ? "principal" : P.chao, [dA, cA] = k.degrade([[T.cor === 1 ? 0 : 0.3, sombraC, 0], [T.cor === 1 ? 0.3 : 0.66, sombraC, 0.75], [1, sombraC, 0]], sx - rx, 0, sx + rx * 1.12, 0);
       const chao = nome === "linha" ? "" : (T.cor === 0 ? "" : dA + k.el(sx + 6, CHAO + 4, rx * 1.1, 13 * cs, cA, { b: 0 })) + (T.linha && !noite ? gravura(`M${n(sx - rx)} ${CHAO + 4}A${n(rx)} ${n(12 * cs)} 0 1 1 ${n(sx + rx)} ${CHAO + 4}A${n(rx)} ${n(12 * cs)} 0 1 1 ${n(sx - rx)} ${CHAO + 4}Z`, sx - rx, CHAO - 8, sx + rx, CHAO + 16, 3.6, 0, 1.7, T.linha) : "");
 
-      return chao + cauda + cheio(dCorpo, P.pelo, x0, x1, P.sombra) + gravura(dCorpo, x0, y0, x1, y1) + k.clip(k.d(barriga, P.papel, { b: 0 }) + clara(barriga, P.barriga) + gravura(barriga, x0, y0 + 90, x1, y1, 4.6, 7, 1.1, T.linha * 0.5) + (T.cor === 0 ? "" : k.tr(barriga, P.sombra, 1.4, 1, { a: 0.35 })), k.d(dCorpo, TINTA, { b: 0 })) + tinta(dCorpo, 2.2) + rosto + pe + bracos.join("") + quadrado;
+      return chao + itens(0) + cauda + cheio(dCorpo, P.pelo, x0, x1, P.sombra) + gravura(dCorpo, x0, y0, x1, y1) + k.clip(k.d(barriga, P.papel, { b: 0 }) + clara(barriga, P.barriga) + gravura(barriga, x0, y0 + 90, x1, y1, 4.6, 7, 1.1, T.linha * 0.5) + (T.cor === 0 ? "" : k.tr(barriga, P.sombra, 1.4, 1, { a: 0.35 })), k.d(dCorpo, TINTA, { b: 0 })) + tinta(dCorpo, 2.2) + rosto + pe + itens(1) + bracos.join("") + quadrado + itens(2);
     };
   };
   g.InteiroObjetos2D.definir("castor", Object.fromEntries(Object.keys(ANIMACOES).map((a) => [a, desenho(a)])));

@@ -11,6 +11,7 @@ const modulos = {
   "objetos/modelos-3d.js": () => import("../hyperframes/assets/objetos/modelos-3d.js"),
   "objetos/modelos-tema-3d.js": () => import("../hyperframes/assets/objetos/modelos-tema-3d.js"),
   "objetos/castor-poses.js": () => import("../hyperframes/assets/objetos/castor-poses.js"),
+  "objetos/castor-gestos.js": () => import("../hyperframes/assets/objetos/castor-gestos.js"),
   "objetos/castor.js": () => import("../hyperframes/assets/objetos/castor.js"),
   "objetos/3d-geral.js": () => import("../hyperframes/assets/objetos/3d-geral.js"),
   "objetos/3d-escrita.js": () => import("../hyperframes/assets/objetos/3d-escrita.js"),

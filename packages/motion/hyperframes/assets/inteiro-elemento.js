@@ -16,7 +16,7 @@
     "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js"],
     "2d": ["objetos/paleta.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
   };
-  const castor = { "3d": ["objetos/castor-poses.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js"] };
+  const castor = { "3d": ["objetos/castor-poses.js", "objetos/castor-gestos.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js", "objetos/castor-gestos.js"] };
   /** Parâmetros aceitos. Os de número chegam como texto quando vêm de um atributo. */
   const PARAMETROS = ["objeto", "texto", "valor", "tema", "traco", "cores", "fundo", "velocidade", "proporcao", "giro", "inclinacao", "aproximar", "imagemA", "imagemB", "repetir", "parado", "rotulo"];
   const NUMEROS = new Set(["valor", "velocidade", "proporcao", "giro", "inclinacao", "aproximar"]), LOGICOS = new Set(["fundo", "repetir", "parado"]);
