@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #efeito-marcacao-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Círculo, sublinhado, seta ou xis desenhado sobre a imagem. 3 s. Quando: Anotar uma gravação ou um gráfico. Limites: Posição em % do quadro.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="efeito-marcacao" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"tipo","type":"enum","label":"Tipo","default":"circulo","options":[{"value":"circulo","label":"Círculo"},{"value":"sublinhado","label":"Sublinhado"},{"value":"seta","label":"Seta"},{"value":"xis","label":"Xis"}]},{"id":"x","type":"number","label":"Centro x (%)","default":50,"min":0,"max":100},{"id":"y","type":"number","label":"Centro y (%)","default":50,"min":0,"max":100},{"id":"largura","type":"number","label":"Largura (%)","default":24,"min":2,"max":100},{"id":"altura","type":"number","label":"Altura (%)","default":20,"min":2,"max":100},{"id":"rotulo","type":"string","label":"Rótulo (vazio = sem)","default":"","maxLength":36}]'>
+    <div id="efeito-marcacao-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["efeito-marcacao"] = window.InteiroPecas.montar("efeito-marcacao", "#efeito-marcacao-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

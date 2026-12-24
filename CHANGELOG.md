@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Catálogo de 250 objetos 3D e 250 elementos 2D animados em `@inteiro/motion`, com seções **3D** e **2D** na documentação (prévia, personalização e código de cada item), ferramenta MCP `inteiro_get_objects` e comandos `inteiro motion list|show|init|add`. O Three.js é usado por cópia fixada, sem CDN.
+- Peças de vídeo prontas no kit HyperFrames: gráficos, personagens, efeitos, 3D e transições novas, com `@inteiro/motion/pecas`.
 - `pack:p0` passa a gerar `@inteiro/motion` e `@inteiro/pi-theme`, exigidos pelo `agent-core` desde a 2.0, e para quando falta um pacote ou um arquivo exportado. O preparo offline do `@inteiro/evaluation` aceita os dois.
 
 ### Fixed

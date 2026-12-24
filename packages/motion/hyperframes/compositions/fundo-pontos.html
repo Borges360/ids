@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fundo-pontos-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Malha de pontos que respira devagar. 8 s. Quando: Fundo sob texto ou gráfico. Limites: Decorativo, sem texto.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="fundo-pontos" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"intensidade","type":"number","label":"Intensidade (%)","default":85,"min":10,"max":100},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="fundo-pontos-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["fundo-pontos"] = window.InteiroPecas.montar("fundo-pontos", "#fundo-pontos-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

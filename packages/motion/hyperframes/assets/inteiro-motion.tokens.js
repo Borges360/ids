@@ -92,5 +92,34 @@ window.INTEIRO_MOTION_TOKENS = Object.freeze({
     "captionCharsPerLine": 42,
     "captionLines": 2,
     "captionCharsPerSecond": 17
+  },
+  "type": {
+    "landscape": {
+      "display": 120,
+      "title": 76,
+      "heading": 52,
+      "body": 40,
+      "caption": 32,
+      "legend": 44,
+      "label": 28
+    },
+    "portrait": {
+      "display": 104,
+      "title": 84,
+      "heading": 60,
+      "body": 46,
+      "caption": 36,
+      "legend": 54,
+      "label": 30
+    },
+    "floor": 28
+  },
+  "safeBox": {
+    "portrait": {
+      "left": 0.112,
+      "right": 0.822,
+      "top": 0.151,
+      "bottom": 0.649
+    }
   }
 });

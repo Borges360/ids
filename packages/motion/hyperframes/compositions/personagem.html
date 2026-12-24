@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #personagem-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma pessoa ou robô com ação, expressão e fala. 6 s. Quando: Dar rosto a quem usa, pergunta ou decide. Limites: Fala de até 90 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="personagem" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"variante","type":"enum","label":"Quem","default":"a","options":[{"value":"a","label":"Cabelo curto"},{"value":"b","label":"Coque"},{"value":"c","label":"Cacheado"},{"value":"d","label":"Sem cabelo, óculos"},{"value":"robo","label":"Robô"}]},{"id":"acao","type":"enum","label":"Ação","default":"acenar","options":[{"value":"parado","label":"Parado"},{"value":"acenar","label":"Acenar"},{"value":"apontar","label":"Apontar"},{"value":"mostrar","label":"Mostrar"},{"value":"pensar","label":"Pensar"},{"value":"falar","label":"Falar"},{"value":"comemorar","label":"Comemorar"}]},{"id":"expressao","type":"enum","label":"Expressão","default":"feliz","options":[{"value":"neutra","label":"Neutra"},{"value":"feliz","label":"Feliz"},{"value":"surpresa","label":"Surpresa"},{"value":"preocupada","label":"Preocupada"}]},{"id":"cor","type":"enum","label":"Cor da roupa","default":"violeta","options":[{"value":"violeta","label":"Violeta"},{"value":"menta","label":"Menta"},{"value":"azul","label":"Azul"},{"value":"ambar","label":"Âmbar"},{"value":"neutro","label":"Neutro"}]},{"id":"fala","type":"string","label":"Fala (vazio = sem balão)","default":"Oi! Vamos ver como isso funciona.","maxLength":90},{"id":"lado","type":"enum","label":"Posição","default":"esquerda","options":[{"value":"esquerda","label":"Esquerda"},{"value":"centro","label":"Centro"},{"value":"direita","label":"Direita"}]},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="personagem-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["personagem"] = window.InteiroPecas.montar("personagem", "#personagem-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

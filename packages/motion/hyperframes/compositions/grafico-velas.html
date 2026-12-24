@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-velas-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Velas de preço: alta cheia, baixa vazada. 6,5 s. Quando: Abertura, máxima, mínima e fechamento. Limites: 3 a 48 velas (24 no vertical).
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-velas" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Uma semana de queda, depois a recuperação","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Dados: data:abertura/máxima/mínima/fechamento; …","default":"01/12:100/104/98/103; 02/12:103/105/99/100; 03/12:100/101/94/95; 04/12:95/97/90/91; 05/12:91/93/86/88; 08/12:88/94/87/93; 09/12:93/97/92/96; 10/12:96/98/93/94; 11/12:94/101/94/100; 12/12:100/106/99/105; 15/12:105/108/102/104; 16/12:104/111/103/110"},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":"","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-velas-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-velas"] = window.InteiroPecas.montar("grafico-velas", "#grafico-velas-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

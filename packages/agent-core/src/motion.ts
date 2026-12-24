@@ -175,6 +175,7 @@ export function getMotion(request: MotionRequest = {}) {
       uiToVideo: UI_TO_VIDEO,
       principles: MOTION_PRINCIPLES,
       ...sections(),
+      objects: { total: 500, tool: "inteiro_get_objects", note: "250 objetos 3D e 250 elementos 2D animados, por id, com código para página e vídeo." },
     };
   }
 

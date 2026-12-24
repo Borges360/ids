@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #transicao-mosaico-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Quadrados cobrem o quadro em onda e saem do mesmo jeito. 1,2 s. Quando: Passagem para dados, código ou tecnologia. Limites: Corte no meio.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="transicao-mosaico" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"colunas","type":"number","label":"Colunas","default":12,"min":4,"max":20}]'>
+    <div id="transicao-mosaico-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["transicao-mosaico"] = window.InteiroPecas.montar("transicao-mosaico", "#transicao-mosaico-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

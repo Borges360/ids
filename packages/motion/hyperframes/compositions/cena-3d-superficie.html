@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-superficie-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Superfície z = f(x, y) em malha. 7 s. Quando: Função de perda, relevo ou matemática. Limites: Expressão com x e y, no intervalo de −3 a 3.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-superficie" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Treinar é descer este vale","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"expressao","type":"string","label":"z em função de x e y","default":"(x^2+y^2)/6 - 1.2*exp(-((x-1)^2+(y+1)^2)) + 0.4*sen(2*x)","maxLength":90},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-superficie-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-superficie"] = window.InteiroPecas.montar("cena-3d-superficie", "#cena-3d-superficie-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

@@ -34,6 +34,16 @@ Copy-Item -Recurse engines\hyperframes\inteiro projetos\<proj>\06_trabalho\hyper
 | `legenda.html` | variável | Legenda com a palavra falada em texto primário. | `texto`, `ritmo` |
 | `encerramento.html` | 5 s | Marca, tese e uma ação real em laranja (vazia = sem laranja). | `marca`, `tese`, `acao` |
 
+## Objetos 3D e 2D
+
+`objeto-3d.html` e `elemento-2d.html` mostram qualquer item do catálogo; a variável `objeto` recebe o id. Para usar mais de um no mesmo vídeo, gere uma composição com nome próprio para cada um:
+
+```bash
+npx inteiro motion add 2d-mercado-candle --id candle --out . --fundo false --repetir true
+```
+
+Variáveis comuns: `texto`, `valor`, `tema` (`papel`, `noite`, `violeta`), `cores` (`principal:teal;destaque:#FF8800`), `fundo`, `velocidade`, `repetir`. No 3D: `giro`, `inclinacao`, `aproximar`. Nas transições 2D: `imagemA`, `imagemB`.
+
 ## Transições
 
 Sobrepostas ao corte, com o corte no meio da duração. Cada id só pode aparecer uma vez por página: para repetir, copie o arquivo com outro id.

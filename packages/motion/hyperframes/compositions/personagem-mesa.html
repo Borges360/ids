@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #personagem-mesa-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma figura trabalha no computador, com o resultado ao lado. 6 s. Quando: Cena de trabalho, estudo ou programação. Limites: Até 4 avisos de até 30 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="personagem-mesa" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"variante","type":"enum","label":"Quem","default":"c","options":[{"value":"a","label":"Cabelo curto"},{"value":"b","label":"Coque"},{"value":"c","label":"Cacheado"},{"value":"d","label":"Sem cabelo, óculos"},{"value":"robo","label":"Robô"}]},{"id":"expressao","type":"enum","label":"Expressão","default":"neutra","options":[{"value":"neutra","label":"Neutra"},{"value":"feliz","label":"Feliz"},{"value":"surpresa","label":"Surpresa"},{"value":"preocupada","label":"Preocupada"}]},{"id":"cor","type":"enum","label":"Cor da roupa","default":"azul","options":[{"value":"violeta","label":"Violeta"},{"value":"menta","label":"Menta"},{"value":"azul","label":"Azul"},{"value":"ambar","label":"Âmbar"},{"value":"neutro","label":"Neutro"}]},{"id":"avisos","type":"string","label":"Avisos que sobem da tela: a; b","default":"Lendo o repositório; Rodando os testes; Tudo passou"},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="personagem-mesa-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["personagem-mesa"] = window.InteiroPecas.montar("personagem-mesa", "#personagem-mesa-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

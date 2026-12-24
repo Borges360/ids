@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fundo-particulas-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Partículas que derivam e se ligam às vizinhas. 8 s. Quando: Fundo de tecnologia, dados ou rede. Limites: Decorativo, sem texto.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="fundo-particulas" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"quantidade","type":"number","label":"Partículas","default":60,"min":10,"max":140},{"id":"intensidade","type":"number","label":"Intensidade (%)","default":85,"min":10,"max":100},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="fundo-particulas-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["fundo-particulas"] = window.InteiroPecas.montar("fundo-particulas", "#fundo-particulas-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

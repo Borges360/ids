@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #conteudo-conversa-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Balões de conversa entre duas partes. 7 s. Quando: Pergunta e resposta, pedido a um assistente. Limites: 1 a 5 falas de até 110 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="conteudo-conversa" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"falas","type":"string","label":"Falas (\\n separa; > = resposta)","default":"O que mudou desde ontem?\n> Dois testes novos e uma correção no login.\nPode publicar?\n> Pode. Os testes passaram e a revisão foi feita."},{"id":"ritmo","type":"number","label":"Segundos entre falas","default":1.2,"min":0.3,"max":10},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="conteudo-conversa-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["conteudo-conversa"] = window.InteiroPecas.montar("conteudo-conversa", "#conteudo-conversa-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

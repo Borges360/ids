@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tela-moldura-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Moldura para a câmera num canto, com nome. 6 s. Quando: Pessoa falando sobre a tela gravada. Limites: Ponha o <video> sob a moldura, na mesma posição.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="tela-moldura" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"canto","type":"enum","label":"Canto","default":"baixo-direita","options":[{"value":"baixo-direita","label":"Embaixo à direita"},{"value":"baixo-esquerda","label":"Embaixo à esquerda"},{"value":"cima-direita","label":"Em cima à direita"},{"value":"cima-esquerda","label":"Em cima à esquerda"}]},{"id":"largura","type":"number","label":"Largura (% do quadro)","default":30,"min":12,"max":60},{"id":"forma","type":"enum","label":"Forma","default":"retangulo","options":[{"value":"retangulo","label":"Retângulo"},{"value":"circulo","label":"Círculo"}]},{"id":"nome","type":"string","label":"Nome (vazio = sem)","default":"Convidada","maxLength":28}]'>
+    <div id="tela-moldura-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["tela-moldura"] = window.InteiroPecas.montar("tela-moldura", "#tela-moldura-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-camadas-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Placas empilhadas que se separam, cada uma com seu nome. 7 s. Quando: Arquitetura em camadas. Limites: 2 a 6 camadas de até 26 letras, de cima para baixo.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-camadas" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O que há por baixo da tela","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"camadas","type":"string","label":"Camadas, de cima para baixo: a; b","default":"Interface; Agente; Memória; Infraestrutura"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Memória","maxLength":30},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-camadas-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-camadas"] = window.InteiroPecas.montar("cena-3d-camadas", "#cena-3d-camadas-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

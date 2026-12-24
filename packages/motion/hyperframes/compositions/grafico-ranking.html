@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-ranking-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Barras horizontais em ordem, com o nome ao lado. 6 s. Quando: Nomes longos ou ranking de quem lidera. Limites: 2 a 8 itens, sem negativos.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-ranking" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"A busca traz quase metade das visitas","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Dados: rótulo:valor; …","default":"Busca:46; Redes sociais:23; Indicação:17; E-mail:9; Anúncio:5"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Busca","maxLength":30},{"id":"ordenar","type":"boolean","label":"Ordenar do maior para o menor","default":true},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":"%","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-ranking-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-ranking"] = window.InteiroPecas.montar("grafico-ranking", "#grafico-ranking-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-matriz-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Itens posicionados em dois eixos, em quatro quadrantes. 6 s. Quando: Prioridade, esforço e impacto, posicionamento. Limites: 2 a 8 itens; posição de 0 a 100.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-matriz" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Comece pelo canto de cima","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"eixoX","type":"string","label":"Eixo x","default":"Esforço","maxLength":22},{"id":"eixoY","type":"string","label":"Eixo y","default":"Impacto","maxLength":22},{"id":"itens","type":"string","label":"Itens: nome:x/y; …","default":"Busca:22/82; Relatório:70/74; Tema novo:38/28; Migração:84/38"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Busca","maxLength":30},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-matriz-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-matriz"] = window.InteiroPecas.montar("diagrama-matriz", "#diagrama-matriz-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

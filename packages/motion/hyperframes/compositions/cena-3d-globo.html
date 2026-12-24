@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-globo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Globo de pontos com arcos que saem de um lugar. 7 s. Quando: Alcance, rede ou conexão entre lugares. Limites: 1 a 6 lugares; o primeiro é a origem. Sem mapa de países.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-globo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Um servidor, quatro continentes","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"lugares","type":"string","label":"Lugares: nome:lat/lon; …","default":"São Paulo:-23,5/-46,6; Nova York:40,7/-74; Lisboa:38,7/-9,1; Lagos:6,5/3,4"},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-globo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-globo"] = window.InteiroPecas.montar("cena-3d-globo", "#cena-3d-globo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

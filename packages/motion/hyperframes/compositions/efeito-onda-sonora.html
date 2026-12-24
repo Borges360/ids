@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #efeito-onda-sonora-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Barras de áudio que pulsam por semente, sem ler o som. 6 s. Quando: Voz, podcast ou narração sem imagem. Limites: Ilustrativo: não mede o áudio real.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="efeito-onda-sonora" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"barras","type":"number","label":"Barras","default":48,"min":12,"max":90},{"id":"rotulo","type":"string","label":"Rótulo","default":"Ouvindo","maxLength":40},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="efeito-onda-sonora-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["efeito-onda-sonora"] = window.InteiroPecas.montar("efeito-onda-sonora", "#efeito-onda-sonora-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

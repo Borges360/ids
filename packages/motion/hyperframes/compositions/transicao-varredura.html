@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #transicao-varredura-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma borda macia atravessa o quadro. 1,2 s. Quando: Passagem suave no mesmo ritmo. Limites: Corte no meio.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="transicao-varredura" data-width="1920" data-height="1080"
+    data-composition-variables='[]'>
+    <div id="transicao-varredura-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["transicao-varredura"] = window.InteiroPecas.montar("transicao-varredura", "#transicao-varredura-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

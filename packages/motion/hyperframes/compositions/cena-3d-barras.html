@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-barras-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Barras com volume que crescem do chão. 7 s. Quando: Impacto com poucos números. Para comparar com precisão, use grafico-barras. Limites: 2 a 6 itens, sem negativos.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-barras" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Cada versão dobrou a anterior","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Dados: rótulo:valor; …","default":"v1:12; v2:25; v3:49; v4:98"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"v4","maxLength":30},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":"","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-barras-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-barras"] = window.InteiroPecas.montar("cena-3d-barras", "#cena-3d-barras-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

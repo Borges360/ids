@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-arvore-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma raiz que se abre em ramos. 6,5 s. Quando: Hierarquia, decisão ou divisão de um todo. Limites: 2 a 4 ramos (3 no vertical), com até 3 folhas cada.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-arvore" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Quem cuida de quê","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"raiz","type":"string","label":"Raiz","default":"Agente","maxLength":22},{"id":"ramos","type":"string","label":"Ramos: nome: folha, folha; …","default":"Memória: curto prazo, longo prazo; Ferramentas: busca, código; Controle: limites, revisão"},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-arvore-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-arvore"] = window.InteiroPecas.montar("diagrama-arvore", "#diagrama-arvore-palco", window.__hyperframes.getVariables());
+  </script>
+</template>
