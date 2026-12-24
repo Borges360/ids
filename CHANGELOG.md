@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Identidade nos objetos 3D e 2D: base neutra, violeta no ponto de atenção e laranja só no instante da ação; outras cores ficam onde informam ou são material. A Costura aparece em nove itens em que as partes se unem, como ponte, cadeado e conector MCP. No tema `violeta`, o metal fica mais escuro para aparecer sobre o lilás. **Muda a aparência padrão de itens já publicados**; ids, opções e temas continuam iguais.
 - Dez temas novos no catálogo de objetos: segurança digital, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia e história. São mais 300 objetos 3D e 300 elementos 2D; o catálogo passa a 550 por dimensão.
 - Documentação: as seções **3D** e **2D** ganham um índice de temas por área, uma página por tema, busca em todos os temas e link direto para cada item, que também aparece na busca do site. Os desenhos de um tema só são carregados quando um item dele aparece. Menu, páginas, MCP e CLI leem os temas do manifesto.
 - Catálogo de 250 objetos 3D e 250 elementos 2D animados em `@inteiro/motion`, com seções **3D** e **2D** na documentação (prévia, personalização e código de cada item), ferramenta MCP `inteiro_get_objects` e comandos `inteiro motion list|show|init|add`. O Three.js é usado por cópia fixada, sem CDN.
