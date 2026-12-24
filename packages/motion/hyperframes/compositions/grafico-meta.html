@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-meta-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Um número contra a sua meta. 5 s. Quando: Quanto falta, ou quanto passou. Limites: Um valor e uma meta.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-meta" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Faltam 130 alunos para a meta","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"valor","type":"number","label":"Valor","default":870,"min":0,"max":1000000000000},{"id":"meta","type":"number","label":"Meta","default":1000,"min":0,"max":1000000000000},{"id":"rotuloMeta","type":"string","label":"Nome da meta","default":"Meta","maxLength":16},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":"","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-meta-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-meta"] = window.InteiroPecas.montar("grafico-meta", "#grafico-meta-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

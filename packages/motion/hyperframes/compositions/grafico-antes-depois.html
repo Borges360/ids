@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-antes-depois-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Duas colunas ligadas por linhas inclinadas. 6 s. Quando: O que mudou entre dois momentos. Limites: 1 a 5 itens.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-antes-depois" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O build ficou quatro vezes mais rápido","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"antes","type":"string","label":"Primeiro momento","default":"Antes","maxLength":14},{"id":"depois","type":"string","label":"Segundo momento","default":"Depois","maxLength":14},{"id":"dados","type":"string","label":"Dados: rótulo:antes/depois; …","default":"Build:48/12; Testes:35/21; Deploy:18/15"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Build","maxLength":30},{"id":"prefixo","type":"string","label":"Antes do número (ex.: R$ )","default":"","maxLength":6},{"id":"sufixo","type":"string","label":"Depois do número (ex.: %)","default":" min","maxLength":10},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-antes-depois-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-antes-depois"] = window.InteiroPecas.montar("grafico-antes-depois", "#grafico-antes-depois-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

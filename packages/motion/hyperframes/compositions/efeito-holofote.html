@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #efeito-holofote-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Escurece o quadro e deixa uma região acesa. 4 s. Quando: Guiar o olhar numa gravação de tela. Limites: Posição em % do quadro.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="efeito-holofote" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"x","type":"number","label":"Centro x (%)","default":62,"min":0,"max":100},{"id":"y","type":"number","label":"Centro y (%)","default":40,"min":0,"max":100},{"id":"largura","type":"number","label":"Largura (%)","default":30,"min":5,"max":100},{"id":"altura","type":"number","label":"Altura (%)","default":24,"min":5,"max":100},{"id":"forma","type":"enum","label":"Forma","default":"retangulo","options":[{"value":"retangulo","label":"Retângulo"},{"value":"circulo","label":"Elipse"}]},{"id":"rotulo","type":"string","label":"Rótulo","default":"É aqui que muda","maxLength":40}]'>
+    <div id="efeito-holofote-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["efeito-holofote"] = window.InteiroPecas.montar("efeito-holofote", "#efeito-holofote-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

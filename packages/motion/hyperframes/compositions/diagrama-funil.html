@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-funil-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Etapas que estreitam, com a taxa entre elas. 6 s. Quando: Onde as pessoas ficam pelo caminho. Limites: 2 a 5 etapas em ordem decrescente.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-funil" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"A maior perda está no cadastro","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Etapas: nome:valor; …","default":"Visitas:12000; Cadastros:2400; Testes:1500; Assinaturas:620"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Cadastros","maxLength":30},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-funil-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-funil"] = window.InteiroPecas.montar("diagrama-funil", "#diagrama-funil-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

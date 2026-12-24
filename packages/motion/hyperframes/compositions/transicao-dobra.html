@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #transicao-dobra-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Duas metades se fecham em perspectiva e se abrem. 1,2 s. Quando: Virada de capítulo com profundidade. Limites: Corte no meio.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="transicao-dobra" data-width="1920" data-height="1080"
+    data-composition-variables='[]'>
+    <div id="transicao-dobra-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["transicao-dobra"] = window.InteiroPecas.montar("transicao-dobra", "#transicao-dobra-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

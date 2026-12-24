@@ -5,6 +5,7 @@
     {
       "id": "abertura",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/abertura.html",
       "width": 1920,
       "height": 1080,
@@ -40,6 +41,7 @@
     {
       "id": "callout",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/callout.html",
       "width": 1920,
       "height": 1080,
@@ -119,6 +121,7 @@
     {
       "id": "capitulo",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/capitulo.html",
       "width": 1920,
       "height": 1080,
@@ -140,8 +143,636 @@
       ]
     },
     {
+      "id": "cena-3d-barras",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-barras.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Barras com volume que crescem do chão.",
+      "when": "Impacto com poucos números. Para comparar com precisão, use grafico-barras.",
+      "limits": "2 a 6 itens, sem negativos.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Cada versão dobrou a anterior",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:valor; …",
+          "default": "v1:12; v2:25; v3:49; v4:98"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "v4",
+          "maxLength": 30
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "cena-3d-camadas",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-camadas.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Placas empilhadas que se separam, cada uma com seu nome.",
+      "when": "Arquitetura em camadas.",
+      "limits": "2 a 6 camadas de até 26 letras, de cima para baixo.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O que há por baixo da tela",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "camadas",
+          "type": "string",
+          "label": "Camadas, de cima para baixo: a; b",
+          "default": "Interface; Agente; Memória; Infraestrutura"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Memória",
+          "maxLength": 30
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "cena-3d-cartao",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-cartao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 5.5,
+      "description": "Cartão que gira e mostra o outro lado.",
+      "when": "Pergunta e resposta, mito e fato.",
+      "limits": "Até 60 letras por lado.",
+      "variables": [
+        {
+          "id": "rotuloFrente",
+          "type": "string",
+          "label": "Rótulo da frente",
+          "default": "Pergunta",
+          "maxLength": 20
+        },
+        {
+          "id": "frente",
+          "type": "string",
+          "label": "Frente",
+          "default": "Quanto padrão um vídeo precisa?",
+          "maxLength": 60
+        },
+        {
+          "id": "rotuloVerso",
+          "type": "string",
+          "label": "Rótulo do verso",
+          "default": "Resposta",
+          "maxLength": 20
+        },
+        {
+          "id": "verso",
+          "type": "string",
+          "label": "Verso",
+          "default": "O bastante para ninguém notar.",
+          "maxLength": 60
+        },
+        {
+          "id": "virar",
+          "type": "number",
+          "label": "Instante em que vira (s)",
+          "default": 2.4,
+          "min": 0.8,
+          "max": 30
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "cena-3d-cubo",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-cubo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Blocos soltos se encaixam num cubo; um deles é a escolha.",
+      "when": "Partes que formam um sistema.",
+      "limits": "2 a 5 blocos por lado.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Peças pequenas, um sistema só",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "lado",
+          "type": "number",
+          "label": "Blocos por lado",
+          "default": 3,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "cena-3d-globo",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-globo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Globo de pontos com arcos que saem de um lugar.",
+      "when": "Alcance, rede ou conexão entre lugares.",
+      "limits": "1 a 6 lugares; o primeiro é a origem. Sem mapa de países.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Um servidor, quatro continentes",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "lugares",
+          "type": "string",
+          "label": "Lugares: nome:lat/lon; …",
+          "default": "São Paulo:-23,5/-46,6; Nova York:40,7/-74; Lisboa:38,7/-9,1; Lagos:6,5/3,4"
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "cena-3d-nuvem",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-nuvem.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Pontos dispersos que se agrupam por assunto.",
+      "when": "Embeddings, busca por significado e grupos.",
+      "limits": "2 a 5 grupos. Posições ilustrativas.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Significados parecidos ficam perto",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "grupos",
+          "type": "string",
+          "label": "Grupos: a; b; c",
+          "default": "Animais; Veículos; Comidas"
+        },
+        {
+          "id": "pontos",
+          "type": "number",
+          "label": "Pontos por grupo",
+          "default": 40,
+          "min": 8,
+          "max": 90
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "cena-3d-superficie",
+      "kind": "scene",
+      "category": "3d",
+      "file": "hyperframes/compositions/cena-3d-superficie.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Superfície z = f(x, y) em malha.",
+      "when": "Função de perda, relevo ou matemática.",
+      "limits": "Expressão com x e y, no intervalo de −3 a 3.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Treinar é descer este vale",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "expressao",
+          "type": "string",
+          "label": "z em função de x e y",
+          "default": "(x^2+y^2)/6 - 1.2*exp(-((x-1)^2+(y+1)^2)) + 0.4*sen(2*x)",
+          "maxLength": 90
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "conteudo-codigo",
+      "kind": "scene",
+      "category": "conteudo",
+      "file": "hyperframes/compositions/conteudo-codigo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Bloco de código com cores de sintaxe e foco em linhas.",
+      "when": "Mostrar código sem gravar a tela.",
+      "limits": "1 a 14 linhas; até 64 letras por linha (34 no vertical).",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "A repetição sai do caminho",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "codigo",
+          "type": "string",
+          "label": "Código (\\n separa linhas)",
+          "default": "def media(notas):\n    if not notas:\n        return 0\n    total = sum(notas)\n    return total / len(notas)\n\nprint(media([8, 9, 10]))"
+        },
+        {
+          "id": "arquivo",
+          "type": "string",
+          "label": "Nome do arquivo",
+          "default": "media.py",
+          "maxLength": 32
+        },
+        {
+          "id": "foco",
+          "type": "string",
+          "label": "Linhas em foco (ex.: 2-3)",
+          "default": "2-3",
+          "maxLength": 12
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "conteudo-conversa",
+      "kind": "scene",
+      "category": "conteudo",
+      "file": "hyperframes/compositions/conteudo-conversa.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 7,
+      "description": "Balões de conversa entre duas partes.",
+      "when": "Pergunta e resposta, pedido a um assistente.",
+      "limits": "1 a 5 falas de até 110 letras.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "falas",
+          "type": "string",
+          "label": "Falas (\\n separa; > = resposta)",
+          "default": "O que mudou desde ontem?\n> Dois testes novos e uma correção no login.\nPode publicar?\n> Pode. Os testes passaram e a revisão foi feita."
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos entre falas",
+          "default": 1.2,
+          "min": 0.3,
+          "max": 10
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "conteudo-lista",
+      "kind": "scene",
+      "category": "conteudo",
+      "file": "hyperframes/compositions/conteudo-lista.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Itens que entram um a um; o anterior recua.",
+      "when": "Resumo, passos ou agenda.",
+      "limits": "1 a 6 itens de até 60 letras.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Três coisas antes de publicar",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "itens",
+          "type": "string",
+          "label": "Itens: a; b; c",
+          "default": "Conferir os números na fonte; Assistir uma vez sem som; Ler o título em voz alta"
+        },
+        {
+          "id": "marca",
+          "type": "enum",
+          "label": "Marca",
+          "default": "numero",
+          "options": [
+            {
+              "value": "numero",
+              "label": "Número"
+            },
+            {
+              "value": "ponto",
+              "label": "Traço"
+            },
+            {
+              "value": "feito",
+              "label": "Feito"
+            }
+          ]
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos entre itens",
+          "default": 0.9,
+          "min": 0.2,
+          "max": 10
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "conteudo-tabela",
+      "kind": "scene",
+      "category": "conteudo",
+      "file": "hyperframes/compositions/conteudo-tabela.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Tabela com uma linha em destaque.",
+      "when": "Comparar opções em poucos critérios.",
+      "limits": "2 a 5 colunas (3 no vertical); 1 a 6 linhas.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O menor ganhou no custo",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "colunas",
+          "type": "string",
+          "label": "Colunas: a; b; c",
+          "default": "Modelo; Acerto; Custo"
+        },
+        {
+          "id": "linhas",
+          "type": "string",
+          "label": "Linhas: a/b/c; …",
+          "default": "Grande/94%/R$ 12; Médio/91%/R$ 4; Pequeno/89%/R$ 1"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Primeira célula da linha em destaque",
+          "default": "Pequeno",
+          "maxLength": 30
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "conteudo-terminal",
+      "kind": "scene",
+      "category": "conteudo",
+      "file": "hyperframes/compositions/conteudo-terminal.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Terminal com comando e resposta, linha a linha.",
+      "when": "Mostrar um comando e o que ele devolve.",
+      "limits": "1 a 12 linhas; comando começa com $.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "linhas",
+          "type": "string",
+          "label": "Linhas (\\n separa; $ = comando; + = sucesso; ! = erro)",
+          "default": "$ npm test\n  38 arquivos, 412 testes\n+ tudo passou\n$ git push\n+ develop atualizada"
+        },
+        {
+          "id": "nome",
+          "type": "string",
+          "label": "Título da janela",
+          "default": "terminal",
+          "maxLength": 32
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos entre linhas",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 10
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "demo-tela",
       "kind": "placeholder",
+      "category": "marca",
       "file": "hyperframes/compositions/demo-tela.html",
       "width": 1920,
       "height": 1080,
@@ -150,8 +781,366 @@
       "variables": []
     },
     {
+      "id": "diagrama-arvore",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-arvore.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Uma raiz que se abre em ramos.",
+      "when": "Hierarquia, decisão ou divisão de um todo.",
+      "limits": "2 a 4 ramos (3 no vertical), com até 3 folhas cada.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Quem cuida de quê",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "raiz",
+          "type": "string",
+          "label": "Raiz",
+          "default": "Agente",
+          "maxLength": 22
+        },
+        {
+          "id": "ramos",
+          "type": "string",
+          "label": "Ramos: nome: folha, folha; …",
+          "default": "Memória: curto prazo, longo prazo; Ferramentas: busca, código; Controle: limites, revisão"
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diagrama-ciclo",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-ciclo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Etapas em volta de um círculo que se fecha.",
+      "when": "O fim alimenta o começo.",
+      "limits": "3 a 6 etapas de até 22 letras.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Cada volta melhora a próxima",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "etapas",
+          "type": "string",
+          "label": "Etapas: a; b; c",
+          "default": "Medir; Aprender; Ajustar; Publicar"
+        },
+        {
+          "id": "centro",
+          "type": "string",
+          "label": "Texto no centro",
+          "default": "Uma semana",
+          "maxLength": 24
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "",
+          "maxLength": 30
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diagrama-fluxo",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-fluxo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Passos ligados por setas, um de cada vez.",
+      "when": "Explicar um processo em ordem.",
+      "limits": "2 a 5 passos de até 32 letras.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Do pedido à entrega",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "passos",
+          "type": "string",
+          "label": "Passos: a; b; c",
+          "default": "Pedido chega; Fila organiza; Agente executa; Pessoa revisa"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Agente executa",
+          "maxLength": 30
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diagrama-funil",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-funil.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Etapas que estreitam, com a taxa entre elas.",
+      "when": "Onde as pessoas ficam pelo caminho.",
+      "limits": "2 a 5 etapas em ordem decrescente.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "A maior perda está no cadastro",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Etapas: nome:valor; …",
+          "default": "Visitas:12000; Cadastros:2400; Testes:1500; Assinaturas:620"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Cadastros",
+          "maxLength": 30
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diagrama-linha-do-tempo",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-linha-do-tempo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Marcos sobre um eixo que se desenha.",
+      "when": "História, versões ou plano com datas.",
+      "limits": "2 a 6 marcos de até 40 letras.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Como chegamos aqui",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "marcos",
+          "type": "string",
+          "label": "Marcos: data: texto; …",
+          "default": "2017: Transformer; 2020: Modelos grandes; 2022: Conversa para todos; 2024: Agentes com ferramentas"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "2024",
+          "maxLength": 30
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diagrama-matriz",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-matriz.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Itens posicionados em dois eixos, em quatro quadrantes.",
+      "when": "Prioridade, esforço e impacto, posicionamento.",
+      "limits": "2 a 8 itens; posição de 0 a 100.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Comece pelo canto de cima",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "eixoX",
+          "type": "string",
+          "label": "Eixo x",
+          "default": "Esforço",
+          "maxLength": 22
+        },
+        {
+          "id": "eixoY",
+          "type": "string",
+          "label": "Eixo y",
+          "default": "Impacto",
+          "maxLength": 22
+        },
+        {
+          "id": "itens",
+          "type": "string",
+          "label": "Itens: nome:x/y; …",
+          "default": "Busca:22/82; Relatório:70/74; Tema novo:38/28; Migração:84/38"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Busca",
+          "maxLength": 30
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "diagrama-rede-neural",
+      "kind": "scene",
+      "category": "diagramas",
+      "file": "hyperframes/compositions/diagrama-rede-neural.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Camadas de neurônios com o sinal passando.",
+      "when": "Explicar redes, camadas e propagação.",
+      "limits": "2 a 6 camadas de até 8 neurônios.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O sinal atravessa as camadas",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "camadas",
+          "type": "string",
+          "label": "Neurônios por camada: 3/5/5/2",
+          "default": "4/6/6/3",
+          "maxLength": 20
+        },
+        {
+          "id": "nomes",
+          "type": "string",
+          "label": "Nomes das camadas (vazio = sem)",
+          "default": "Entrada; Oculta 1; Oculta 2; Saída"
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "duas-verdades",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/duas-verdades.html",
       "width": 1920,
       "height": 1080,
@@ -191,8 +1180,244 @@
       ]
     },
     {
+      "id": "efeito-confirmacao",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/efeito-confirmacao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 3.5,
+      "description": "Círculo e visto que se desenham: algo se tornou real.",
+      "when": "Concluído, publicado ou aprovado. Usa o laranja: uma vez por peça.",
+      "limits": "Até 36 letras.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Texto",
+          "default": "Publicado",
+          "maxLength": 36
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "efeito-holofote",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/efeito-holofote.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4,
+      "description": "Escurece o quadro e deixa uma região acesa.",
+      "when": "Guiar o olhar numa gravação de tela.",
+      "limits": "Posição em % do quadro.",
+      "variables": [
+        {
+          "id": "x",
+          "type": "number",
+          "label": "Centro x (%)",
+          "default": 62,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "Centro y (%)",
+          "default": 40,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "largura",
+          "type": "number",
+          "label": "Largura (%)",
+          "default": 30,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "id": "altura",
+          "type": "number",
+          "label": "Altura (%)",
+          "default": 24,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "id": "forma",
+          "type": "enum",
+          "label": "Forma",
+          "default": "retangulo",
+          "options": [
+            {
+              "value": "retangulo",
+              "label": "Retângulo"
+            },
+            {
+              "value": "circulo",
+              "label": "Elipse"
+            }
+          ]
+        },
+        {
+          "id": "rotulo",
+          "type": "string",
+          "label": "Rótulo",
+          "default": "É aqui que muda",
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "efeito-marcacao",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/efeito-marcacao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 3,
+      "description": "Círculo, sublinhado, seta ou xis desenhado sobre a imagem.",
+      "when": "Anotar uma gravação ou um gráfico.",
+      "limits": "Posição em % do quadro.",
+      "variables": [
+        {
+          "id": "tipo",
+          "type": "enum",
+          "label": "Tipo",
+          "default": "circulo",
+          "options": [
+            {
+              "value": "circulo",
+              "label": "Círculo"
+            },
+            {
+              "value": "sublinhado",
+              "label": "Sublinhado"
+            },
+            {
+              "value": "seta",
+              "label": "Seta"
+            },
+            {
+              "value": "xis",
+              "label": "Xis"
+            }
+          ]
+        },
+        {
+          "id": "x",
+          "type": "number",
+          "label": "Centro x (%)",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "Centro y (%)",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "largura",
+          "type": "number",
+          "label": "Largura (%)",
+          "default": 24,
+          "min": 2,
+          "max": 100
+        },
+        {
+          "id": "altura",
+          "type": "number",
+          "label": "Altura (%)",
+          "default": 20,
+          "min": 2,
+          "max": 100
+        },
+        {
+          "id": "rotulo",
+          "type": "string",
+          "label": "Rótulo (vazio = sem)",
+          "default": "",
+          "maxLength": 36
+        }
+      ]
+    },
+    {
+      "id": "efeito-onda-sonora",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/efeito-onda-sonora.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Barras de áudio que pulsam por semente, sem ler o som.",
+      "when": "Voz, podcast ou narração sem imagem.",
+      "limits": "Ilustrativo: não mede o áudio real.",
+      "variables": [
+        {
+          "id": "barras",
+          "type": "number",
+          "label": "Barras",
+          "default": 48,
+          "min": 12,
+          "max": 90
+        },
+        {
+          "id": "rotulo",
+          "type": "string",
+          "label": "Rótulo",
+          "default": "Ouvindo",
+          "maxLength": 40
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "efeito-ordem",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/efeito-ordem.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 5,
+      "description": "Pontos soltos que se organizam numa grade.",
+      "when": "Do caos ao padrão; abertura de ideia.",
+      "limits": "Frase de até 40 letras.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Frase",
+          "default": "Dar forma à tensão",
+          "maxLength": 40
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "encerramento",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/encerramento.html",
       "width": 1920,
       "height": 1080,
@@ -220,8 +1445,998 @@
       ]
     },
     {
+      "id": "fundo-ondas",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/fundo-ondas.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 8,
+      "description": "Linhas finas que ondulam da esquerda para a direita.",
+      "when": "Fundo de abertura, áudio ou sinal.",
+      "limits": "Decorativo, sem texto.",
+      "variables": [
+        {
+          "id": "linhas",
+          "type": "number",
+          "label": "Linhas",
+          "default": 14,
+          "min": 4,
+          "max": 30
+        },
+        {
+          "id": "intensidade",
+          "type": "number",
+          "label": "Intensidade (%)",
+          "default": 85,
+          "min": 10,
+          "max": 100
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "fundo-particulas",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/fundo-particulas.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 8,
+      "description": "Partículas que derivam e se ligam às vizinhas.",
+      "when": "Fundo de tecnologia, dados ou rede.",
+      "limits": "Decorativo, sem texto.",
+      "variables": [
+        {
+          "id": "quantidade",
+          "type": "number",
+          "label": "Partículas",
+          "default": 60,
+          "min": 10,
+          "max": 140
+        },
+        {
+          "id": "intensidade",
+          "type": "number",
+          "label": "Intensidade (%)",
+          "default": 85,
+          "min": 10,
+          "max": 100
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "fundo-pontos",
+      "kind": "scene",
+      "category": "efeitos",
+      "file": "hyperframes/compositions/fundo-pontos.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 8,
+      "description": "Malha de pontos que respira devagar.",
+      "when": "Fundo sob texto ou gráfico.",
+      "limits": "Decorativo, sem texto.",
+      "variables": [
+        {
+          "id": "intensidade",
+          "type": "number",
+          "label": "Intensidade (%)",
+          "default": 85,
+          "min": 10,
+          "max": 100
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-antes-depois",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-antes-depois.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Duas colunas ligadas por linhas inclinadas.",
+      "when": "O que mudou entre dois momentos.",
+      "limits": "1 a 5 itens.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O build ficou quatro vezes mais rápido",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "antes",
+          "type": "string",
+          "label": "Primeiro momento",
+          "default": "Antes",
+          "maxLength": 14
+        },
+        {
+          "id": "depois",
+          "type": "string",
+          "label": "Segundo momento",
+          "default": "Depois",
+          "maxLength": 14
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:antes/depois; …",
+          "default": "Build:48/12; Testes:35/21; Deploy:18/15"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Build",
+          "maxLength": 30
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": " min",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-barras-agrupadas",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-barras-agrupadas.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Duas ou três séries lado a lado em cada grupo.",
+      "when": "Comparar séries no mesmo período, como receita e despesa.",
+      "limits": "2 a 3 séries; 2 a 8 grupos (4 no vertical).",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "A receita passou a despesa em março",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "series",
+          "type": "string",
+          "label": "Séries: nome; nome",
+          "default": "Receita; Despesa"
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: grupo:v1/v2; …",
+          "default": "Jan:32/38; Fev:36/37; Mar:45/36; Abr:52/39"
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "R$ ",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": " mil",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-barras",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-barras.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Barras verticais com um item em destaque.",
+      "when": "Comparar até 12 períodos ou categorias curtas.",
+      "limits": "2 a 12 itens (7 no vertical); aceita negativos.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Março foi o melhor mês",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "Vendas por mês",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:valor; …",
+          "default": "Jan:42; Fev:38; Mar:71; Abr:55; Mai:60; Jun:58"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Mar",
+          "maxLength": 30
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": " mil",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-calor",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-calor.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Matriz em que a intensidade do violeta mostra o valor.",
+      "when": "Padrão em duas dimensões, como dia e hora.",
+      "limits": "2 a 12 colunas (7 no vertical); 2 a 8 linhas.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "A audiência se concentra à noite",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "colunas",
+          "type": "string",
+          "label": "Colunas: a; b; c",
+          "default": "6h; 9h; 12h; 15h; 18h; 21h"
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Linhas: rótulo:v1/v2/…; …",
+          "default": "Seg:4/9/18/14/33/52; Ter:5/10/20/15/36/58; Qua:4/11/22/16/38/61; Qui:6/10/19/17/35/55; Sex:3/8/16/13/27/40"
+        },
+        {
+          "id": "valores",
+          "type": "boolean",
+          "label": "Escrever os valores",
+          "default": true
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-cascata",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-cascata.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Entradas e saídas que levam a um total.",
+      "when": "Explicar como um número foi formado.",
+      "limits": "2 a 9 etapas (5 no vertical), mais o total.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O que sobrou do mês, em mil reais",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Etapas: rótulo:valor (saída negativa); …",
+          "default": "Salário:9; Extra:2; Casa:-4; Mercado:-2; Lazer:-1"
+        },
+        {
+          "id": "total",
+          "type": "string",
+          "label": "Nome do total",
+          "default": "Saldo",
+          "maxLength": 14
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-composicao",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-composicao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Uma barra de 100% dividida em partes.",
+      "when": "De que é feito um total.",
+      "limits": "2 a 5 partes, maiores que zero.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Metade do tempo vai para revisão",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:valor; …",
+          "default": "Revisão:50; Escrita:28; Pesquisa:14; Publicação:8"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Revisão",
+          "maxLength": 30
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-dispersao",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-dispersao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Pontos em dois eixos, com reta de tendência e pontos nomeados.",
+      "when": "Relação entre duas medidas.",
+      "limits": "3 a 80 pontos.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Vídeos mais curtos retêm mais",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "pontos",
+          "type": "string",
+          "label": "Pontos: x/y ou x/y/nome; …",
+          "default": "2/78; 3/74; 4/71/Aula 01; 5/66; 6/68; 7/60; 8/57; 9/59; 10/49; 12/44; 13/46; 15/35/Aula 07; 17/33; 18/29"
+        },
+        {
+          "id": "eixoX",
+          "type": "string",
+          "label": "Eixo x",
+          "default": "Duração (min)",
+          "maxLength": 28
+        },
+        {
+          "id": "eixoY",
+          "type": "string",
+          "label": "Eixo y",
+          "default": "Retenção (%)",
+          "maxLength": 28
+        },
+        {
+          "id": "tendencia",
+          "type": "boolean",
+          "label": "Desenhar tendência",
+          "default": true
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-funcao",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-funcao.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Curva de uma ou mais funções de x.",
+      "when": "Matemática, sinais e modelos.",
+      "limits": "1 a 3 expressões com + - * / ^, sen, cos, exp, ln, raiz, abs, tanh.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "A sigmoide satura nas pontas",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "expressao",
+          "type": "string",
+          "label": "Funções de x: f; g",
+          "default": "1/(1+exp(-x)); tanh(x)"
+        },
+        {
+          "id": "de",
+          "type": "number",
+          "label": "x inicial",
+          "default": -6,
+          "min": -1000000,
+          "max": 1000000
+        },
+        {
+          "id": "ate",
+          "type": "number",
+          "label": "x final",
+          "default": 6,
+          "min": -1000000,
+          "max": 1000000
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte ou nota",
+          "default": "",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-linha",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-linha.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Linha que se desenha da esquerda para a direita, com o nome no fim.",
+      "when": "Mudança ao longo do tempo.",
+      "limits": "1 a 4 séries; 2 a 60 pontos.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O tempo de resposta caiu pela metade",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "series",
+          "type": "string",
+          "label": "Séries (vazio = uma só)",
+          "default": ""
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:valor ou rótulo:v1/v2; …",
+          "default": "Jan:820; Fev:790; Mar:760; Abr:610; Mai:540; Jun:470; Jul:430; Ago:410"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "",
+          "maxLength": 30
+        },
+        {
+          "id": "zero",
+          "type": "boolean",
+          "label": "Eixo começa no zero",
+          "default": true
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": " ms",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-meta",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-meta.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 5,
+      "description": "Um número contra a sua meta.",
+      "when": "Quanto falta, ou quanto passou.",
+      "limits": "Um valor e uma meta.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Faltam 130 alunos para a meta",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "valor",
+          "type": "number",
+          "label": "Valor",
+          "default": 870,
+          "min": 0,
+          "max": 1000000000000
+        },
+        {
+          "id": "meta",
+          "type": "number",
+          "label": "Meta",
+          "default": 1000,
+          "min": 0,
+          "max": 1000000000000
+        },
+        {
+          "id": "rotuloMeta",
+          "type": "string",
+          "label": "Nome da meta",
+          "default": "Meta",
+          "maxLength": 16
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-ranking",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-ranking.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Barras horizontais em ordem, com o nome ao lado.",
+      "when": "Nomes longos ou ranking de quem lidera.",
+      "limits": "2 a 8 itens, sem negativos.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "A busca traz quase metade das visitas",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:valor; …",
+          "default": "Busca:46; Redes sociais:23; Indicação:17; E-mail:9; Anúncio:5"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Busca",
+          "maxLength": 30
+        },
+        {
+          "id": "ordenar",
+          "type": "boolean",
+          "label": "Ordenar do maior para o menor",
+          "default": true
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": "%",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-rosca",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-rosca.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Rosca com a parte que importa no centro.",
+      "when": "Uma fração do todo é a mensagem.",
+      "limits": "2 a 5 partes. Para comparar partes parecidas, use grafico-composicao.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Dois terços já usam no celular",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: rótulo:valor; …",
+          "default": "Celular:66; Computador:27; Tablet:7"
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Rótulo em destaque (vazio = nenhum)",
+          "default": "Celular",
+          "maxLength": 30
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "grafico-velas",
+      "kind": "scene",
+      "category": "graficos",
+      "file": "hyperframes/compositions/grafico-velas.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Velas de preço: alta cheia, baixa vazada.",
+      "when": "Abertura, máxima, mínima e fechamento.",
+      "limits": "3 a 48 velas (24 no vertical).",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "Uma semana de queda, depois a recuperação",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "dados",
+          "type": "string",
+          "label": "Dados: data:abertura/máxima/mínima/fechamento; …",
+          "default": "01/12:100/104/98/103; 02/12:103/105/99/100; 03/12:100/101/94/95; 04/12:95/97/90/91; 05/12:91/93/86/88; 08/12:88/94/87/93; 09/12:93/97/92/96; 10/12:96/98/93/94; 11/12:94/101/94/100; 12/12:100/106/99/105; 15/12:105/108/102/104; 16/12:104/111/103/110"
+        },
+        {
+          "id": "prefixo",
+          "type": "string",
+          "label": "Antes do número (ex.: R$ )",
+          "default": "",
+          "maxLength": 6
+        },
+        {
+          "id": "sufixo",
+          "type": "string",
+          "label": "Depois do número (ex.: %)",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "legenda",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/legenda.html",
       "width": 1920,
       "height": 1080,
@@ -248,6 +2463,7 @@
     {
       "id": "lower-third",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/lower-third.html",
       "width": 1920,
       "height": 1080,
@@ -271,6 +2487,7 @@
     {
       "id": "metrica",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/metrica.html",
       "width": 1920,
       "height": 1080,
@@ -312,8 +2529,584 @@
       ]
     },
     {
+      "id": "personagem-dialogo",
+      "kind": "scene",
+      "category": "personagens",
+      "file": "hyperframes/compositions/personagem-dialogo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 9,
+      "description": "Duas figuras conversam; quem fala gesticula e a outra escuta.",
+      "when": "Pergunta e resposta com cara de gente.",
+      "limits": "1 a 4 falas de até 80 letras.",
+      "variables": [
+        {
+          "id": "quemA",
+          "type": "enum",
+          "label": "Quem está à esquerda",
+          "default": "b",
+          "options": [
+            {
+              "value": "a",
+              "label": "Cabelo curto"
+            },
+            {
+              "value": "b",
+              "label": "Coque"
+            },
+            {
+              "value": "c",
+              "label": "Cacheado"
+            },
+            {
+              "value": "d",
+              "label": "Sem cabelo, óculos"
+            },
+            {
+              "value": "robo",
+              "label": "Robô"
+            }
+          ]
+        },
+        {
+          "id": "quemB",
+          "type": "enum",
+          "label": "Quem está à direita",
+          "default": "robo",
+          "options": [
+            {
+              "value": "a",
+              "label": "Cabelo curto"
+            },
+            {
+              "value": "b",
+              "label": "Coque"
+            },
+            {
+              "value": "c",
+              "label": "Cacheado"
+            },
+            {
+              "value": "d",
+              "label": "Sem cabelo, óculos"
+            },
+            {
+              "value": "robo",
+              "label": "Robô"
+            }
+          ]
+        },
+        {
+          "id": "corA",
+          "type": "enum",
+          "label": "Cor da esquerda",
+          "default": "menta",
+          "options": [
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            },
+            {
+              "value": "menta",
+              "label": "Menta"
+            },
+            {
+              "value": "azul",
+              "label": "Azul"
+            },
+            {
+              "value": "ambar",
+              "label": "Âmbar"
+            },
+            {
+              "value": "neutro",
+              "label": "Neutro"
+            }
+          ]
+        },
+        {
+          "id": "corB",
+          "type": "enum",
+          "label": "Cor da direita",
+          "default": "violeta",
+          "options": [
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            },
+            {
+              "value": "menta",
+              "label": "Menta"
+            },
+            {
+              "value": "azul",
+              "label": "Azul"
+            },
+            {
+              "value": "ambar",
+              "label": "Âmbar"
+            },
+            {
+              "value": "neutro",
+              "label": "Neutro"
+            }
+          ]
+        },
+        {
+          "id": "falas",
+          "type": "string",
+          "label": "Falas (\\n separa; > = direita)",
+          "default": "Você lembra do que combinamos?\n> Lembro. Está na memória do projeto.\nEntão pode continuar."
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos por fala",
+          "default": 2.6,
+          "min": 1,
+          "max": 12
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "personagem-grupo",
+      "kind": "scene",
+      "category": "personagens",
+      "file": "hyperframes/compositions/personagem-grupo.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Uma multidão em que parte se destaca.",
+      "when": "Transformar uma proporção em gente.",
+      "limits": "5 a 100 pessoas.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "3 em cada 10 desistem no primeiro dia",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "total",
+          "type": "number",
+          "label": "Pessoas",
+          "default": 10,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "id": "destacadas",
+          "type": "number",
+          "label": "Em destaque",
+          "default": 3,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "legenda",
+          "type": "string",
+          "label": "Leitura",
+          "default": "desistem no primeiro dia",
+          "maxLength": 50
+        },
+        {
+          "id": "fonte",
+          "type": "string",
+          "label": "Fonte do dado",
+          "default": "Dados de exemplo",
+          "maxLength": 70
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "personagem-jornada",
+      "kind": "scene",
+      "category": "personagens",
+      "file": "hyperframes/compositions/personagem-jornada.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 8,
+      "description": "Uma figura caminha da esquerda para a direita por etapas.",
+      "when": "Percurso de quem aprende, compra ou usa.",
+      "limits": "2 a 4 etapas de até 20 letras.",
+      "variables": [
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título: a conclusão, não o assunto",
+          "default": "O caminho de quem começa",
+          "maxLength": 70
+        },
+        {
+          "id": "subtitulo",
+          "type": "string",
+          "label": "Subtítulo",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "variante",
+          "type": "enum",
+          "label": "Quem",
+          "default": "a",
+          "options": [
+            {
+              "value": "a",
+              "label": "Cabelo curto"
+            },
+            {
+              "value": "b",
+              "label": "Coque"
+            },
+            {
+              "value": "c",
+              "label": "Cacheado"
+            },
+            {
+              "value": "d",
+              "label": "Sem cabelo, óculos"
+            },
+            {
+              "value": "robo",
+              "label": "Robô"
+            }
+          ]
+        },
+        {
+          "id": "cor",
+          "type": "enum",
+          "label": "Cor da roupa",
+          "default": "violeta",
+          "options": [
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            },
+            {
+              "value": "menta",
+              "label": "Menta"
+            },
+            {
+              "value": "azul",
+              "label": "Azul"
+            },
+            {
+              "value": "ambar",
+              "label": "Âmbar"
+            },
+            {
+              "value": "neutro",
+              "label": "Neutro"
+            }
+          ]
+        },
+        {
+          "id": "etapas",
+          "type": "string",
+          "label": "Etapas: a; b; c",
+          "default": "Descobre; Testa; Adota"
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "personagem-mesa",
+      "kind": "scene",
+      "category": "personagens",
+      "file": "hyperframes/compositions/personagem-mesa.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Uma figura trabalha no computador, com o resultado ao lado.",
+      "when": "Cena de trabalho, estudo ou programação.",
+      "limits": "Até 4 avisos de até 30 letras.",
+      "variables": [
+        {
+          "id": "variante",
+          "type": "enum",
+          "label": "Quem",
+          "default": "c",
+          "options": [
+            {
+              "value": "a",
+              "label": "Cabelo curto"
+            },
+            {
+              "value": "b",
+              "label": "Coque"
+            },
+            {
+              "value": "c",
+              "label": "Cacheado"
+            },
+            {
+              "value": "d",
+              "label": "Sem cabelo, óculos"
+            },
+            {
+              "value": "robo",
+              "label": "Robô"
+            }
+          ]
+        },
+        {
+          "id": "expressao",
+          "type": "enum",
+          "label": "Expressão",
+          "default": "neutra",
+          "options": [
+            {
+              "value": "neutra",
+              "label": "Neutra"
+            },
+            {
+              "value": "feliz",
+              "label": "Feliz"
+            },
+            {
+              "value": "surpresa",
+              "label": "Surpresa"
+            },
+            {
+              "value": "preocupada",
+              "label": "Preocupada"
+            }
+          ]
+        },
+        {
+          "id": "cor",
+          "type": "enum",
+          "label": "Cor da roupa",
+          "default": "azul",
+          "options": [
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            },
+            {
+              "value": "menta",
+              "label": "Menta"
+            },
+            {
+              "value": "azul",
+              "label": "Azul"
+            },
+            {
+              "value": "ambar",
+              "label": "Âmbar"
+            },
+            {
+              "value": "neutro",
+              "label": "Neutro"
+            }
+          ]
+        },
+        {
+          "id": "avisos",
+          "type": "string",
+          "label": "Avisos que sobem da tela: a; b",
+          "default": "Lendo o repositório; Rodando os testes; Tudo passou"
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "personagem",
+      "kind": "scene",
+      "category": "personagens",
+      "file": "hyperframes/compositions/personagem.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Uma pessoa ou robô com ação, expressão e fala.",
+      "when": "Dar rosto a quem usa, pergunta ou decide.",
+      "limits": "Fala de até 90 letras.",
+      "variables": [
+        {
+          "id": "variante",
+          "type": "enum",
+          "label": "Quem",
+          "default": "a",
+          "options": [
+            {
+              "value": "a",
+              "label": "Cabelo curto"
+            },
+            {
+              "value": "b",
+              "label": "Coque"
+            },
+            {
+              "value": "c",
+              "label": "Cacheado"
+            },
+            {
+              "value": "d",
+              "label": "Sem cabelo, óculos"
+            },
+            {
+              "value": "robo",
+              "label": "Robô"
+            }
+          ]
+        },
+        {
+          "id": "acao",
+          "type": "enum",
+          "label": "Ação",
+          "default": "acenar",
+          "options": [
+            {
+              "value": "parado",
+              "label": "Parado"
+            },
+            {
+              "value": "acenar",
+              "label": "Acenar"
+            },
+            {
+              "value": "apontar",
+              "label": "Apontar"
+            },
+            {
+              "value": "mostrar",
+              "label": "Mostrar"
+            },
+            {
+              "value": "pensar",
+              "label": "Pensar"
+            },
+            {
+              "value": "falar",
+              "label": "Falar"
+            },
+            {
+              "value": "comemorar",
+              "label": "Comemorar"
+            }
+          ]
+        },
+        {
+          "id": "expressao",
+          "type": "enum",
+          "label": "Expressão",
+          "default": "feliz",
+          "options": [
+            {
+              "value": "neutra",
+              "label": "Neutra"
+            },
+            {
+              "value": "feliz",
+              "label": "Feliz"
+            },
+            {
+              "value": "surpresa",
+              "label": "Surpresa"
+            },
+            {
+              "value": "preocupada",
+              "label": "Preocupada"
+            }
+          ]
+        },
+        {
+          "id": "cor",
+          "type": "enum",
+          "label": "Cor da roupa",
+          "default": "violeta",
+          "options": [
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            },
+            {
+              "value": "menta",
+              "label": "Menta"
+            },
+            {
+              "value": "azul",
+              "label": "Azul"
+            },
+            {
+              "value": "ambar",
+              "label": "Âmbar"
+            },
+            {
+              "value": "neutro",
+              "label": "Neutro"
+            }
+          ]
+        },
+        {
+          "id": "fala",
+          "type": "string",
+          "label": "Fala (vazio = sem balão)",
+          "default": "Oi! Vamos ver como isso funciona.",
+          "maxLength": 90
+        },
+        {
+          "id": "lado",
+          "type": "enum",
+          "label": "Posição",
+          "default": "esquerda",
+          "options": [
+            {
+              "value": "esquerda",
+              "label": "Esquerda"
+            },
+            {
+              "value": "centro",
+              "label": "Centro"
+            },
+            {
+              "value": "direita",
+              "label": "Direita"
+            }
+          ]
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "reflexao",
       "kind": "scene",
+      "category": "marca",
       "file": "hyperframes/compositions/reflexao.html",
       "width": 1920,
       "height": 1080,
@@ -335,8 +3128,301 @@
       ]
     },
     {
+      "id": "tela-moldura",
+      "kind": "scene",
+      "category": "telas",
+      "file": "hyperframes/compositions/tela-moldura.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Moldura para a câmera num canto, com nome.",
+      "when": "Pessoa falando sobre a tela gravada.",
+      "limits": "Ponha o <video> sob a moldura, na mesma posição.",
+      "variables": [
+        {
+          "id": "canto",
+          "type": "enum",
+          "label": "Canto",
+          "default": "baixo-direita",
+          "options": [
+            {
+              "value": "baixo-direita",
+              "label": "Embaixo à direita"
+            },
+            {
+              "value": "baixo-esquerda",
+              "label": "Embaixo à esquerda"
+            },
+            {
+              "value": "cima-direita",
+              "label": "Em cima à direita"
+            },
+            {
+              "value": "cima-esquerda",
+              "label": "Em cima à esquerda"
+            }
+          ]
+        },
+        {
+          "id": "largura",
+          "type": "number",
+          "label": "Largura (% do quadro)",
+          "default": 30,
+          "min": 12,
+          "max": 60
+        },
+        {
+          "id": "forma",
+          "type": "enum",
+          "label": "Forma",
+          "default": "retangulo",
+          "options": [
+            {
+              "value": "retangulo",
+              "label": "Retângulo"
+            },
+            {
+              "value": "circulo",
+              "label": "Círculo"
+            }
+          ]
+        },
+        {
+          "id": "nome",
+          "type": "string",
+          "label": "Nome (vazio = sem)",
+          "default": "Convidada",
+          "maxLength": 28
+        }
+      ]
+    },
+    {
+      "id": "tela-painel",
+      "kind": "scene",
+      "category": "telas",
+      "file": "hyperframes/compositions/tela-painel.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6,
+      "description": "Painel que ocupa parte do quadro e deixa a gravação visível.",
+      "when": "Explicar por cima de um vídeo.",
+      "limits": "Até 4 itens de até 48 letras.",
+      "variables": [
+        {
+          "id": "parte",
+          "type": "enum",
+          "label": "Tamanho do painel",
+          "default": "terco",
+          "options": [
+            {
+              "value": "metade",
+              "label": "Metade"
+            },
+            {
+              "value": "terco",
+              "label": "Um terço"
+            },
+            {
+              "value": "dois-tercos",
+              "label": "Dois terços"
+            }
+          ]
+        },
+        {
+          "id": "lado",
+          "type": "enum",
+          "label": "Lado",
+          "default": "direita",
+          "options": [
+            {
+              "value": "direita",
+              "label": "Direita"
+            },
+            {
+              "value": "esquerda",
+              "label": "Esquerda"
+            }
+          ]
+        },
+        {
+          "id": "titulo",
+          "type": "string",
+          "label": "Título",
+          "default": "O que observar",
+          "maxLength": 44
+        },
+        {
+          "id": "itens",
+          "type": "string",
+          "label": "Itens: a; b; c",
+          "default": "O contador no topo; A cor que muda; O aviso no fim"
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos entre itens",
+          "default": 0.8,
+          "min": 0.1,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "texto-contorno",
+      "kind": "scene",
+      "category": "texto",
+      "file": "hyperframes/compositions/texto-contorno.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4,
+      "description": "Palavra grande em contorno que se preenche.",
+      "when": "Uma palavra só, como capítulo ou virada.",
+      "limits": "Até 16 letras.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Palavra",
+          "default": "Padrão",
+          "maxLength": 16
+        },
+        {
+          "id": "apoio",
+          "type": "string",
+          "label": "Linha de apoio",
+          "default": "o que sobra quando o improviso sai",
+          "maxLength": 60
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "texto-destaque",
+      "kind": "scene",
+      "category": "texto",
+      "file": "hyperframes/compositions/texto-destaque.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4.5,
+      "description": "Um trecho da frase recebe a marca violeta.",
+      "when": "Uma palavra carrega a mensagem.",
+      "limits": "Até 110 letras; o trecho precisa estar na frase.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Frase",
+          "default": "O que é padrão a máquina repete sem errar.",
+          "maxLength": 110
+        },
+        {
+          "id": "trecho",
+          "type": "string",
+          "label": "Trecho em destaque",
+          "default": "repete sem errar",
+          "maxLength": 40
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "texto-linhas",
+      "kind": "scene",
+      "category": "texto",
+      "file": "hyperframes/compositions/texto-linhas.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4.5,
+      "description": "Linhas sobem por trás de uma máscara, uma por vez.",
+      "when": "Frase de abertura ou virada.",
+      "limits": "Até 90 letras.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Frase",
+          "default": "Menos esforço. Mais padrão. Nenhum quadro quebrado.",
+          "maxLength": 90
+        },
+        {
+          "id": "alinhar",
+          "type": "enum",
+          "label": "Alinhamento",
+          "default": "inicio",
+          "options": [
+            {
+              "value": "inicio",
+              "label": "Início"
+            },
+            {
+              "value": "centro",
+              "label": "Centro"
+            }
+          ]
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "texto-troca",
+      "kind": "scene",
+      "category": "texto",
+      "file": "hyperframes/compositions/texto-troca.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 6.5,
+      "description": "Uma frase fixa em que a última palavra troca.",
+      "when": "Mostrar várias possibilidades da mesma ideia.",
+      "limits": "2 a 6 palavras de até 18 letras.",
+      "variables": [
+        {
+          "id": "inicio",
+          "type": "string",
+          "label": "Parte fixa",
+          "default": "Um sistema para",
+          "maxLength": 34
+        },
+        {
+          "id": "palavras",
+          "type": "string",
+          "label": "Palavras: a; b; c",
+          "default": "gráficos; personagens; transições; vídeos inteiros"
+        },
+        {
+          "id": "ritmo",
+          "type": "number",
+          "label": "Segundos por palavra",
+          "default": 1.2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "transicao-compromisso",
       "kind": "transition",
+      "category": "transicoes",
       "file": "hyperframes/compositions/transicao-compromisso.html",
       "width": 1920,
       "height": 1080,
@@ -348,6 +3434,7 @@
     {
       "id": "transicao-costura",
       "kind": "transition",
+      "category": "transicoes",
       "file": "hyperframes/compositions/transicao-costura.html",
       "width": 1920,
       "height": 1080,
@@ -357,8 +3444,23 @@
       "variables": []
     },
     {
+      "id": "transicao-dobra",
+      "kind": "transition",
+      "category": "transicoes",
+      "file": "hyperframes/compositions/transicao-dobra.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Duas metades se fecham em perspectiva e se abrem.",
+      "when": "Virada de capítulo com profundidade.",
+      "limits": "Corte no meio.",
+      "variables": []
+    },
+    {
       "id": "transicao-encontro",
       "kind": "transition",
+      "category": "transicoes",
       "file": "hyperframes/compositions/transicao-encontro.html",
       "width": 1920,
       "height": 1080,
@@ -368,14 +3470,120 @@
       "variables": []
     },
     {
+      "id": "transicao-iris",
+      "kind": "transition",
+      "category": "transicoes",
+      "file": "hyperframes/compositions/transicao-iris.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Um círculo fecha sobre a cena e abre na próxima.",
+      "when": "Fechar um assunto num ponto.",
+      "limits": "Corte no meio.",
+      "variables": [
+        {
+          "id": "x",
+          "type": "number",
+          "label": "Centro x (%)",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "Centro y (%)",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "transicao-mosaico",
+      "kind": "transition",
+      "category": "transicoes",
+      "file": "hyperframes/compositions/transicao-mosaico.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Quadrados cobrem o quadro em onda e saem do mesmo jeito.",
+      "when": "Passagem para dados, código ou tecnologia.",
+      "limits": "Corte no meio.",
+      "variables": [
+        {
+          "id": "colunas",
+          "type": "number",
+          "label": "Colunas",
+          "default": 12,
+          "min": 4,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "id": "transicao-persiana",
+      "kind": "transition",
+      "category": "transicoes",
+      "file": "hyperframes/compositions/transicao-persiana.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Faixas verticais cobrem e descobrem, da esquerda para a direita.",
+      "when": "Mudar de bloco dentro do mesmo tema.",
+      "limits": "Corte no meio.",
+      "variables": [
+        {
+          "id": "faixas",
+          "type": "number",
+          "label": "Faixas",
+          "default": 6,
+          "min": 3,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "id": "transicao-pilha",
+      "kind": "transition",
+      "category": "transicoes",
+      "file": "hyperframes/compositions/transicao-pilha.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Três painéis em tons passam em sequência.",
+      "when": "Entrar numa nova parte do vídeo.",
+      "limits": "Corte no meio.",
+      "variables": []
+    },
+    {
       "id": "transicao-respiro",
       "kind": "transition",
+      "category": "transicoes",
       "file": "hyperframes/compositions/transicao-respiro.html",
       "width": 1920,
       "height": 1080,
       "seconds": 1.3,
       "limitPerPiece": null,
       "description": "Transição Respiro. 1,3 s, corte no meio (0,65 s). Mergulho no canvas Obsidian (nunca preto puro), pausa, volta. Para passagem de tempo e para dar fôlego em densidade calm.",
+      "variables": []
+    },
+    {
+      "id": "transicao-varredura",
+      "kind": "transition",
+      "category": "transicoes",
+      "file": "hyperframes/compositions/transicao-varredura.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.2,
+      "limitPerPiece": null,
+      "description": "Uma borda macia atravessa o quadro.",
+      "when": "Passagem suave no mesmo ritmo.",
+      "limits": "Corte no meio.",
       "variables": []
     }
   ]

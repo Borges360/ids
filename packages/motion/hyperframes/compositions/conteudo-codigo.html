@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #conteudo-codigo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Bloco de código com cores de sintaxe e foco em linhas. 7 s. Quando: Mostrar código sem gravar a tela. Limites: 1 a 14 linhas; até 64 letras por linha (34 no vertical).
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="conteudo-codigo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"A repetição sai do caminho","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"codigo","type":"string","label":"Código (\\n separa linhas)","default":"def media(notas):\n    if not notas:\n        return 0\n    total = sum(notas)\n    return total / len(notas)\n\nprint(media([8, 9, 10]))"},{"id":"arquivo","type":"string","label":"Nome do arquivo","default":"media.py","maxLength":32},{"id":"foco","type":"string","label":"Linhas em foco (ex.: 2-3)","default":"2-3","maxLength":12},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="conteudo-codigo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["conteudo-codigo"] = window.InteiroPecas.montar("conteudo-codigo", "#conteudo-codigo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

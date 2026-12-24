@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #diagrama-rede-neural-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Camadas de neurônios com o sinal passando. 6,5 s. Quando: Explicar redes, camadas e propagação. Limites: 2 a 6 camadas de até 8 neurônios.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="diagrama-rede-neural" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"O sinal atravessa as camadas","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"camadas","type":"string","label":"Neurônios por camada: 3/5/5/2","default":"4/6/6/3","maxLength":20},{"id":"nomes","type":"string","label":"Nomes das camadas (vazio = sem)","default":"Entrada; Oculta 1; Oculta 2; Saída"},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="diagrama-rede-neural-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["diagrama-rede-neural"] = window.InteiroPecas.montar("diagrama-rede-neural", "#diagrama-rede-neural-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

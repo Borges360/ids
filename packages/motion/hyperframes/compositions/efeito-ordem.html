@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #efeito-ordem-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Pontos soltos que se organizam numa grade. 5 s. Quando: Do caos ao padrão; abertura de ideia. Limites: Frase de até 40 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="efeito-ordem" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Frase","default":"Dar forma à tensão","maxLength":40},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="efeito-ordem-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["efeito-ordem"] = window.InteiroPecas.montar("efeito-ordem", "#efeito-ordem-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

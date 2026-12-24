@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-3d-nuvem-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Pontos dispersos que se agrupam por assunto. 7 s. Quando: Embeddings, busca por significado e grupos. Limites: 2 a 5 grupos. Posições ilustrativas.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="cena-3d-nuvem" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Significados parecidos ficam perto","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"grupos","type":"string","label":"Grupos: a; b; c","default":"Animais; Veículos; Comidas"},{"id":"pontos","type":"number","label":"Pontos por grupo","default":40,"min":8,"max":90},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="cena-3d-nuvem-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["cena-3d-nuvem"] = window.InteiroPecas.montar("cena-3d-nuvem", "#cena-3d-nuvem-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

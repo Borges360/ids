@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tela-painel-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Painel que ocupa parte do quadro e deixa a gravação visível. 6 s. Quando: Explicar por cima de um vídeo. Limites: Até 4 itens de até 48 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="tela-painel" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"parte","type":"enum","label":"Tamanho do painel","default":"terco","options":[{"value":"metade","label":"Metade"},{"value":"terco","label":"Um terço"},{"value":"dois-tercos","label":"Dois terços"}]},{"id":"lado","type":"enum","label":"Lado","default":"direita","options":[{"value":"direita","label":"Direita"},{"value":"esquerda","label":"Esquerda"}]},{"id":"titulo","type":"string","label":"Título","default":"O que observar","maxLength":44},{"id":"itens","type":"string","label":"Itens: a; b; c","default":"O contador no topo; A cor que muda; O aviso no fim"},{"id":"ritmo","type":"number","label":"Segundos entre itens","default":0.8,"min":0.1,"max":10}]'>
+    <div id="tela-painel-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["tela-painel"] = window.InteiroPecas.montar("tela-painel", "#tela-painel-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

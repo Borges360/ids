@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-composicao-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Uma barra de 100% dividida em partes. 6 s. Quando: De que é feito um total. Limites: 2 a 5 partes, maiores que zero.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-composicao" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Metade do tempo vai para revisão","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Dados: rótulo:valor; …","default":"Revisão:50; Escrita:28; Pesquisa:14; Publicação:8"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Revisão","maxLength":30},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-composicao-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-composicao"] = window.InteiroPecas.montar("grafico-composicao", "#grafico-composicao-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

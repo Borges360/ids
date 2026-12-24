@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #grafico-rosca-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Rosca com a parte que importa no centro. 6 s. Quando: Uma fração do todo é a mensagem. Limites: 2 a 5 partes. Para comparar partes parecidas, use grafico-composicao.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="grafico-rosca" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"titulo","type":"string","label":"Título: a conclusão, não o assunto","default":"Dois terços já usam no celular","maxLength":70},{"id":"subtitulo","type":"string","label":"Subtítulo","default":"","maxLength":60},{"id":"dados","type":"string","label":"Dados: rótulo:valor; …","default":"Celular:66; Computador:27; Tablet:7"},{"id":"destaque","type":"string","label":"Rótulo em destaque (vazio = nenhum)","default":"Celular","maxLength":30},{"id":"fonte","type":"string","label":"Fonte do dado","default":"Dados de exemplo","maxLength":70},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="grafico-rosca-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["grafico-rosca"] = window.InteiroPecas.montar("grafico-rosca", "#grafico-rosca-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

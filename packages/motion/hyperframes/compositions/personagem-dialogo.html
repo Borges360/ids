@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #personagem-dialogo-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Duas figuras conversam; quem fala gesticula e a outra escuta. 9 s. Quando: Pergunta e resposta com cara de gente. Limites: 1 a 4 falas de até 80 letras.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="personagem-dialogo" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"quemA","type":"enum","label":"Quem está à esquerda","default":"b","options":[{"value":"a","label":"Cabelo curto"},{"value":"b","label":"Coque"},{"value":"c","label":"Cacheado"},{"value":"d","label":"Sem cabelo, óculos"},{"value":"robo","label":"Robô"}]},{"id":"quemB","type":"enum","label":"Quem está à direita","default":"robo","options":[{"value":"a","label":"Cabelo curto"},{"value":"b","label":"Coque"},{"value":"c","label":"Cacheado"},{"value":"d","label":"Sem cabelo, óculos"},{"value":"robo","label":"Robô"}]},{"id":"corA","type":"enum","label":"Cor da esquerda","default":"menta","options":[{"value":"violeta","label":"Violeta"},{"value":"menta","label":"Menta"},{"value":"azul","label":"Azul"},{"value":"ambar","label":"Âmbar"},{"value":"neutro","label":"Neutro"}]},{"id":"corB","type":"enum","label":"Cor da direita","default":"violeta","options":[{"value":"violeta","label":"Violeta"},{"value":"menta","label":"Menta"},{"value":"azul","label":"Azul"},{"value":"ambar","label":"Âmbar"},{"value":"neutro","label":"Neutro"}]},{"id":"falas","type":"string","label":"Falas (\\n separa; > = direita)","default":"Você lembra do que combinamos?\n> Lembro. Está na memória do projeto.\nEntão pode continuar."},{"id":"ritmo","type":"number","label":"Segundos por fala","default":2.6,"min":1,"max":12},{"id":"fundo","type":"boolean","label":"Fundo Obsidian (desligue para sobrepor)","default":true}]'>
+    <div id="personagem-dialogo-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["personagem-dialogo"] = window.InteiroPecas.montar("personagem-dialogo", "#personagem-dialogo-palco", window.__hyperframes.getVariables());
+  </script>
+</template>
