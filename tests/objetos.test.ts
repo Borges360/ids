@@ -153,6 +153,15 @@ describe("catálogo de objetos 3D e 2D", () => {
     expect(iguais.map((o) => o.id)).toEqual([]);
   });
 
+  it("sem fundo, o acabamento de tela cheia fica recortado ao que o item pinta", () => {
+    const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id).k.cheio);
+    expect(cheios.length).toBeGreaterThan(15);
+    for (const o of cheios) {
+      expect(motor2d.criar(o.id, { fundo: false }).svg(2), o.id).toMatch(/<g mask="url\(#in2d-t[^"]*\)">/);
+      expect(motor2d.criar(o.id).svg(2), o.id).not.toContain("mask-type");
+    }
+  });
+
   it("a lista de parâmetros mostra os padrões reais e não prende cores que variam com o tema", () => {
     const { objetos: catalogo } = JSON.parse(read("packages/motion/objetos.catalog.json"));
     const { temas: paletas } = (globalThis as any).InteiroPaleta;

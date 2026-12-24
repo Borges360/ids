@@ -83,7 +83,10 @@
         // Tela cheia: a gravura entra pela borda esquerda e a cor lava à direita. Imagem de quem usa fica intacta.
         if (k.cheio) {
           if (k.op.imagemA || k.op.imagemB) return feito; const [def, cor] = k.degrade([[0.6, "principal", 0], [1, "principal", 0.16]], 0, 0, k.W, k.H * 0.3), clara = tela ? CLARAS.has(tela) : k.op.tema !== "noite";
-          return feito + def + r(0, 0, k.W, k.H, cor, { b: 0 }) + d(riscos(0, k.W * 0.17, 4, k.H, 7, 2.2, 3), clara ? "tinta" : "papel", { b: 0, a: 0.5 });
+          const tudo = def + r(0, 0, k.W, k.H, cor, { b: 0 }) + d(riscos(0, k.W * 0.17, 4, k.H, 7, 2.2, 3), clara ? "tinta" : "papel", { b: 0, a: 0.5 });
+          if (k.op.fundo !== false) return feito + tudo;
+          // Sem fundo, o acabamento só aparece onde o item pinta: o vídeo que está embaixo não é riscado nem tingido.
+          const id = `in2d-t${k.serie}`; return `${feito}<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${n(k.W)}" height="${n(k.H)}" style="mask-type:alpha">${feito}</mask><g mask="url(#${id})">${tudo}</g>`;
         }
         if (!formas.length && !mexeu) return feito;
         const id = `in2d-s${k.serie}`; return `<filter id="${id}" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx="6" dy="8" stdDeviation="4.5" flood-color="${k.C.principal}" flood-opacity="${k.op.tema === "noite" ? 0.42 : 0.3}"/></filter><g filter="url(#${id})">${feito}</g>`;
