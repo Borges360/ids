@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/pi-theme",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Temas INTEIRO para o Pi Coding Agent (escuro, claro e alto contraste), gerados dos tokens do IDS",
   "license": "MIT",
   "keywords": [

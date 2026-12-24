@@ -199,7 +199,7 @@ export async function gateCommand(
       ...loaded,
       ...projectContracts(config),
       schemaVersion: "1.0",
-      inteiroVersion: "2.1.0",
+      inteiroVersion: "2.2.0",
       createdAt: new Date().toISOString(),
       hash: hash(config),
       patterns: patterns.map((p) => p.id),

@@ -122,6 +122,14 @@ a:hover { color: var(--in-color-identity-primary-hover); }
   line-height: var(--in-type-caption-line-height);
   font-weight: var(--in-font-weight-regular);
 }
+.nav-division {
+  margin: var(--in-space-300) 0 0;
+  padding: var(--in-space-200) calc(var(--in-border-seam) + var(--in-space-300)) var(--in-space-100);
+  color: var(--in-color-text-primary);
+  font-weight: var(--in-font-weight-semibold);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
 .nav-link:hover { color: var(--in-color-text-primary); background: var(--in-color-background-surface); }
 .nav-link[aria-current="page"] {
   color: var(--in-color-text-primary);
@@ -289,7 +297,7 @@ kbd {
   font-weight: var(--in-type-title-weight);
 }
 .doc p, .doc li { max-inline-size: 42rem; line-height: var(--in-type-body-md-line-height); }
-.doc ul, .doc ol { display: flex; flex-direction: column; gap: var(--in-space-200); padding-inline-start: var(--in-space-500); }
+.doc :is(ul, ol):not([class*="in-"]) { display: flex; flex-direction: column; gap: var(--in-space-200); padding-inline-start: var(--in-space-500); }
 .meta, .gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--in-space-400); margin: 0; }
 .meta div, .gloss { padding-block-start: var(--in-space-300); border-block-start: var(--in-border-hairline) solid var(--in-color-border-subtle); }
 .meta dt, .gloss dt { font-size: var(--in-type-caption-size); color: var(--in-color-text-tertiary); }
@@ -327,6 +335,15 @@ th, td {
   border-block-end: var(--in-border-hairline) solid var(--in-color-border-subtle);
 }
 th { font-size: var(--in-type-caption-size); color: var(--in-color-text-secondary); font-weight: var(--in-font-weight-semibold); }
+.component-example {
+  min-inline-size: 0;
+  min-block-size: var(--in-space-800);
+  padding: var(--in-space-500);
+  overflow-x: auto;
+  border: 1px solid var(--in-color-border-subtle);
+  border-radius: var(--in-radius-md);
+  background: var(--in-color-surface-canvas);
+}
 .ex-table { min-inline-size: 28rem; border-radius: var(--in-radius-none); }
 .ex-table tbody td { min-block-size: var(--in-density-table-row); }
 code, .in-voice-machine { font-family: var(--in-font-family-machine); font-variation-settings: var(--in-font-voice-machine); }
@@ -491,7 +508,7 @@ code, .in-voice-machine { font-family: var(--in-font-family-machine); font-varia
   flex-direction: column;
   gap: var(--in-space-300);
 }
-select.in-input {
+select.in-input:not([multiple]) {
   appearance: none;
   block-size: var(--in-input-height-md);
   padding-block: 0;
@@ -501,16 +518,16 @@ select.in-input {
   background-position: calc(100% - var(--in-space-300)) 50%;
   background-size: 12px 8px;
 }
-html[data-in-theme="contrast-dark"] select.in-input {
+html[data-in-theme="contrast-dark"] select.in-input:not([multiple]) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23e7e2da' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-html[data-in-theme="light"] select.in-input {
+html[data-in-theme="light"] select.in-input:not([multiple]) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235c5666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-html[data-in-theme="contrast-light"] select.in-input {
+html[data-in-theme="contrast-light"] select.in-input:not([multiple]) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2345414c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-html[dir="rtl"] select.in-input { background-position: var(--in-space-300) 50%; }
+html[dir="rtl"] select.in-input:not([multiple]) { background-position: var(--in-space-300) 50%; }
 .surface { display: flex; flex-direction: column; gap: var(--in-space-400); }
 .surface--editorial { max-inline-size: 70ch; }
 .surface__title { font-size: var(--in-type-heading-h3-size); line-height: 1.2; font-variation-settings: var(--in-font-voice-editorial-title); }

@@ -2,6 +2,7 @@ import { catalogErrors, nav, pageById, pages } from "./content/index.js";
 import { englishSections, localizedSections } from "./content/english.js";
 import { IDS_VERSION } from "./version.js";
 import { bindObjetos } from "./objetos.js";
+import { buscaObjetos, nomeNoEndereco, temaDaPagina } from "./content/objetos.js";
 import {
   demoGroupLabel,
   demoItemLabel,
@@ -152,6 +153,8 @@ function openNav() {
   sidebar.querySelector("a")?.focus();
 }
 
+const itemLabel = (item) => demoItemLabel(activeLocale, item.id, item.label, item.labelEn);
+
 function renderNav(activeId) {
   navEl.innerHTML = nav
     .map((group) => {
@@ -159,12 +162,20 @@ function renderNav(activeId) {
       const items = group.items
         .map(
           (item) =>
-            `<a class="nav-link" href="#/${item.id}" ${item.id === activeId ? 'aria-current="page"' : ""}>${esc(demoItemLabel(activeLocale, item.id, item.label))}</a>`
+            `${item.divisao ? `<p class="nav-division">${esc(activeLocale === "en" ? item.divisaoEn : item.divisao)}</p>` : ""}<a class="nav-link" href="#/${item.id}" ${item.id === activeId ? 'aria-current="page"' : ""}>${esc(itemLabel(item))}</a>`
         )
         .join("");
       return `<details class="nav-group" ${open ? "open" : ""}><summary>${esc(demoGroupLabel(activeLocale, group.label))}</summary><div class="nav-group__items">${items}</div></details>`;
     })
     .join("");
+}
+
+/** Rola só o menu até a página atual: os catálogos têm muitos temas. */
+function revealCurrentLink() {
+  const link = navEl.querySelector('[aria-current="page"]');
+  if (!link) return;
+  const box = sidebar.getBoundingClientRect(), item = link.getBoundingClientRect();
+  if (item.bottom > box.bottom || item.top < box.top) sidebar.scrollTop += item.top - box.top - box.height / 3;
 }
 
 function renderCrumbs(page, group) {
@@ -177,8 +188,8 @@ function renderPager(pageId) {
   const prev = flat[index - 1];
   const next = flat[index + 1];
   return `<nav class="pager" aria-label="${esc(demoText(activeLocale, "adjacentPages"))}">
-    ${prev ? `<a class="pager__link" href="#/${prev.id}"><span class="kicker">${esc(demoText(activeLocale, "previous"))}</span><span>${esc(demoItemLabel(activeLocale, prev.id, prev.label))}</span></a>` : "<span></span>"}
-    ${next ? `<a class="pager__link pager__link--next" href="#/${next.id}"><span class="kicker">${esc(demoText(activeLocale, "next"))}</span><span>${esc(demoItemLabel(activeLocale, next.id, next.label))}</span></a>` : "<span></span>"}
+    ${prev ? `<a class="pager__link" href="#/${prev.id}"><span class="kicker">${esc(demoText(activeLocale, "previous"))}</span><span>${esc(itemLabel(prev))}</span></a>` : "<span></span>"}
+    ${next ? `<a class="pager__link pager__link--next" href="#/${next.id}"><span class="kicker">${esc(demoText(activeLocale, "next"))}</span><span>${esc(itemLabel(next))}</span></a>` : "<span></span>"}
   </nav>`;
 }
 
@@ -192,6 +203,13 @@ async function fillArchivedVersions() {
   table.insertAdjacentHTML("beforeend", archived
     .map((entry) => `<tr><td><span class="in-voice-machine">${esc(entry.version)}</span></td><td>${label}</td><td><a href="${esc(entry.path)}">${esc(entry.path)}</a></td></tr>`)
     .join(""));
+}
+
+/* Os componentes React só são baixados nas páginas que mostram exemplos. */
+async function bindExamples() {
+  if (!article.querySelector("[data-component-example]")) return;
+  const { mountExamples } = await import("./examples/components.js");
+  mountExamples(article, activeLocale);
 }
 
 function renderPage(page, group) {
@@ -255,6 +273,7 @@ function refreshLocaleChrome() {
     buildToc();
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindObjetos(article, activeLocale);
+    void bindExamples();
     if (filterValue !== undefined) {
       article.querySelector("[data-filter-input]").value = filterValue;
       bindFilter();
@@ -738,19 +757,22 @@ function show(route, { focusTitle = false } = {}) {
   const page = pageById.get(route.page);
   const group = flat.find((item) => item.id === page.id).group;
   renderNav(page.id);
+  revealCurrentLink();
   renderCrumbs(page, group);
   renderPage(page, group);
   buildToc();
   bindPlaygrounds();
   bindMotion();
-  bindObjetos(article, activeLocale);
+  const openObjeto = bindObjetos(article, activeLocale);
+  void bindExamples();
   bindContrast();
   bindFilter();
   bindForm();
   bindConfirm();
   paintDynamic();
   closeNav();
-  if (route.anchor) scrollToId(route.anchor);
+  if (route.anchor && openObjeto(route.anchor)) window.scrollTo({ top: 0, behavior: "auto" });
+  else if (route.anchor) scrollToId(route.anchor);
   else {
     window.scrollTo({ top: 0, behavior: "auto" });
     if (focusTitle) article.querySelector("#titulo")?.focus();
@@ -796,6 +818,14 @@ function runSearch() {
     .filter(Boolean)
     .sort((a, b) => Number(b.titleHit) - Number(a.titleHit) || a.pos - b.pos)
     .slice(0, 12);
+  // Itens do catálogo 3D e 2D vêm depois das páginas; o endereço do item abre o painel dele.
+  const items = buscaObjetos(query);
+  hits.push(...items.slice(0, 8).map((o) => ({
+    entry: { page: `${o.dimensao}/${o.tema}`, anchor: nomeNoEndereco(o) },
+    title: o.nome,
+    lang: "pt-BR",
+    group: `${o.dimensao.toUpperCase()} · ${temaDaPagina(activeLocale, o.tema)}`,
+  })));
   if (!hits.length) {
     const emptyMessage = activeLocale === "en"
       ? `${demoText(activeLocale, "noResults")} for “${searchInput.value.trim()}”. ${demoText(activeLocale, "tryTerms")}`
@@ -807,7 +837,7 @@ function runSearch() {
   searchResults.innerHTML = hits
     .map(
       (hit, index) =>
-        `<button type="button" class="search-hit" data-index="${index}" data-page="${hit.entry.page}" data-anchor="${hit.entry.anchor}"><span class="kicker">${esc(hit.group)}</span><span>${esc(hit.title)}</span></button>`
+        `<button type="button" class="search-hit" data-index="${index}" data-page="${hit.entry.page}" data-anchor="${hit.entry.anchor}"><span class="kicker">${esc(hit.group)}</span><span${hit.lang ? ` lang="${hit.lang}"` : ""}>${esc(hit.title)}</span></button>`
     )
     .join("");
   searchStatus.textContent = `${hits.length} ${demoText(activeLocale, "resultCount")}.`;

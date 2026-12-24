@@ -149,6 +149,8 @@
   };
   /* "Editar" em toda linha não é um dado: a coluna de ações não ordena. */
   const isActions = (table, index) => {
+    const title = headerRow(table).cells[index].textContent.trim();
+    if (/^(?:ações|ação|actions?)$/i.test(title)) return true;
     const cells = [...table.tBodies].flatMap((body) =>
       [...body.rows].map((row) => row.cells[index]),
     );
@@ -253,7 +255,9 @@
         cell.querySelector("a, button, input, select") ||
         !cell.textContent.trim() ||
         isActions(table, cell.cellIndex) ||
-        cell.querySelector(":scope > .in-visually-hidden:only-child")
+        cell.querySelector(
+          ":scope > :is(.in-sr-only, .in-visually-hidden, .sr-only, .visually-hidden):only-child",
+        )
       )
         continue;
       const button = document.createElement("button");

@@ -10,7 +10,7 @@
 
   function contexto(op) {
     const C = paleta(op.tema, op.cores), raiz = new T.Group(), mats = new Map(), textos = [], lixo = [];
-    const hex = (c) => C[c] || c, casca = new T.MeshBasicMaterial({ color: C.contorno, side: T.BackSide }); lixo.push(casca);
+    const usadas = new Set(), hex = (c) => (C[c] && usadas.add(c), C[c] || c), casca = new T.MeshBasicMaterial({ color: C.contorno, side: T.BackSide }); lixo.push(casca);
     const mat = (c, a) => { const k = `${hex(c)}|${a === undefined ? 1 : a.toFixed(2)}`; if (!mats.has(k)) { const m = new T.MeshToonMaterial({ color: hex(c), gradientMap: rampa, side: T.DoubleSide }); if (a !== undefined && a < 1) { m.transparent = true; m.opacity = a; m.depthWrite = false; } mats.set(k, m); lixo.push(m); } return mats.get(k); };
     const plano = (c) => { const k = `p${hex(c)}`; if (!mats.has(k)) { const m = new T.MeshBasicMaterial({ color: hex(c), side: T.DoubleSide }); mats.set(k, m); lixo.push(m); } return mats.get(k); };
     /** Malha com contorno. geo(f) recebe a folga do contorno; f = 0 é a própria forma. */
@@ -22,7 +22,7 @@
     const forma = (pts) => { if (pts instanceof T.Shape) return pts; const s = new T.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
     const curva = (pts, reta) => { const v = pts.map((q) => new T.Vector3(q[0], q[1], q[2] || 0)); if (!reta) return new T.CatmullRomCurve3(v, false, "centripetal"); const c = new T.CurvePath(); v.slice(1).forEach((q, i) => c.add(new T.LineCurve3(v[i], q))); return c; };
     const k = {
-      C, T, raiz, op, ...tempo, mat,
+      C, T, raiz, op, ...tempo, mat, /** Malha com contorno a partir de uma função de geometria. */ geo: malha,
       /** Grupo vazio. */ g: (x, y, z, p) => { const q = new T.Group(); q.position.set(x || 0, y || 0, z || 0); (p || raiz).add(q); return q; },
       /** Caixa. */ b: (w, h, d, c, x, y, z, p, f) => malha((e) => new T.BoxGeometry(w + 2 * e, h + 2 * e, d + 2 * e), c, x, y, z, p, f),
       /** Cilindro em pé: raio de cima, raio de baixo, altura. */ c: (a, r, h, c, x, y, z, p, f, n) => malha((e) => new T.CylinderGeometry(a ? a + e : e * 0.6, r + e, h + 2 * e, n || 32), c, x, y, z, p, f),
@@ -41,7 +41,7 @@
       tela: (w, h, pinta, x, y, z, p, res) => {
         const R = res || 150, cw = Math.max(2, Math.round(w * R)), ch = Math.max(2, Math.round(h * R)), cv = semTela ? null : document.createElement("canvas"); if (cv) { cv.width = cw; cv.height = ch; }
         const tx = cv ? new T.CanvasTexture(cv) : new T.DataTexture(new Uint8Array(4), 1, 1, T.RGBAFormat); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false;
-        const G = new T.PlaneGeometry(w, h), m = new T.MeshBasicMaterial({ map: tx, transparent: true, side: T.FrontSide }), M = new T.Mesh(G, m); lixo.push(G, m, tx); M.position.set(x || 0, y || 0, z || 0); (p || raiz).add(M);
+        const G = new T.PlaneGeometry(w, h), m = new T.MeshBasicMaterial({ map: tx, transparent: true, side: T.FrontSide }), M = new T.Mesh(G, m); M.userData.tela = true; lixo.push(G, m, tx); M.position.set(x || 0, y || 0, z || 0); (p || raiz).add(M);
         let ult; M.userData.dado = ""; const faz = (v) => { if (cv) { const q = cv.getContext("2d"); q.clearRect(0, 0, cw, ch); q.save(); pinta(q, cw, ch, v); q.restore(); tx.needsUpdate = true; } };
         M.desenha = (v) => { const s = typeof v === "object" ? JSON.stringify(v) : String(v); if (s !== M.userData.dado) { M.userData.dado = s; ult = v; faz(v); } return M; };
         textos.push(() => faz(ult)); return M;
@@ -64,14 +64,17 @@
       },
       padroes: {}, txt: (padrao) => (k.padroes.texto === undefined && (k.padroes.texto = padrao), op.texto === undefined || op.texto === "" ? padrao : String(op.texto)), val: (padrao) => (k.padroes.valor === undefined && (k.padroes.valor = padrao), op.valor === undefined || op.valor === null || op.valor === "" || !Number.isFinite(Number(op.valor)) ? padrao : Number(op.valor)),
     };
-    k.fonte = FONTE; k.lixo = lixo; k.textos = textos; return k;
+    k.usadas = usadas; k.fonte = FONTE; k.lixo = lixo; k.textos = textos; return k;
   }
 
-  /** Cria um objeto. opcoes: tema, cores, texto, valor, giro, inclinacao, aproximar, velocidade. */
+  /** Traço de cada item: o pedido ou o padrão do tema. Os gerais nascem no traço INTEIRO. */
+  const qualTraco = (id, op) => { const v = op.traco || (id.startsWith("3d-geral-") ? "inteiro" : "liso"); if (v !== "liso" && !g.InteiroTraco3D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco3D.nomes.join(", ")}, liso.`); return v; };
+  /** Cria um objeto. opcoes: tema, traco, cores, texto, valor, giro, inclinacao, aproximar, velocidade. */
   function criar(id, opcoes) {
     const def = registro[id]; if (!def) throw erro(`"${id}" não existe. Consulte InteiroObjetos3D.ids().`);
+    if (def.item) return def.item(id, { ...(opcoes || {}) }); // Item com pintor próprio, como o castor.
     const op = { ...(opcoes || {}) }, k = contexto(op); Object.assign(k, g.InteiroModelos3D ? g.InteiroModelos3D(k) : {});
-    const mover = def(k), v = Number(op.velocidade) || 1, o = { id, k, raiz: k.raiz, giro: op.giro === undefined || op.giro === "" ? (k.giro === undefined ? -22 : k.giro) : Number(op.giro), duracao: (k.duracao || 4) / v };
+    const mover = def(k), v = Number(op.velocidade) || 1, o = { id, k, traco: qualTraco(id, op), raiz: k.raiz, giro: op.giro === undefined || op.giro === "" ? (k.giro === undefined ? -22 : k.giro) : Number(op.giro), duracao: (k.duracao || 4) / v };
     o.pose = (t) => { mover(Math.max(0, t) * v); return o; };
     // Enquadramento: caixa que contém o objeto nas poses principais, medida uma vez.
     const B = new T.Box3(), b = new T.Box3(), pt = new T.Vector3();
@@ -81,20 +84,24 @@
     vivos.add(o); return o;
   }
 
-  let R = null, cena, cam;
+  let R = null, cena, cam, luzes;
   function preparar() {
     R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); cena = new T.Scene(); cam = new T.PerspectiveCamera(30, 1, 0.1, 200);
-    cena.add(new T.AmbientLight(0xffffff, 0.45)); const sol = new T.DirectionalLight(0xffffff, 0.65); sol.position.set(-3, 6, 5); cena.add(sol);
+    const amb = new T.AmbientLight(0xffffff, 0.45); cena.add(amb); const sol = new T.DirectionalLight(0xffffff, 0.65); sol.position.set(-3, 6, 5); cena.add(sol); luzes = [amb, sol];
   }
   /** Pinta o objeto no instante t dentro de um <canvas>. Um renderizador serve todos os canvas da página. */
   function pintar(canvas, o, t, vista) {
+    if (o.pintar) return o.pintar(canvas, t, vista || {});
     if (!R) preparar(); vista = vista || {}; const w = canvas.width, h = canvas.height, op = o.k.op; if (!w || !h) return;
-    const s = R.getSize(new T.Vector2()); if (s.x !== w || s.y !== h) R.setSize(w, h, false);
+    // O traço decide linha a linha: em telas pequenas, desenha maior e reduz.
+    const solto = o.traco !== "liso", ss = solto ? Math.min(2, Math.max(1, 1100 / w)) : 1, W = Math.round(w * ss), H = Math.round(h * ss), s = R.getSize(new T.Vector2()); if (s.x !== W || s.y !== H) R.setSize(W, H, false);
     o.pose(t); const asp = w / h, el = ((vista.inclinacao === undefined ? (op.inclinacao === undefined || op.inclinacao === "" ? 22 : Number(op.inclinacao)) : vista.inclinacao) * Math.PI) / 180, gi = ((vista.giro === undefined ? o.giro : vista.giro) * Math.PI) / 180, z = o.tamanho, zoom = Number(vista.aproximar || op.aproximar) || 1, tg = Math.tan(Math.PI / 12);
     const larg = Math.abs(z.x * Math.cos(gi)) + Math.abs(z.z * Math.sin(gi)), prof = Math.abs(z.z * Math.cos(gi)) + Math.abs(z.x * Math.sin(gi)), alt = z.y * Math.cos(el) + prof * Math.sin(el), dist = (Math.max(alt / 2 / tg, larg / 2 / (tg * asp)) * 1.14 + prof / 2) / zoom;
     const piv = new T.Group(); piv.position.set(0, 0, 0); piv.rotation.y = gi; o.raiz.position.set(-o.centro.x, -o.centro.y, -o.centro.z); piv.add(o.raiz); cena.add(piv);
     cam.aspect = asp; cam.position.set(0, Math.sin(el) * dist, Math.cos(el) * dist); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
-    R.setClearColor(o.k.C.fundo, vista.fundo === false || op.fundo === false ? 0 : 1); R.render(cena, cam); cena.remove(piv); piv.remove(o.raiz);
+    const vazado = vista.fundo === false || op.fundo === false;
+    if (solto) g.InteiroTraco3D.pintar(R, cena, cam, o, { traco: o.traco, luzes, dist, alt: 2 * dist * tg, t, vazado }); else { R.setClearColor(o.k.C.fundo, vazado ? 0 : 1); R.render(cena, cam); }
+    cena.remove(piv); piv.remove(o.raiz);
     const q = canvas.getContext("2d"); q.clearRect(0, 0, w, h); q.drawImage(R.domElement, 0, 0, w, h);
   }
   /** Texto usa a fonte do IDS: quando ela carrega, as superfícies são redesenhadas. */

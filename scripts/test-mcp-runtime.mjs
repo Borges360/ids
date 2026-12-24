@@ -71,8 +71,8 @@ try {
   // Motion e tema do Pi vêm de JSON importado: o bundle precisa trazê-los embutidos.
   const motion = await call(5, "inteiro_get_motion", { query: "compositions" });
   check(motion.compositions?.length >= 13, "motion: catálogo do kit vazio");
-  check((await call(10, "inteiro_get_objects")).total === 500, "objetos: catálogo incompleto");
-  check((await call(11, "inteiro_get_objects", { id: "3d-tecnologia-pente-de-memoria" })).codigo?.pagina?.includes("InteiroObjetos3D.criar"), "objetos: detalhe sem código");
+  check((await call(10, "inteiro_get_objects")).total === 1208, "objetos: catálogo incompleto");
+  check((await call(11, "inteiro_get_objects", { id: "3d-tecnologia-pente-de-memoria" })).codigo?.pagina?.includes("InteiroObjeto.montar"), "objetos: detalhe sem código");
   check((await call(6, "inteiro_get_theme", { name: "inteiro-dark" })).target === "pi", "tema do Pi: resposta inesperada");
   // Guia do Terminal, demandas e skills vêm de knowledge.generated.json, também embutido.
   check((await call(7, "inteiro_get_demands")).total > 0, "demandas: ranking vazio");

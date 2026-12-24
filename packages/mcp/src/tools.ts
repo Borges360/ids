@@ -7,6 +7,8 @@ import {
   getDemands,
   getMotion,
   getObjects,
+  OBJECT_COUNTS,
+  OBJECT_THEMES,
   getSkill,
   getTerminalGuide,
   getPiTheme,
@@ -166,14 +168,14 @@ export const MCP_TOOLS = [
   {
     name: "inteiro_get_objects",
     description:
-      "Catálogo de 250 objetos 3D e 250 elementos 2D animados para vídeo e página: hardware, IA, escrita, mercado, gráficos, transições, cenários. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (importar, página, vídeo HyperFrames e CLI). options aplica texto, valor, tema e cores ao código.",
+      `Catálogo de ${OBJECT_COUNTS["3d"]} objetos 3D e ${OBJECT_COUNTS["2d"]} elementos 2D animados para vídeo e página: gráficos, transições, cenários, escrita, mercado, hardware, IA, segurança, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia, história e o castor, mascote oficial. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (tag, lista de parâmetros, pacote, vídeo HyperFrames e CLI). options aplica texto, valor, tema, traço e cores ao código.`,
     inputSchema: {
       type: "object",
       properties: {
         id: { type: "string", maxLength: 80 },
         query: { type: "string", maxLength: 120 },
         dimension: { type: "string", enum: ["3d", "2d"] },
-        theme: { type: "string", enum: ["geral", "escrita", "mercado", "tecnologia"] },
+        theme: { type: "string", enum: OBJECT_THEMES },
         category: { type: "string", maxLength: 60 },
         options: {
           type: "object",
@@ -181,6 +183,7 @@ export const MCP_TOOLS = [
             texto: { type: "string", maxLength: 600 },
             valor: { type: "number" },
             tema: { type: "string", enum: ["papel", "noite", "violeta"] },
+            traco: { type: "string", enum: ["inteiro", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela", "liso"] },
             cores: { type: "object", additionalProperties: { type: "string", maxLength: 40 } },
             fundo: { type: "boolean" },
             velocidade: { type: "number" },
@@ -336,7 +339,7 @@ export function callMcpTool(
         ...(args.id !== undefined ? { id: String(args.id) } : {}),
         ...(args.query !== undefined ? { query: String(args.query) } : {}),
         ...(args.dimension === "3d" || args.dimension === "2d" ? { dimension: args.dimension } : {}),
-        ...(args.theme === "geral" || args.theme === "escrita" || args.theme === "mercado" || args.theme === "tecnologia" ? { theme: args.theme } : {}),
+        ...(OBJECT_THEMES.some((theme) => theme === args.theme) ? { theme: args.theme as (typeof OBJECT_THEMES)[number] } : {}),
         ...(args.category !== undefined ? { category: String(args.category) } : {}),
         ...(args.options && typeof args.options === "object" ? { options: args.options as NonNullable<Parameters<typeof getObjects>[0]>["options"] & object } : {}),
         ...(args.limit !== undefined ? { limit: Number(args.limit) } : {}),

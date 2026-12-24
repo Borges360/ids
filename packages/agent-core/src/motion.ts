@@ -20,6 +20,7 @@ import {
   UI_TO_VIDEO,
   voices,
 } from "@inteiro/motion";
+import { OBJECT_COUNTS } from "./objects.ts";
 import kit from "@inteiro/motion/kit.catalog.json" with { type: "json" };
 
 export interface MotionComposition {
@@ -175,7 +176,7 @@ export function getMotion(request: MotionRequest = {}) {
       uiToVideo: UI_TO_VIDEO,
       principles: MOTION_PRINCIPLES,
       ...sections(),
-      objects: { total: 500, tool: "inteiro_get_objects", note: "250 objetos 3D e 250 elementos 2D animados, por id, com código para página e vídeo." },
+      objects: { total: OBJECT_COUNTS.total, tool: "inteiro_get_objects", note: `${OBJECT_COUNTS["3d"]} objetos 3D e ${OBJECT_COUNTS["2d"]} elementos 2D animados, por id, com código para página e vídeo.` },
     };
   }
 

@@ -444,6 +444,28 @@
       "name": "label",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "className",
+      "required": false,
+      "type": "string | undefined"
+    }
+  ],
+  "SideNav": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "NavItem[]"
+    },
+    {
+      "name": "label",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "className",
+      "required": false,
+      "type": "string | undefined"
     }
   ],
   "Breadcrumbs": [
@@ -745,18 +767,6 @@
     },
     {
       "name": "dismissLabel",
-      "required": false,
-      "type": "string | undefined"
-    }
-  ],
-  "SideNav": [
-    {
-      "name": "items",
-      "required": true,
-      "type": "NavItem[]"
-    },
-    {
-      "name": "label",
       "required": false,
       "type": "string | undefined"
     }
