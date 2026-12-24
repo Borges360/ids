@@ -28,7 +28,7 @@ test("a página usa a largura padrão e o texto corrido continua curto", async (
 test("as amostras de cor aparecem em grade", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1000 });
   await page.goto(`${URL_BASE}/#/foundations/color`);
-  await expect.poll(() => page.locator(".swatch-grid").evaluate((no) => getComputedStyle(no).gridTemplateColumns.split(" ").length)).toBe(4);
+  await expect.poll(() => page.locator(".swatch-grid").evaluate((no) => getComputedStyle(no).gridTemplateColumns.split(" ").length)).toBe(3);
 });
 
 for (const [tela, colunas] of [[1366, 4], [1920, 7], [2560, 8]] as const) {

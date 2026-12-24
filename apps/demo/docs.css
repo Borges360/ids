@@ -391,7 +391,7 @@ code, .in-voice-machine { font-family: var(--in-font-family-machine); font-varia
 }
 .copy:hover { color: var(--in-color-text-primary); }
 
-.doc .swatch-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--in-space-300); }
+.doc .swatch-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--in-space-300); }
 .swatch {
   display: grid;
   grid-template-columns: 3.5rem 1fr auto;
