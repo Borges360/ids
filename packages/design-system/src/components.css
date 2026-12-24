@@ -492,6 +492,8 @@ select[multiple].in-input {
   display: flex;
   gap: var(--in-space-100);
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--in-color-border-interactive) transparent;
   border-block-end: var(--in-border-hairline) solid
     var(--in-color-border-subtle);
 }
@@ -1261,6 +1263,7 @@ body:has(> .in-system) {
 
 /* ---- Tabela ordenável ---- */
 .in-sort {
+  vertical-align: middle;
   display: inline-flex;
   align-items: center;
   gap: var(--in-space-100);
