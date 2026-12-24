@@ -110,6 +110,19 @@ describe("ordenação padrão de tabelas", () => {
     expect([...window.document.querySelectorAll(".in-sort")].map((b: any) => b.textContent)).toEqual(["Nome"]);
   });
 
+  it("coluna de ações não ganha botão, mesmo com ações diferentes e título só para leitor de tela", () => {
+    const rows = `<tr><td>b</td><td><button>Ver</button><button>Mais</button></td></tr><tr><td>a</td><td>—</td></tr>`;
+    for (const title of [
+      `<span class="in-sr-only">Ações</span>`,
+      `<span class="in-visually-hidden">Comandos da linha</span>`,
+      `<span class="in-sr-only">Comandos da linha</span>`,
+      "Ações",
+    ]) {
+      const window = page(`<table class="in-table"><thead><tr><th>Nome</th><th>${title}</th></tr></thead><tbody>${rows}</tbody></table>`);
+      expect([...window.document.querySelectorAll(".in-sort")].map((b: any) => b.textContent), title).toEqual(["Nome"]);
+    }
+  });
+
   it("não reordena linhas do React", () => {
     const window = page("");
     const holder = window.document.createElement("div");

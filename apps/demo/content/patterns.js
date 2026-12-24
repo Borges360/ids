@@ -65,6 +65,8 @@ export const patternPages = [
         id: "navegacao",
         title: "Navegação",
         html: `
+          <div class="component-example" data-component-example="Navigation"></div>
+          <div class="component-example" data-component-example="Breadcrumbs"></div>
           <p>A sidebar desta documentação é um exemplo da recipe <code>navigation</code>: item ativo com Costura identity, alvo de 44px, sticky na barra superior com a camada <code>z.sticky</code>. Não é um componente <code>.in-nav</code>.</p>
           <p>Em sistemas complexos, o grupo diz o território e o item diz a tarefa. Não duplique o mesmo destino no topo e na lateral. Laranja não marca “você está aqui”.</p>
         `
@@ -126,7 +128,8 @@ export const patternPages = [
         id: "dashboard",
         title: "Dashboard",
         html: `
-          <p>O exemplo operável está em <a href="#/practice/identity/dashboard">identidade na prática</a>. A regra de combinação: métrica em machine, frase de leitura em rational, Costura só onde a interpretação muda, um primary para investigar e um commit se houver deploy.</p>
+          <div class="component-example" data-component-example="DashboardTemplate"></div>
+          <p>O exemplo completo está em <a href="#/practice/identity/dashboard">identidade na prática</a>. A regra de combinação: métrica em machine, frase de leitura em rational, Costura só onde a interpretação muda, um primary para investigar e um commit se houver deploy.</p>
         `
       }
     ]

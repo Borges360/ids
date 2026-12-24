@@ -14,6 +14,10 @@
 - `pack:p0` passa a gerar `@inteiro/motion` e `@inteiro/pi-theme`, exigidos pelo `agent-core` desde a 2.0, e para quando falta um pacote ou um arquivo exportado. O preparo offline do `@inteiro/evaluation` aceita os dois.
 
 ### Fixed
+- Site: catálogo, biblioteca e demais páginas de componentes mostram cada um dos 55 componentes funcionando, ao lado do código. Um teste reprova componente sem exemplo visual.
+- Ordenação de tabela: a coluna de ações não ganha mais botão, inclusive quando o título é só para leitor de tela (`.in-sr-only`).
+- `Switch` tem aparência de interruptor, `SideNav` é vertical, `Breadcrumbs` mostra separador.
+- Título de coluna ordenável herda maiúsculas e espaçamento do cabeçalho; o sem ordenação fica alinhado aos demais; rolagem fina e discreta nas abas.
 - Site: a 1.5.1 e a 1.6.0 voltam ao seletor de versões, em `/v/1.5.1/` e `/v/1.6.0/`. Trocar a versão agora guarda a anterior em `docs-archive/` a partir da tag dela, e um teste reprova se uma release sumir da lista. A 1.4.0 e a 1.5.0 ficam de fora: o código delas se identifica como `2.0.0-rc.1`.
 
 Mudança visual proposta para a 2.0.0. Atualização em `docs/MIGRATION.md`.
