@@ -23,6 +23,7 @@
     "@inteiro/contracts": "^2.0.1",
     "@inteiro/evaluation": "^2.0.1",
     "@inteiro/lint": "^2.0.1",
+    "@inteiro/motion": "^2.0.1",
     "@inteiro/tokens": "2.0.1",
     "@inteiro/visual": "2.0.1"
   },

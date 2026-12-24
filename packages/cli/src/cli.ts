@@ -42,6 +42,7 @@ import { installHarness, uninstallHarness } from "./install-agents.ts";
 import { generateSkills, skillIndex, topLevelSkills } from "./skills-gen.ts";
 import { gateCommand } from "./gates.ts";
 import { vendorCommand } from "./vendor.ts";
+import { motionCommand } from "./motion.ts";
 import { DEFAULTS } from "@inteiro/contracts";
 import { safeRead, exitCode } from "@inteiro/contracts";
 import {
@@ -584,6 +585,8 @@ export async function run(argv: string[]): Promise<number> {
         json,
       );
     }
+
+    if (cmd[0] === "motion") return print(await motionCommand(cwd, cmd.slice(1), flags), json);
 
     if (cmd[0] === "suggest") {
       const tokens = suggestTokens(cmd.slice(1).join(" "));

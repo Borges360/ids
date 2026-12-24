@@ -1415,6 +1415,97 @@
       ]
     },
     {
+      "id": "elemento-2d",
+      "kind": "scene",
+      "category": "objetos",
+      "file": "hyperframes/compositions/elemento-2d.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4,
+      "description": "Um elemento 2D do catálogo, animado.",
+      "when": "Texto, gráfico, esquema ou marcação em estilo plano.",
+      "limits": "Um elemento por cena; para usar outro, copie a composição com outro id.",
+      "variables": [
+        {
+          "id": "objeto",
+          "type": "string",
+          "label": "Id do catálogo",
+          "default": "2d-geral-titulo-cinetico",
+          "maxLength": 80
+        },
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Texto (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "valor",
+          "type": "string",
+          "label": "Número (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "tema",
+          "type": "enum",
+          "label": "Tema",
+          "default": "papel",
+          "options": [
+            {
+              "value": "papel",
+              "label": "Papel"
+            },
+            {
+              "value": "noite",
+              "label": "Noite"
+            },
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            }
+          ]
+        },
+        {
+          "id": "cores",
+          "type": "string",
+          "label": "Cores: papel:cor; papel:cor",
+          "default": ""
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo do tema (desligue para sobrepor)",
+          "default": true
+        },
+        {
+          "id": "velocidade",
+          "type": "number",
+          "label": "Velocidade",
+          "default": 1,
+          "min": 0.1,
+          "max": 5
+        },
+        {
+          "id": "repetir",
+          "type": "boolean",
+          "label": "Repetir até o fim da cena",
+          "default": false
+        },
+        {
+          "id": "imagemA",
+          "type": "string",
+          "label": "Imagem A (transições)",
+          "default": ""
+        },
+        {
+          "id": "imagemB",
+          "type": "string",
+          "label": "Imagem B (transições)",
+          "default": ""
+        }
+      ]
+    },
+    {
       "id": "encerramento",
       "kind": "scene",
       "category": "marca",
@@ -1864,7 +1955,7 @@
           "id": "dados",
           "type": "string",
           "label": "Etapas: rótulo:valor (saída negativa); …",
-          "default": "Salário:9; Extra:2; Casa:-4; Mercado:-2; Lazer:-1"
+          "default": "Renda:9; Extra:2; Casa:-4; Feira:-3"
         },
         {
           "id": "total",
@@ -2525,6 +2616,117 @@
           "type": "string",
           "label": "Leitura (voz humana)",
           "default": "Metade do que levava no trimestre passado."
+        }
+      ]
+    },
+    {
+      "id": "objeto-3d",
+      "kind": "scene",
+      "category": "objetos",
+      "file": "hyperframes/compositions/objeto-3d.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4,
+      "description": "Um objeto 3D do catálogo, animado.",
+      "when": "Mostrar uma coisa: peça, ferramenta, símbolo ou cenário.",
+      "limits": "Um objeto por cena; para usar outro, copie a composição com outro id.",
+      "variables": [
+        {
+          "id": "objeto",
+          "type": "string",
+          "label": "Id do catálogo",
+          "default": "3d-geral-lampada",
+          "maxLength": 80
+        },
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Texto (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "valor",
+          "type": "string",
+          "label": "Número (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "tema",
+          "type": "enum",
+          "label": "Tema",
+          "default": "papel",
+          "options": [
+            {
+              "value": "papel",
+              "label": "Papel"
+            },
+            {
+              "value": "noite",
+              "label": "Noite"
+            },
+            {
+              "value": "violeta",
+              "label": "Violeta"
+            }
+          ]
+        },
+        {
+          "id": "cores",
+          "type": "string",
+          "label": "Cores: papel:cor; papel:cor",
+          "default": ""
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Fundo do tema (desligue para sobrepor)",
+          "default": true
+        },
+        {
+          "id": "velocidade",
+          "type": "number",
+          "label": "Velocidade",
+          "default": 1,
+          "min": 0.1,
+          "max": 5
+        },
+        {
+          "id": "repetir",
+          "type": "boolean",
+          "label": "Repetir até o fim da cena",
+          "default": false
+        },
+        {
+          "id": "imagemA",
+          "type": "string",
+          "label": "Imagem A (transições)",
+          "default": ""
+        },
+        {
+          "id": "imagemB",
+          "type": "string",
+          "label": "Imagem B (transições)",
+          "default": ""
+        },
+        {
+          "id": "giro",
+          "type": "string",
+          "label": "Giro em graus (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "inclinacao",
+          "type": "string",
+          "label": "Altura da câmera em graus (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "aproximar",
+          "type": "number",
+          "label": "Aproximação",
+          "default": 1,
+          "min": 0.2,
+          "max": 5
         }
       ]
     },

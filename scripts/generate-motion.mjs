@@ -9,8 +9,11 @@
 //   packages/motion/hyperframes/assets/inteiro-motion.tokens.js  números do runtime GSAP
 //   packages/motion/hyperframes/assets/inteiro-brand.css         cores do tema escuro, voz e @font-face do kit
 //   packages/motion/kit.catalog.json                             cenas e transições do kit, lidas das composições (MCP)
+//   packages/motion/objetos.catalog.json                         500 objetos 3D e 2D, com o texto e o número padrão de cada um
 // Cópias para o site (a imagem de deploy só serve apps/demo e alguns dist; ver tests/motion.test.ts):
 //   apps/demo/content/motion-data.js   cópia de packages/motion/src/video-motion.js
+//   apps/demo/content/objetos-data.js  cópia de packages/motion/src/objetos.js
+//   apps/demo/kit/                     motores e desenhos dos objetos, mais a cópia fixada do Three.js
 //   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
 // Saída não versionada (binários já versionados em packages/composition/fonts):
 //   packages/motion/hyperframes/assets/fonts/*.woff2
@@ -23,6 +26,8 @@ import {
   durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeScale,
 } from "../packages/motion/src/video-motion.js";
 import { composicaoHtml, pecas } from "../packages/motion/src/pecas.js";
+import { arquivosDeObjeto, objetos } from "../packages/motion/src/objetos.js";
+import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -199,10 +204,39 @@ const specimensSource = await readFile(join(root, "packages/motion/css/specimens
 const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/video-motion.js. Não editar.\n${motionSource.replace(/\r\n/g, "\n")}`;
 const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}`;
 
+// 6. Catálogo de objetos. Os padrões são lidos do próprio desenho: cada objeto é criado e posado uma vez.
+const assetsDir = join(root, "packages/motion/hyperframes/assets");
+const lf = (text) => text.replace(/\r\n/g, "\n");
+const kitFiles = [...new Set([...arquivosDeObjeto["3d"], ...arquivosDeObjeto["2d"]])];
+const kitSource = new Map(await Promise.all([...kitFiles, "vendor/three.LICENSE"].map(async (file) => [file, lf(await readFile(join(assetsDir, file), "utf8"))])));
+function objetosCatalogJson() {
+  globalThis.self = globalThis;
+  for (const file of kitFiles) vm.runInThisContext(kitSource.get(file), { filename: file });
+  const motores = { "3d": globalThis.InteiroObjetos3D, "2d": globalThis.InteiroObjetos2D };
+  for (const [d, motor] of Object.entries(motores)) {
+    const declarados = new Set(objetos.filter((o) => o.dimensao === d).map((o) => o.id));
+    const semDesenho = [...declarados].filter((id) => !motor.registro[id]), semRegistro = motor.ids().filter((id) => !declarados.has(id));
+    if (semDesenho.length || semRegistro.length) throw new Error(`Catálogo ${d} incoerente. Sem desenho: ${semDesenho.join(", ") || "nenhum"}. Fora do manifesto: ${semRegistro.join(", ") || "nenhum"}.`);
+  }
+  const linhas = objetos.map((o) => {
+    const x = motores[o.dimensao].criar(o.id);
+    for (const t of [0.5, 1.5, 3]) o.dimensao === "3d" ? x.pose(t) : x.svg(t);
+    const { texto, valor, imagens } = x.k.padroes;
+    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}) };
+    x.destruir();
+    return `    ${JSON.stringify(linha)}`;
+  });
+  return `{\n  "generatedBy": "scripts/generate-motion.mjs",\n  "objetos": [\n${linhas.join(",\n")}\n  ]\n}\n`;
+}
+const objetosSource = lf(await readFile(join(root, "packages/motion/src/objetos.js"), "utf8"));
+
 const outputs = [
   ["packages/motion/css/video-tokens.css", videoTokensCss()],
   ["apps/demo/content/motion-data.js", siteData],
   ["apps/demo/motion.css", siteCss],
+  ["packages/motion/objetos.catalog.json", objetosCatalogJson()],
+  ["apps/demo/content/objetos-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos.js. Não editar.\n${objetosSource}`],
+  ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],
   ["packages/motion/kit.catalog.json", await kitCatalogJson()],

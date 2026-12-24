@@ -2,6 +2,8 @@
 // o catálogo servido aos agentes (kit.catalog.json) e a página Biblioteca da documentação.
 // O desenho de cada peça mora em hyperframes/assets/inteiro-<categoria>.js, registrado com o mesmo id.
 
+import { arquivosDeObjeto } from "./objetos.js";
+
 export const categorias = Object.freeze([
   { id: "marca", nome: "Marca e narrativa", descricao: "Abertura, capítulo, identificação, citação e encerramento." },
   { id: "graficos", nome: "Gráficos", descricao: "Dados que se desenham na ordem de leitura, com um destaque por gráfico." },
@@ -12,6 +14,7 @@ export const categorias = Object.freeze([
   { id: "telas", nome: "Divisão de tela", descricao: "Painéis e molduras sobre a gravação." },
   { id: "efeitos", nome: "Efeitos e fundos", descricao: "Fundos discretos e marcações que apontam o que importa." },
   { id: "3d", nome: "3D", descricao: "Cenas com profundidade, desenhadas sem biblioteca externa." },
+  { id: "objetos", nome: "Objetos e elementos", descricao: "Qualquer um dos 250 objetos 3D e 250 elementos 2D do catálogo, escolhido pelo id." },
   { id: "transicoes", nome: "Transições", descricao: "Passagens sobre o corte." },
 ]);
 
@@ -165,8 +168,18 @@ const transicoes = [
   { id: "transicao-varredura", segundos: 1.2, descricao: "Uma borda macia atravessa o quadro.", quando: "Passagem suave no mesmo ritmo.", limites: "Corte no meio.", variaveis: [] },
 ];
 
+const opcional = (id, label) => texto(id, `${label} (vazio = padrão do objeto)`, "");
+const doCatalogo = (exemplo) => [texto("objeto", "Id do catálogo", exemplo, 80), opcional("texto", "Texto"), opcional("valor", "Número"), opcao("tema", "Tema", "papel", [["papel", "Papel"], ["noite", "Noite"], ["violeta", "Violeta"]]),
+  texto("cores", "Cores: papel:cor; papel:cor", ""), sim("fundo", "Fundo do tema (desligue para sobrepor)", true), num("velocidade", "Velocidade", 1, 0.1, 5), sim("repetir", "Repetir até o fim da cena", false), texto("imagemA", "Imagem A (transições)", ""), texto("imagemB", "Imagem B (transições)", "")];
+const objetosDoCatalogo = [
+  { id: "objeto-3d", segundos: 4, descricao: "Um objeto 3D do catálogo, animado.", quando: "Mostrar uma coisa: peça, ferramenta, símbolo ou cenário.", limites: "Um objeto por cena; para usar outro, copie a composição com outro id.",
+    variaveis: [...doCatalogo("3d-geral-lampada"), opcional("giro", "Giro em graus"), opcional("inclinacao", "Altura da câmera em graus"), num("aproximar", "Aproximação", 1, 0.2, 5)] },
+  { id: "elemento-2d", segundos: 4, descricao: "Um elemento 2D do catálogo, animado.", quando: "Texto, gráfico, esquema ou marcação em estilo plano.", limites: "Um elemento por cena; para usar outro, copie a composição com outro id.",
+    variaveis: doCatalogo("2d-geral-titulo-cinetico") },
+];
+
 export const pecas = Object.freeze([
-  ...[["graficos", graficos], ["diagramas", diagramas], ["conteudo", conteudo], ["personagens", personagens], ["texto", textos], ["telas", telas], ["efeitos", efeitos], ["3d", tresD], ["transicoes", transicoes]]
+  ...[["graficos", graficos], ["diagramas", diagramas], ["conteudo", conteudo], ["personagens", personagens], ["texto", textos], ["telas", telas], ["efeitos", efeitos], ["3d", tresD], ["objetos", objetosDoCatalogo], ["transicoes", transicoes]]
     .flatMap(([categoria, itens]) => itens.map((p) => ({ categoria, ...p }))),
 ]);
 
@@ -216,6 +229,11 @@ export function indiceHtml(cenas, formato = { width: 1920, height: 1080 }) {
         data-variable-values='${attr(cena.valores ?? {})}'></div>`;
   });
   const total = Math.round(t * 1000) / 1000;
+  // Só entram os arquivos do catálogo que as cenas usam (o Three.js pesa 600 KB).
+  const catalogo = [...new Set(cenas.filter((c) => c.peca.categoria === "objetos").flatMap((c) => {
+    const id = c.valores?.objeto ?? c.peca.variaveis.find((v) => v.id === "objeto").default, [d, tema] = id.split("-");
+    return arquivosDeObjeto[d].filter((a) => !/\/[23]d-/.test(a) || a.endsWith(`/${d}-${tema}.js`));
+  }))];
   return `<!doctype html>
 <html lang="pt-BR">
   <head>
@@ -223,7 +241,7 @@ export function indiceHtml(cenas, formato = { width: 1920, height: 1080 }) {
     <meta name="viewport" content="width=${formato.width}, height=${formato.height}" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <link rel="stylesheet" href="assets/inteiro-brand.css" />
-${arquivos.map((a) => `    <script src="assets/${a}"></script>`).join("\n")}
+${[...arquivos, ...catalogo].map((a) => `    <script src="assets/${a}"></script>`).join("\n")}
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: ${formato.width}px; height: ${formato.height}px; overflow: hidden; background: var(--in-color-background-canvas); }

@@ -31,7 +31,7 @@
       larg: (s, t, mono) => { let w = 0; for (const c of String(s)) w += mono ? 0.6 : /[mwMW@%—]/.test(c) ? 0.84 : /[iljtfrI.,;:!|'’ ]/.test(c) ? 0.38 : /[A-ZÀ-Ý0-9]/.test(c) ? 0.64 : 0.57; return w * t; },
       /** Cor de texto legível sobre um preenchimento da paleta. */ sobre: (c) => (ESCURAS.has(c) ? "branco" : "tinta"),
       /** Caixa com texto centrado. */ cart: (x, y, w, h, s, c = "branco", o = {}) => k.r(x, y, w, h, c, { r: 10, ...o }) + k.x(s, x + w / 2, y + h / 2, o.t || h * 0.42, { cor: k.sobre(c), max: w - 14, peso: o.peso, mono: o.mono }),
-      txt: (v) => (op.texto === undefined || op.texto === "" ? v : String(op.texto)), val: (v) => (op.valor === undefined || op.valor === null || op.valor === "" || !Number.isFinite(Number(op.valor)) ? v : Number(op.valor)),
+      padroes: {}, txt: (v) => (k.padroes.texto === undefined && (k.padroes.texto = v), op.texto === undefined || op.texto === "" ? v : String(op.texto)), val: (v) => (k.padroes.valor === undefined && (k.padroes.valor = v), op.valor === undefined || op.valor === null || op.valor === "" || !Number.isFinite(Number(op.valor)) ? v : Number(op.valor)),
     };
     return k;
   }
@@ -91,7 +91,7 @@
       calendario: (s, cel) => k.r(85, 45, 230, 215, "branco", { r: 12 }) + k.d("M85 90V57Q85 45 97 45H303Q315 45 315 57V90Z", "principal") + [135, 265].map((x) => k.r(x - 5, 33, 10, 24, "metal", { r: 5 })).join("") + k.x(s, 200, 69, 22, { cor: "branco", max: 200 }) + N(28).map((i) => cel(i, 99 + (i % 7) * 29.5, 101 + Math.floor(i / 7) * 38, 25, 31)).join(""),
       matriz: (x, y, col, lin, w, cor, vao = 4, o = {}) => N(col * lin).map((i) => { const c = cor(i % col, Math.floor(i / col), i); return c ? k.r(x + (i % col) * (w + vao), y + Math.floor(i / col) * (w + vao), w, w, c, { r: 5, b: 2.5, ...o }) : ""; }).join(""),
       /** Painel de cena das transições: imagemA/imagemB em opcoes, ou a letra. */
-      cena: (L) => { const f = k.op[`imagem${L}`]; return f ? `<image href="${esc(f)}" x="0" y="0" width="${n(k.W)}" height="${n(k.H)}" preserveAspectRatio="xMidYMid slice"/>` : k.r(0, 0, k.W, k.H, L === "A" ? "principal" : "apoio", { b: 0 }) + k.x(L, k.W / 2, k.H / 2, 130, { cor: "papel", peso: 800 }); },
+      cena: (L) => { k.padroes.imagens = true; const f = k.op[`imagem${L}`]; return f ? `<image href="${esc(f)}" x="0" y="0" width="${n(k.W)}" height="${n(k.H)}" preserveAspectRatio="xMidYMid slice"/>` : k.r(0, 0, k.W, k.H, L === "A" ? "principal" : "apoio", { b: 0 }) + k.x(L, k.W / 2, k.H / 2, 130, { cor: "papel", peso: 800 }); },
       curva: (f, a, b, q = 40) => N(q + 1).map((i) => { const x = a + ((b - a) * i) / q; return [x, f(x)]; }),
       area: (p, base, c, o) => k.pg([[p[0][0], base], ...p, [p[p.length - 1][0], base]], c, o),
       passeio: (q, s, v = 1) => { let y = 0; return N(q).map((i) => (i ? (y += (tempo.ac(i, s) - 0.5) * v) : 0)); },
