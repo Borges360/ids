@@ -1,5 +1,5 @@
 // INTEIRO Objetos — paleta dos objetos 3D e 2D. Único arquivo desta pasta com cor literal.
-// "papel" é a referência clara; "noite" troca o contorno por osso para o desenho aparecer sobre Obsidian.
+// "papel" é a referência clara; "noite" troca o contorno por osso para o desenho aparecer sobre Obsidian; "violeta" escurece o metal, que sumiria no lilás.
 (function (g) {
   "use strict";
   const base = {
@@ -10,7 +10,7 @@
   const temas = {
     papel: base,
     noite: { ...base, fundo: "#111218", contorno: "#DEDAD0", base: "#2B2F3D", corpo: "#4A5168" },
-    violeta: { ...base, fundo: "#D9CCFF" },
+    violeta: { ...base, fundo: "#D9CCFF", metal: "#A3A9BB" },
   };
   const paleta = (tema, cores) => {
     if (tema && !temas[tema]) throw new Error(`INTEIRO Objetos: o tema "${tema}" não existe. Opções: ${Object.keys(temas).join(", ")}.`);
