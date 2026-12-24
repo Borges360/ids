@@ -14,6 +14,7 @@
 - `pack:p0` passa a gerar `@inteiro/motion` e `@inteiro/pi-theme`, exigidos pelo `agent-core` desde a 2.0, e para quando falta um pacote ou um arquivo exportado. O preparo offline do `@inteiro/evaluation` aceita os dois.
 
 ### Fixed
+- Site: as páginas usam a largura padrão do INTEIRO (1120 px) em vez de 768 px, com o texto corrido no limite de leitura de antes. Os catálogos 3D e 2D usam até 1440 px, com 4 colunas em telas de 1366 px, 7 em 1920 px e 8 em 2560 px. As amostras de cor voltam a aparecer em grade.
 - Site: catálogo, biblioteca e demais páginas de componentes mostram cada um dos 55 componentes funcionando, ao lado do código. Um teste reprova componente sem exemplo visual.
 - Ordenação de tabela: a coluna de ações não ganha mais botão, inclusive quando o título é só para leitor de tela (`.in-sr-only`).
 - `Switch` tem aparência de interruptor, `SideNav` é vertical, `Breadcrumbs` mostra separador.

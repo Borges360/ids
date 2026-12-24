@@ -8,8 +8,7 @@
 .obj-temas[hidden], .obj-categoria[hidden], .obj-grade[hidden] { display: none; }
 .obj-total { color: var(--in-color-text-tertiary); font-weight: var(--in-font-weight-regular); }
 .obj-categoria h3, .obj-grupo h3 { margin: 0 0 var(--in-space-300); }
-.obj-catalogo .obj-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--in-space-300); }
-.obj-catalogo .obj-grade--temas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.obj-catalogo .obj-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: var(--in-space-300); }
 .obj-catalogo .obj-grade > li { margin: 0; max-inline-size: none; }
 .obj-cartao {
   display: grid;

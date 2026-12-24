@@ -225,17 +225,20 @@ kbd {
 .appearance select { min-inline-size: 8.5rem; flex: 1 1 auto; }
 .appearance #language { min-inline-size: 14rem; }
 
+/* A coluna segue a largura padrão do INTEIRO; o texto corrido tem limite próprio (.doc p, .doc li, .lede). Catálogos usam a largura maior. */
 .docs-body {
+  --doc-largura: var(--in-layout-content-standard);
   display: grid;
-  grid-template-columns: minmax(0, 48rem) minmax(12rem, 15rem);
+  grid-template-columns: minmax(0, var(--doc-largura)) minmax(12rem, 15rem);
   justify-content: start;
   column-gap: var(--in-space-800);
   align-items: start;
   padding-inline-end: var(--in-space-600);
 }
+.docs-body:has([data-obj-catalogo]) { --doc-largura: var(--in-layout-content-wide); }
 .doc {
   min-inline-size: 0;
-  max-inline-size: min(48rem, 100%);
+  max-inline-size: min(var(--doc-largura), 100%);
   padding: var(--in-space-1000) var(--in-space-800) var(--in-space-1600);
   overflow-wrap: anywhere;
 }
@@ -388,7 +391,7 @@ code, .in-voice-machine { font-family: var(--in-font-family-machine); font-varia
 }
 .copy:hover { color: var(--in-color-text-primary); }
 
-.swatch-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--in-space-300); }
+.doc .swatch-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--in-space-300); }
 .swatch {
   display: grid;
   grid-template-columns: 3.5rem 1fr auto;
@@ -446,7 +449,11 @@ code, .in-voice-machine { font-family: var(--in-font-family-machine); font-varia
 .type-scale, .type-voices { display: flex; flex-direction: column; gap: var(--in-space-400); }
 .type-scale p, .type-voices p { max-inline-size: none; }
 
-.motion-demo { display: grid; gap: var(--in-space-400); }
+.motion-demo { display: grid; gap: var(--in-space-400); max-inline-size: 40rem; }
+.motion-demo > .in-button { justify-self: start; }
+.doc-section > .in-button { align-self: flex-start; }
+/* Prévia de vídeo sozinha na linha: cabe inteira na altura de um notebook. */
+.doc-section > .in-mo-figure { inline-size: 100%; max-inline-size: 56rem; }
 .motion-track {
   container-type: inline-size;
   block-size: 3rem;
