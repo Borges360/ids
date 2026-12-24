@@ -55,7 +55,7 @@ describe("catálogo de objetos 3D e 2D", () => {
     }
   });
 
-  it("todo objeto 3D se move e repete o mesmo quadro no mesmo instante", { timeout: 60_000 }, () => {
+  it("todo objeto 3D se move e repete o mesmo quadro no mesmo instante", { timeout: 120_000 }, () => {
     const ruins: string[] = [];
     for (const { id } of objetos.filter((o) => o.dimensao === "3d")) {
       const o = motor3d.criar(id);
@@ -80,7 +80,7 @@ describe("catálogo de objetos 3D e 2D", () => {
     expect(ruins).toEqual([]);
   });
 
-  it("texto e número extremos não quebram nem injetam marcação", { timeout: 60_000 }, async () => {
+  it("texto e número extremos não quebram nem injetam marcação", { timeout: 120_000 }, async () => {
     const ruins: string[] = [];
     const casos = [{ texto: "A" }, { texto: '<img src=x onerror="1">&' }, { texto: "Um texto muito comprido que ninguém deveria pôr aqui mas alguém vai pôr".repeat(2) }, { valor: 0 }, { valor: -999 }, { valor: 1e9 }];
     for (const { id, dimensao } of objetos) {

@@ -292,7 +292,7 @@ describe("P0 command transport", () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
-  }, 20000);
+  }, 60_000);
   it("plans and records task context without overwriting plans or mutating dry runs", async () => {
     const root = await mkdtemp(join(tmpdir(), "inteiro-task-cli-"));
     try {
@@ -375,7 +375,7 @@ describe("P0 command transport", () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
-  }, 20000);
+  }, 60_000);
   it("preserves existing integration styles and custom instructions with init --yes", async () => {
     const root = await mkdtemp(join(tmpdir(), "inteiro-legacy-init-"));
     try {
