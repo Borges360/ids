@@ -6,14 +6,14 @@
 
   /** "principal:<cor>; apoio:<cor>" → { principal, apoio }. */
   const cores = (s, peca) => Object.fromEntries(String(s || "").split(";").map((p) => p.trim()).filter(Boolean).map((p) => { const i = p.indexOf(":"); if (i < 1) throw erro(peca, `cor "${p}" fora do formato papel:cor.`); return [p.slice(0, i).trim(), p.slice(i + 1).trim()]; }));
-  const opcoes = (o, peca) => ({ tema: o.tema, texto: o.texto, valor: o.valor, velocidade: o.velocidade, fundo: o.fundo, giro: o.giro, inclinacao: o.inclinacao, aproximar: o.aproximar, imagemA: o.imagemA, imagemB: o.imagemB, cores: cores(o.cores, peca) });
+  const opcoes = (o, peca) => ({ tema: o.tema, traco: o.traco || undefined, texto: o.texto, valor: o.valor, velocidade: o.velocidade, fundo: o.fundo, giro: o.giro, inclinacao: o.inclinacao, aproximar: o.aproximar, imagemA: o.imagemA, imagemB: o.imagemB, cores: cores(o.cores, peca) });
   const motor = (nome, k, o, dim) => {
     const m = window[nome];
     if (!m) throw erro(k.peca, `faltam os arquivos do catálogo ${dim} no index.html (assets/objetos).`);
     if (!m.registro[o.objeto]) throw erro(k.peca, `o objeto "${o.objeto}" não está carregado. Confira o id e o arquivo do tema em assets/objetos.`);
     return m;
   };
-  const instante = (t, x, o) => (o.repetir ? t % x.duracao : t);
+  const instante = (t, x, o) => (o.repetir && !x.continuo ? t % x.duracao : t);
 
   registrar("objeto-3d", (k, o) => {
     const m = motor("InteiroObjetos3D", k, o, "3D"), x = m.criar(o.objeto, opcoes(o, k.peca)), c = document.createElement("canvas");

@@ -1,4 +1,4 @@
-# @inteiro/terminal 2.0.2
+# @inteiro/terminal 2.1.0
 
 Contrato INTEIRO Terminal 1.0.0: componentes como projeções em células, estado, ações e modelos independentes de renderer. Entradas optativas `/pi`, `/prompts` e `/linear` isolam host e IO.
 

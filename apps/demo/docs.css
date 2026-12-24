@@ -122,6 +122,14 @@ a:hover { color: var(--in-color-identity-primary-hover); }
   line-height: var(--in-type-caption-line-height);
   font-weight: var(--in-font-weight-regular);
 }
+.nav-division {
+  margin: var(--in-space-300) 0 0;
+  padding: var(--in-space-200) calc(var(--in-border-seam) + var(--in-space-300)) var(--in-space-100);
+  color: var(--in-color-text-primary);
+  font-weight: var(--in-font-weight-semibold);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
 .nav-link:hover { color: var(--in-color-text-primary); background: var(--in-color-background-surface); }
 .nav-link[aria-current="page"] {
   color: var(--in-color-text-primary);

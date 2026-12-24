@@ -9,10 +9,11 @@
 //   packages/motion/hyperframes/assets/inteiro-motion.tokens.js  números do runtime GSAP
 //   packages/motion/hyperframes/assets/inteiro-brand.css         cores do tema escuro, voz e @font-face do kit
 //   packages/motion/kit.catalog.json                             cenas e transições do kit, lidas das composições (MCP)
-//   packages/motion/objetos.catalog.json                         500 objetos 3D e 2D, com o texto e o número padrão de cada um
+//   packages/motion/objetos.catalog.json                         objetos 3D e 2D, com o texto e o número padrão de cada um
 // Cópias para o site (a imagem de deploy só serve apps/demo e alguns dist; ver tests/motion.test.ts):
 //   apps/demo/content/motion-data.js   cópia de packages/motion/src/video-motion.js
 //   apps/demo/content/objetos-data.js  cópia de packages/motion/src/objetos.js
+//   apps/demo/content/objetos-itens.js cópia de packages/motion/src/objetos-itens.js
 //   apps/demo/kit/                     motores e desenhos dos objetos, mais a cópia fixada do Three.js
 //   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
 // Saída não versionada (binários já versionados em packages/composition/fonts):
@@ -26,7 +27,7 @@ import {
   durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeScale,
 } from "../packages/motion/src/video-motion.js";
 import { composicaoHtml, pecas } from "../packages/motion/src/pecas.js";
-import { arquivosDeObjeto, objetos } from "../packages/motion/src/objetos.js";
+import { arquivosDeObjeto, objetos, tracosDoObjeto } from "../packages/motion/src/objetos.js";
 import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -221,22 +222,49 @@ function objetosCatalogJson() {
   const linhas = objetos.map((o) => {
     const x = motores[o.dimensao].criar(o.id);
     for (const t of [0.5, 1.5, 3]) o.dimensao === "3d" ? x.pose(t) : x.svg(t);
-    const { texto, valor, imagens } = x.k.padroes;
-    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}) };
+    const { texto, valor, imagens } = x.k.padroes, papel = globalThis.InteiroPaleta.temas.papel;
+    // Só entram as cores que o desenho pediu à paleta: é a lista do que vale a pena trocar.
+    const cores = Object.fromEntries([...(x.k.usadas ?? [])].filter((c) => !["contorno", "tinta", "papel", "branco", "fundo"].includes(c)).sort().map((c) => [c, papel[c]]));
+    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, tracos: tracosDoObjeto(o) };
     x.destruir();
     return `    ${JSON.stringify(linha)}`;
   });
   return `{\n  "generatedBy": "scripts/generate-motion.mjs",\n  "objetos": [\n${linhas.join(",\n")}\n  ]\n}\n`;
 }
 const objetosSource = lf(await readFile(join(root, "packages/motion/src/objetos.js"), "utf8"));
+// 7. Entrada do pacote para empacotadores: um import por arquivo, com caminho fixo, para cada tema virar um pedaço separado.
+const elementoSource = `// Gerado por scripts/generate-motion.mjs. Não editar.
+// Forma simples de usar o catálogo num projeto com empacotador: import { montar } from "@inteiro/motion/elemento".
+import "../hyperframes/assets/inteiro-elemento.js";
+
+const modulos = {
+${kitFiles.map((file) => `  "${file}": () => import("../hyperframes/assets/${file}"),`).join("\n")}
+};
+const { montar, arquivos, usarCarregador } = globalThis.InteiroObjeto;
+usarCarregador(async (arquivo) => {
+  const modulo = await modulos[arquivo]();
+  // O Three.js é UMD: num módulo ele devolve o que, num <script>, deixaria em window.
+  if (arquivo === "vendor/three.min.js") globalThis.THREE ??= modulo.default ?? modulo;
+});
+export { arquivos, montar };
+`;
+const elementoKit = lf(await readFile(join(assetsDir, "inteiro-elemento.js"), "utf8"));
+const PADROES = objetosCatalogJson(), exemplosSource = `// Gerado por scripts/generate-motion.mjs. Não editar. Padrões reais dos itens que as páginas "Como usar" mostram.
+export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).objetos.filter((o) => o.tema === "castor" || ["3d-tecnologia-pente-de-memoria", "2d-geral-barras-verticais"].includes(o.id)).map(({ id, texto, valor, giro, cores, imagens }) => [id, { texto, valor, giro, cores, imagens }])), null, 2)};
+`;
+const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 const outputs = [
   ["packages/motion/css/video-tokens.css", videoTokensCss()],
   ["apps/demo/content/motion-data.js", siteData],
   ["apps/demo/motion.css", siteCss],
-  ["packages/motion/objetos.catalog.json", objetosCatalogJson()],
+  ["packages/motion/objetos.catalog.json", PADROES],
+  ["apps/demo/content/objetos-padroes.js", exemplosSource],
   ["apps/demo/content/objetos-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos.js. Não editar.\n${objetosSource}`],
+  ["apps/demo/content/objetos-itens.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos-itens.js. Não editar.\n${itensSource}`],
   ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),
+  ["apps/demo/kit/inteiro-elemento.js", elementoKit],
+  ["packages/motion/src/elemento.js", elementoSource],
   ["apps/demo/kit/inteiro-brand.css", brandCss()],
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],

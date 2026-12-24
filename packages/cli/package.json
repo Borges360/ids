@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/cli",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "INTEIRO CLI — init, tokens, themes, skills, agents, audit, migrate",
   "type": "module",
   "bin": {
@@ -18,14 +18,14 @@
     "build": "node --experimental-strip-types ./src/cli.ts --help"
   },
   "dependencies": {
-    "@inteiro/agent-core": "2.0.2",
-    "@inteiro/composition": "^2.0.2",
-    "@inteiro/contracts": "^2.0.2",
-    "@inteiro/evaluation": "^2.0.2",
-    "@inteiro/lint": "^2.0.2",
-    "@inteiro/motion": "^2.0.2",
-    "@inteiro/tokens": "2.0.2",
-    "@inteiro/visual": "2.0.2"
+    "@inteiro/agent-core": "2.1.0",
+    "@inteiro/composition": "^2.1.0",
+    "@inteiro/contracts": "^2.1.0",
+    "@inteiro/evaluation": "^2.1.0",
+    "@inteiro/lint": "^2.1.0",
+    "@inteiro/motion": "^2.1.0",
+    "@inteiro/tokens": "2.1.0",
+    "@inteiro/visual": "2.1.0"
   },
   "engines": {
     "node": ">=22.14"

@@ -8,14 +8,14 @@ export interface DemoStorage {
 export function normalizeDemoLocale(value: unknown): DemoLocale;
 export function demoText(locale: DemoLocale, key: string): string;
 export function demoGroupLabel(locale: DemoLocale, group: string): string;
-export function demoItemLabel(locale: DemoLocale, id: string, fallback: string): string;
+export function demoItemLabel(locale: DemoLocale, id: string, fallback: string, english?: string): string;
 export function demoPageTitle(
   locale: DemoLocale,
-  page: Pick<DemoPage, "id" | "title">,
+  page: Pick<DemoPage, "id" | "title" | "titleEn">,
 ): string;
 export function demoPageLede(
   locale: DemoLocale,
-  page: Pick<DemoPage, "id" | "lede">,
+  page: Pick<DemoPage, "id" | "lede" | "ledeEn">,
 ): string;
 export function applyDemoLocale(documentRef: any, requestedLocale: DemoLocale): DemoLocale;
 export function initDemoLanguage(
