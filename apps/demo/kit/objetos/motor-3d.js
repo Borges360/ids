@@ -67,8 +67,8 @@
     k.usadas = usadas; k.fonte = FONTE; k.lixo = lixo; k.textos = textos; return k;
   }
 
-  /** Traço de cada item: o pedido ou o padrão do tema. Os gerais nascem no traço INTEIRO. */
-  const qualTraco = (id, op) => { const v = op.traco || (id.startsWith("3d-geral-") ? "inteiro" : "liso"); if (v !== "liso" && !g.InteiroTraco3D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco3D.nomes.join(", ")}, liso.`); return v; };
+  /** Traço de cada item: o pedido ou o padrão do tema. Todos nascem lisos; só o castor nasce no traço INTEIRO. */
+  const qualTraco = (id, op) => { const v = op.traco || (id === "3d-geral-mascote" ? "inteiro" : "liso"); if (v !== "liso" && !g.InteiroTraco3D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco3D.nomes.join(", ")}, liso.`); return v; };
   /** Cria um objeto. opcoes: tema, traco, cores, texto, valor, giro, inclinacao, aproximar, velocidade. */
   function criar(id, opcoes) {
     const def = registro[id]; if (!def) throw erro(`"${id}" não existe. Consulte InteiroObjetos3D.ids().`);

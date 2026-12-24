@@ -38,8 +38,8 @@
     return k;
   }
 
-  /** Traço de cada item: o pedido ou o padrão do tema. Os gerais nascem no traço INTEIRO; o castor cuida dos próprios traços. */
-  const qualTraco = (id, op) => { const v = op.traco || (id.startsWith("2d-geral-") ? "inteiro" : "liso"); if (v !== "liso" && !id.startsWith("2d-castor-") && !g.InteiroTraco2D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco2D.nomes.join(", ")}, liso.`); return v; };
+  /** Traço de cada item: o pedido ou o padrão do tema. Todos nascem lisos; o castor cuida dos próprios traços. */
+  const qualTraco = (id, op) => { const v = op.traco || "liso"; if (v !== "liso" && !id.startsWith("2d-castor-") && !g.InteiroTraco2D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco2D.nomes.join(", ")}, liso.`); return v; };
   /** Cria um elemento. opcoes: tema, traco, cores, texto, valor, proporcao, fundo, velocidade, imagemA, imagemB. */
   function criar(id, opcoes) {
     const def = registro[id]; if (!def) throw erro(`"${id}" não existe. Consulte InteiroObjetos2D.ids().`);
