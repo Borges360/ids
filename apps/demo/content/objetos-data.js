@@ -19,17 +19,32 @@ export const objetos = Object.freeze(
   ),
 );
 
-/** Ordem de carga dos arquivos de cada dimensão, a partir de assets/. */
-export const arquivosDeObjeto = Object.freeze({
-  "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/mapas.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js", ...Object.keys(temasDeObjeto).map((t) => `objetos/3d-${t}.js`)],
-  "2d": ["objetos/paleta.js", "objetos/mapas.js", "objetos/motor-2d.js", "objetos/modelos-2d.js", ...Object.keys(temasDeObjeto).map((t) => `objetos/2d-${t}.js`)],
-});
+const BASE = {
+  "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js"],
+  "2d": ["objetos/paleta.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
+};
+const DO_CASTOR = { "3d": ["objetos/castor-poses.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js"] };
+/** Todos os arquivos de cada dimensão, em ordem de carga, a partir de assets/. */
+export const arquivosDeObjeto = Object.freeze(Object.fromEntries(["3d", "2d"].map((d) => [d, [...BASE[d], ...DO_CASTOR[d], ...Object.keys(temasDeObjeto).map((t) => `objetos/${d}-${t}.js`)]])));
+/** Só os arquivos que um item usa. */
+export const arquivosDoObjeto = (o) => [...BASE[o.dimensao], ...(o.tema === "castor" || o.id === "3d-geral-mascote" ? DO_CASTOR[o.dimensao] : []), `objetos/${o.dimensao}-${o.tema}.js`];
+
+const TRACOS_3D = ["inteiro", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela"];
+/** O castor é um personagem pronto: aparece no tema castor e no item Mascote. */
+const ehCastor = (o) => o.tema === "castor" || o.id === "3d-geral-mascote";
+/** Traços que o item aceita; o primeiro é o padrão dele. */
+export const tracosDoObjeto = (o) => {
+  if (ehCastor(o)) return o.dimensao === "3d" ? TRACOS_3D : ["inteiro", "linha", "gravura", "aquarela"];
+  const todos = o.dimensao === "3d" ? [...TRACOS_3D, "liso"] : ["inteiro", "liso"];
+  return o.tema === "geral" ? todos : ["liso", ...todos.filter((t) => t !== "liso")];
+};
 
 /** Opções aceitas por criar(id, opcoes). `em` diz em qual dimensão a opção vale. */
 export const opcoesDeObjeto = Object.freeze([
   { id: "texto", tipo: "texto", em: ["3d", "2d"], para: "Troca o texto do objeto. Listas usam o mesmo separador do valor padrão (/, ; ou :)." },
   { id: "valor", tipo: "número", em: ["3d", "2d"], para: "Troca o número: porcentagem, preço, quantidade." },
   { id: "tema", tipo: "papel | noite | violeta", em: ["3d", "2d"], para: "Fundo e contorno. noite tem contorno claro, para fundo escuro." },
+  { id: "traco", tipo: "inteiro | linha | gravura | aquarela | liso…", em: ["3d", "2d"], para: "Jeito de desenhar. inteiro vai da gravura exata à aquarela solta; liso é cor chapada com contorno. A lista de cada item vem em tracos." },
   { id: "cores", tipo: "objeto { papel: cor }", em: ["3d", "2d"], para: "Troca cores da paleta por papel: principal, destaque, apoio, ouro, azul, perigo, corpo, metal…" },
   { id: "fundo", tipo: "verdadeiro | falso", em: ["3d", "2d"], para: "falso deixa o fundo transparente, para sobrepor a um vídeo." },
   { id: "velocidade", tipo: "número", em: ["3d", "2d"], para: "1 é o ritmo normal; 0.5 leva o dobro do tempo." },
@@ -58,28 +73,60 @@ const opcoesDaCli = (valores) =>
   Object.entries(valores).filter(([, v]) => !/["`$\\!%\r\n]/.test(String(v))).map(([k, v]) =>
     String(v).startsWith("-") ? (String(v).includes("=") ? "" : ` "--${k}=${v}"`) : ` --${k} ${/^[\w.]+$/.test(String(v)) ? v : `"${v}"`}`).join("");
 
-/** Trechos prontos para um objeto: importar, implementar na página, implementar no vídeo e pedir pela CLI. */
-export function codigoDeObjeto(id, opcoes) {
+const CORES_DE_PARAMETRO = ["principal", "destaque", "apoio", "ouro", "azul", "perigo", "madeira", "suave", "metal", "corpo", "base"];
+/**
+ * Lista completa de parâmetros de um item, com os valores em uso: o que você escolheu ou o padrão dele.
+ * `padroes` vem do catálogo: texto, valor, giro e cores (papel → cor) que o item usa.
+ */
+export function parametrosDoObjeto(id, opcoes = {}, padroes = {}) {
+  const o = objetos.find((item) => item.id === id), tresD = o.dimensao === "3d", tracos = tracosDoObjeto(o), linhas = [["objeto", id, "id no catálogo"]];
+  const poe = (nome, padrao, nota) => { const v = opcoes[nome] ?? padrao; if (v !== undefined) linhas.push([nome, v, nota]); };
+  poe("texto", padroes.texto, "o que está escrito; mantenha os separadores");
+  poe("valor", padroes.valor, "o número mostrado");
+  poe("tema", "papel", "papel, noite ou violeta");
+  poe("traco", tracos[0], tracos.join(", "));
+  const usadas = Object.fromEntries(CORES_DE_PARAMETRO.filter((c) => padroes.cores?.[c] && (!["metal", "corpo", "base"].includes(c) || (opcoes.tema ?? "papel") === "papel")).map((c) => [c, padroes.cores[c]])), cores = { ...usadas, ...opcoes.cores };
+  if (Object.keys(cores).length) linhas.push(["cores", cores, "só as que este item usa"]);
+  poe("fundo", true, "false deixa transparente");
+  poe("velocidade", 1, "0.5 leva o dobro do tempo");
+  if (tresD) { poe("giro", padroes.giro ?? -22, "graus"); poe("inclinacao", ehCastor(o) ? 6 : 22, "altura da câmera, em graus"); poe("aproximar", 1, "1.5 chega mais perto"); }
+  poe("proporcao", 1.333, "largura ÷ altura: 1.778 é 16:9, 0.5625 é 9:16");
+  poe("imagemA", padroes.imagens ? "" : undefined, "imagem da primeira cena"); poe("imagemB", padroes.imagens ? "" : undefined, "imagem da segunda cena");
+  linhas.push(["repetir", true, "false toca uma vez e para no fim"], ["rotulo", o.nome, "lido em voz alta por leitores de tela"]);
+  return linhas;
+}
+
+/** Trechos prontos para um objeto: a tag, a lista de parâmetros, o pacote, o vídeo, a CLI e o controle manual do tempo. */
+export function codigoDeObjeto(id, opcoes, padroes) {
   const o = objetos.find((item) => item.id === id);
   if (!o) throw new Error(`O objeto "${id}" não existe.`);
   const d = o.dimensao, tresD = d === "3d", api = tresD ? "InteiroObjetos3D" : "InteiroObjetos2D", nome = id.slice(3), escolhas = variaveisDeObjeto(opcoes);
-  const arquivos = arquivosDeObjeto[d].filter((a) => !/objetos\/[23]d-/.test(a) || a.endsWith(`/${d}-${o.tema}.js`));
-  const importar = [`<link rel="stylesheet" href="assets/inteiro-brand.css" />`, ...arquivos.map((a) => `<script src="assets/${a}"></script>`)].join("\n");
-  const pagina = `${tresD ? `<canvas id="cena" width="960" height="720"></canvas>` : `<div id="cena" style="width: 100%; max-width: 960px"></div>`}
+  const arquivos = arquivosDoObjeto(o), lista = parametrosDoObjeto(id, opcoes, padroes);
+  // Um "</script>" no texto fecharia o bloco da página.
+  const seguro = (v) => JSON.stringify(v).replaceAll("</", "<\\/"), chave = (v) => (typeof v === "object" ? `{ ${Object.entries(v).map(([k, x]) => `${k}: ${seguro(x)}`).join(", ")} }` : seguro(v));
+  const objetoJs = `const parametros = {\n${lista.map(([k, v, nota]) => `  ${k}: ${chave(v)}, // ${nota}`).join("\n")}\n};`;
+  const atributos = Object.entries({ ...escolhas, ...(opcoes?.proporcao ? { proporcao: opcoes.proporcao } : {}) }).map(([k, v]) => ` ${k.replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)}="${String(v).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")}"`).join("");
+  const importar = `<script src="assets/inteiro-elemento.js"></script>`;
+  const componente = `${importar}\n\n<inteiro-objeto objeto="${id}"${atributos}></inteiro-objeto>`;
+  const pagina = `<div id="cena"></div>
+
+${importar}
+<script>
+${objetoJs.replace(/^/gm, "  ")}
+
+  const cena = InteiroObjeto.montar("#cena", parametros);
+  // Depois: cena.atualizar({ tema: "noite" }), cena.pausar(), cena.tocar(), cena.ir(1.5), cena.destruir()
+</script>`;
+  const pacote = `import { montar } from "@inteiro/motion/elemento";\n\n${objetoJs}\n\nconst cena = montar(document.getElementById("cena"), parametros);`;
+  const manual = `<link rel="stylesheet" href="assets/inteiro-brand.css" />
+${arquivos.map((a) => `<script src="assets/${a}"></script>`).join("\n")}
+
+${tresD ? `<canvas id="cena" width="960" height="720"></canvas>` : `<div id="cena" style="width: 100%; max-width: 960px"></div>`}
 <script>
   const alvo = document.getElementById("cena");
-  const objeto = ${api}.criar("${id}"${literal(opcoes)});
-  const inicio = performance.now();
-  function quadro(agora) {
-    const t = ((agora - inicio) / 1000) % objeto.duracao;
-    ${api}.pintar(alvo, objeto, t);
-    requestAnimationFrame(quadro);
-  }
-  ${tresD ? "objeto.pronto" : `${api}.fontes`}.then(() => {
-    // Quem pediu menos movimento vê um quadro parado.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ${api}.pintar(alvo, objeto, objeto.duracao * 0.6);
-    else requestAnimationFrame(quadro);
-  });
+  const objeto = ${api}.criar("${id}"${literal(opcoes).replaceAll("</", "<\\/")});
+  // O mesmo instante, em segundos, dá sempre o mesmo quadro.
+  ${tresD ? "objeto.pronto" : `${api}.fontes`}.then(() => ${api}.pintar(alvo, objeto, 1.5));
 </script>`;
   const valores = JSON.stringify({ objeto: id, ...escolhas }).replaceAll("&", "&amp;").replaceAll("'", "&#39;");
   const video = `<!-- no <head> do index.html -->
@@ -89,6 +136,6 @@ ${["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", ...arqui
 <div id="${nome}" data-composition-id="${nome}" data-composition-src="compositions/${nome}.html"
   data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"
   data-variable-values='${valores}'></div>`;
-  const cli = `npx inteiro motion init --out meu-video\nnpx inteiro motion add ${id} --id ${nome} --out meu-video${opcoesDaCli(escolhas)}`;
-  return { importar, pagina, video, cli, arquivos: ["inteiro-brand.css", ...arquivos] };
+  const cli = `npx inteiro motion init --out meu-video\nnpx inteiro motion add ${id} --id ${nome} --out meu-video --inserir --inicio 0${opcoesDaCli(escolhas)}`;
+  return { importar, componente, pagina, pacote, video, cli, manual, parametros: Object.fromEntries(lista.map(([k, v]) => [k, v])), arquivos: ["inteiro-elemento.js", "inteiro-brand.css", ...arquivos] };
 }

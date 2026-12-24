@@ -67,6 +67,7 @@ Comandos:
     --so-objetos               Só o necessário para usar os objetos numa página
   motion add <id> --out <pasta> [--id <nome>] [--tema noite --texto "..."]
                                Cria a composição do item no kit e mostra como chamá-la
+    --inserir [--inicio 5]     Já põe a cena e os scripts no index.html do vídeo
 
   vendor --out <pasta>         Copia CSS, fontes e JS para sistemas sem npm (nomes estáveis)
     --check                    Falha se a cópia divergir da versão do IDS; use no CI

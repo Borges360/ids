@@ -1,5 +1,5 @@
 // Anima o catálogo 3D e 2D: só o que está na tela, com um relógio único e orçamento de tempo por quadro.
-import { arquivosDeObjeto, codigoDeObjeto, objetos, opcoesDeObjeto } from "./content/objetos-data.js";
+import { arquivosDeObjeto, codigoDeObjeto, objetos, opcoesDeObjeto, tracosDoObjeto } from "./content/objetos-data.js";
 import { buscaObjetos, cartoesDeObjeto, enderecoDeObjeto, nomeNoEndereco } from "./content/objetos.js";
 import { esc } from "./content/format.js";
 
@@ -21,6 +21,20 @@ function script(arquivo) {
     }));
   }
   return carregados.get(arquivo);
+}
+/** Liga os castores vivos da página do mascote. Usa a mesma tag que a documentação ensina, com os arquivos já carregados pelo catálogo. */
+async function ligaElementos(article, locale) {
+  const nos = [...article.querySelectorAll("inteiro-objeto")];
+  if (!nos.length) return;
+  await script("inteiro-elemento.js");
+  window.InteiroObjeto.usarCarregador(script);
+  const pausa = article.querySelector("[data-castor-pausa]"), pares = [...article.querySelectorAll("[data-castor] inteiro-objeto")];
+  let tocando = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rotulo = () => { pausa.textContent = locale === "en" ? (tocando ? "Pause" : "Play") : tocando ? "Pausar" : "Reproduzir"; pausa.setAttribute("aria-pressed", String(!tocando)); };
+  if (!pausa) return;
+  pausa.hidden = !tocando;
+  pausa.addEventListener("click", () => { tocando = !tocando; for (const no of pares) no.controle?.[tocando ? "tocar" : "pausar"](); rotulo(); });
+  rotulo();
 }
 const POR_ID = new Map(objetos.map((o) => [o.id, o]));
 const deTema = (arquivo) => /objetos\/[23]d-/.test(arquivo);
@@ -56,6 +70,7 @@ export function bindObjetos(article, locale) {
   encerrar?.();
   encerrar = null;
   const raiz = article.querySelector("[data-obj-catalogo]");
+  ligaElementos(article, locale).catch(console.error);
   if (!raiz) return () => false;
   const d = raiz.dataset.objCatalogo, tema = raiz.dataset.objTema, t = (pt, en) => (locale === "en" ? en : pt);
   const busca = raiz.querySelector("[data-obj-busca]"), paleta = raiz.querySelector("[data-obj-paleta]");
@@ -146,12 +161,13 @@ export function bindObjetos(article, locale) {
   function abre(id) {
     const info = POR_ID.get(id), dialogo = document.createElement("dialog"), base = m.criar(id);
     base[d === "3d" ? "pose" : "svg"](1);
-    const padroes = base.k.padroes, giroPadrao = Math.round(base.giro ?? 0), C = base.k.C;
+    const padroes = base.k.padroes, giroPadrao = Math.round(base.giro ?? 0), C = base.k.C, usadas = [...base.k.usadas], tracos = tracosDoObjeto(info), inclinacaoPadrao = info.tema === "castor" || id === "3d-geral-mascote" ? 6 : 22;
+    const doItem = { ...padroes, ...(d === "3d" ? { giro: giroPadrao } : {}), cores: Object.fromEntries(usadas.map((c) => [c, C[c]])) };
     base.destruir();
     const ops = { tema: paleta.value }, tem = (o) => opcoesDeObjeto.some((x) => x.id === o && x.em.includes(d));
     const campo = (rotulo, controle, extra = "") => `<label class="in-field ${extra}"><span class="in-field__label">${rotulo}</span>${controle}</label>`;
     const faixa = (nome, min, max, passoDe, valor) => `<input type="range" data-op="${nome}" min="${min}" max="${max}" step="${passoDe}" value="${valor}" />`;
-    const trecho = (chave, titulo) => `<section><h3 class="obj-sub">${titulo}</h3><figure class="code"><figcaption><span class="in-voice-machine">${chave === "mcp" ? "inteiro_get_objects" : chave === "cli" ? "Terminal" : "HTML"}</span><button type="button" class="copy" data-copy>${t("Copiar", "Copy")}</button></figcaption><pre tabindex="0"><code data-obj-codigo="${chave}"></code></pre></figure></section>`;
+    const trecho = (chave, titulo) => `<section><h3 class="obj-sub">${titulo}</h3><figure class="code"><figcaption><span class="in-voice-machine">${chave === "mcp" ? "inteiro_get_objects" : chave === "cli" ? "Terminal" : chave === "pacote" ? "JavaScript" : "HTML"}</span><button type="button" class="copy" data-copy>${t("Copiar", "Copy")}</button></figcaption><pre tabindex="0"><code data-obj-codigo="${chave}"></code></pre></figure></section>`;
     dialogo.className = "in-dialog obj-painel";
     dialogo.setAttribute("aria-labelledby", "obj-titulo");
     dialogo.innerHTML = `<div class="obj-topo"><div><h2 id="obj-titulo" lang="pt-BR">${esc(info.nome)}</h2><p lang="pt-BR">${esc(info.uso)} · ${esc(info.movimento)}</p><p class="in-voice-machine obj-id">${esc(id)} <button type="button" class="copy" data-copy-text="${esc(id)}">${t("Copiar id", "Copy id")}</button> <button type="button" class="copy" data-copy-text="${esc(new URL(enderecoDeObjeto(info), location.href).href)}">${t("Copiar link", "Copy link")}</button></p></div><button type="button" class="in-button in-button--secondary" data-obj-fecha>${t("Fechar", "Close")}</button></div>
@@ -160,12 +176,13 @@ export function bindObjetos(article, locale) {
 ${padroes.texto !== undefined ? campo(t("Texto", "Text"), `<input class="in-input" type="text" data-op="texto" lang="pt-BR" value="${esc(padroes.texto)}" />`, "obj-largo") : ""}
 ${padroes.valor !== undefined ? campo(t("Número", "Number"), `<input class="in-input" type="number" step="any" data-op="valor" value="${padroes.valor}" />`) : ""}
 ${campo(t("Tema", "Theme"), `<select class="in-input" data-op="tema">${[["papel", t("Papel", "Paper")], ["noite", t("Noite", "Night")], ["violeta", t("Violeta", "Violet")]].map(([v, n]) => `<option value="${v}"${v === ops.tema ? " selected" : ""}>${n}</option>`).join("")}</select>`)}
+${tracos.length > 1 ? campo(t("Traço", "Drawing style"), `<select class="in-input" data-op="traco">${tracos.map((n) => `<option value="${n}">${n}</option>`).join("")}</select>`) : ""}
 ${tem("proporcao") ? campo(t("Proporção", "Aspect ratio"), `<select class="in-input" data-op="proporcao">${PROPORCOES.map(([n], i) => `<option value="${i}">${n}</option>`).join("")}</select>`) : ""}
 ${campo(t("Velocidade", "Speed"), faixa("velocidade", 0.25, 2, 0.05, 1))}
-${tem("giro") ? campo(t("Giro", "Rotation"), faixa("giro", -180, 180, 1, giroPadrao)) + campo(t("Altura da câmera", "Camera height"), faixa("inclinacao", -10, 80, 1, 22)) + campo(t("Aproximação", "Zoom"), faixa("aproximar", 0.6, 2, 0.05, 1)) : ""}
-${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de destaque", "Accent color")], ["apoio", t("Cor de apoio", "Support color")]].map(([c, n]) => campo(n, `<input type="color" data-cor="${c}" value="${C[c].toLowerCase()}" />`)).join("")}
+${tem("giro") ? campo(t("Giro", "Rotation"), faixa("giro", -180, 180, 1, giroPadrao)) + campo(t("Altura da câmera", "Camera height"), faixa("inclinacao", -10, 80, 1, inclinacaoPadrao)) + campo(t("Aproximação", "Zoom"), faixa("aproximar", 0.6, 2, 0.05, 1)) : ""}
+${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de destaque", "Accent color")], ["apoio", t("Cor de apoio", "Support color")], ["ouro", t("Cor ouro", "Gold color")], ["azul", t("Cor azul", "Blue color")], ["perigo", t("Cor de perigo", "Danger color")], ["madeira", t("Cor de madeira", "Wood color")]].filter(([c]) => usadas.includes(c) && /^#[0-9a-f]{6}$/i.test(C[c])).map(([c, n]) => campo(n, `<input type="color" data-cor="${c}" value="${C[c].toLowerCase()}" />`)).join("")}
 <label class="obj-marca"><input type="checkbox" data-op="fundo" checked /> ${t("Mostrar fundo", "Show background")}</label></div><p class="in-field-help" data-obj-aviso role="alert"></p><button type="button" class="in-button in-button--secondary" data-obj-padrao>${t("Voltar ao padrão", "Reset")}</button></div>
-<div class="obj-codigos">${trecho("importar", t("Importar", "Import"))}${trecho("pagina", t("Implementar numa página", "Use on a page"))}${trecho("video", t("Implementar num vídeo", "Use in a video"))}${trecho("cli", t("Pela CLI", "With the CLI"))}${trecho("mcp", t("Pelo MCP", "Through MCP"))}</div>`;
+<div class="obj-codigos">${trecho("componente", t("Numa página: a tag", "On a page: the tag"))}${trecho("pagina", t("Numa página: a lista de parâmetros", "On a page: the parameter list"))}${trecho("pacote", t("Com React, Vite ou outro empacotador", "With React, Vite or another bundler"))}${trecho("cli", t("Num vídeo", "In a video"))}${trecho("mcp", t("Pelo MCP", "Through MCP"))}<details><summary>${t("Avançado: controlar cada quadro", "Advanced: control every frame")}</summary>${trecho("manual", t("Página, com o motor direto", "Page, using the engine directly"))}${trecho("video", t("Vídeo, colando à mão", "Video, pasting by hand"))}</details></div>`;
     article.append(dialogo);
     const q = (s) => dialogo.querySelector(s), palco = q(".obj-tela--grande"), toca = q("[data-obj-toca]"), instante = q("[data-obj-instante]"), saida = q("[data-obj-relogio]"), avisoPainel = q("[data-obj-aviso]");
     let objeto = null, alvo = null, agoraT = tocando ? 0 : PARADO, toca1 = tocando, ultimo = 0;
@@ -179,9 +196,10 @@ ${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de desta
         if (nome === "texto" && bruto !== String(padroes.texto) && bruto !== "") o.texto = bruto;
         if (nome === "valor" && bruto !== "" && Number(bruto) !== padroes.valor) o.valor = Number(bruto);
         if (nome === "tema" && bruto !== "papel") o.tema = bruto;
+        if (nome === "traco" && bruto !== tracos[0]) o.traco = bruto;
         if (nome === "proporcao" && bruto !== "0") o.proporcao = Math.round(PROPORCOES[Number(bruto)][1] * 1000) / 1000;
         if (nome === "fundo" && !bruto) o.fundo = false;
-        const padrao = { velocidade: 1, giro: giroPadrao, inclinacao: 22, aproximar: 1 }[nome];
+        const padrao = { velocidade: 1, giro: giroPadrao, inclinacao: inclinacaoPadrao, aproximar: 1 }[nome];
         if (padrao !== undefined && Number(bruto) !== padrao) o[nome] = Number(bruto);
       }
       for (const c of dialogo.querySelectorAll("[data-cor]")) if (c.value.toLowerCase() !== C[c.dataset.cor].toLowerCase()) cores[c.dataset.cor] = c.value;
@@ -209,7 +227,7 @@ ${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de desta
       instante.max = String(objeto.duracao);
       agoraT = Math.min(agoraT, objeto.duracao);
       pinta();
-      const c = codigoDeObjeto(id, o);
+      const c = codigoDeObjeto(id, o, doItem);
       const mcp = JSON.stringify({ id, ...(Object.keys(o).length ? { options: o } : {}) }, null, 2);
       for (const no of dialogo.querySelectorAll("[data-obj-codigo]")) no.textContent = no.dataset.objCodigo === "mcp" ? mcp : c[no.dataset.objCodigo];
     }

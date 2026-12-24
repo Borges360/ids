@@ -27,7 +27,7 @@ import {
   durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeScale,
 } from "../packages/motion/src/video-motion.js";
 import { composicaoHtml, pecas } from "../packages/motion/src/pecas.js";
-import { arquivosDeObjeto, objetos } from "../packages/motion/src/objetos.js";
+import { arquivosDeObjeto, objetos, tracosDoObjeto } from "../packages/motion/src/objetos.js";
 import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -222,14 +222,33 @@ function objetosCatalogJson() {
   const linhas = objetos.map((o) => {
     const x = motores[o.dimensao].criar(o.id);
     for (const t of [0.5, 1.5, 3]) o.dimensao === "3d" ? x.pose(t) : x.svg(t);
-    const { texto, valor, imagens } = x.k.padroes;
-    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}) };
+    const { texto, valor, imagens } = x.k.padroes, papel = globalThis.InteiroPaleta.temas.papel;
+    // Só entram as cores que o desenho pediu à paleta: é a lista do que vale a pena trocar.
+    const cores = Object.fromEntries([...(x.k.usadas ?? [])].filter((c) => !["contorno", "tinta", "papel", "branco", "fundo"].includes(c)).sort().map((c) => [c, papel[c]]));
+    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, tracos: tracosDoObjeto(o) };
     x.destruir();
     return `    ${JSON.stringify(linha)}`;
   });
   return `{\n  "generatedBy": "scripts/generate-motion.mjs",\n  "objetos": [\n${linhas.join(",\n")}\n  ]\n}\n`;
 }
 const objetosSource = lf(await readFile(join(root, "packages/motion/src/objetos.js"), "utf8"));
+// 7. Entrada do pacote para empacotadores: um import por arquivo, com caminho fixo, para cada tema virar um pedaço separado.
+const elementoSource = `// Gerado por scripts/generate-motion.mjs. Não editar.
+// Forma simples de usar o catálogo num projeto com empacotador: import { montar } from "@inteiro/motion/elemento".
+import "../hyperframes/assets/inteiro-elemento.js";
+
+const modulos = {
+${kitFiles.map((file) => `  "${file}": () => import("../hyperframes/assets/${file}"),`).join("\n")}
+};
+const { montar, arquivos, usarCarregador } = globalThis.InteiroObjeto;
+usarCarregador(async (arquivo) => {
+  const modulo = await modulos[arquivo]();
+  // O Three.js é UMD: num módulo ele devolve o que, num <script>, deixaria em window.
+  if (arquivo === "vendor/three.min.js") globalThis.THREE ??= modulo.default ?? modulo;
+});
+export { arquivos, montar };
+`;
+const elementoKit = lf(await readFile(join(assetsDir, "inteiro-elemento.js"), "utf8"));
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 const outputs = [
@@ -240,6 +259,8 @@ const outputs = [
   ["apps/demo/content/objetos-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos.js. Não editar.\n${objetosSource}`],
   ["apps/demo/content/objetos-itens.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos-itens.js. Não editar.\n${itensSource}`],
   ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),
+  ["apps/demo/kit/inteiro-elemento.js", elementoKit],
+  ["packages/motion/src/elemento.js", elementoSource],
   ["apps/demo/kit/inteiro-brand.css", brandCss()],
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],

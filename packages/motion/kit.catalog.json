@@ -1466,6 +1466,12 @@
           ]
         },
         {
+          "id": "traco",
+          "type": "string",
+          "label": "Traço: inteiro, linha, gravura, liso… (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
           "id": "cores",
           "type": "string",
           "label": "Cores: papel:cor; papel:cor",
@@ -2669,6 +2675,12 @@
               "label": "Violeta"
             }
           ]
+        },
+        {
+          "id": "traco",
+          "type": "string",
+          "label": "Traço: inteiro, linha, gravura, liso… (vazio = padrão do objeto)",
+          "default": ""
         },
         {
           "id": "cores",

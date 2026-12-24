@@ -168,7 +168,7 @@ export const MCP_TOOLS = [
   {
     name: "inteiro_get_objects",
     description:
-      `Catálogo de ${OBJECT_COUNTS["3d"]} objetos 3D e ${OBJECT_COUNTS["2d"]} elementos 2D animados para vídeo e página: gráficos, transições, cenários, escrita, mercado, hardware, IA, segurança, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia e história. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (importar, página, vídeo HyperFrames e CLI). options aplica texto, valor, tema e cores ao código.`,
+      `Catálogo de ${OBJECT_COUNTS["3d"]} objetos 3D e ${OBJECT_COUNTS["2d"]} elementos 2D animados para vídeo e página: gráficos, transições, cenários, escrita, mercado, hardware, IA, segurança, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia, história e o castor, mascote oficial. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (tag, lista de parâmetros, pacote, vídeo HyperFrames e CLI). options aplica texto, valor, tema, traço e cores ao código.`,
     inputSchema: {
       type: "object",
       properties: {
@@ -183,6 +183,7 @@ export const MCP_TOOLS = [
             texto: { type: "string", maxLength: 600 },
             valor: { type: "number" },
             tema: { type: "string", enum: ["papel", "noite", "violeta"] },
+            traco: { type: "string", enum: ["inteiro", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela", "liso"] },
             cores: { type: "object", additionalProperties: { type: "string", maxLength: 40 } },
             fundo: { type: "boolean" },
             velocidade: { type: "number" },

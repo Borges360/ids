@@ -2,7 +2,7 @@
 // o catálogo servido aos agentes (kit.catalog.json) e a página Biblioteca da documentação.
 // O desenho de cada peça mora em hyperframes/assets/inteiro-<categoria>.js, registrado com o mesmo id.
 
-import { arquivosDeObjeto } from "./objetos.js";
+import { arquivosDoObjeto } from "./objetos.js";
 
 export const categorias = Object.freeze([
   { id: "marca", nome: "Marca e narrativa", descricao: "Abertura, capítulo, identificação, citação e encerramento." },
@@ -169,7 +169,7 @@ const transicoes = [
 ];
 
 const opcional = (id, label) => texto(id, `${label} (vazio = padrão do objeto)`, "");
-const doCatalogo = (exemplo) => [texto("objeto", "Id do catálogo", exemplo, 80), opcional("texto", "Texto"), opcional("valor", "Número"), opcao("tema", "Tema", "papel", [["papel", "Papel"], ["noite", "Noite"], ["violeta", "Violeta"]]),
+const doCatalogo = (exemplo) => [texto("objeto", "Id do catálogo", exemplo, 80), opcional("texto", "Texto"), opcional("valor", "Número"), opcao("tema", "Tema", "papel", [["papel", "Papel"], ["noite", "Noite"], ["violeta", "Violeta"]]), opcional("traco", "Traço: inteiro, linha, gravura, liso…"),
   texto("cores", "Cores: papel:cor; papel:cor", ""), sim("fundo", "Fundo do tema (desligue para sobrepor)", true), num("velocidade", "Velocidade", 1, 0.1, 5), sim("repetir", "Repetir até o fim da cena", false), texto("imagemA", "Imagem A (transições)", ""), texto("imagemB", "Imagem B (transições)", "")];
 const objetosDoCatalogo = [
   { id: "objeto-3d", segundos: 4, descricao: "Um objeto 3D do catálogo, animado.", quando: "Mostrar uma coisa: peça, ferramenta, símbolo ou cenário.", limites: "Um objeto por cena; para usar outro, copie a composição com outro id.",
@@ -232,7 +232,7 @@ export function indiceHtml(cenas, formato = { width: 1920, height: 1080 }) {
   // Só entram os arquivos do catálogo que as cenas usam (o Three.js pesa 600 KB).
   const catalogo = [...new Set(cenas.filter((c) => c.peca.categoria === "objetos").flatMap((c) => {
     const id = c.valores?.objeto ?? c.peca.variaveis.find((v) => v.id === "objeto").default, [d, tema] = id.split("-");
-    return arquivosDeObjeto[d].filter((a) => !/\/[23]d-/.test(a) || a.endsWith(`/${d}-${tema}.js`));
+    return arquivosDoObjeto({ id, dimensao: d, tema });
   }))];
   return `<!doctype html>
 <html lang="pt-BR">

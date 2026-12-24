@@ -7,8 +7,8 @@ A identidade INTEIRO em movimento: vídeo, motion graphics e transições. Viole
 | Vocabulário | `src/video-motion.js` | Durações em quadros, easings do catálogo, intervalos, tempo de leitura, escala tipográfica, formatos, limites de acessibilidade e loudness. Fonte única. |
 | Tokens de vídeo | `css/video-tokens.css` | `--in-video-*` para páginas, prévias e apresentações. Gerado. |
 | Kit HyperFrames | `hyperframes/` | Cenas, sobreposições, gráficos, personagens, objetos e transições e o runtime `InteiroMotion` (GSAP). Ver `hyperframes/LEIAME.md`. |
-| Objetos | `src/objetos-itens.js`, `src/objetos.js`, `hyperframes/assets/objetos/` | 550 objetos 3D (Three.js fixado em `assets/vendor/`) e 550 elementos 2D (SVG) em 14 temas, todos animados por instante. `src/objetos-itens.js` é o manifesto (grupos, temas e itens) e `src/objetos.js` monta ids, arquivos e código; o desenho de cada item fica no arquivo do tema. |
-| Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 1.100 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
+| Objetos | `src/objetos-itens.js`, `src/objetos.js`, `hyperframes/assets/objetos/` | 562 objetos 3D (Three.js fixado em `assets/vendor/`) e 562 elementos 2D (SVG) em 15 temas, todos animados por instante. `src/objetos-itens.js` é o manifesto (grupos, temas e itens) e `src/objetos.js` monta ids, arquivos e código; o desenho de cada item fica no arquivo do tema. |
+| Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 1.124 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
 | Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`. |
 
 ```bash
@@ -30,7 +30,16 @@ npx inteiro motion init --out meu-video
 npx inteiro motion add 3d-tecnologia-pente-de-memoria --id pente --out meu-video --tema noite
 ```
 
-`criar(id, opcoes)` monta o item e `pintar(alvo, objeto, segundos)` desenha um instante. O mesmo instante dá sempre o mesmo quadro, por isso o item serve tanto a uma página quanto a um renderizador de vídeo.
+O jeito simples é um arquivo e uma tag. Ele carrega o resto, acompanha o tamanho do elemento, pausa fora da tela e respeita `prefers-reduced-motion`:
+
+```html
+<script src="assets/inteiro-elemento.js"></script>
+<inteiro-objeto objeto="3d-castor-acenar" tema="noite"></inteiro-objeto>
+```
+
+Por código, `InteiroObjeto.montar("#cena", parametros)` recebe uma lista com tudo o que pode mudar. Com empacotador, `import { montar } from "@inteiro/motion/elemento"`. Em vídeo, `inteiro motion add <id> --out <pasta> --inserir` cria a cena e a coloca no `index.html`. `codigoDeObjeto(id, opcoes, padroes)` gera todos esses trechos para o site, a CLI e o MCP.
+
+O resto desta seção é o motor de baixo nível. `criar(id, opcoes)` monta o item e `pintar(alvo, objeto, segundos)` desenha um instante. O mesmo instante dá sempre o mesmo quadro, por isso o item serve tanto a uma página quanto a um renderizador de vídeo.
 
 Para acrescentar um item: inclua a linha no manifesto (`src/objetos-itens.js`), escreva o desenho no arquivo do tema e rode o gerador, que falha se os dois divergirem.
 
@@ -51,3 +60,11 @@ Valem só dentro do desenho de um item do catálogo:
 - **Cor que informa ou é material real** pode fugir da regra acima. Um item que só quer parecer alegre, não.
 - **Digitar, estourar, tremer, quicar e piscar** existem quando o item representa isso. Textos, transições e cenas da marca seguem sem esses efeitos.
 - O limite de três clarões por segundo (`safety`) não tem exceção.
+
+### Traço
+
+`traco-3d.js` e `traco-2d.js` dão aos itens a linguagem do castor: gravura à esquerda, cor lavada à direita, contorno que engrossa e sombra violeta. O tema `geral` nasce em `inteiro`; os demais, em `liso`, e aceitam `traco: "inteiro"`. O desenho do item não muda: o acabamento é aplicado às formas com contorno, e o texto fica sempre limpo.
+
+### Castor
+
+O mascote oficial. `castor-poses.js` guarda as doze animações, sem desenho; `castor.js` (3D) e `2d-castor.js` leem as mesmas poses. As cores do pelo e da tinta no 3D ficam no shader, como `vec3`; no 2D, em `InteiroPaleta.castor`.

@@ -7,6 +7,7 @@ export const gruposDeTemas = Object.freeze({
   trabalho: { nome: "Gerais e trabalho", en: "General and work" },
   ciencias: { nome: "Ciências", en: "Sciences" },
   mundo: { nome: "Mundo e sociedade", en: "World and society" },
+  mascote: { nome: "Mascote", en: "Mascot" },
 });
 
 /** Temas, na ordem da página. Um tema novo entra aqui, em linhas e com um arquivo de desenho por dimensão. */
@@ -25,6 +26,7 @@ export const temas = Object.freeze({
   ambiente: { nome: "Meio ambiente", en: "Environment", grupo: "mundo", capa: { "3d": "turbina-eolica", "2d": "ciclo-da-agua" } },
   geografia: { nome: "Geografia", en: "Geography", grupo: "mundo", capa: { "3d": "globo-terrestre", "2d": "mapa-mundi" } },
   historia: { nome: "História", en: "History", grupo: "mundo", capa: { "3d": "castelo", "2d": "rota-comercial-antiga" } },
+  castor: { nome: "Castor", en: "Beaver", grupo: "mascote", capa: { "3d": "acenar", "2d": "acenar" } },
 });
 
 export const linhas = {
@@ -751,6 +753,26 @@ export const linhas = {
         ["Capuz anônimo", "atacante", "surgir na sombra"],
       ],
     },
+    castor: {
+      "Presença": [
+        ["Parado", "espera e fundo de narração", "respirar e piscar"],
+        ["Acenar", "abertura e despedida", "braço acena, olhos sorriem"],
+        ["Andar", "entrar em cena ou mudar de assunto", "passos alternados"],
+        ["Pular", "transição entre cenários", "agachar, saltar, assentar"],
+      ],
+      "Conversa": [
+        ["Falar", "narração", "boca abre, mãos alternam"],
+        ["Apontar", "chamar atenção para algo ao lado", "braço estende, cabeça acompanha"],
+        ["Pensar", "pergunta ou dúvida", "mão no queixo, pé batendo"],
+        ["Entregar", "apresentar a decisão ou chamada final", "quadrado avança para a câmera"],
+      ],
+      "Reação": [
+        ["Comemorar", "acerto ou resultado", "pular com o quadrado no alto"],
+        ["Surpresa", "dado inesperado", "olhos crescem, mãos sobem"],
+        ["Errar", "falha ou bug", "quadrado cai, ombros descem"],
+        ["Alertar", "risco ou aviso", "cauda bate duas vezes no chão"],
+      ],
+    },
   },
   "2d": {
     geral: {
@@ -1473,6 +1495,26 @@ export const linhas = {
         ["Alerta de invasão", "incidente", "moldura piscar"],
         ["Log em rolagem", "auditoria", "linha suspeita parar"],
         ["Mascaramento", "dado sensível", "caracteres cobrir"],
+      ],
+    },
+    castor: {
+      "Presença": [
+        ["Parado", "espera e fundo de narração", "respirar e piscar"],
+        ["Acenar", "abertura e despedida", "braço acena, olhos sorriem"],
+        ["Andar", "entrar em cena ou mudar de assunto", "passos alternados"],
+        ["Pular", "transição entre cenários", "agachar, saltar, assentar"],
+      ],
+      "Conversa": [
+        ["Falar", "narração", "boca abre, mãos alternam"],
+        ["Apontar", "chamar atenção para algo ao lado", "braço estende, cabeça acompanha"],
+        ["Pensar", "pergunta ou dúvida", "mão no queixo, pé batendo"],
+        ["Entregar", "apresentar a decisão ou chamada final", "quadrado avança para a câmera"],
+      ],
+      "Reação": [
+        ["Comemorar", "acerto ou resultado", "pular com o quadrado no alto"],
+        ["Surpresa", "dado inesperado", "olhos crescem, mãos sobem"],
+        ["Errar", "falha ou bug", "quadrado cai, ombros descem"],
+        ["Alertar", "risco ou aviso", "cauda bate duas vezes no chão"],
       ],
     },
   },

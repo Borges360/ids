@@ -9,11 +9,11 @@
   const ESCURAS = new Set(["base", "corpo", "tinta", "principal", "apoio", "perigo"]); let serie = 0;
 
   function contexto(op) {
-    const C = paleta(op.tema, op.cores), hex = (c) => (c ? C[c] || c : "none"), inst = ++serie; let ids = 0, quando = 0;
+    const C = paleta(op.tema, op.cores), usadas = new Set(), hex = (c) => (C[c] && usadas.add(c), c ? C[c] || c : "none"), inst = ++serie; let ids = 0, quando = 0;
     const pinta = (c, o) => ({ fill: hex(c), stroke: o.b === 0 ? undefined : hex(o.bc || "contorno"), "stroke-width": o.b === 0 ? undefined : o.b || 3, "stroke-linejoin": "round", "stroke-linecap": "round", opacity: o.a === undefined || o.a >= 1 ? undefined : lim(o.a), "stroke-dasharray": o.tracejado });
     const suave = (p) => p.reduce((d, q, i) => { if (!i) return `M${n(q[0])} ${n(q[1])}`; const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i + 1] || q; return `${d}C${n(b[0] + (q[0] - a[0]) / 6)} ${n(b[1] + (q[1] - a[1]) / 6)} ${n(q[0] - (c[0] - b[0]) / 6)} ${n(q[1] - (c[1] - b[1]) / 6)} ${n(q[0])} ${n(q[1])}`; }, "");
     const k = {
-      C, op, ...tempo, hex, W: 400, H: 300, zera: (t) => { ids = 0; quando = Math.round(t * 1000); },
+      C, op, usadas, serie: inst, ...tempo, hex, W: 400, H: 300, zera: (t) => { ids = 0; quando = Math.round(t * 1000); },
       /** Retângulo. o: r (raio), b (contorno; 0 tira), bc (cor do contorno), a (opacidade). */ r: (x, y, w, h, c, o = {}) => (w <= 0 || h <= 0 ? "" : `<rect${at({ x, y, width: w, height: h, rx: o.r, ...pinta(c, o) })}/>`),
       c: (x, y, r, c, o = {}) => (r <= 0 ? "" : `<circle${at({ cx: x, cy: y, r, ...pinta(c, o) })}/>`),
       el: (x, y, a, b, c, o = {}) => (a <= 0 || b <= 0 ? "" : `<ellipse${at({ cx: x, cy: y, rx: a, ry: b, ...pinta(c, o) })}/>`),
@@ -26,6 +26,8 @@
       /** Grupo: x, y (desloca), e (escala ou [ex, ey]), rot (graus), ox, oy (centro), a (opacidade). */
       g: (s, o = {}) => { const e = Array.isArray(o.e) ? o.e : [o.e === undefined ? 1 : o.e, o.e === undefined ? 1 : o.e], ox = o.ox || 0, oy = o.oy || 0; if (Math.abs(e[0]) < 0.004 || Math.abs(e[1]) < 0.004 || o.a <= 0) return ""; return `<g transform="translate(${n((o.x || 0) + ox)} ${n((o.y || 0) + oy)}) rotate(${n(o.rot || 0)}) scale(${n(Math.round(e[0] * 1000) / 1000)} ${n(Math.round(e[1] * 1000) / 1000)}) translate(${n(-ox)} ${n(-oy)})"${o.a !== undefined && o.a < 1 ? ` opacity="${n(lim(o.a))}"` : ""}>${s}</g>`; },
       /** Recorta s pela forma (SVG). */ clip: (s, f) => { const id = `in2d-${inst}-${quando}-${++ids}`; return `<clipPath id="${id}">${f || '<path d="M0 0"/>'}</clipPath><g clip-path="url(#${id})">${s}</g>`; },
+      /** Degradê em linha reta, em coordenadas do desenho. passos: [posição, cor, opacidade]. Devolve [definição, cor para usar no preenchimento]. */
+      degrade: (passos, x1, y1, x2, y2) => { const id = `in2d-${inst}-${quando}-${++ids}`; return [`<linearGradient id="${id}" gradientUnits="userSpaceOnUse"${at({ x1, y1, x2, y2 })}>${passos.map(([o, c, a]) => `<stop offset="${n(o)}" stop-color="${hex(c)}"${a === undefined ? "" : ` stop-opacity="${n(lim(a))}"`}/>`).join("")}</linearGradient>`, `url(#${id})`]; },
       /** Texto. o: cor, peso, a ("middle", "start", "end"), max (largura em que precisa caber), mono, op. */
       x: (s, x, y, t, o = {}) => { s = String(s); const L = k.larg(s, t, o.mono); if (o.max && L > o.max) t = (t * o.max) / L; return s.trim() ? `<text${at({ x, y: y + t * 0.35, "font-size": t, "font-weight": o.peso || 700, "text-anchor": o.a || "middle", fill: hex(o.cor || "contorno"), opacity: o.op })} style="font-family:Recursive,'INTEIRO Sans',system-ui,sans-serif${o.mono ? ";font-variation-settings:'MONO' 1" : ""}" xml:space="preserve">${esc(s)}</text>` : ""; },
       larg: (s, t, mono) => { let w = 0; for (const c of String(s)) w += mono ? 0.6 : /[mwMW@%—]/.test(c) ? 0.84 : /[iljtfrI.,;:!|'’ ]/.test(c) ? 0.38 : /[A-ZÀ-Ý0-9]/.test(c) ? 0.64 : 0.57; return w * t; },
@@ -36,16 +38,19 @@
     return k;
   }
 
-  /** Cria um elemento. opcoes: tema, cores, texto, valor, proporcao, fundo, velocidade, imagemA, imagemB. */
+  /** Traço de cada item: o pedido ou o padrão do tema. Os gerais nascem no traço INTEIRO; o castor cuida dos próprios traços. */
+  const qualTraco = (id, op) => { const v = op.traco || (id.startsWith("2d-geral-") ? "inteiro" : "liso"); if (v !== "liso" && !id.startsWith("2d-castor-") && !g.InteiroTraco2D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco2D.nomes.join(", ")}, liso.`); return v; };
+  /** Cria um elemento. opcoes: tema, traco, cores, texto, valor, proporcao, fundo, velocidade, imagemA, imagemB. */
   function criar(id, opcoes) {
     const def = registro[id]; if (!def) throw erro(`"${id}" não existe. Consulte InteiroObjetos2D.ids().`);
-    const op = { ...(opcoes || {}) }, k = contexto(op); Object.assign(k, g.InteiroModelos2D ? g.InteiroModelos2D(k) : {});
+    const op = { ...(opcoes || {}) }, k = contexto(op), traco = qualTraco(id, op);
+    const solto = traco !== "liso" && !id.startsWith("2d-castor-") ? g.InteiroTraco2D.ligar(k) : null; Object.assign(k, g.InteiroModelos2D ? g.InteiroModelos2D(k) : {});
     const asp = Number(op.proporcao) || 4 / 3; if (asp >= 4 / 3) k.W = 300 * asp; else k.H = 400 / asp;
     const quadro = def(k), v = Number(op.velocidade) || 1, dx = (k.W - 400) / 2, dy = (k.H - 300) / 2;
     return {
-      id, k, duracao: (k.duracao || 4) / v,
+      id, k, duracao: (k.duracao || 4) / v, /** Movimento sem emenda: o relógio pode correr além da duração. */ continuo: Boolean(k.continuo),
       /** SVG completo no instante t (segundos). */
-      svg: (t) => { k.zera(t); const s = quadro(Math.max(0, t) * v); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(k.W)} ${n(k.H)}" width="100%" height="100%" style="display:block" aria-hidden="true">${op.fundo === false ? "" : `<rect width="${n(k.W)}" height="${n(k.H)}" fill="${k.C.fundo}"/>`}${k.cheio || (!dx && !dy) ? s : `<g transform="translate(${n(dx)} ${n(dy)})">${s}</g>`}</svg>`; },
+      svg: (t) => { k.zera(t); if (solto) solto.zera(); let s = quadro(Math.max(0, t) * v); if (solto) s = solto.fecha(s); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(k.W)} ${n(k.H)}" width="100%" height="100%" style="display:block" aria-hidden="true">${op.fundo === false ? "" : `<rect width="${n(k.W)}" height="${n(k.H)}" fill="${k.C.fundo}"/>`}${k.cheio || (!dx && !dy) ? s : `<g transform="translate(${n(dx)} ${n(dy)})">${s}</g>`}</svg>`; },
       destruir: () => {},
     };
   }

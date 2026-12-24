@@ -1,12 +1,13 @@
 // Seções 3D e 2D da documentação: catálogo animado e guia de uso. Uma fonte para os dois idiomas.
 // Os itens vêm de @inteiro/motion, pela cópia gerada objetos-data.js. A animação fica em ../objetos.js.
 import { esc } from "./format.js";
-import { arquivosDeObjeto, codigoDeObjeto, gruposDeTemas, objetos, opcoesDeObjeto, slug, temas } from "./objetos-data.js";
+import { arquivosDoObjeto, codigoDeObjeto, gruposDeTemas, objetos, opcoesDeObjeto, slug, temas, tracosDoObjeto } from "./objetos-data.js";
 
 const OPCOES_EN = {
   texto: "Replaces the object's text. Lists use the same separator as the default value (/, ; or :).",
   valor: "Replaces the number: percentage, price, amount.",
   tema: "Background and outline. noite has a light outline, for dark backgrounds.",
+  traco: "Drawing style. inteiro goes from exact engraving to loose watercolor; liso is flat color with an outline. Each item lists the ones it accepts.",
   cores: "Replaces palette colors by role: principal, destaque, apoio, ouro, azul, perigo, corpo, metal…",
   fundo: "false makes the background transparent, to overlay on video.",
   velocidade: "1 is the normal pace; 0.5 takes twice as long.",
@@ -33,6 +34,9 @@ const doTema = (d, tema) => objetos.filter((o) => o.dimensao === d && o.tema ===
 /** Nome curto do item no endereço: #/3d/fisica/pendulo-de-newton abre o painel dele. */
 export const nomeNoEndereco = (o) => o.id.slice(o.dimensao.length + o.tema.length + 2);
 export const enderecoDeObjeto = (o) => `#/${o.dimensao}/${o.tema}/${nomeNoEndereco(o)}`;
+const POR_ENDERECO = new Map(objetos.map((o) => [enderecoDeObjeto(o), o]));
+/** Item de um endereço como #/3d/castor/acenar, ou undefined. */
+export const itemPorEndereco = (href) => POR_ENDERECO.get(href);
 export const temaDaPagina = (locale, tema) => (locale === "en" ? temas[tema].en : temas[tema].nome);
 
 const simples = (texto) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -92,45 +96,49 @@ function paginaDeTema(d, tema, t) {
 }
 
 function uso(d, t) {
-  const { exemplo } = DIM[d], c = codigoDeObjeto(exemplo), tresD = d === "3d", api = tresD ? "InteiroObjetos3D" : "InteiroObjetos2D";
+  const { exemplo } = DIM[d], c = codigoDeObjeto(exemplo), tresD = d === "3d";
   return [
-    { id: "importar", title: t("Importar", "Import"), html: `<p>${t(
-      "A CLI copia para o seu projeto os motores, os desenhos, a fonte Recursive e, no 3D, a cópia fixada do Three.js. Nada é carregado de CDN. O pacote ainda não está no registro público: instale @inteiro/cli a partir do repositório do IDS.",
-      "The CLI copies the engines, the drawings, the Recursive font and, for 3D, the pinned copy of Three.js into your project. Nothing loads from a CDN. The package is not on the public registry yet: install @inteiro/cli from the IDS repository.",
-    )} <a href="#/start/setup">${t("Como instalar", "How to install")}</a>.</p>${bloco(t, t("Terminal: só os objetos", "Terminal: objects only"), "npx inteiro motion init --out public --so-objetos")}<p>${t(
-      "Depois, carregue os arquivos nesta ordem. Do catálogo, basta o arquivo do tema que você usa.",
-      "Then load the files in this order. From the catalog, you only need the file for the theme you use.",
-    )}</p>${bloco(t, "HTML", c.importar)}<p>${t("Sem npm, baixe os arquivos por aqui e guarde na pasta assets, com os mesmos subcaminhos. As duas fontes vão em assets/fonts.", "Without npm, download the files here and keep them in the assets folder, with the same subpaths. The two fonts go in assets/fonts.")}</p><ul>${["inteiro-brand.css", ...arquivosDeObjeto[d]].map((a) => `<li><a href="/apps/demo/kit/${a}" download>${a}</a></li>`).join("")}${["recursive-latin-full-normal.woff2", "recursive-latin-ext-full-normal.woff2"].map((f) => `<li><a href="/packages/composition/fonts/${f}" download>fonts/${f}</a></li>`).join("")}</ul>` },
-    { id: "personalizar", title: t("Personalizar", "Customize"), html: `<p>${t(
-      "As escolhas vão no segundo argumento de criar. O que você não informa fica no padrão do item.",
-      "Your choices go in the second argument of criar. Anything you leave out keeps the item's default.",
-    )}</p>${bloco(t, "JavaScript", `const objeto = ${api}.criar("${exemplo}", {\n  ${tresD ? 'texto: "16 GB",\n  tema: "noite",\n  giro: -40,' : 'texto: "20;45;80",\n  tema: "noite",\n  proporcao: 16 / 9,'}\n  velocidade: 0.8,\n  cores: { principal: "teal" },\n});`)}${tabela(
-      [t("Opção", "Option"), t("Tipo", "Type"), t("O que muda", "What it changes")],
+    { id: "pagina", title: t("Usar numa página", "Use on a page"), html: `<p>${t(
+      "Carregue um arquivo e escreva a tag. O arquivo busca sozinho o motor e o desenho do item, acompanha o tamanho do elemento, pausa fora da tela e respeita quem pediu menos movimento.",
+      "Load one file and write the tag. The file fetches the engine and the item's drawing by itself, follows the element's size, pauses off screen and respects reduced motion.",
+    )}</p>${bloco(t, "HTML", codigoDeObjeto(exemplo, { tema: "noite" }).componente)}<p>${t(
+      `Os arquivos vêm da CLI, que os copia para o seu projeto. Nada é carregado de CDN. O pacote ainda não está no registro público: instale ${code("@inteiro/cli")} a partir do repositório do IDS.`,
+      `The CLI copies the files into your project. Nothing loads from a CDN. The package is not on the public registry yet: install ${code("@inteiro/cli")} from the IDS repository.`,
+    )} <a href="#/start/setup">${t("Como instalar", "How to install")}</a>.</p>${bloco(t, t("Terminal: só os objetos", "Terminal: objects only"), "npx inteiro motion init --out public --so-objetos")}` },
+    { id: "personalizar", title: t("Personalizar pela lista de parâmetros", "Customize with the parameter list"), html: `<p>${t(
+      "Quando preferir código, deixe tudo o que pode mudar numa lista no início e chame montar. O painel de cada item no catálogo já entrega esta lista com os valores dele e as suas escolhas.",
+      "If you prefer code, keep everything that can change in a list at the top and call montar. Each item's panel in the catalog gives you this list with its values and your choices.",
+    )}</p>${bloco(t, "HTML", c.pagina)}${tabela(
+      [t("Parâmetro", "Parameter"), t("Tipo", "Type"), t("O que muda", "What it changes")],
       opcoesDeObjeto.filter((o) => o.em.includes(d)).map((o) => [`<span class="obj-opcao">${code(o.id)}</span>`, esc(t(o.tipo, TIPOS_EN[o.tipo] ?? o.tipo)), esc(t(o.para, OPCOES_EN[o.id]))]),
     )}<p>${t(
-      "texto e valor só existem em itens que mostram texto ou número. O painel de cada item no catálogo mostra o valor padrão e o que ele aceita.",
-      "texto and valor only exist on items that show text or a number. Each item's panel in the catalog shows its default value and what it accepts.",
+      `Na tag, os mesmos nomes viram atributos: ${code('cores="principal:teal;destaque:#FF9237"')}, ${code('imagem-a="foto.jpg"')}. O que você não informa fica no padrão do item. texto e valor só existem em itens que mostram texto ou número.`,
+      `On the tag, the same names become attributes: ${code('cores="principal:teal;destaque:#FF9237"')}, ${code('imagem-a="photo.jpg"')}. Anything you leave out keeps the item's default. texto and valor only exist on items that show text or a number.`,
+    )}</p><p>${t(
+      `montar devolve o controle da cena: ${code("atualizar")}, ${code("tocar")}, ${code("pausar")}, ${code("ir")} e ${code("destruir")}. Mantenha um botão de pausa quando a animação passar de cinco segundos.`,
+      `montar returns the scene's control: ${code("atualizar")}, ${code("tocar")}, ${code("pausar")}, ${code("ir")} and ${code("destruir")}. Keep a pause button when the animation runs longer than five seconds.`,
     )}</p>` },
-    { id: "pagina", title: t("Implementar numa página", "Use on a page"), html: `<p>${t(
-      "criar monta o item uma vez. pintar desenha o instante que você pedir, em segundos: o mesmo instante dá sempre o mesmo quadro.",
-      "criar builds the item once. pintar draws the moment you ask for, in seconds: the same moment always gives the same frame.",
-    )}</p>${bloco(t, "HTML", c.pagina)}<p>${t(
-      `Ao tirar o item da página, chame ${code("objeto.destruir()")}. Mantenha um botão de pausa quando a animação passar de cinco segundos.`,
-      `When you remove the item from the page, call ${code("objeto.destruir()")}. Keep a pause button when the animation runs longer than five seconds.`,
+    { id: "pacote", title: t("Usar com React, Vite ou outro empacotador", "Use with React, Vite or another bundler"), html: `<p>${t(
+      `O pacote ${code("@inteiro/motion")} tem a mesma função, com tipos. Cada tema vira um pedaço separado, baixado só quando um item dele aparece. Importar o módulo também registra a tag.`,
+      `The ${code("@inteiro/motion")} package has the same function, with types. Each theme becomes a separate chunk, downloaded only when one of its items appears. Importing the module also registers the tag.`,
+    )}</p>${bloco(t, "JavaScript", c.pacote)}` },
+    { id: "video", title: t("Usar num vídeo", "Use in a video"), html: `<p>${t(
+      `Dois comandos: o primeiro cria o projeto de vídeo, o segundo cria a cena do item e a coloca no ${code("index.html")}, com os arquivos que ela usa. Mude o texto, o tema e o instante de entrada no próprio comando.`,
+      `Two commands: the first creates the video project, the second creates the item's scene and places it in ${code("index.html")}, with the files it uses. Change the text, the theme and the start time in the command itself.`,
+    )}</p>${bloco(t, "Terminal", c.cli)}<p>${t(
+      `Cada item vira uma composição com nome próprio, então o mesmo vídeo pode ter vários. Com ${code('"fundo": false')} o item fica sobre a gravação. Com ${code('"repetir": true')} a animação recomeça até o fim da cena.`,
+      `Each item becomes a composition with its own name, so one video can hold several. With ${code('"fundo": false')} the item sits over the footage. With ${code('"repetir": true')} the animation restarts until the scene ends.`,
     )}</p>` },
-    { id: "video", title: t("Implementar num vídeo", "Use in a video"), html: `<p>${t(
-      "No kit HyperFrames, cada item vira uma composição com nome próprio, então o mesmo vídeo pode ter vários.",
-      "In the HyperFrames kit, each item becomes a composition with its own name, so one video can hold several.",
-    )}</p>${bloco(t, "Terminal", c.cli)}${bloco(t, "index.html", c.video)}<p>${t(
-      `Com ${code('"fundo": false')} o item fica sobre a gravação. Com ${code('"repetir": true')} a animação recomeça a cada quatro segundos até o fim da cena.`,
-      `With ${code('"fundo": false')} the item sits over the footage. With ${code('"repetir": true')} the animation restarts every four seconds until the scene ends.`,
-    )}</p>` },
+    { id: "avancado", title: t("Avançado: controlar cada quadro", "Advanced: control every frame"), html: `<p>${t(
+      "Para um renderizador próprio, use o motor direto: criar monta o item e pintar desenha o instante que você pedir, em segundos. O mesmo instante dá sempre o mesmo quadro.",
+      "For your own renderer, use the engine directly: criar builds the item and pintar draws the moment you ask for, in seconds. The same moment always gives the same frame.",
+    )}</p>${bloco(t, "HTML", c.manual)}${bloco(t, t("Vídeo: colar à mão no index.html", "Video: paste by hand into index.html"), c.video)}<p>${t("Sem npm, baixe os arquivos por aqui e guarde na pasta assets, com os mesmos subcaminhos. As duas fontes vão em assets/fonts.", "Without npm, download the files here and keep them in the assets folder, with the same subpaths. The two fonts go in assets/fonts.")}</p><ul>${["inteiro-elemento.js", "inteiro-brand.css", ...arquivosDoObjeto(objetos.find((o) => o.id === exemplo))].map((a) => `<li><a href="/apps/demo/kit/${a}" download>${a}</a></li>`).join("")}${["recursive-latin-full-normal.woff2", "recursive-latin-ext-full-normal.woff2"].map((f) => `<li><a href="/packages/composition/fonts/${f}" download>fonts/${f}</a></li>`).join("")}</ul>` },
     { id: "mcp", title: t("Pedir pelo MCP", "Ask through MCP"), html: `<p>${t(
       "Agentes encontram e usam os itens pela ferramenta inteiro_get_objects. Primeiro a busca, depois o id.",
       "Agents find and use items through the inteiro_get_objects tool. Search first, then ask by id.",
     )}</p>${bloco(t, "inteiro_get_objects", `{ "query": "${tresD ? "memória" : "gráfico barras"}", "dimension": "${d}" }\n\n{ "id": "${exemplo}", "options": { "tema": "noite" } }`)}<p>${t(
-      "A resposta por id traz as opções do item e o código de importar, da página e do vídeo, com as opções aplicadas.",
-      "The answer by id brings the item's options and the import, page and video code, with the options applied.",
+      "A resposta por id traz as opções do item e o código pronto da página, do pacote e do vídeo, com as opções aplicadas.",
+      "The answer by id brings the item's options and ready page, package and video code, with the options applied.",
     )}</p>` },
     { id: "cuidados", title: t("Cuidados", "Guidelines"), html: `<ul><li>${t(
       "Violeta marca o ponto de atenção e laranja, a ação que torna real; o resto fica neutro. Outras cores aparecem só quando informam (risco, bandeira, certo e errado) ou são o material real do objeto. Ao trocar cores, mantenha esses papéis.",
@@ -145,8 +153,41 @@ function uso(d, t) {
   ];
 }
 
+// ---------- Castor, o mascote ----------
+const TRACOS_NOMES = { inteiro: ["Inteiro", "Inteiro", "Do exato ao solto: gravura, hachura e aquarela.", "From exact to loose: engraving, hatching and watercolor."], linha: ["Linha", "Line", "Só o contorno.", "Outline only."], nanquim: ["Nanquim", "Ink", "Pincel e massa preta.", "Brush and black mass."], esboco: ["Esboço", "Sketch", "Lápis solto, que respira.", "Loose pencil that breathes."], gravura: ["Gravura", "Engraving", "Linhas que seguem o volume.", "Lines that follow the volume."], hachura: ["Hachura", "Hatching", "Riscos cruzados.", "Crossed strokes."], relevo: ["Relevo", "Relief", "Curvas de nível no escuro.", "Contour lines on dark."], pontos: ["Pontos", "Dots", "Pontilhismo.", "Stippling."], aquarela: ["Aquarela", "Watercolor", "Cor lavada, quase sem linha.", "Washed color, almost no line."] };
+const vivo = (id, extra, rotulo) => `<inteiro-objeto objeto="${id}"${extra} rotulo="${esc(rotulo)}"></inteiro-objeto>`;
+const tracosDe = (d, t) => `<ul class="castor-tracos">${tracosDoObjeto({ id: `${d}-castor-acenar`, dimensao: d, tema: "castor" }).map((n) => `<li>${vivo(`${d}-castor-parado`, ` traco="${n}" parado`, t(`Castor ${d.toUpperCase()} no traço ${TRACOS_NOMES[n][0]}`, `${d.toUpperCase()} beaver, ${TRACOS_NOMES[n][1]} style`))}<strong>${t(TRACOS_NOMES[n][0], TRACOS_NOMES[n][1])}</strong> ${code(n)}<span>${t(TRACOS_NOMES[n][2], TRACOS_NOMES[n][3])}</span></li>`).join("")}</ul>`;
+const castorAbertura = (t) => [
+  { id: "mascote", title: t("O castor", "The beaver"), html: `<div class="castor-par" data-castor><figure>${vivo("3d-castor-acenar", "", t("Castor em 3D acenando", "3D beaver waving"))}<figcaption>3D</figcaption></figure><figure>${vivo("2d-castor-acenar", "", t("Castor em 2D acenando", "2D beaver waving"))}<figcaption>2D</figcaption></figure></div><p><button type="button" class="in-button in-button--secondary" data-castor-pausa aria-pressed="false">${t("Pausar", "Pause")}</button></p><p>${t(
+    "O castor constrói junto: pega peças soltas e faz delas uma coisa inteira. O quadrado laranja nas mãos dele é a decisão que vira realidade. O corpo mostra a ideia da marca num desenho só, do traço exato da gravura à cor solta da aquarela.",
+    "The beaver builds with you: it takes loose parts and makes one whole thing. The orange square in its hands is the decision that becomes real. Its body shows the brand idea in a single drawing, from the exact line of engraving to the loose color of watercolor.",
+  )}</p><p>${t(
+    "O 3D e o 2D usam o mesmo corpo e as mesmas poses. Você pode trocar um pelo outro sem mudar a animação.",
+    "The 3D and 2D versions share the same body and the same poses. You can swap one for the other without changing the animation.",
+  )}</p>` },
+  { id: "animacoes", title: t("Animações", "Animations"), html: `<p>${t("São doze, iguais nas duas dimensões. Escolha 3D ou 2D para abrir, personalizar e copiar o código.", "There are twelve, the same in both dimensions. Choose 3D or 2D to open it, customize it and copy the code.")}</p>${tabela(
+    [t("Animação", "Animation"), t("Quando usar", "When to use"), t("Abrir", "Open")],
+    doTema("3d", "castor").map((o) => [`<span lang="pt-BR">${esc(o.nome)}</span>`, `<span lang="pt-BR">${esc(o.uso)}</span>`, `<a href="${enderecoDeObjeto(o)}">3D</a> · <a href="${enderecoDeObjeto({ ...o, id: o.id.replace("3d-", "2d-"), dimensao: "2d" })}">2D</a>`]),
+  )}` },
+  { id: "tracos", title: t("Traços", "Drawing styles"), html: `<p>${t(`O traço ${code("inteiro")} é o oficial. Os outros servem a uma peça que já tem outra técnica.`, `The ${code("inteiro")} style is the official one. The others suit a piece that already uses another technique.`)}</p><h3 class="obj-sub">3D</h3>${tracosDe("3d", t)}<h3 class="obj-sub">2D</h3>${tracosDe("2d", t)}` },
+  { id: "cuidados-do-castor", title: t("Cuidados", "Guidelines"), html: `<ul><li>${t("Um castor por tela, com um motivo: receber, explicar, comemorar ou avisar.", "One beaver per screen, with a reason: to welcome, explain, celebrate or warn.")}</li><li>${t("Mantenha a cor do pelo. A paleta troca só o quadrado, a sombra violeta e o fundo.", "Keep the fur color. The palette only changes the square, the violet shadow and the background.")}</li><li>${t("Não estique, não espelhe e não corte a cauda.", "Do not stretch it, mirror it or crop the tail.")}</li><li>${t("Num erro, use Errar ou Alertar junto do texto que explica o que fazer. O castor não substitui a mensagem.", "For an error, use Errar or Alertar next to the text that says what to do. The beaver does not replace the message.")}</li></ul>` },
+];
+const castorUso = (t) => {
+  const a = codigoDeObjeto("3d-castor-acenar"), b = codigoDeObjeto("2d-castor-comemorar", { tema: "noite" }), v = codigoDeObjeto("2d-castor-falar", { fundo: false });
+  return [
+    { id: "castor-na-pagina", title: t("Numa página", "On a page"), html: `<p>${t("Um arquivo e uma tag. Troque o id para mudar de animação ou de dimensão.", "One file and one tag. Change the id to switch the animation or the dimension.")}</p>${bloco(t, "HTML 3D", a.componente)}${bloco(t, "HTML 2D", b.componente)}` },
+    { id: "castor-parametros", title: t("Com a lista de parâmetros", "With the parameter list"), html: `${bloco(t, "HTML", a.pagina)}<p>${t("Para o castor reagir ao que acontece na página, troque só a animação:", "To make the beaver react to what happens on the page, change only the animation:")}</p>${bloco(t, "JavaScript", 'cena.atualizar({ objeto: "3d-castor-comemorar" });')}` },
+    { id: "castor-no-pacote", title: t("Com empacotador", "With a bundler"), html: bloco(t, "JavaScript", a.pacote) },
+    { id: "castor-no-video", title: t("Num vídeo", "In a video"), html: `<p>${t(`Com ${code("fundo")} em ${code("false")}, ele fica sobre a gravação.`, `With ${code("fundo")} set to ${code("false")}, it sits over the footage.`)}</p>${bloco(t, "Terminal", v.cli)}` },
+    { id: "castor-no-mcp", title: t("Pelo MCP", "Through MCP"), html: bloco(t, "inteiro_get_objects", '{ "theme": "castor", "dimension": "3d" }\n\n{ "id": "3d-castor-acenar", "options": { "traco": "aquarela" } }') },
+  ];
+};
+
 const NOME_EM = { "3d": ["em 3D", "in 3D"], "2d": ["em 2D", "in 2D"] };
-const paginas = Object.keys(DIM).flatMap((d) => [
+const paginas = [
+  { id: "castor/overview", menu: ["O mascote", "The mascot"], title: ["Castor", "Beaver"], sections: castorAbertura, lede: ["O mascote oficial do INTEIRO, em 3D e em 2D, com doze animações.", "INTEIRO's official mascot, in 3D and 2D, with twelve animations."] },
+  { id: "castor/usage", menu: ["Como usar", "How to use"], title: ["Usar o castor", "Using the beaver"], sections: castorUso, lede: ["Coloque o castor numa página, num projeto com empacotador ou num vídeo.", "Put the beaver on a page, in a bundled project or in a video."] },
+  ...Object.keys(DIM).flatMap((d) => [
   { id: `${d}/catalog`, menu: ["Catálogo", "Catalog"], title: DIM[d].nome, sections: (t) => [{ id: "temas", title: t("Temas", "Themes"), html: indice(d, t) }],
     lede: d === "3d"
       ? ["Objetos animados, com contorno e sombra em degraus, para vídeo e página.", "Animated objects, outlined and cel-shaded, for video and pages."]
@@ -158,18 +199,23 @@ const paginas = Object.keys(DIM).flatMap((d) => [
     return { id: `${d}/${tema}`, menu: [info.nome, info.en], grupo: info.grupo, title: [`${info.nome} ${NOME_EM[d][0]}`, `${info.en} ${NOME_EM[d][1]}`], sections: (t) => [{ id: "itens", title: t("Itens", "Items"), html: paginaDeTema(d, tema, t) }],
       lede: [`${n} ${d === "3d" ? "objetos animados" : "elementos animados"}. Abra um item para personalizar e copiar o código.`, `${n} animated ${d === "3d" ? "objects" : "elements"}. Open an item to customize it and copy the code.`] };
   }),
-]);
+])];
 const build = (en) => paginas.map((p) => p.sections((pt, ingles) => (en ? ingles : pt)));
 const pt = build(false), en = build(true);
 
-export const objetoPages = paginas.map((p, i) => ({ id: p.id, title: p.title[0], titleEn: p.title[1], lede: p.lede[0], ledeEn: p.lede[1], status: "novo", source: "@inteiro/motion · packages/motion/", keywords: ["objeto", "animação", "vídeo", "three.js", "svg", p.id.slice(0, 2)], sections: pt[i] }));
+export const objetoPages = paginas.map((p, i) => ({ id: p.id, title: p.title[0], titleEn: p.title[1], lede: p.lede[0], ledeEn: p.lede[1], status: "novo", source: "@inteiro/motion · packages/motion/", keywords: ["objeto", "animação", "vídeo", "three.js", "svg", ...(p.id.includes("castor") ? ["castor", "mascote"] : []), p.id.slice(0, 2)], sections: pt[i] }));
 export const objetoEnglishSections = Object.fromEntries(paginas.map((p, i) => [p.id, en[i]]));
 /** Itens do menu de uma dimensão. `divisao` abre um subtítulo antes do primeiro tema de cada grupo. */
 export const menuDeObjetos = (d) => {
   let atual = "";
-  return paginas.filter((p) => p.id.startsWith(`${d}/`)).map((p) => {
+  return paginas.filter((p) => p.id.startsWith(`${d}/`) && p.id !== `${d}/castor`).map((p) => {
     const g = p.grupo && p.grupo !== atual ? gruposDeTemas[p.grupo] : null;
     if (g) atual = p.grupo;
     return { id: p.id, label: p.menu[0], labelEn: p.menu[1], ...(g ? { divisao: g.nome, divisaoEn: g.en } : {}) };
   });
 };
+/** A seção do mascote junta a apresentação e as duas páginas do tema castor. */
+export const menuDoCastor = ["castor/overview", "3d/castor", "2d/castor", "castor/usage"].map((id) => {
+  const p = paginas.find((x) => x.id === id), d = id.slice(0, 2);
+  return DIM[d] ? { id, label: `Animações ${NOME_EM[d][0]}`, labelEn: `${d.toUpperCase()} animations` } : { id, label: p.menu[0], labelEn: p.menu[1] };
+});

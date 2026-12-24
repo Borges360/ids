@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getObjects } from "@inteiro/agent-core";
 import { arquivos, composicaoHtml, pecas, type Peca } from "@inteiro/motion/pecas";
-import { arquivosDeObjeto, objetos, pecaDeObjeto, temasDeObjeto, variaveisDeObjeto, type Objeto, type OpcoesDeObjeto } from "@inteiro/motion/objetos";
+import { arquivosDeObjeto, arquivosDoObjeto, objetos, pecaDeObjeto, temasDeObjeto, variaveisDeObjeto, type Objeto, type OpcoesDeObjeto } from "@inteiro/motion/objetos";
 import { bool, EXIT, flag } from "./args.ts";
 
 type Flags = Record<string, string | boolean>;
@@ -12,7 +12,7 @@ type Result = { exitCode: number; data?: unknown; text?: string };
 
 const packages = fileURLToPath(new URL("../../", import.meta.url));
 const FONTS = ["recursive-latin-full-normal.woff2", "recursive-latin-ext-full-normal.woff2", "LICENSE"];
-const USAGE = "Uso: inteiro motion list|show <id>|init --out <pasta>|add <id> --out <pasta> [--id <nome>] [--<variável> <valor>] [--valores <json>]";
+const USAGE = "Uso: inteiro motion list|show <id>|init --out <pasta>|add <id> --out <pasta> [--id <nome>] [--<variável> <valor>] [--valores <json>] [--inserir [--inicio <s>] [--duracao <s>] [--faixa <n>]]";
 const usage = (text: string): Result => ({ exitCode: EXIT.usage, data: { ok: false, error: text }, text });
 const exists = (path: string) => stat(path).then(() => true, () => false);
 
@@ -29,7 +29,7 @@ async function walk(dir: string, base = dir): Promise<string[]> {
 /** Arquivos do kit: destino relativo → origem. As fontes vêm de @inteiro/composition. */
 async function kitFiles(onlyObjects: boolean) {
   const kit = join(packages, "motion/hyperframes");
-  const objects = new Set([...arquivosDeObjeto["3d"], ...arquivosDeObjeto["2d"], "vendor/three.LICENSE", "inteiro-brand.css"].map((file) => `assets/${file}`));
+  const objects = new Set([...arquivosDeObjeto["3d"], ...arquivosDeObjeto["2d"], "vendor/three.LICENSE", "inteiro-brand.css", "inteiro-elemento.js"].map((file) => `assets/${file}`));
   const files = new Map<string, string>();
   for (const file of await walk(kit))
     if (!file.startsWith("assets/fonts/") && !file.startsWith(".hyperframes") && (!onlyObjects || objects.has(file))) files.set(file, join(kit, file));
@@ -87,6 +87,32 @@ function show(id: string): Result {
   return { exitCode: EXIT.ok, data, text: `${id}: ${data.nome}. ${data.uso}; ${data.movimento}.\n\nOpções\n${data.opcoes.map((o) => `  ${o.id}${o.padrao === undefined ? "" : ` = ${JSON.stringify(o.padrao)}`}  ${o.para}`).join("\n")}\n\nImportar\n${data.codigo.importar}\n\nNa página\n${data.codigo.pagina}\n\nNo vídeo\n${data.codigo.video}` };
 }
 
+/** Põe no index do vídeo os scripts que faltam e a cena no fim da linha do tempo. Devolve null quando não reconhece o arquivo. */
+export function inserirNoIndex(html: string, name: string, scripts: string[], host: string): string | null {
+  const quebra = html.includes("\r\n") ? "\r\n" : "\n", raiz = html.search(/<div\b[^>]*\bid="root"/), fimDoHead = html.search(/<\/head>/i);
+  if (raiz < 0 || fimDoHead < 0) return null;
+  let fundo = 0, fim = -1;
+  for (const m of html.slice(raiz).matchAll(/<div\b|<\/div>/g)) {
+    fundo += m[0] === "</div>" ? -1 : 1;
+    if (!fundo) { fim = raiz + m.index; break; }
+  }
+  if (fim < 0) return null;
+  const linha = html.lastIndexOf("\n", fim) + 1, corte = /^\s*$/.test(html.slice(linha, fim)) ? linha : fim;
+  const cena = html.includes(`data-composition-id="${name}"`) ? "" : host.split("\n").map((l) => `      ${l}`).join(quebra) + quebra;
+  const comCena = html.slice(0, corte) + cena + html.slice(corte);
+  // Cada script que falta entra logo antes do próximo da lista que o arquivo já tem; sem próximo, depois do anterior ou no fim do <head>.
+  const src = (s: string) => /src="([^"]+)"/.exec(s)![1]!;
+  let saida = comCena;
+  scripts.forEach((script, i) => {
+    if (saida.includes(`src="${src(script)}"`)) return;
+    const depois = scripts.slice(i + 1).find((s) => saida.includes(`src="${src(s)}"`)), antes = scripts.slice(0, i).reverse().find((s) => saida.includes(`src="${src(s)}"`));
+    const achado = (s: string) => saida.indexOf(`src="${src(s)}"`);
+    const onde = depois ? saida.lastIndexOf("<script", achado(depois)) : antes ? saida.indexOf("</script>", achado(antes)) + "</script>".length : saida.search(/<\/head>/i);
+    saida = saida.slice(0, onde) + (depois ? `${script}${quebra}    ` : antes ? `${quebra}    ${script}` : `    ${script}${quebra}`) + saida.slice(onde);
+  });
+  return saida;
+}
+
 async function add(cwd: string, id: string, flags: Flags): Promise<Result> {
   const item = find(id), target = flag(flags, "out");
   if (!item) return missing(id);
@@ -105,13 +131,16 @@ async function add(cwd: string, id: string, flags: Flags): Promise<Result> {
     if (given === undefined || v.id === "objeto") continue;
     values[v.id] = v.type === "boolean" ? given !== "false" : v.type === "number" ? Number(given) : String(given);
   }
-  const known = new Set(["out", "id", "valores", "yes", "y", "dry-run", "json", "cwd", "quiet", ...item.peca.variaveis.map((v) => v.id)]);
+  const known = new Set(["out", "id", "valores", "yes", "y", "dry-run", "json", "cwd", "quiet", "inserir", "inicio", "duracao", "faixa", ...item.peca.variaveis.map((v) => v.id)]);
   const typo = Object.keys(flags).filter((key) => !known.has(key));
   if (typo.length) return usage(`${id} não aceita: ${typo.join(", ")}. Aceita: ${item.peca.variaveis.map((v) => v.id).join(", ")}.`);
   if (item.objeto) values = { objeto: id, ...variaveisDeObjeto(values as OpcoesDeObjeto) };
   const unknown = Object.keys(values).filter((key) => !item.peca.variaveis.some((v) => v.id === key));
   if (unknown.length) return usage(`${id} não aceita: ${unknown.join(", ")}. Aceita: ${item.peca.variaveis.map((v) => v.id).join(", ")}.`);
   if (!(await exists(join(out, "assets/inteiro-pecas.js")))) return { exitCode: EXIT.notFound, data: { ok: false, error: "kit ausente" }, text: `${target} não tem o kit. Rode antes: inteiro motion init --out ${target}` };
+  const numero = (nome: string, padrao: number) => (flags[nome] === undefined ? padrao : Number(flags[nome]));
+  const inicio = numero("inicio", 0), duracao = numero("duracao", item.peca.segundos), faixa = numero("faixa", 1);
+  if (![inicio, duracao, faixa].every(Number.isFinite) || inicio < 0 || duracao <= 0) return usage("--inicio, --duracao e --faixa precisam ser números; a duração, maior que zero.");
   // Os valores viram o padrão da composição: ela já abre certa no estúdio, e o index ainda pode trocar.
   const peca: Peca = { ...item.peca, variaveis: item.peca.variaveis.map((v) => (v.id in values ? { ...v, default: values[v.id] } : v)) };
   const file = `compositions/${name}.html`, html = composicaoHtml(peca, name), path = join(out, file), current = await readFile(path, "utf8").catch(() => null);
@@ -120,8 +149,15 @@ async function add(cwd: string, id: string, flags: Flags): Promise<Result> {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, html);
   }
-  const scripts = [...arquivos, ...(item.objeto ? arquivosDeObjeto[item.objeto.dimensao].filter((a) => !/\/[23]d-/.test(a) || a.endsWith(`/${item.objeto!.dimensao}-${item.objeto!.tema}.js`)) : [])].map((a) => `<script src="assets/${a}"></script>`);
-  const host = `<div id="${name}" data-composition-id="${name}" data-composition-src="${file}"\n  data-start="0" data-duration="${item.peca.segundos}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>`;
+  const scripts = [...arquivos, ...(item.objeto ? arquivosDoObjeto(item.objeto) : [])].map((a) => `<script src="assets/${a}"></script>`);
+  const host = `<div id="${name}" data-composition-id="${name}" data-composition-src="${file}"\n  data-start="${inicio}" data-duration="${duracao}" data-track-index="${faixa}" data-track-kind="graphics" data-width="1920" data-height="1080"></div>`;
+  if (bool(flags, "inserir")) {
+    const index = join(out, "index.html"), antes = await readFile(index, "utf8").catch(() => null);
+    const depois = antes === null ? null : inserirNoIndex(antes, name, scripts, host);
+    if (antes === null || depois === null) return { exitCode: EXIT.review, data: { ok: false, file, scripts, host }, text: `${file} criado, mas não achei onde inserir em ${target}/index.html. Cole à mão.\n\nNo <head>:\n${scripts.join("\n")}\n\nNa linha do tempo:\n${host}` };
+    if (!bool(flags, "dry-run") && depois !== antes) await writeFile(index, depois);
+    return { exitCode: EXIT.ok, data: { ok: true, file, scripts, host, index: "index.html", inserido: depois !== antes }, text: depois === antes ? `${file} criado. O index.html já tinha ${name}.` : `${file} criado e inserido em index.html, dos ${inicio} aos ${inicio + duracao} segundos.` };
+  }
   return { exitCode: EXIT.ok, data: { ok: true, file, scripts, host }, text: `${file} criado.\n\nNo <head> do index.html, o que ainda faltar:\n${scripts.join("\n")}\n\nNa linha do tempo:\n${host}` };
 }
 

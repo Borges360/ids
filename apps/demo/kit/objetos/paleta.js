@@ -12,6 +12,8 @@
     noite: { ...base, fundo: "#111218", contorno: "#DEDAD0", base: "#2B2F3D", corpo: "#4A5168" },
     violeta: { ...base, fundo: "#D9CCFF", metal: "#A3A9BB" },
   };
+  // Material do castor: pelo, barriga, cauda e bochecha. Não muda com o tema, porque é o personagem.
+  const castor = { papel: "#F4F1EA", pelo: "#A86940", sombra: "#754630", barriga: "#F2D1A6", cauda: "#6B4538", bochecha: "#E66140", tinta: "#13121A", dente: "#FFFCF5", chao: "#B8A8DB" };
   const paleta = (tema, cores) => {
     if (tema && !temas[tema]) throw new Error(`INTEIRO Objetos: o tema "${tema}" não existe. Opções: ${Object.keys(temas).join(", ")}.`);
     const C = { ...temas[tema || "papel"] };
@@ -26,5 +28,5 @@
     osc: (t, per = 1, f = 0) => Math.sin((t / per + f) * Math.PI * 2), m: (a, b, e) => a + (b - a) * e,
     ac: (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); },
   };
-  g.InteiroPaleta = Object.freeze({ temas, paleta, tempo, papeis: Object.keys(base) });
+  g.InteiroPaleta = Object.freeze({ temas, castor, paleta, tempo, papeis: Object.keys(base) });
 })(typeof window === "undefined" ? globalThis : window);

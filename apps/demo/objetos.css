@@ -59,3 +59,15 @@
   .obj-catalogo .obj-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .obj-opcao { white-space: nowrap; }
+.obj-codigos details { display: grid; gap: var(--in-space-400); }
+.obj-codigos summary { min-block-size: 2.25rem; cursor: pointer; font-weight: var(--in-font-weight-medium); }
+
+/* Castor, o mascote. */
+.castor-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--in-space-400); }
+.castor-par figure { margin: 0; }
+.castor-par figcaption { margin-block-start: var(--in-space-200); color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
+.castor-par inteiro-objeto, .castor-tracos inteiro-objeto { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--in-radius-md); background: var(--in-color-background-sunken); }
+ul.castor-tracos.castor-tracos { list-style: none; margin: 0 0 var(--in-space-500); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--in-space-400); }
+ul.castor-tracos.castor-tracos > li { margin: 0; max-inline-size: none; }
+.castor-tracos inteiro-objeto { margin-block-end: var(--in-space-200); }
+.castor-tracos span:last-child { display: block; color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { arquivosDeObjeto, codigoDeObjeto, gruposDeTemas, objetos, temas } from "../packages/motion/src/objetos.js";
+import { arquivosDeObjeto, arquivosDoObjeto, codigoDeObjeto, gruposDeTemas, objetos, opcoesDeObjeto, temas, tracosDoObjeto } from "../packages/motion/src/objetos.js";
 import { indiceHtml, pecas } from "../packages/motion/src/pecas.js";
 import { getObjects } from "../packages/agent-core/src/objects.ts";
 // @ts-expect-error módulo .js sem tipos
@@ -38,13 +38,13 @@ describe("catálogo de objetos 3D e 2D", () => {
     motor2d = (globalThis as any).InteiroObjetos2D;
   });
 
-  it("tem 550 itens por dimensão, com id único e desenho próprio", () => {
+  it("tem 562 itens por dimensão, com id único e desenho próprio", () => {
     for (const [d, motor] of [["3d", motor3d], ["2d", motor2d]] as const) {
       const ids = objetos.filter((o) => o.dimensao === d).map((o) => o.id);
-      expect(ids).toHaveLength(550);
+      expect(ids).toHaveLength(562);
       expect([...motor.ids()].sort()).toEqual([...ids].sort());
     }
-    expect(new Set(objetos.map((o) => o.id)).size).toBe(1100);
+    expect(new Set(objetos.map((o) => o.id)).size).toBe(1124);
   });
 
   it("todo tema tem grupo, nomes, itens nas duas dimensões e uma capa que existe", () => {
@@ -104,24 +104,49 @@ describe("catálogo de objetos 3D e 2D", () => {
 
   it("o código devolvido carrega o arquivo do tema e escapa os valores", () => {
     const c = codigoDeObjeto("2d-mercado-candle", { texto: "D'água & <b>", cores: { principal: "teal" } });
-    expect(c.importar).toContain("objetos/2d-mercado.js");
-    expect(c.importar).not.toContain("three");
+    expect(c.manual).toContain("objetos/2d-mercado.js");
+    expect(c.manual).not.toContain("three");
     expect(c.video).toContain("D&#39;água &amp; <b>");
     expect(c.pagina).not.toContain("</b>");
-    expect(codigoDeObjeto("3d-geral-lampada").importar).toContain("three.min.js");
+    expect(codigoDeObjeto("3d-geral-lampada").manual).toContain("three.min.js");
     // Dois itens no mesmo vídeo não podem dividir id, e a composição é a que a CLI cria.
     const outro = codigoDeObjeto("3d-geral-lampada", { tema: "noite", giro: -10, cores: { principal: "teal" } });
     expect(outro.video).toContain('data-composition-id="geral-lampada" data-composition-src="compositions/geral-lampada.html"');
-    expect(outro.cli).toContain('--id geral-lampada --out meu-video --tema noite "--giro=-10" --cores principal:teal'.replace("principal:teal", '"principal:teal"'));
+    expect(outro.cli).toContain('--id geral-lampada --out meu-video --inserir --inicio 0 --tema noite "--giro=-10" --cores principal:teal'.replace("principal:teal", '"principal:teal"'));
     expect(() => codigoDeObjeto("3d-nada")).toThrow();
     const html = indiceHtml([{ peca: pecas.find((p) => p.id === "elemento-2d")!, valores: { objeto: "2d-mercado-candle" } }]);
     expect(html).toContain("objetos/2d-mercado.js");
     expect(html).not.toContain("three.min.js");
   });
 
+  it("a lista de arquivos do elemento simples é a mesma do pacote, e o código usa um arquivo só", () => {
+    vm.runInThisContext(read(`${assets}inteiro-elemento.js`));
+    const elemento = (globalThis as any).InteiroObjeto;
+    for (const o of objetos) expect(elemento.arquivos(o.id), o.id).toEqual(arquivosDoObjeto(o));
+    const nomes = new Set<string>(elemento.parametros);
+    for (const o of opcoesDeObjeto) expect([...nomes]).toContain(o.id);
+    for (const o of objetos) {
+      const c = codigoDeObjeto(o.id);
+      expect(c.pagina.match(/<script src/g), o.id).toHaveLength(1);
+      for (const nome of Object.keys(c.parametros)) expect([...nomes], o.id).toContain(nome);
+    }
+  });
+
+  it("todo traço oferecido funciona, e um desconhecido é recusado", () => {
+    for (const o of objetos.filter((x) => x.tema === "castor" || x.tema === "geral")) {
+      const motor = o.dimensao === "3d" ? motor3d : motor2d;
+      for (const traco of tracosDoObjeto(o)) {
+        const x = motor.criar(o.id, { traco });
+        if (o.dimensao === "2d") expect(x.svg(1.2), `${o.id} ${traco}`).not.toMatch(/NaN|undefined|\u0001/);
+        x.destruir();
+      }
+      expect(() => { const x = motor.criar(o.id, { traco: "neon" }); if (o.dimensao === "2d") x.svg(0); }, o.id).toThrow(/neon/);
+    }
+  });
+
   it("o MCP responde curto na busca e completo no id", () => {
     const mapa = getObjects() as any;
-    expect(mapa.total).toBe(1100);
+    expect(mapa.total).toBe(1124);
     expect(JSON.stringify(mapa).length).toBeLessThan(6000);
     const busca = getObjects({ query: "memória", dimension: "3d" }) as any;
     expect(busca.objetos.map((o: any) => o.id)).toContain("3d-tecnologia-pente-de-memoria");

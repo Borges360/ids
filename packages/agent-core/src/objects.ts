@@ -8,6 +8,7 @@ import {
   type Objeto,
   type OpcoesDeObjeto,
   type TemaDeObjeto,
+  type TracoDeObjeto,
 } from "@inteiro/motion/objetos";
 import catalogo from "@inteiro/motion/objetos.catalog.json" with { type: "json" };
 
@@ -16,6 +17,9 @@ export interface CatalogObject extends Objeto {
   texto?: string;
   valor?: number;
   imagens?: boolean;
+  giro?: number;
+  cores: Record<string, string>;
+  tracos: TracoDeObjeto[];
 }
 
 export interface ObjectsRequest {
@@ -73,7 +77,8 @@ function detail(id: string, options?: OpcoesDeObjeto) {
   );
   const unknown = Object.keys(options ?? {}).filter((key) => !usable.some((option) => option.id === key));
   if (unknown.length) return { error: `${id} não aceita: ${unknown.join(", ")}.`, options: usable.map((option) => option.id) };
-  const code = codigoDeObjeto(id, options);
+  if (options?.traco && !item.tracos.includes(options.traco)) return { error: `${id} não aceita o traço ${options.traco}.`, options: item.tracos };
+  const code = codigoDeObjeto(id, options, item);
   return {
     ...item,
     temaNome: temasDeObjeto[item.tema],
@@ -81,15 +86,15 @@ function detail(id: string, options?: OpcoesDeObjeto) {
       id: name,
       tipo,
       para,
-      ...(name === "texto" ? { padrao: item.texto } : name === "valor" ? { padrao: item.valor } : {}),
+      ...(name === "texto" ? { padrao: item.texto } : name === "valor" ? { padrao: item.valor } : name === "cores" ? { padrao: item.cores } : name === "traco" ? { padrao: item.tracos[0], aceita: item.tracos } : {}),
     })),
     arquivos: {
       lista: code.arquivos,
       obter: "npx inteiro motion init --out <pasta> (pacote @inteiro/cli). Sem npm: os arquivos de vendor/ e objetos/ estão em /apps/demo/kit/ no site da documentação.",
     },
-    codigo: { importar: code.importar, pagina: code.pagina, video: code.video, cli: code.cli },
+    codigo: { importar: code.importar, componente: code.componente, pagina: code.pagina, pacote: code.pacote, video: code.video, cli: code.cli, manual: code.manual },
     regras: [
-      `Na página, chame criar uma vez e pintar a cada quadro; o desenho depende só do instante t.`,
+      "Na página, use a tag (componente) ou a lista de parâmetros (pagina): um arquivo só, que carrega o resto. O código manual é para quem controla o tempo quadro a quadro.",
       `No vídeo, a composição ${pecaDeObjeto[item.dimensao]} aparece uma vez por projeto. Para outro objeto, use inteiro motion add com outro --id.`,
       ...(item.texto === undefined ? [] : ["Mantenha em texto o mesmo separador do valor padrão."]),
     ],
