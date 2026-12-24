@@ -66,12 +66,12 @@ function uso(d, t) {
   const { exemplo } = DIM[d], c = codigoDeObjeto(exemplo), tresD = d === "3d", api = tresD ? "InteiroObjetos3D" : "InteiroObjetos2D";
   return [
     { id: "importar", title: t("Importar", "Import"), html: `<p>${t(
-      "A CLI copia para o seu projeto os motores, os desenhos, a fonte Recursive e, no 3D, a cópia fixada do Three.js. Nada é carregado de CDN.",
-      "The CLI copies the engines, the drawings, the Recursive font and, for 3D, the pinned copy of Three.js into your project. Nothing loads from a CDN.",
-    )}</p>${bloco(t, t("Terminal: só os objetos", "Terminal: objects only"), "npx inteiro motion init --out public --so-objetos")}<p>${t(
+      "A CLI copia para o seu projeto os motores, os desenhos, a fonte Recursive e, no 3D, a cópia fixada do Three.js. Nada é carregado de CDN. O pacote ainda não está no registro público: instale @inteiro/cli a partir do repositório do IDS.",
+      "The CLI copies the engines, the drawings, the Recursive font and, for 3D, the pinned copy of Three.js into your project. Nothing loads from a CDN. The package is not on the public registry yet: install @inteiro/cli from the IDS repository.",
+    )} <a href="#/start/setup">${t("Como instalar", "How to install")}</a>.</p>${bloco(t, t("Terminal: só os objetos", "Terminal: objects only"), "npx inteiro motion init --out public --so-objetos")}<p>${t(
       "Depois, carregue os arquivos nesta ordem. Do catálogo, basta o arquivo do tema que você usa.",
       "Then load the files in this order. From the catalog, you only need the file for the theme you use.",
-    )}</p>${bloco(t, "HTML", c.importar)}<p>${t("Sem npm, baixe os arquivos por aqui e guarde na pasta assets, com os mesmos subcaminhos. A fonte Recursive é a dos fundamentos de tipografia; sem ela, o texto usa a fonte do sistema.", "Without npm, download the files here and keep them in the assets folder, with the same subpaths. The Recursive font is the one in the typography foundations; without it, text uses the system font.")}</p><ul>${arquivosDeObjeto[d].map((a) => `<li><a href="/apps/demo/kit/${a}" download>${a}</a></li>`).join("")}</ul>` },
+    )}</p>${bloco(t, "HTML", c.importar)}<p>${t("Sem npm, baixe os arquivos por aqui e guarde na pasta assets, com os mesmos subcaminhos. As duas fontes vão em assets/fonts.", "Without npm, download the files here and keep them in the assets folder, with the same subpaths. The two fonts go in assets/fonts.")}</p><ul>${["inteiro-brand.css", ...arquivosDeObjeto[d]].map((a) => `<li><a href="/apps/demo/kit/${a}" download>${a}</a></li>`).join("")}${["recursive-latin-full-normal.woff2", "recursive-latin-ext-full-normal.woff2"].map((f) => `<li><a href="/packages/composition/fonts/${f}" download>fonts/${f}</a></li>`).join("")}</ul>` },
     { id: "personalizar", title: t("Personalizar", "Customize"), html: `<p>${t(
       "As escolhas vão no segundo argumento de criar. O que você não informa fica no padrão do item.",
       "Your choices go in the second argument of criar. Anything you leave out keeps the item's default.",

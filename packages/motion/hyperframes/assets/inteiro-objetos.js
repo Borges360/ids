@@ -26,7 +26,11 @@
   });
 
   registrar("elemento-2d", (k, o) => {
-    const m = motor("InteiroObjetos2D", k, o, "2D"), x = m.criar(o.objeto, { ...opcoes(o, k.peca), proporcao: k.p.w / k.p.h }), no = caixa({ position: "absolute", inset: "0" }, k.p.no);
-    return quadro(k.tl, k.at, k.dur, (t) => m.pintar(no, x, instante(t, x, o)));
+    const m = motor("InteiroObjetos2D", k, o, "2D"), monta = () => m.criar(o.objeto, { ...opcoes(o, k.peca), proporcao: k.p.w / k.p.h }), no = caixa({ position: "absolute", inset: "0" }, k.p.no);
+    let x = monta(), agora = 0; const pinta = (t) => { agora = t; m.pintar(no, x, instante(t, x, o)); };
+    const fim = quadro(k.tl, k.at, k.dur, pinta);
+    // As larguras dependem da fonte: monta de novo quando a Recursive chega.
+    m.fontes.then(() => { x = monta(); pinta(agora); });
+    return fim;
   });
 })();

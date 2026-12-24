@@ -27,7 +27,7 @@ Durações de vídeo ficam perto de 2,5× o token de UI equivalente, arredondada
 npx inteiro motion list --query memória
 npx inteiro motion show 3d-tecnologia-pente-de-memoria
 npx inteiro motion init --out meu-video
-npx inteiro motion add 3d-tecnologia-pente-de-memoria --id pente --out meu-video --valores '{"tema":"noite"}'
+npx inteiro motion add 3d-tecnologia-pente-de-memoria --id pente --out meu-video --tema noite
 ```
 
 `criar(id, opcoes)` monta o item e `pintar(alvo, objeto, segundos)` desenha um instante. O mesmo instante dá sempre o mesmo quadro, por isso o item serve tanto a uma página quanto a um renderizador de vídeo.

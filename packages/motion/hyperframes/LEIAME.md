@@ -39,7 +39,7 @@ Copy-Item -Recurse engines\hyperframes\inteiro projetos\<proj>\06_trabalho\hyper
 `objeto-3d.html` e `elemento-2d.html` mostram qualquer item do catálogo; a variável `objeto` recebe o id. Para usar mais de um no mesmo vídeo, gere uma composição com nome próprio para cada um:
 
 ```bash
-npx inteiro motion add 2d-mercado-candle --id candle --out . --valores '{"fundo":false,"repetir":true}'
+npx inteiro motion add 2d-mercado-candle --id candle --out . --fundo false --repetir true
 ```
 
 Variáveis comuns: `texto`, `valor`, `tema` (`papel`, `noite`, `violeta`), `cores` (`principal:teal;destaque:#FF8800`), `fundo`, `velocidade`, `repetir`. No 3D: `giro`, `inclinacao`, `aproximar`. Nas transições 2D: `imagemA`, `imagemB`.

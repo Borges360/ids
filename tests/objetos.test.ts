@@ -101,6 +101,10 @@ describe("catálogo de objetos 3D e 2D", () => {
     expect(c.video).toContain("D&#39;água &amp; <b>");
     expect(c.pagina).not.toContain("</b>");
     expect(codigoDeObjeto("3d-geral-lampada").importar).toContain("three.min.js");
+    // Dois itens no mesmo vídeo não podem dividir id, e a composição é a que a CLI cria.
+    const outro = codigoDeObjeto("3d-geral-lampada", { tema: "noite", giro: -10, cores: { principal: "teal" } });
+    expect(outro.video).toContain('data-composition-id="geral-lampada" data-composition-src="compositions/geral-lampada.html"');
+    expect(outro.cli).toContain('--id geral-lampada --out meu-video --tema noite "--giro=-10" --cores principal:teal'.replace("principal:teal", '"principal:teal"'));
     expect(() => codigoDeObjeto("3d-nada")).toThrow();
     const html = indiceHtml([{ peca: pecas.find((p) => p.id === "elemento-2d")!, valores: { objeto: "2d-mercado-candle" } }]);
     expect(html).toContain("objetos/2d-mercado.js");

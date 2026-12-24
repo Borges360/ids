@@ -61,7 +61,7 @@ Comandos:
   motion show <id>             Opções e código pronto de um item
   motion init --out <pasta>    Copia o kit de vídeo com fontes, Three.js e os 500 objetos
     --so-objetos               Só o necessário para usar os objetos numa página
-  motion add <id> --out <pasta> [--id <nome>] [--valores <json>]
+  motion add <id> --out <pasta> [--id <nome>] [--tema noite --texto "..."]
                                Cria a composição do item no kit e mostra como chamá-la
 
   vendor --out <pasta>         Copia CSS, fontes e JS para sistemas sem npm (nomes estáveis)

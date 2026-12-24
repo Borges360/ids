@@ -681,13 +681,18 @@ const literal = (opcoes) => {
 /** Opções no formato das variáveis de vídeo: cores viram texto "papel:cor; papel:cor". */
 export const variaveisDeObjeto = (opcoes) =>
   Object.fromEntries(Object.entries(opcoes ?? {}).filter(([k, v]) => k !== "proporcao" && v !== undefined && v !== "" && v !== null).map(([k, v]) =>
-    [k, k === "cores" ? Object.entries(v).map((par) => par.join(":")).join("; ") : ["valor", "giro", "inclinacao"].includes(k) ? String(v) : v]));
+    [k, k === "cores" && typeof v === "object" ? Object.entries(v).map((par) => par.join(":")).join("; ") : ["valor", "giro", "inclinacao"].includes(k) ? String(v) : v]));
+
+/** Opções da CLI sem JSON: funcionam igual no PowerShell e no bash. O que não couber com segurança entre aspas fica só no index.html. */
+const opcoesDaCli = (valores) =>
+  Object.entries(valores).filter(([, v]) => !/["`$\\!%\r\n]/.test(String(v))).map(([k, v]) =>
+    String(v).startsWith("-") ? (String(v).includes("=") ? "" : ` "--${k}=${v}"`) : ` --${k} ${/^[\w.]+$/.test(String(v)) ? v : `"${v}"`}`).join("");
 
 /** Trechos prontos para um objeto: importar, implementar na página, implementar no vídeo e pedir pela CLI. */
 export function codigoDeObjeto(id, opcoes) {
   const o = objetos.find((item) => item.id === id);
   if (!o) throw new Error(`O objeto "${id}" não existe.`);
-  const d = o.dimensao, tresD = d === "3d", api = tresD ? "InteiroObjetos3D" : "InteiroObjetos2D", peca = pecaDeObjeto[d], nome = id.slice(3);
+  const d = o.dimensao, tresD = d === "3d", api = tresD ? "InteiroObjetos3D" : "InteiroObjetos2D", nome = id.slice(3), escolhas = variaveisDeObjeto(opcoes);
   const arquivos = arquivosDeObjeto[d].filter((a) => !/objetos\/[23]d-/.test(a) || a.endsWith(`/${d}-${o.tema}.js`));
   const importar = [`<link rel="stylesheet" href="assets/inteiro-brand.css" />`, ...arquivos.map((a) => `<script src="assets/${a}"></script>`)].join("\n");
   const pagina = `${tresD ? `<canvas id="cena" width="960" height="720"></canvas>` : `<div id="cena" style="width: 100%; max-width: 960px"></div>`}
@@ -706,14 +711,14 @@ export function codigoDeObjeto(id, opcoes) {
     else requestAnimationFrame(quadro);
   });
 </script>`;
-  const valores = JSON.stringify({ objeto: id, ...variaveisDeObjeto(opcoes) }).replaceAll("&", "&amp;").replaceAll("'", "&#39;");
+  const valores = JSON.stringify({ objeto: id, ...escolhas }).replaceAll("&", "&amp;").replaceAll("'", "&#39;");
   const video = `<!-- no <head> do index.html -->
 ${["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", ...arquivos, "inteiro-objetos.js"].map((a) => `<script src="assets/${a}"></script>`).join("\n")}
 
-<!-- na linha do tempo -->
-<div id="${peca}" data-composition-id="${peca}" data-composition-src="compositions/${peca}.html"
+<!-- na linha do tempo; a composição é criada por inteiro motion add -->
+<div id="${nome}" data-composition-id="${nome}" data-composition-src="compositions/${nome}.html"
   data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"
   data-variable-values='${valores}'></div>`;
-  const cli = `npx inteiro motion init --out meu-video\nnpx inteiro motion add ${id} --id ${nome} --out meu-video`;
+  const cli = `npx inteiro motion init --out meu-video\nnpx inteiro motion add ${id} --id ${nome} --out meu-video${opcoesDaCli(escolhas)}`;
   return { importar, pagina, video, cli, arquivos: ["inteiro-brand.css", ...arquivos] };
 }

@@ -12,7 +12,7 @@ type Result = { exitCode: number; data?: unknown; text?: string };
 
 const packages = fileURLToPath(new URL("../../", import.meta.url));
 const FONTS = ["recursive-latin-full-normal.woff2", "recursive-latin-ext-full-normal.woff2", "LICENSE"];
-const USAGE = "Uso: inteiro motion list|show <id>|init --out <pasta>|add <id> --out <pasta> [--id <nome>] [--valores <json>]";
+const USAGE = "Uso: inteiro motion list|show <id>|init --out <pasta>|add <id> --out <pasta> [--id <nome>] [--<variável> <valor>] [--valores <json>]";
 const usage = (text: string): Result => ({ exitCode: EXIT.usage, data: { ok: false, error: text }, text });
 const exists = (path: string) => stat(path).then(() => true, () => false);
 
@@ -99,6 +99,15 @@ async function add(cwd: string, id: string, flags: Flags): Promise<Result> {
   } catch {
     return usage("--valores precisa ser um JSON, por exemplo '{\"texto\":\"Olá\"}'.");
   }
+  // Cada variável também é uma opção: --tema noite --cores "principal:teal".
+  for (const v of item.peca.variaveis) {
+    const given = flags[v.id];
+    if (given === undefined || v.id === "objeto") continue;
+    values[v.id] = v.type === "boolean" ? given !== "false" : v.type === "number" ? Number(given) : String(given);
+  }
+  const known = new Set(["out", "id", "valores", "yes", "y", "dry-run", "json", "cwd", "quiet", ...item.peca.variaveis.map((v) => v.id)]);
+  const typo = Object.keys(flags).filter((key) => !known.has(key));
+  if (typo.length) return usage(`${id} não aceita: ${typo.join(", ")}. Aceita: ${item.peca.variaveis.map((v) => v.id).join(", ")}.`);
   if (item.objeto) values = { objeto: id, ...variaveisDeObjeto(values as OpcoesDeObjeto) };
   const unknown = Object.keys(values).filter((key) => !item.peca.variaveis.some((v) => v.id === key));
   if (unknown.length) return usage(`${id} não aceita: ${unknown.join(", ")}. Aceita: ${item.peca.variaveis.map((v) => v.id).join(", ")}.`);

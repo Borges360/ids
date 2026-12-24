@@ -250,8 +250,10 @@ function refreshLocaleChrome() {
       ease: motion.querySelector("[data-ease]").value,
       transform: motion.querySelector("[data-dot]").style.transform,
     };
+    const objetoFields = [...article.querySelectorAll(".obj-filtros input, .obj-filtros select")].map((field) => field.value);
     renderPage(page, group);
     buildToc();
+    article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindObjetos(article, activeLocale);
     if (filterValue !== undefined) {
       article.querySelector("[data-filter-input]").value = filterValue;
@@ -763,7 +765,7 @@ function openSearch() {
 }
 
 function localizedPageStatus(status) {
-  return activeLocale === "en" ? ({ implementado: "implemented", misto: "mixed", especificado: "specified", "em qualificação": "in qualification" }[status] ?? status) : status;
+  return activeLocale === "en" ? ({ implementado: "implemented", misto: "mixed", especificado: "specified", "em qualificação": "in qualification", novo: "new" }[status] ?? status) : status;
 }
 
 function runSearch() {

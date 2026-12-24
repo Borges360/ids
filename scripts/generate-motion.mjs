@@ -237,6 +237,7 @@ const outputs = [
   ["packages/motion/objetos.catalog.json", objetosCatalogJson()],
   ["apps/demo/content/objetos-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos.js. Não editar.\n${objetosSource}`],
   ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),
+  ["apps/demo/kit/inteiro-brand.css", brandCss()],
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],
   ["packages/motion/kit.catalog.json", await kitCatalogJson()],
