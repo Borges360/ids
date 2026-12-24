@@ -109,7 +109,7 @@ Object.assign(ANIMACOES, {
   "dar-de-ombros": g("Dar de ombros", 2.8, "não sei, tanto faz", (t, p) => {
     const k = janela(0.2, 0.6, 2, 2.5, t); larga(p, k, [-1.42, 1.5, 0.86], [1.42, 1.5, 0.86]); p.corpo = [0, 0, 0, 0.06 * k]; p.cab = [0, 0.03 * k, 0.17 * k]; p.sobr = [0.1 * k, 0.1 * k, -0.08 * k, -0.08 * k]; p.boca = [0.12 * k]; }),
   piscar: g("Piscar", 2.4, "cumplicidade, dica", (t, p) => {
-    const k = janela(0.3, 0.6, 1.7, 2.1, t), o = janela(0.75, 0.85, 1.25, 1.4, t); p.cab = [0.1 * k, 0, -0.14 * k]; p.pisca = [0, o]; p.sobr = [0.07 * k, -0.02 * k, 0, 0]; p.boca = [0.3 * k]; poe(p, "brilho", [1.0, 2.78 + 0.1 * o, 0.7], { onde: "cabeca", e: 0.95 * janela(0.85, 1.05, 1.3, 1.7, t), g: [0, 0, 0.8 * t] }); }),
+    const k = janela(0.3, 0.6, 1.8, 2.2, t), o = janela(0.75, 0.85, 1.55, 1.7, t); p.cab = [0.1 * k, 0, -0.14 * k]; p.pisca = [0, o]; p.sobr = [0.07 * k, -0.02 * k, 0, 0]; p.boca = [0.3 * k]; poe(p, "brilho", [1.0, 2.78 + 0.1 * o, 0.7], { onde: "cabeca", e: 0.95 * janela(0.85, 1.05, 1.6, 1.9, t), g: [0, 0, 0.8 * t] }); }),
   susto: g("Susto", 2.6, "surpresa ruim, barulho", (t, p) => {
     const k = janela(0.3, 0.38, 1.7, 2.3, t), v = lim((t - 0.3) / 0.5), h = 4 * v * (1 - v); larga(p, k, [-1.2, 2.0, 0.85], [1.2, 2.0, 0.85]); p.pulo = [0.34 * h]; p.achata = [1 + 0.07 * h - 0.05 * janela(0.8, 0.86, 0.9, 1.1, t)]; p.olho = [1 + 0.34 * k]; p.sobr = [0.13 * k, 0.13 * k, -0.12 * k, -0.12 * k]; p.boca = [0.95 * k]; p.corpo = [-0.12 * k, 0.012 * sin(t * 60) * k, 0, 0]; p.cauda[0] += 0.5 * k; p.peE = p.peD = [0, 0, 0.3 * h];
     poe(p, "exclamacao", [-1.2, 2.95, 0.3], { e: 1.2 * k, g: [0, 0, 0.18] }); }),
