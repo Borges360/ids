@@ -1,3 +1,5 @@
+import { objetos, temasDeObjeto } from "@inteiro/motion/objetos";
+
 export const HELP = `INTEIRO — Identity Design System CLI
 
 Uso:
@@ -57,9 +59,11 @@ Comandos:
   agents doctor                Diagnóstico de instalação
 
   motion list                  Lista peças de vídeo, objetos 3D e elementos 2D
-    --query <texto> --dim 3d|2d|pecas --tema geral|escrita|mercado|tecnologia
+    --query <texto> --dim 3d|2d|pecas --tema <tema>
+                               Temas: ${Object.keys(temasDeObjeto).slice(0, 7).join(", ")},
+                               ${Object.keys(temasDeObjeto).slice(7).join(", ")}
   motion show <id>             Opções e código pronto de um item
-  motion init --out <pasta>    Copia o kit de vídeo com fontes, Three.js e os 500 objetos
+  motion init --out <pasta>    Copia o kit de vídeo com fontes, Three.js e os ${objetos.length} objetos
     --so-objetos               Só o necessário para usar os objetos numa página
   motion add <id> --out <pasta> [--id <nome>] [--tema noite --texto "..."]
                                Cria a composição do item no kit e mostra como chamá-la

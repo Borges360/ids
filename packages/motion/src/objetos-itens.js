@@ -4,19 +4,18 @@
 
 /** Grupos de temas, na ordem da página. */
 export const gruposDeTemas = Object.freeze({
-  base: { nome: "Base", en: "Basics" },
-  oficio: { nome: "Ofícios e tecnologia", en: "Craft and technology" },
+  trabalho: { nome: "Gerais e trabalho", en: "General and work" },
   ciencias: { nome: "Ciências", en: "Sciences" },
   mundo: { nome: "Mundo e sociedade", en: "World and society" },
 });
 
 /** Temas, na ordem da página. Um tema novo entra aqui, em linhas e com um arquivo de desenho por dimensão. */
 export const temas = Object.freeze({
-  geral: { nome: "Gerais", en: "General", grupo: "base", capa: { "3d": "foguete", "2d": "barras-verticais" } },
-  escrita: { nome: "Escrita e narrativa", en: "Writing and storytelling", grupo: "oficio", capa: { "3d": "maquina-de-escrever", "2d": "marca-texto" } },
-  mercado: { nome: "Mercado e estatística", en: "Markets and statistics", grupo: "oficio", capa: { "3d": "fileira-de-candles", "2d": "serie-de-candles" } },
-  tecnologia: { nome: "Hardware e IA", en: "Hardware and AI", grupo: "oficio", capa: { "3d": "placa-de-video", "2d": "mapa-de-atencao" } },
-  seguranca: { nome: "Segurança digital", en: "Digital security", grupo: "oficio", capa: { "3d": "cofre-de-banco", "2d": "camadas-de-defesa" } },
+  geral: { nome: "Gerais", en: "General", grupo: "trabalho", capa: { "3d": "foguete", "2d": "barras-verticais" } },
+  escrita: { nome: "Escrita e narrativa", en: "Writing and storytelling", grupo: "trabalho", capa: { "3d": "maquina-de-escrever", "2d": "marca-texto" } },
+  mercado: { nome: "Mercado e estatística", en: "Markets and statistics", grupo: "trabalho", capa: { "3d": "fileira-de-candles", "2d": "serie-de-candles" } },
+  tecnologia: { nome: "Hardware e IA", en: "Hardware and AI", grupo: "trabalho", capa: { "3d": "placa-de-video", "2d": "mapa-de-atencao" } },
+  seguranca: { nome: "Segurança digital", en: "Digital security", grupo: "trabalho", capa: { "3d": "cofre-de-banco", "2d": "camadas-de-defesa" } },
   matematica: { nome: "Matemática", en: "Mathematics", grupo: "ciencias", capa: { "3d": "cubo-magico", "2d": "circulo-trigonometrico" } },
   fisica: { nome: "Física", en: "Physics", grupo: "ciencias", capa: { "3d": "pendulo-de-newton", "2d": "raios-de-luz" } },
   quimica: { nome: "Química", en: "Chemistry", grupo: "ciencias", capa: { "3d": "atomo-de-bohr", "2d": "formula-estrutural" } },

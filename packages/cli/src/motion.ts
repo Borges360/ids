@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getObjects } from "@inteiro/agent-core";
 import { arquivos, composicaoHtml, pecas, type Peca } from "@inteiro/motion/pecas";
-import { arquivosDeObjeto, objetos, pecaDeObjeto, variaveisDeObjeto, type Objeto, type OpcoesDeObjeto } from "@inteiro/motion/objetos";
+import { arquivosDeObjeto, objetos, pecaDeObjeto, temasDeObjeto, variaveisDeObjeto, type Objeto, type OpcoesDeObjeto } from "@inteiro/motion/objetos";
 import { bool, EXIT, flag } from "./args.ts";
 
 type Flags = Record<string, string | boolean>;
@@ -62,7 +62,7 @@ async function init(cwd: string, flags: Flags): Promise<Result> {
 function list(flags: Flags): Result {
   const dim = flag(flags, "dim"), tema = flag(flags, "tema"), query = flag(flags, "query");
   if (dim && !["3d", "2d", "pecas"].includes(dim)) return usage("--dim aceita 3d, 2d ou pecas.");
-  if (tema && !objetos.some((item) => item.tema === tema)) return usage("--tema aceita geral, escrita, mercado ou tecnologia.");
+  if (tema && !objetos.some((item) => item.tema === tema)) return usage(`--tema aceita ${Object.keys(temasDeObjeto).join(", ")}.`);
   const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const words = fold(query).split(/\s+/).filter(Boolean), hit = (...values: string[]) => words.every((word) => fold(values.join(" ")).includes(word));
   const rows = [

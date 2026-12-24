@@ -9,10 +9,11 @@
 //   packages/motion/hyperframes/assets/inteiro-motion.tokens.js  números do runtime GSAP
 //   packages/motion/hyperframes/assets/inteiro-brand.css         cores do tema escuro, voz e @font-face do kit
 //   packages/motion/kit.catalog.json                             cenas e transições do kit, lidas das composições (MCP)
-//   packages/motion/objetos.catalog.json                         500 objetos 3D e 2D, com o texto e o número padrão de cada um
+//   packages/motion/objetos.catalog.json                         objetos 3D e 2D, com o texto e o número padrão de cada um
 // Cópias para o site (a imagem de deploy só serve apps/demo e alguns dist; ver tests/motion.test.ts):
 //   apps/demo/content/motion-data.js   cópia de packages/motion/src/video-motion.js
 //   apps/demo/content/objetos-data.js  cópia de packages/motion/src/objetos.js
+//   apps/demo/content/objetos-itens.js cópia de packages/motion/src/objetos-itens.js
 //   apps/demo/kit/                     motores e desenhos dos objetos, mais a cópia fixada do Three.js
 //   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
 // Saída não versionada (binários já versionados em packages/composition/fonts):
@@ -229,6 +230,7 @@ function objetosCatalogJson() {
   return `{\n  "generatedBy": "scripts/generate-motion.mjs",\n  "objetos": [\n${linhas.join(",\n")}\n  ]\n}\n`;
 }
 const objetosSource = lf(await readFile(join(root, "packages/motion/src/objetos.js"), "utf8"));
+const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 const outputs = [
   ["packages/motion/css/video-tokens.css", videoTokensCss()],
@@ -236,6 +238,7 @@ const outputs = [
   ["apps/demo/motion.css", siteCss],
   ["packages/motion/objetos.catalog.json", objetosCatalogJson()],
   ["apps/demo/content/objetos-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos.js. Não editar.\n${objetosSource}`],
+  ["apps/demo/content/objetos-itens.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos-itens.js. Não editar.\n${itensSource}`],
   ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),
   ["apps/demo/kit/inteiro-brand.css", brandCss()],
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],

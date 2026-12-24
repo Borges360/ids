@@ -14,7 +14,7 @@ export const categorias = Object.freeze([
   { id: "telas", nome: "Divisão de tela", descricao: "Painéis e molduras sobre a gravação." },
   { id: "efeitos", nome: "Efeitos e fundos", descricao: "Fundos discretos e marcações que apontam o que importa." },
   { id: "3d", nome: "3D", descricao: "Cenas com profundidade, desenhadas sem biblioteca externa." },
-  { id: "objetos", nome: "Objetos e elementos", descricao: "Qualquer um dos 250 objetos 3D e 250 elementos 2D do catálogo, escolhido pelo id." },
+  { id: "objetos", nome: "Objetos e elementos", descricao: "Qualquer objeto 3D ou elemento 2D do catálogo, escolhido pelo id." },
   { id: "transicoes", nome: "Transições", descricao: "Passagens sobre o corte." },
 ]);
 

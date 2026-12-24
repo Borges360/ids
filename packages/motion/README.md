@@ -7,8 +7,8 @@ A identidade INTEIRO em movimento: vídeo, motion graphics e transições. Viole
 | Vocabulário | `src/video-motion.js` | Durações em quadros, easings do catálogo, intervalos, tempo de leitura, escala tipográfica, formatos, limites de acessibilidade e loudness. Fonte única. |
 | Tokens de vídeo | `css/video-tokens.css` | `--in-video-*` para páginas, prévias e apresentações. Gerado. |
 | Kit HyperFrames | `hyperframes/` | Cenas, sobreposições, gráficos, personagens, objetos e transições e o runtime `InteiroMotion` (GSAP). Ver `hyperframes/LEIAME.md`. |
-| Objetos | `src/objetos.js`, `hyperframes/assets/objetos/` | 250 objetos 3D (Three.js fixado em `assets/vendor/`) e 250 elementos 2D (SVG), todos animados por instante. `src/objetos.js` é o manifesto; o desenho de cada item fica no arquivo do tema. |
-| Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 500 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
+| Objetos | `src/objetos-itens.js`, `src/objetos.js`, `hyperframes/assets/objetos/` | 550 objetos 3D (Three.js fixado em `assets/vendor/`) e 550 elementos 2D (SVG) em 14 temas, todos animados por instante. `src/objetos-itens.js` é o manifesto (grupos, temas e itens) e `src/objetos.js` monta ids, arquivos e código; o desenho de cada item fica no arquivo do tema. |
+| Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 1.100 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
 | Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`. |
 
 ```bash
@@ -32,7 +32,9 @@ npx inteiro motion add 3d-tecnologia-pente-de-memoria --id pente --out meu-video
 
 `criar(id, opcoes)` monta o item e `pintar(alvo, objeto, segundos)` desenha um instante. O mesmo instante dá sempre o mesmo quadro, por isso o item serve tanto a uma página quanto a um renderizador de vídeo.
 
-Para acrescentar um item: inclua a linha no manifesto (`src/objetos.js`), escreva o desenho no arquivo do tema e rode o gerador, que falha se os dois divergirem. Cor literal só entra em `paleta.js`.
+Para acrescentar um item: inclua a linha no manifesto (`src/objetos-itens.js`), escreva o desenho no arquivo do tema e rode o gerador, que falha se os dois divergirem.
+
+Para acrescentar um tema: inclua-o em `temas`, com nome, grupo e o item de capa de cada dimensão, e o id em `TemaDeObjeto` (`src/objetos.d.ts`); crie `3d-<tema>.js` e `2d-<tema>.js`. Menu, páginas e busca do site, MCP e CLI leem o manifesto. Cor literal só entra em `paleta.js`.
 
 ### Exceções à linguagem da marca
 

@@ -25,7 +25,7 @@ describe("MCP tools", () => {
   });
 
   it("entrega os objetos animados por busca e por id", () => {
-    expect(callMcpTool("inteiro_get_objects", {})).toMatchObject({ total: 500 });
+    expect(callMcpTool("inteiro_get_objects", {})).toMatchObject({ total: 1100 });
     expect(callMcpTool("inteiro_get_objects", { query: "candle", dimension: "2d" })).toMatchObject({ objetos: expect.arrayContaining([expect.objectContaining({ id: "2d-mercado-candle" })]) });
     expect(callMcpTool("inteiro_get_objects", { id: "2d-mercado-candle", options: { tema: "noite" } })).toMatchObject({ codigo: { pagina: expect.stringContaining('"noite"') } });
   });
@@ -44,7 +44,7 @@ describe("MCP tools", () => {
     expect(kinds.filter((kind) => kind === "scene").length).toBeGreaterThanOrEqual(9);
     expect(kinds.filter((kind) => kind === "transition").length).toBeGreaterThanOrEqual(4);
     expect((all.compositions as Array<{ id: string }>).map(({ id }) => id)).toEqual(expect.arrayContaining(["abertura", "encerramento", "objeto-3d", "elemento-2d"]));
-    expect(all.objects).toMatchObject({ total: 500, tool: "inteiro_get_objects" });
+    expect(all.objects).toMatchObject({ total: 1100, tool: "inteiro_get_objects" });
 
     expect(callMcpTool("inteiro_get_motion", { query: "lower third" })).toMatchObject({
       compositions: [{ id: "lower-third", seconds: 6, variables: [{ id: "nome" }, { id: "papel" }] }],

@@ -33,6 +33,14 @@ export interface ObjectsRequest {
 }
 
 const OBJECTS = (catalogo as { objetos: CatalogObject[] }).objetos;
+/** Temas do catálogo, na ordem da documentação. */
+export const OBJECT_THEMES = Object.keys(temasDeObjeto) as TemaDeObjeto[];
+/** Quantos itens há por dimensão e no total. */
+export const OBJECT_COUNTS = {
+  "3d": OBJECTS.filter((item) => item.dimensao === "3d").length,
+  "2d": OBJECTS.filter((item) => item.dimensao === "2d").length,
+  total: OBJECTS.length,
+};
 const BY_ID = new Map(OBJECTS.map((item) => [item.id, item]));
 const fold = (value: string) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-_\s]+/g, " ").trim();
