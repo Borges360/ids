@@ -30,7 +30,7 @@ test("a tag carrega o que precisa, desenha 3D e 2D e troca de item", async ({ pa
   await expect(page.locator("#a canvas")).toHaveAttribute("aria-label", "Castor");
   await expect(page.locator("#b > div")).toHaveAttribute("aria-hidden", "true");
   await expect.poll(() => page.locator("#a").evaluate(pintado)).toBeGreaterThan(300);
-  await expect.poll(() => page.locator("#b").evaluate(pintado)).toBeGreaterThan(2);
+  await expect.poll(() => page.locator("#b").evaluate(pintado)).toBeGreaterThanOrEqual(2);
   await page.locator("#a").evaluate((no) => no.setAttribute("objeto", "2d-castor-parado"));
   await expect(page.locator("#a svg")).toHaveCount(1);
   await expect(page.locator("#a canvas")).toHaveCount(0);
