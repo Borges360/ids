@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { COMPONENTS } from "../packages/agent-core/src/library.ts";
+import { build } from "esbuild";
 import ts from "typescript";
 import { resolve } from "node:path";
 const program = ts.createProgram(["packages/react/src/index.ts"], {
@@ -80,7 +81,7 @@ const page = {
   sections: components.map((c) => ({
     id: c.name.toLowerCase(),
     title: c.name,
-    html: `<p>${c.category} · ${c.accessibility.join(" ")}</p><pre tabindex="0"><code>${(c.import + "\n" + c.example).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code></pre>`,
+    html: `<div class="component-example" data-component-example="${c.name}"></div><p>${c.category} · ${c.accessibility.join(" ")}</p><pre tabindex="0"><code>${(c.import + "\n" + c.example).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code></pre>`,
   })),
 };
 writeFileSync(
@@ -116,28 +117,28 @@ const titles = {
 const componentPages = Object.entries(selections).map(([key, items]) => ({
   id: `components/${key}`,
   title: titles[key],
-  lede: "Biblioteca implementada em @inteiro/react 2.0.2, com CSS compartilhado e API tipada.",
+  lede: "Biblioteca implementada em @inteiro/react 2.0.2, com CSS compartilhado e API tipada. Cada exemplo abaixo é o componente real.",
   status: "implementado",
   source: "docs/LIBRARY.md · packages/react/src · components.css",
   sections: [
+    {
+      id: "api",
+      title: "Exemplos e código",
+      html: items
+        .map(
+          (c) =>
+            `<h3>${c.name}</h3><div class="component-example" data-component-example="${c.name}"></div><pre tabindex="0"><code>${(c.import + "\n" + c.example).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code></pre><p>${c.accessibility.join(" ")}</p>`,
+        )
+        .join(""),
+    },
     {
       id: "anatomia",
       title: "Anatomia, variantes e estados",
       html: `<p>Componentes: ${items.map((c) => c.name).join(", ")}. Quatro temas, densidades calm/focus, foco visível e layout lógico para RTL.</p><p>Button: primary/commit/danger/secondary/ghost/quiet e aliases solid/outline/text; tamanhos sm/md/lg, disabled e loading. Campos: estados de erro, ajuda, disabled e readonly. Navegação usa estados ARIA distintos de foco.</p>`,
     },
     {
-      id: "api",
-      title: "API e uso",
-      html: items
-        .map(
-          (c) =>
-            `<h3>${c.name}</h3><pre tabindex="0"><code>${(c.import + "\n" + c.example).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code></pre><p>${c.accessibility.join(" ")}</p>`,
-        )
-        .join(""),
-    },
-    {
       id: "playground",
-      title: "Exemplos interativos",
+      title: "Storybook",
       html: '<p><a href="/storybook/" target="_blank" rel="noopener">Abrir Storybook</a> para variantes, estados, controles, templates e verificações axe. No desenvolvimento, execute <code>npm run storybook</code> para abrir na porta 6006.</p><p><a href="#/components/library">Referência completa da biblioteca</a></p>',
     },
   ],
@@ -148,3 +149,17 @@ writeFileSync(
     JSON.stringify(componentPages, null, 2) +
     ";\n",
 );
+
+// Exemplos vivos: React e @inteiro/react num arquivo só, carregado apenas nas páginas que o usam.
+await build({
+  entryPoints: ["apps/demo/examples/components.jsx"],
+  outfile: "apps/demo/examples/components.js",
+  bundle: true,
+  minify: true,
+  format: "esm",
+  target: "es2022",
+  jsx: "automatic",
+  legalComments: "none",
+  define: { "process.env.NODE_ENV": '"production"' },
+  banner: { js: "// Gerado por scripts/generate-library-docs.mjs" },
+});

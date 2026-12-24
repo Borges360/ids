@@ -194,6 +194,13 @@ async function fillArchivedVersions() {
     .join(""));
 }
 
+/* Os componentes React só são baixados nas páginas que mostram exemplos. */
+async function bindExamples() {
+  if (!article.querySelector("[data-component-example]")) return;
+  const { mountExamples } = await import("./examples/components.js");
+  mountExamples(article, activeLocale);
+}
+
 function renderPage(page, group) {
   const title = demoPageTitle(activeLocale, page);
   const lede = demoPageLede(activeLocale, page);
@@ -255,6 +262,7 @@ function refreshLocaleChrome() {
     buildToc();
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindObjetos(article, activeLocale);
+    void bindExamples();
     if (filterValue !== undefined) {
       article.querySelector("[data-filter-input]").value = filterValue;
       bindFilter();
@@ -744,6 +752,7 @@ function show(route, { focusTitle = false } = {}) {
   bindPlaygrounds();
   bindMotion();
   bindObjetos(article, activeLocale);
+  void bindExamples();
   bindContrast();
   bindFilter();
   bindForm();
