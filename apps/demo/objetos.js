@@ -1,5 +1,6 @@
 // Anima o catálogo 3D e 2D: só o que está na tela, com um relógio único e orçamento de tempo por quadro.
 import { arquivosDeObjeto, codigoDeObjeto, objetos, opcoesDeObjeto } from "./content/objetos-data.js";
+import { buscaObjetos, cartoesDeObjeto, enderecoDeObjeto, nomeNoEndereco } from "./content/objetos.js";
 import { esc } from "./content/format.js";
 
 const KIT = new URL("./kit/", import.meta.url);
@@ -21,12 +22,22 @@ function script(arquivo) {
   }
   return carregados.get(arquivo);
 }
+const POR_ID = new Map(objetos.map((o) => [o.id, o]));
+const deTema = (arquivo) => /objetos\/[23]d-/.test(arquivo);
+/** Motor da dimensão, sem os desenhos: cada tema tem o seu arquivo, carregado quando um item dele aparece. */
 async function motor(d) {
-  for (const arquivo of arquivosDeObjeto[d]) await script(arquivo);
+  for (const arquivo of arquivosDeObjeto[d].filter((a) => !deTema(a))) await script(arquivo);
   const m = d === "3d" ? window.InteiroObjetos3D : window.InteiroObjetos2D;
   await m.fontes;
   return m;
 }
+
+const temasProntos = new Set();
+async function carregaTema(d, tema) {
+  await script(arquivosDeObjeto[d].find((a) => a.endsWith(`/${d}-${tema}.js`)));
+  temasProntos.add(`${d}-${tema}`);
+}
+const temaPronto = (id) => temasProntos.has(`${POR_ID.get(id).dimensao}-${POR_ID.get(id).tema}`);
 
 /** Superfície de desenho: canvas no 3D, um nó com SVG no 2D. */
 function superficie(d, pai, proporcao = 4 / 3) {
@@ -40,16 +51,17 @@ function superficie(d, pai, proporcao = 4 / 3) {
   return no;
 }
 
-/** Liga a página do catálogo. Devolve nada; a próxima chamada desliga a anterior. */
+/** Liga a página do catálogo; a próxima chamada desliga a anterior. Devolve a função que abre um item pelo nome no endereço. */
 export function bindObjetos(article, locale) {
   encerrar?.();
   encerrar = null;
   const raiz = article.querySelector("[data-obj-catalogo]");
-  if (!raiz) return;
-  const d = raiz.dataset.objCatalogo, t = (pt, en) => (locale === "en" ? en : pt);
-  const busca = raiz.querySelector("[data-obj-busca]"), filtroTema = raiz.querySelector("[data-obj-filtro-tema]"), paleta = raiz.querySelector("[data-obj-paleta]");
+  if (!raiz) return () => false;
+  const d = raiz.dataset.objCatalogo, tema = raiz.dataset.objTema, t = (pt, en) => (locale === "en" ? en : pt);
+  const busca = raiz.querySelector("[data-obj-busca]"), paleta = raiz.querySelector("[data-obj-paleta]");
   const pausa = raiz.querySelector("[data-obj-pausa]"), contagem = raiz.querySelector("[data-obj-contagem]"), vazio = raiz.querySelector("[data-obj-vazio]"), aviso = raiz.querySelector("[data-obj-erro]");
-  const cartoes = [...raiz.querySelectorAll("[data-obj]")], vivos = new Map(), visiveis = new Set();
+  const itens = objetos.filter((o) => o.dimensao === d && (!tema || o.tema === tema)), resultados = raiz.querySelector("[data-obj-resultados]"), quadroDeTemas = raiz.querySelector("[data-obj-temas]");
+  const vivos = new Map(), visiveis = new Set();
   let m = null, tocando = !matchMedia("(prefers-reduced-motion: reduce)").matches, relogio = 0, antes = 0, quadro = 0, fila = 0, detalhe = null;
 
   const falhou = (erro) => {
@@ -58,9 +70,17 @@ export function bindObjetos(article, locale) {
     aviso.textContent = t("Não foi possível carregar as animações. Recarregue a página para tentar de novo.", "The animations could not be loaded. Reload the page to try again.");
   };
   const solta = (cartao) => { vivos.get(cartao)?.objeto.destruir(); vivos.delete(cartao); };
+  const pedidos = new Set();
+  function pedeTema(id) {
+    const o = POR_ID.get(id);
+    if (pedidos.has(o.tema)) return;
+    pedidos.add(o.tema);
+    carregaTema(o.dimensao, o.tema).then(pede).catch((erro) => { pedidos.delete(o.tema); falhou(erro); });
+  }
   function monta(cartao) {
+    if (!temaPronto(cartao.dataset.objVivo)) return pedeTema(cartao.dataset.objVivo);
     const pai = cartao.querySelector(".obj-tela");
-    const item = { objeto: m.criar(cartao.dataset.obj, { tema: paleta.value }), alvo: superficie(d, pai) };
+    const item = { objeto: m.criar(cartao.dataset.objVivo, { tema: paleta.value }), alvo: superficie(d, pai) };
     vivos.set(cartao, item);
     m.pintar(item.alvo, item.objeto, tocando ? relogio % item.objeto.duracao : PARADO);
   }
@@ -94,28 +114,28 @@ export function bindObjetos(article, locale) {
   }
   function pede() { if (!quadro && m) quadro = requestAnimationFrame(passo); }
 
+  /** Troca os cartões de uma grade e passa a observar os novos. */
+  function preenche(grade, lista, opcoes) {
+    for (const c of grade.querySelectorAll("[data-obj-vivo]")) { observador.unobserve(c); visiveis.delete(c); solta(c); }
+    grade.innerHTML = cartoesDeObjeto(lista, opcoes);
+    for (const c of grade.querySelectorAll("[data-obj-vivo]")) observador.observe(c);
+  }
   function filtra() {
-    const simples = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const palavras = simples(busca.value).split(/\s+/).filter(Boolean);
-    let total = 0;
-    for (const secao of raiz.querySelectorAll("[data-obj-tema]")) {
-      const temaOk = !filtroTema.value || filtroTema.value === secao.dataset.objTema;
-      let naSecao = 0;
-      for (const categoria of secao.querySelectorAll("[data-obj-categoria]")) {
-        let n = 0;
-        for (const item of categoria.querySelectorAll("[data-obj-item]")) {
-          const ok = temaOk && palavras.every((p) => simples(item.dataset.busca).includes(p));
-          item.hidden = !ok;
-          if (ok) n += 1;
-        }
-        categoria.hidden = !n;
-        naSecao += n;
+    const texto = busca.value.trim(), achados = buscaObjetos(texto, itens);
+    if (tema) {
+      for (const secao of raiz.querySelectorAll("[data-obj-categoria]")) {
+        const lista = achados.filter((o) => o.categoria === secao.dataset.objCategoria);
+        preenche(secao.querySelector(".obj-grade"), lista);
+        secao.hidden = !lista.length;
       }
-      secao.hidden = !naSecao;
-      total += naSecao;
+    } else {
+      preenche(resultados, texto ? achados : [], { comTema: true, locale });
+      resultados.hidden = !texto || !achados.length;
+      quadroDeTemas.hidden = Boolean(texto);
     }
-    vazio.hidden = total > 0;
-    contagem.textContent = t(`${total} de ${cartoes.length} itens`, `${total} of ${cartoes.length} items`);
+    vazio.hidden = achados.length > 0;
+    contagem.textContent = texto ? t(`${achados.length} de ${itens.length} itens`, `${achados.length} of ${itens.length} items`) : t(`${itens.length} itens`, `${itens.length} items`);
+    pede();
   }
   function rotuloPausa() {
     pausa.textContent = tocando ? t("Pausar", "Pause") : t("Reproduzir", "Play");
@@ -124,7 +144,7 @@ export function bindObjetos(article, locale) {
 
   // ---------- Painel de um item ----------
   function abre(id) {
-    const info = objetos.find((o) => o.id === id), dialogo = document.createElement("dialog"), base = m.criar(id);
+    const info = POR_ID.get(id), dialogo = document.createElement("dialog"), base = m.criar(id);
     base[d === "3d" ? "pose" : "svg"](1);
     const padroes = base.k.padroes, giroPadrao = Math.round(base.giro ?? 0), C = base.k.C;
     base.destruir();
@@ -134,7 +154,7 @@ export function bindObjetos(article, locale) {
     const trecho = (chave, titulo) => `<section><h3 class="obj-sub">${titulo}</h3><figure class="code"><figcaption><span class="in-voice-machine">${chave === "mcp" ? "inteiro_get_objects" : chave === "cli" ? "Terminal" : "HTML"}</span><button type="button" class="copy" data-copy>${t("Copiar", "Copy")}</button></figcaption><pre tabindex="0"><code data-obj-codigo="${chave}"></code></pre></figure></section>`;
     dialogo.className = "in-dialog obj-painel";
     dialogo.setAttribute("aria-labelledby", "obj-titulo");
-    dialogo.innerHTML = `<div class="obj-topo"><div><h2 id="obj-titulo" lang="pt-BR">${esc(info.nome)}</h2><p lang="pt-BR">${esc(info.uso)} · ${esc(info.movimento)}</p><p class="in-voice-machine obj-id">${esc(id)} <button type="button" class="copy" data-copy-text="${esc(id)}">${t("Copiar id", "Copy id")}</button></p></div><button type="button" class="in-button in-button--secondary" data-obj-fecha>${t("Fechar", "Close")}</button></div>
+    dialogo.innerHTML = `<div class="obj-topo"><div><h2 id="obj-titulo" lang="pt-BR">${esc(info.nome)}</h2><p lang="pt-BR">${esc(info.uso)} · ${esc(info.movimento)}</p><p class="in-voice-machine obj-id">${esc(id)} <button type="button" class="copy" data-copy-text="${esc(id)}">${t("Copiar id", "Copy id")}</button> <button type="button" class="copy" data-copy-text="${esc(new URL(enderecoDeObjeto(info), location.href).href)}">${t("Copiar link", "Copy link")}</button></p></div><button type="button" class="in-button in-button--secondary" data-obj-fecha>${t("Fechar", "Close")}</button></div>
 <div class="obj-palco"><div class="obj-tela obj-tela--grande" role="img" aria-label="${esc(info.nome)}"></div><div class="obj-tempo"><button type="button" class="in-button in-button--secondary" data-obj-toca></button><label><span class="visually-hidden">${t("Instante", "Time")}</span><input type="range" data-obj-instante min="0" max="4" step="0.01" value="0" /></label><output class="in-voice-machine" data-obj-relogio>0,0 s</output></div></div>
 <div class="obj-lado"><h3 class="obj-sub">${t("Personalizar", "Customize")}</h3><div class="obj-campos">
 ${padroes.texto !== undefined ? campo(t("Texto", "Text"), `<input class="in-input" type="text" data-op="texto" lang="pt-BR" value="${esc(padroes.texto)}" />`, "obj-largo") : ""}
@@ -208,21 +228,31 @@ ${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de desta
       aplica();
     });
     dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
-    dialogo.addEventListener("close", () => { objeto?.destruir(); detalhe = null; dialogo.remove(); antes = 0; pede(); });
+    dialogo.addEventListener("close", () => { objeto?.destruir(); detalhe = null; dialogo.remove(); if (raiz.isConnected) endereco(""); antes = 0; pede(); });
     detalhe = { passo(agora) { if (toca1 && ultimo) { agoraT = (agoraT + Math.min(0.1, (agora - ultimo) / 1000)) % objeto.duracao; pinta(); } ultimo = agora; }, fecha: () => dialogo.close() };
     rotulo();
     dialogo.showModal();
+    endereco(`/${nomeNoEndereco(info)}`);
     aplica();
     pede();
   }
 
-  raiz.addEventListener("click", (e) => { const cartao = e.target.closest("[data-obj]"); if (cartao && m) abre(cartao.dataset.obj); });
-  busca.addEventListener("input", filtra);
-  filtroTema.addEventListener("change", filtra);
+  /** Na página do tema, o endereço acompanha o painel, sem criar entrada no histórico. */
+  function endereco(final) { if (tema && location.hash.startsWith(`#/${d}/${tema}`)) history.replaceState(null, "", `#/${d}/${tema}${final}`); }
+  const pronto = motor(d).then((x) => { m = x; });
+  /** Abre o painel assim que o motor e o desenho do item estiverem carregados. */
+  function abrePronto(id) {
+    pronto.then(() => carregaTema(d, POR_ID.get(id).tema)).then(() => { if (raiz.isConnected && !detalhe) abre(id); }).catch(falhou);
+  }
+
+  raiz.addEventListener("click", (e) => { const cartao = e.target.closest("[data-obj]"); if (cartao) abrePronto(cartao.dataset.obj); });
+  let espera = 0;
+  busca.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(filtra, 120); });
   paleta.addEventListener("change", () => { for (const c of [...vivos.keys()]) solta(c); pede(); });
   pausa.addEventListener("click", () => { tocando = !tocando; antes = 0; rotuloPausa(); pede(); });
   encerrar = () => {
     encerrar = null;
+    clearTimeout(espera);
     cancelAnimationFrame(quadro);
     observador.disconnect();
     detalhe?.fecha();
@@ -230,9 +260,11 @@ ${[["principal", t("Cor principal", "Main color")], ["destaque", t("Cor de desta
   };
   filtra();
   rotuloPausa();
-  motor(d).then((pronto) => {
-    if (!raiz.isConnected) return;
-    m = pronto;
-    for (const c of cartoes) observador.observe(c);
-  }).catch(falhou);
+  for (const c of raiz.querySelectorAll("a[data-obj-vivo]")) observador.observe(c);
+  pronto.then(pede).catch(falhou);
+  return (nome) => {
+    const o = itens.find((x) => tema && nomeNoEndereco(x) === nome);
+    if (o) abrePronto(o.id);
+    return Boolean(o);
+  };
 }

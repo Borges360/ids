@@ -22,7 +22,7 @@
     const forma = (pts) => { if (pts instanceof T.Shape) return pts; const s = new T.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
     const curva = (pts, reta) => { const v = pts.map((q) => new T.Vector3(q[0], q[1], q[2] || 0)); if (!reta) return new T.CatmullRomCurve3(v, false, "centripetal"); const c = new T.CurvePath(); v.slice(1).forEach((q, i) => c.add(new T.LineCurve3(v[i], q))); return c; };
     const k = {
-      C, T, raiz, op, ...tempo, mat,
+      C, T, raiz, op, ...tempo, mat, /** Malha com contorno a partir de uma função de geometria. */ geo: malha,
       /** Grupo vazio. */ g: (x, y, z, p) => { const q = new T.Group(); q.position.set(x || 0, y || 0, z || 0); (p || raiz).add(q); return q; },
       /** Caixa. */ b: (w, h, d, c, x, y, z, p, f) => malha((e) => new T.BoxGeometry(w + 2 * e, h + 2 * e, d + 2 * e), c, x, y, z, p, f),
       /** Cilindro em pé: raio de cima, raio de baixo, altura. */ c: (a, r, h, c, x, y, z, p, f, n) => malha((e) => new T.CylinderGeometry(a ? a + e : e * 0.6, r + e, h + 2 * e, n || 32), c, x, y, z, p, f),

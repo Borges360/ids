@@ -1,9 +1,8 @@
 // Seções 3D e 2D da documentação: catálogo animado e guia de uso. Uma fonte para os dois idiomas.
 // Os itens vêm de @inteiro/motion, pela cópia gerada objetos-data.js. A animação fica em ../objetos.js.
 import { esc } from "./format.js";
-import { arquivosDeObjeto, codigoDeObjeto, objetos, opcoesDeObjeto, slug, temasDeObjeto } from "./objetos-data.js";
+import { arquivosDeObjeto, codigoDeObjeto, gruposDeTemas, objetos, opcoesDeObjeto, slug, temas } from "./objetos-data.js";
 
-const TEMAS_EN = { geral: "General", escrita: "Writing and storytelling", mercado: "Markets and statistics", tecnologia: "Hardware and AI" };
 const OPCOES_EN = {
   texto: "Replaces the object's text. Lists use the same separator as the default value (/, ; or :).",
   valor: "Replaces the number: percentage, price, amount.",
@@ -30,35 +29,65 @@ const DIM = {
   "3d": { nome: ["Objetos 3D", "3D objects"], exemplo: "3d-tecnologia-pente-de-memoria", um: ["objeto 3D", "3D object"] },
   "2d": { nome: ["Elementos 2D", "2D elements"], exemplo: "2d-geral-barras-verticais", um: ["elemento 2D", "2D element"] },
 };
-const temaNome = (t, id) => t(temasDeObjeto[id], TEMAS_EN[id]);
+const doTema = (d, tema) => objetos.filter((o) => o.dimensao === d && o.tema === tema);
+/** Nome curto do item no endereço: #/3d/fisica/pendulo-de-newton abre o painel dele. */
+export const nomeNoEndereco = (o) => o.id.slice(o.dimensao.length + o.tema.length + 2);
+export const enderecoDeObjeto = (o) => `#/${o.dimensao}/${o.tema}/${nomeNoEndereco(o)}`;
+export const temaDaPagina = (locale, tema) => (locale === "en" ? temas[tema].en : temas[tema].nome);
 
-function catalogo(d, t) {
-  const itens = objetos.filter((o) => o.dimensao === d);
-  const temas = Object.keys(temasDeObjeto).map((tema) => {
-    const doTema = itens.filter((o) => o.tema === tema);
-    const categorias = [...new Set(doTema.map((o) => o.categoria))];
-    return `<section class="obj-tema" data-obj-tema="${tema}"><h3 id="tema-${tema}">${temaNome(t, tema)} <span class="obj-total">${doTema.length}</span></h3>${categorias
-      .map((c) => `<div class="obj-categoria" data-obj-categoria="${esc(c)}"><h4 id="${tema}-${slug(c)}" lang="pt-BR">${esc(c)}</h4><ul class="obj-grade">${doTema
-        .filter((o) => o.categoria === c)
-        .map((o) => `<li data-obj-item data-busca="${esc([o.nome, o.uso, o.movimento, o.categoria, o.id].join(" "))}"><button type="button" class="obj-cartao" data-obj="${o.id}" aria-haspopup="dialog" lang="pt-BR"><span class="obj-tela" aria-hidden="true"></span><span class="obj-nome">${esc(o.nome)}</span><span class="obj-movimento">${esc(o.movimento)}</span></button></li>`)
-        .join("")}</ul></div>`)
-      .join("")}</section>`;
-  });
-  return `<p>${t(
-    `São ${itens.length} itens, todos animados. Abra um item para mudar texto, cores e ritmo e copiar o código já com as suas escolhas.`,
-    `${itens.length} items, all animated. Open an item to change text, colors and pace, and copy the code with your choices applied. Item names are in Portuguese because they form the ids.`,
-  )} <a href="#/${d}/usage">${t("Como usar", "How to use")}</a>.</p>
-<div class="obj-catalogo" data-obj-catalogo="${d}">
-  <div class="obj-filtros">
-    <label class="in-field"><span class="in-field__label">${t("Buscar", "Search")}</span><input class="in-input" type="search" data-obj-busca autocomplete="off" /></label>
-    <label class="in-field"><span class="in-field__label">${t("Tema", "Theme")}</span><select class="in-input" data-obj-filtro-tema><option value="">${t("Todos", "All")}</option>${Object.keys(temasDeObjeto).map((id) => `<option value="${id}">${temaNome(t, id)}</option>`).join("")}</select></label>
+const simples = (texto) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const PALHA = new Map(objetos.map((o) => [o.id, { nome: simples(o.nome), tudo: simples([o.nome, o.uso, o.movimento, o.categoria, temas[o.tema].nome, temas[o.tema].en, o.id].join(" ")) }]));
+/** Itens que têm todas as palavras da busca; quem tem no nome vem primeiro. */
+export function buscaObjetos(texto, itens = objetos) {
+  const palavras = simples(texto).split(/\s+/).filter(Boolean);
+  if (!palavras.length) return [...itens];
+  const noNome = (o) => palavras.filter((p) => PALHA.get(o.id).nome.includes(p)).length;
+  return itens.filter((o) => palavras.every((p) => PALHA.get(o.id).tudo.includes(p))).map((o) => [o, noNome(o)]).sort((a, b) => b[1] - a[1]).map(([o]) => o);
+}
+
+/** Cartões de uma lista de itens. A página os cria ao abrir, para o HTML da documentação não crescer com o catálogo. */
+export const cartoesDeObjeto = (itens, { comTema = false, locale = "pt-BR" } = {}) => itens
+  .map((o) => `<li><button type="button" class="obj-cartao" data-obj="${o.id}" data-obj-vivo="${o.id}" aria-haspopup="dialog"><span class="obj-tela" aria-hidden="true"></span><span class="obj-nome" lang="pt-BR">${esc(o.nome)}</span><span class="obj-movimento" lang="pt-BR">${esc(o.movimento)}</span>${comTema ? `<span class="obj-origem">${esc(temaDaPagina(locale, o.tema))}</span>` : ""}</button></li>`)
+  .join("");
+
+const barra = (t, rotulo) => `<div class="obj-filtros">
+    <label class="in-field"><span class="in-field__label">${rotulo}</span><input class="in-input" type="search" data-obj-busca autocomplete="off" /></label>
     <label class="in-field"><span class="in-field__label">${t("Paleta", "Palette")}</span><select class="in-input" data-obj-paleta><option value="papel">${t("Papel", "Paper")}</option><option value="noite">${t("Noite", "Night")}</option><option value="violeta">${t("Violeta", "Violet")}</option></select></label>
     <button type="button" class="in-button in-button--secondary" data-obj-pausa aria-pressed="false">${t("Pausar", "Pause")}</button>
   </div>
   <p class="obj-contagem" data-obj-contagem role="status"></p>
-  <p class="in-field-help" data-obj-erro role="alert" hidden></p>
-  ${temas.join("")}
-  <p data-obj-vazio hidden>${t("Nenhum item com esse filtro. Tente outra palavra ou volte o tema para Todos.", "No items match. Try another word or set the theme back to All.")}</p>
+  <p class="in-field-help" data-obj-erro role="alert" hidden></p>`;
+
+/** Índice da dimensão: temas agrupados, com capa animada, e busca em todos eles. */
+function indice(d, t) {
+  const total = objetos.filter((o) => o.dimensao === d).length;
+  const grupos = Object.entries(gruposDeTemas).map(([grupo, g]) => `<section class="obj-grupo"><h3 id="grupo-${grupo}">${t(g.nome, g.en)}</h3><ul class="obj-grade obj-grade--temas">${Object.entries(temas)
+    .filter(([, tema]) => tema.grupo === grupo)
+    .map(([id, tema]) => {
+      const itens = doTema(d, id);
+      return `<li><a class="obj-cartao" href="#/${d}/${id}" data-obj-vivo="${d}-${id}-${tema.capa[d]}"><span class="obj-tela" aria-hidden="true"></span><span class="obj-nome">${t(tema.nome, tema.en)} <span class="obj-total">${itens.length}</span></span><span class="obj-movimento" lang="pt-BR">${esc([...new Set(itens.map((o) => o.categoria))].join(", "))}</span></a></li>`;
+    })
+    .join("")}</ul></section>`);
+  return `<p>${t(
+    `São ${total} itens animados em ${Object.keys(temas).length} temas. Escolha um tema ou busque em todos. Cada item abre um painel para mudar texto, cores e ritmo e copiar o código já com as suas escolhas.`,
+    `${total} animated items in ${Object.keys(temas).length} themes. Pick a theme or search them all. Each item opens a panel to change text, colors and pace, and copy the code with your choices applied. Item names are in Portuguese because they form the ids.`,
+  )} <a href="#/${d}/usage">${t("Como usar", "How to use")}</a>.</p>
+<div class="obj-catalogo" data-obj-catalogo="${d}">
+  ${barra(t, t("Buscar em todos os temas", "Search all themes"))}
+  <ul class="obj-grade" data-obj-resultados hidden></ul>
+  <p data-obj-vazio hidden>${t("Nenhum item com essa busca. Tente outra palavra ou apague a busca para ver os temas.", "No items match. Try another word, or clear the search to see the themes.")}</p>
+  <div class="obj-temas" data-obj-temas>${grupos.join("")}</div>
+</div>`;
+}
+
+/** Página de um tema: uma grade por categoria, preenchida ao abrir. */
+function paginaDeTema(d, tema, t) {
+  const categorias = [...new Set(doTema(d, tema).map((o) => o.categoria))];
+  return `<div class="obj-catalogo" data-obj-catalogo="${d}" data-obj-tema="${tema}">
+  ${barra(t, t("Buscar neste tema", "Search this theme"))}
+  ${categorias.map((c) => `<section class="obj-categoria" data-obj-categoria="${esc(c)}"><h3 id="categoria-${slug(c)}" lang="pt-BR">${esc(c)}</h3><ul class="obj-grade"></ul></section>`).join("")}
+  <p data-obj-vazio hidden>${t("Nenhum item deste tema com essa busca.", "No items in this theme match.")}</p>
+  <p><a href="#/${d}/catalog">${t("Buscar em todos os temas", "Search all themes")}</a></p>
 </div>`;
 }
 
@@ -116,16 +145,31 @@ function uso(d, t) {
   ];
 }
 
+const NOME_EM = { "3d": ["em 3D", "in 3D"], "2d": ["em 2D", "in 2D"] };
 const paginas = Object.keys(DIM).flatMap((d) => [
-  { id: `${d}/catalog`, title: DIM[d].nome, sections: (t) => [{ id: "catalogo", title: t("Catálogo", "Catalog"), html: catalogo(d, t) }],
+  { id: `${d}/catalog`, menu: ["Catálogo", "Catalog"], title: DIM[d].nome, sections: (t) => [{ id: "temas", title: t("Temas", "Themes"), html: indice(d, t) }],
     lede: d === "3d"
-      ? ["250 objetos animados, com contorno e sombra em degraus, para vídeo e página.", "250 animated objects, outlined and cel-shaded, for video and pages."]
-      : ["250 elementos planos animados: texto, gráficos, esquemas, transições e fundos.", "250 animated flat elements: text, charts, diagrams, transitions and backgrounds."] },
-  { id: `${d}/usage`, title: [`Usar ${DIM[d].nome[0].toLowerCase().replace("3d", "3D").replace("2d", "2D")}`, `Using ${DIM[d].nome[1]}`], sections: (t) => uso(d, t),
+      ? ["Objetos animados, com contorno e sombra em degraus, para vídeo e página.", "Animated objects, outlined and cel-shaded, for video and pages."]
+      : ["Elementos planos animados para vídeo e página: texto, gráficos, esquemas, transições e fundos.", "Animated flat elements for video and pages: text, charts, diagrams, transitions and backgrounds."] },
+  { id: `${d}/usage`, menu: ["Como usar", "How to use"], title: [`Usar ${DIM[d].nome[0].toLowerCase().replace("3d", "3D").replace("2d", "2D")}`, `Using ${DIM[d].nome[1]}`], sections: (t) => uso(d, t),
     lede: ["Importar, personalizar e implementar um item do catálogo, à mão ou por um agente.", "Import, customize and implement a catalog item, by hand or through an agent."] },
+  ...Object.entries(temas).map(([tema, info]) => {
+    const n = doTema(d, tema).length;
+    return { id: `${d}/${tema}`, menu: [info.nome, info.en], grupo: info.grupo, title: [`${info.nome} ${NOME_EM[d][0]}`, `${info.en} ${NOME_EM[d][1]}`], sections: (t) => [{ id: "itens", title: t("Itens", "Items"), html: paginaDeTema(d, tema, t) }],
+      lede: [`${n} ${d === "3d" ? "objetos animados" : "elementos animados"}. Abra um item para personalizar e copiar o código.`, `${n} animated ${d === "3d" ? "objects" : "elements"}. Open an item to customize it and copy the code.`] };
+  }),
 ]);
 const build = (en) => paginas.map((p) => p.sections((pt, ingles) => (en ? ingles : pt)));
 const pt = build(false), en = build(true);
 
-export const objetoPages = paginas.map((p, i) => ({ id: p.id, title: p.title[0], lede: p.lede[0], status: "novo", source: "@inteiro/motion · packages/motion/", keywords: ["objeto", "animação", "vídeo", "three.js", "svg", p.id.slice(0, 2)], sections: pt[i] }));
+export const objetoPages = paginas.map((p, i) => ({ id: p.id, title: p.title[0], titleEn: p.title[1], lede: p.lede[0], ledeEn: p.lede[1], status: "novo", source: "@inteiro/motion · packages/motion/", keywords: ["objeto", "animação", "vídeo", "three.js", "svg", p.id.slice(0, 2)], sections: pt[i] }));
 export const objetoEnglishSections = Object.fromEntries(paginas.map((p, i) => [p.id, en[i]]));
+/** Itens do menu de uma dimensão. `divisao` abre um subtítulo antes do primeiro tema de cada grupo. */
+export const menuDeObjetos = (d) => {
+  let atual = "";
+  return paginas.filter((p) => p.id.startsWith(`${d}/`)).map((p) => {
+    const g = p.grupo && p.grupo !== atual ? gruposDeTemas[p.grupo] : null;
+    if (g) atual = p.grupo;
+    return { id: p.id, label: p.menu[0], labelEn: p.menu[1], ...(g ? { divisao: g.nome, divisaoEn: g.en } : {}) };
+  });
+};
