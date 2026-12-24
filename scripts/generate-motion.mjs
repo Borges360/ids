@@ -249,13 +249,17 @@ usarCarregador(async (arquivo) => {
 export { arquivos, montar };
 `;
 const elementoKit = lf(await readFile(join(assetsDir, "inteiro-elemento.js"), "utf8"));
+const PADROES = objetosCatalogJson(), exemplosSource = `// Gerado por scripts/generate-motion.mjs. Não editar. Padrões reais dos itens que as páginas "Como usar" mostram.
+export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).objetos.filter((o) => o.tema === "castor" || ["3d-tecnologia-pente-de-memoria", "2d-geral-barras-verticais"].includes(o.id)).map(({ id, texto, valor, giro, cores, imagens }) => [id, { texto, valor, giro, cores, imagens }])), null, 2)};
+`;
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 const outputs = [
   ["packages/motion/css/video-tokens.css", videoTokensCss()],
   ["apps/demo/content/motion-data.js", siteData],
   ["apps/demo/motion.css", siteCss],
-  ["packages/motion/objetos.catalog.json", objetosCatalogJson()],
+  ["packages/motion/objetos.catalog.json", PADROES],
+  ["apps/demo/content/objetos-padroes.js", exemplosSource],
   ["apps/demo/content/objetos-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos.js. Não editar.\n${objetosSource}`],
   ["apps/demo/content/objetos-itens.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos-itens.js. Não editar.\n${itensSource}`],
   ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),

@@ -72,7 +72,8 @@ const opcoesDaCli = (valores) =>
   Object.entries(valores).filter(([, v]) => !/["`$\\!%\r\n]/.test(String(v))).map(([k, v]) =>
     String(v).startsWith("-") ? (String(v).includes("=") ? "" : ` "--${k}=${v}"`) : ` --${k} ${/^[\w.]+$/.test(String(v)) ? v : `"${v}"`}`).join("");
 
-const CORES_DE_PARAMETRO = ["principal", "destaque", "apoio", "ouro", "azul", "perigo", "madeira", "suave", "metal", "corpo", "base"];
+/** Só cores iguais em todos os temas: fixar corpo, base ou metal na lista impediria a troca de tema. */
+const CORES_DE_PARAMETRO = ["principal", "destaque", "apoio", "ouro", "azul", "perigo", "madeira", "suave"];
 /**
  * Lista completa de parâmetros de um item, com os valores em uso: o que você escolheu ou o padrão dele.
  * `padroes` vem do catálogo: texto, valor, giro e cores (papel → cor) que o item usa.
@@ -84,7 +85,7 @@ export function parametrosDoObjeto(id, opcoes = {}, padroes = {}) {
   poe("valor", padroes.valor, "o número mostrado");
   poe("tema", "papel", "papel, noite ou violeta");
   poe("traco", tracos[0], tracos.join(", "));
-  const usadas = Object.fromEntries(CORES_DE_PARAMETRO.filter((c) => padroes.cores?.[c] && (!["metal", "corpo", "base"].includes(c) || (opcoes.tema ?? "papel") === "papel")).map((c) => [c, padroes.cores[c]])), cores = { ...usadas, ...opcoes.cores };
+  const usadas = Object.fromEntries(CORES_DE_PARAMETRO.filter((c) => padroes.cores?.[c]).map((c) => [c, padroes.cores[c]])), cores = { ...usadas, ...opcoes.cores };
   if (Object.keys(cores).length) linhas.push(["cores", cores, "só as que este item usa"]);
   poe("fundo", true, "false deixa transparente");
   poe("velocidade", 1, "0.5 leva o dobro do tempo");

@@ -133,7 +133,7 @@ describe("catálogo de objetos 3D e 2D", () => {
   });
 
   it("todo traço oferecido funciona, e um desconhecido é recusado", () => {
-    for (const o of objetos.filter((x) => x.tema === "castor" || x.tema === "geral")) {
+    for (const o of objetos.filter((x) => x.dimensao === "2d" || x.tema === "castor" || x.tema === "geral")) {
       const motor = o.dimensao === "3d" ? motor3d : motor2d;
       for (const traco of tracosDoObjeto(o)) {
         const x = motor.criar(o.id, { traco });
@@ -142,6 +142,29 @@ describe("catálogo de objetos 3D e 2D", () => {
       }
       expect(() => { const x = motor.criar(o.id, { traco: "neon" }); if (o.dimensao === "2d") x.svg(0); }, o.id).toThrow(/neon/);
     }
+  });
+
+  it("todo elemento geral 2D muda com o traço INTEIRO", () => {
+    const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
+    const iguais = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral").filter((o) => {
+      const a = motor2d.criar(o.id), b = motor2d.criar(o.id, { traco: "liso" });
+      return [0.6, 1.4, 2.2, 3, 3.7].every((t) => limpo(a.svg(t)) === limpo(b.svg(t)));
+    });
+    expect(iguais.map((o) => o.id)).toEqual([]);
+  });
+
+  it("a lista de parâmetros mostra os padrões reais e não prende cores que variam com o tema", () => {
+    const { objetos: catalogo } = JSON.parse(read("packages/motion/objetos.catalog.json"));
+    const { temas: paletas } = (globalThis as any).InteiroPaleta;
+    for (const o of catalogo) {
+      const p = codigoDeObjeto(o.id, {}, o).parametros as any;
+      expect(p.texto, o.id).toBe(o.texto);
+      if (o.giro !== undefined) expect(p.giro, o.id).toBe(o.giro);
+      for (const [c, v] of Object.entries(p.cores ?? {})) for (const t of Object.values(paletas) as any[]) expect(t[c], `${o.id} ${c}`).toBe(v);
+    }
+    const uso = objetoPages.find((p: any) => p.id === "castor/usage")!.sections.map((s: any) => s.html).join("");
+    expect(uso).toContain(`giro: ${catalogo.find((o: any) => o.id === "3d-castor-acenar").giro},`);
+    expect(objetoPages.find((p: any) => p.id === "2d/usage")!.sections.map((s: any) => s.html).join("")).toContain("texto: ");
   });
 
   it("o MCP responde curto na busca e completo no id", () => {

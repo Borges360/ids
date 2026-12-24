@@ -40,7 +40,7 @@
       document.head.append(no);
     });
   }
-  let carregador = comScript;
+  let carregador = g.InteiroObjetoCarregador || comScript; // a página pode definir o seu antes deste arquivo
   function carregar(arquivo) {
     if (!carregados.has(arquivo)) carregados.set(arquivo, Promise.resolve().then(() => carregador(arquivo)).catch((e) => { carregados.delete(arquivo); throw e; }));
     return carregados.get(arquivo);

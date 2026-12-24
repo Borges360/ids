@@ -63,7 +63,7 @@ Valem só dentro do desenho de um item do catálogo:
 
 ### Traço
 
-`traco-3d.js` e `traco-2d.js` dão aos itens a linguagem do castor: gravura à esquerda, cor lavada à direita, contorno que engrossa e sombra violeta. O tema `geral` nasce em `inteiro`; os demais, em `liso`, e aceitam `traco: "inteiro"`. O desenho do item não muda: o acabamento é aplicado às formas com contorno, e o texto fica sempre limpo.
+`traco-3d.js` e `traco-2d.js` dão aos itens a linguagem do castor: gravura à esquerda, cor lavada à direita, contorno que engrossa e sombra violeta. O tema `geral` nasce em `inteiro`; os demais, em `liso`, e aceitam `traco: "inteiro"`. O desenho do item não muda: o acabamento é aplicado às formas com contorno. No 2D, também aos traços grossos, às letras grandes e, nos fundos e transições, à borda esquerda da tela. Texto corrido e imagens de quem usa ficam intactos.
 
 ### Castor
 

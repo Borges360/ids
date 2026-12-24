@@ -26,8 +26,8 @@ function script(arquivo) {
 async function ligaElementos(article, locale) {
   const nos = [...article.querySelectorAll("inteiro-objeto")];
   if (!nos.length) return;
+  window.InteiroObjetoCarregador = script; // antes da tag existir: os arquivos do catálogo não são baixados duas vezes
   await script("inteiro-elemento.js");
-  window.InteiroObjeto.usarCarregador(script);
   const pausa = article.querySelector("[data-castor-pausa]"), pares = [...article.querySelectorAll("[data-castor] inteiro-objeto")];
   let tocando = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rotulo = () => { pausa.textContent = locale === "en" ? (tocando ? "Pause" : "Play") : tocando ? "Pausar" : "Reproduzir"; pausa.setAttribute("aria-pressed", String(!tocando)); };

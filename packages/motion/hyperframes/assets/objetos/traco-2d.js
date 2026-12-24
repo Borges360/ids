@@ -28,23 +28,36 @@
 
   /** Liga o traço às formas do contexto k. Devolve o que o motor chama a cada quadro. */
   function ligar(k) {
-    const r = k.r, c = k.c, el = k.el, d = k.d, pg = k.pg, x = k.x, clip = k.clip; let formas = [], fixas = -1;
+    const r = k.r, c = k.c, el = k.el, d = k.d, pg = k.pg, x = k.x, tr = k.tr, clip = k.clip; let formas = [], fixas = -1, tela = null, mexeu = false;
+    /** Linhas de gravura entre x0 e x1, dentro de uma forma. */
+    const riscos = (x0, x1, y0, y1, passo, peso, s) => { let L = ""; for (let y = y0, j = 0; y < y1; y += passo, j++) { const f = x0 + (x1 - x0) * (0.6 + 0.4 * ac(j, s)); L += `M${n(x0)} ${n(y - peso / 2)}L${n(f)} ${n(y)}L${n(x0)} ${n(y + peso / 2)}Z`; } return L; };
     const marca = (base, cor, o, caixa, limpa, redonda) => {
-      if (!base || !cor || o.b === 0 || o.liso || k.cheio || (o.a !== undefined && o.a < 0.7) || !caixa) return base; const w = caixa[2] - caixa[0], h = caixa[3] - caixa[1];
+      if (!base || !cor || o.b === 0 || o.liso || (o.a !== undefined && o.a < 0.7) || !caixa) return base; const w = caixa[2] - caixa[0], h = caixa[3] - caixa[1];
+      // Barra fina em pé: só meia largura de gravura, sem lavar a cor.
+      if (w >= 8 && w < 17 && h > w * 1.6) { mexeu = true; return base + clip(d(riscos(caixa[0], caixa[0] + w * 0.75, caixa[1] + 3, caixa[3], 4.6, 2, formas.length), CLARAS.has(cor) ? "tinta" : "contorno", { b: 0, a: 0.7 }), limpa("tinta", { ...o, b: 0, a: undefined })); }
       if (Math.min(w, h) < 17 || w * h < 620) return base; formas.push({ base: limpa, cor, o, caixa, redonda, textos: [] }); return `${base}\u0001${formas.length - 1}\u0002`;
     };
     const nua = (f, ...a) => (cor, o) => f(...a, cor, o);
-    k.r = (X, Y, w, h, cor, o = {}) => marca(r(X, Y, w, h, cor, o), cor, o, [X, Y, X + w, Y + h], nua(r, X, Y, w, h), o.r && o.r > Math.min(w, h) * 0.4);
+    k.r = (X, Y, w, h, cor, o = {}) => { if (k.cheio && o.b === 0 && w >= k.W && h >= k.H && (o.a === undefined || o.a >= 0.7) && !tela) tela = cor; return marca(r(X, Y, w, h, cor, o), cor, o, [X, Y, X + w, Y + h], nua(r, X, Y, w, h), o.r && o.r > Math.min(w, h) * 0.4); };
     k.c = (X, Y, R, cor, o = {}) => marca(c(X, Y, R, cor, o), cor, o, [X - R, Y - R, X + R, Y + R], nua(c, X, Y, R), true);
     k.el = (X, Y, a, b, cor, o = {}) => marca(el(X, Y, a, b, cor, o), cor, o, [X - a, Y - b, X + a, Y + b], nua(el, X, Y, a, b), true);
     k.d = (D, cor, o = {}) => marca(d(D, cor, o), cor, o, cor && o.b !== 0 ? limites(D) : null, nua(d, D), false);
     k.pg = (p, cor, o = {}) => { const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); return marca(pg(p, cor, o), cor, o, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], nua(pg, p), false); };
+    // Traço grosso: segunda passada de pincel na borda de baixo e, no começo, anéis de gravura atravessados.
+    k.tr = (D, cor, w, e = 1, o = {}) => {
+      const s = tr(D, cor, w, e, o); if (!s || w < 6 || o.tracejado || cor === "contorno" || cor === "fundo" || (o.a !== undefined && o.a < 0.7)) return s; mexeu = true;
+      const q = Math.floor(e * 14), aneis = q > 0 ? `<path d="${D}" fill="none" stroke="${k.hex(CLARAS.has(cor) ? "tinta" : "contorno")}" stroke-width="${n(w * 0.8)}" pathLength="100" stroke-dasharray="0 1.5 ${Array.from({ length: q }, (_, i) => `${n(1.1 - i * 0.07)} 2.2`).join(" ")} 0 1000" opacity="0.6"/>` : "";
+      return s + k.g(tr(D, "tinta", w * 0.34, e, { ...o, a: 0.2 }), { x: w * 0.2, y: w * 0.24 }) + aneis;
+    };
     // Um recorte só aceita a forma, sem acabamento.
     k.clip = (s, f) => clip(s, f && f.replace(MARCA, ""));
     k.x = (s, X, Y, t, o = {}) => {
       const L = Math.min(o.max || 1e9, k.larg(s, t, o.mono)), x0 = X - (o.a === "start" ? 0 : o.a === "end" ? L : L / 2), T = o.max && k.larg(s, t, o.mono) > o.max ? (t * o.max) / k.larg(s, t, o.mono) : t;
       if (String(s).trim()) for (let i = formas.length - 1; i >= Math.max(0, formas.length - 40); i--) { const [a, b, e, f] = formas[i].caixa; if (x0 + L / 2 > a && x0 + L / 2 < e && Y > b && Y < f) { formas[i].textos.push([x0, Y - T * 0.62, Y + T * 0.62]); break; } }
-      return x(s, X, Y, t, o);
+      const letra = x(s, X, Y, t, o); if (!letra || T < 34 || (o.op !== undefined && o.op < 0.7)) return letra;
+      // Letra grande: a gravura entra pela esquerda e para antes do meio, para a leitura não mudar.
+      mexeu = true; const cor = o.cor || "contorno", risco = ["principal", "perigo", "apoio", "destaque", "ouro"].includes(cor) ? "tinta" : "principal", passo = Math.max(4, T / 11);
+      return letra + clip(d(riscos(x0 - 2, x0 + L * 0.42, Y - T * 0.6, Y + T * 0.6, passo, passo * 0.36, 5), risco, { b: 0, a: 0.62 }), letra.replace(/ opacity="[^"]*"/, ""));
     };
 
     function acabamento(f, i) {
@@ -64,9 +77,15 @@
       return f.o.a !== undefined && f.o.a < 1 ? `<g opacity="${n(lim(f.o.a) * 100) / 100}">${s}</g>` : s;
     }
     return {
-      /** Formas criadas na montagem do item ficam; as do quadro anterior saem. */ zera: () => { if (fixas < 0) fixas = formas.length; formas.length = fixas; for (const f of formas) f.textos = []; },
+      /** Formas criadas na montagem do item ficam; as do quadro anterior saem. */ zera: () => { if (fixas < 0) fixas = formas.length; formas.length = fixas; tela = null; mexeu = false; for (const f of formas) f.textos = []; },
       fecha: (s) => {
-        const feito = s.replace(MARCA, (_, i) => acabamento(formas[i], Number(i))); if (k.cheio || !formas.length) return feito;
+        const feito = s.replace(MARCA, (_, i) => acabamento(formas[i], Number(i)));
+        // Tela cheia: a gravura entra pela borda esquerda e a cor lava à direita. Imagem de quem usa fica intacta.
+        if (k.cheio) {
+          if (k.op.imagemA || k.op.imagemB) return feito; const [def, cor] = k.degrade([[0.6, "principal", 0], [1, "principal", 0.16]], 0, 0, k.W, k.H * 0.3), clara = tela ? CLARAS.has(tela) : k.op.tema !== "noite";
+          return feito + def + r(0, 0, k.W, k.H, cor, { b: 0 }) + d(riscos(0, k.W * 0.17, 4, k.H, 7, 2.2, 3), clara ? "tinta" : "papel", { b: 0, a: 0.5 });
+        }
+        if (!formas.length && !mexeu) return feito;
         const id = `in2d-s${k.serie}`; return `<filter id="${id}" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx="6" dy="8" stdDeviation="4.5" flood-color="${k.C.principal}" flood-opacity="${k.op.tema === "noite" ? 0.42 : 0.3}"/></filter><g filter="url(#${id})">${feito}</g>`;
       },
     };

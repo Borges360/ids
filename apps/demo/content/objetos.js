@@ -1,7 +1,11 @@
 // Seções 3D e 2D da documentação: catálogo animado e guia de uso. Uma fonte para os dois idiomas.
 // Os itens vêm de @inteiro/motion, pela cópia gerada objetos-data.js. A animação fica em ../objetos.js.
 import { esc } from "./format.js";
-import { arquivosDoObjeto, codigoDeObjeto, gruposDeTemas, objetos, opcoesDeObjeto, slug, temas, tracosDoObjeto } from "./objetos-data.js";
+import { arquivosDoObjeto, codigoDeObjeto as codigoCru, gruposDeTemas, objetos, opcoesDeObjeto, slug, temas, tracosDoObjeto } from "./objetos-data.js";
+import { padroes } from "./objetos-padroes.js";
+
+/** Código de um exemplo das páginas, sempre com os padrões reais do item. */
+export const codigoDeObjeto = (id, opcoes) => { if (!padroes[id]) throw new Error(`Faltam os padrões de ${id}: inclua o item em scripts/generate-motion.mjs.`); return codigoCru(id, opcoes, padroes[id]); };
 
 const OPCOES_EN = {
   texto: "Replaces the object's text. Lists use the same separator as the default value (/, ; or :).",
@@ -176,7 +180,7 @@ const castorUso = (t) => {
   const a = codigoDeObjeto("3d-castor-acenar"), b = codigoDeObjeto("2d-castor-comemorar", { tema: "noite" }), v = codigoDeObjeto("2d-castor-falar", { fundo: false });
   return [
     { id: "castor-na-pagina", title: t("Numa página", "On a page"), html: `<p>${t("Um arquivo e uma tag. Troque o id para mudar de animação ou de dimensão.", "One file and one tag. Change the id to switch the animation or the dimension.")}</p>${bloco(t, "HTML 3D", a.componente)}${bloco(t, "HTML 2D", b.componente)}` },
-    { id: "castor-parametros", title: t("Com a lista de parâmetros", "With the parameter list"), html: `${bloco(t, "HTML", a.pagina)}<p>${t("Para o castor reagir ao que acontece na página, troque só a animação:", "To make the beaver react to what happens on the page, change only the animation:")}</p>${bloco(t, "JavaScript", 'cena.atualizar({ objeto: "3d-castor-comemorar" });')}` },
+    { id: "castor-parametros", title: t("Com a lista de parâmetros", "With the parameter list"), html: `${bloco(t, "HTML", a.pagina)}<p>${t("Para o castor reagir ao que acontece na página, troque só a animação:", "To make the beaver react to what happens on the page, change only the animation:")}</p>${bloco(t, "JavaScript", 'cena.atualizar({ objeto: "3d-castor-comemorar", rotulo: "Comemorar" });')}` },
     { id: "castor-no-pacote", title: t("Com empacotador", "With a bundler"), html: bloco(t, "JavaScript", a.pacote) },
     { id: "castor-no-video", title: t("Num vídeo", "In a video"), html: `<p>${t(`Com ${code("fundo")} em ${code("false")}, ele fica sobre a gravação.`, `With ${code("fundo")} set to ${code("false")}, it sits over the footage.`)}</p>${bloco(t, "Terminal", v.cli)}` },
     { id: "castor-no-mcp", title: t("Pelo MCP", "Through MCP"), html: bloco(t, "inteiro_get_objects", '{ "theme": "castor", "dimension": "3d" }\n\n{ "id": "3d-castor-acenar", "options": { "traco": "aquarela" } }') },
