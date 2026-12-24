@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/evaluation",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -14,9 +14,9 @@
     "src"
   ],
   "dependencies": {
-    "@inteiro/contracts": "2.2.0",
-    "@inteiro/lint": "2.2.0",
-    "@inteiro/composition": "2.2.0"
+    "@inteiro/contracts": "2.2.1",
+    "@inteiro/lint": "2.2.1",
+    "@inteiro/composition": "2.2.1"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.58.0"
