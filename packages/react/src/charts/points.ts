@@ -315,13 +315,14 @@ export function StripChart(props: StripChartProps) {
         const lane = lanes(shown.map((i) => at(i.value!)));
         const reach = Math.max(0, ...lane.map(Math.abs));
         const pending = band.items.filter((i) => !isNumber(i.value));
-        const waiting = pending.filter((i) => i.state === "provisional").length;
+        const waiting = band.items.filter(
+          (i) => i.state === "provisional",
+        ).length;
+        const missing = pending.filter((i) => i.state !== "provisional").length;
         const facts = [
           t.count(band.count),
           waiting ? t.provisionalCount(waiting) : null,
-          pending.length - waiting
-            ? t.noDataCount(pending.length - waiting)
-            : null,
+          missing ? t.noDataCount(missing) : null,
         ].filter(Boolean);
         const value =
           band.line !== null
@@ -481,7 +482,7 @@ export function EventTimeline(props: EventTimelineProps) {
       isEmpty: !items.length,
       notes: [
         segmentReference && short_
-          ? `${t.missing(minForReference - short_.n)}${events.length ? ` (${label(short_.from)} a ${label(short_.to)})` : ""}.`
+          ? `${t.missing(minForReference - short_.n)}${events.length ? ` (${t.span(label(short_.from), label(short_.to))})` : ""}.`
           : null,
       ],
       legend: h(Legend, {

@@ -1,5 +1,7 @@
 /* INTEIRO: gráficos de análise. CSS puro, sobre components.css. Contrato em docs/CHARTS.md.
    Violeta escolhe; o resto é neutro. A Costura marca onde algo muda. O texto nunca encolhe com o desenho. */
+/* Nomes sem estilo próprio, só para leitor de tela (com .in-sr-only):
+   .in-chart__description é o resumo; .in-chart__table, a tabela da faísca. */
 
 /* ---- Base ---- */
 .in-chart[data-in-chart] {
@@ -697,7 +699,9 @@ a.in-chart__item {
   .in-chart__legend[data-in-when="narrow"] {
     display: flex;
   }
-  .in-chart__plot > .in-chart__ends {
+  /* Sem espaço para a palavra, fica a seta; o resumo e a tabela dizem o resto. */
+  .in-chart__plot > .in-chart__ends,
+  .in-chart__word {
     display: none;
   }
   .in-chart__rows {

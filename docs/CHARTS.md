@@ -88,7 +88,9 @@ Resultados com duas casas. Todas estão em `cases.json`, com entrada e valor esp
 | `parseTime`, `timeDomain`, `timeTicks` | A data vale como está escrita, sem converter fuso. O eixo começa e termina em dias inteiros, com até 5 datas |
 | `inTen` | Chance em dez. Abaixo de 0,1: “menos de 1 em 10”. Perto de 1, sem ser 1: “mais de 9 em 10” |
 
-`domain` é um mínimo garantido: dado fora dele amplia o eixo, para nunca sumir. Quem já calculou o valor do meio no servidor passa `reference` na coluna ou na fileira.
+`domain` é um mínimo garantido: dado fora dele amplia o eixo, para nunca sumir. O traço do valor do meio pede 3 itens (`minForReference`); na dispersão, 5.
+
+Quem já calculou o valor do meio no servidor passa `reference` na coluna ou na fileira.
 
 ## Acessibilidade
 

@@ -20,6 +20,13 @@ it("copia, confere e atualiza sem trocar nomes de arquivo", async () => {
   const fonts = await readFile(join(cwd, "ids/fonts.css"), "utf8");
   for (const [, file] of fonts.matchAll(/url\(([^)]+)\)/g))
     await readFile(join(cwd, "ids", file!));
+  for (const file of ["charts.css", "inteiro-charts.js", "charts-cases.json"])
+    expect(await readFile(join(cwd, "ids", file), "utf8"), file).toBeTruthy();
+});
+it("a página de referência dos gráficos segue as regras do próprio lint", async () => {
+  const path = "packages/design-system/examples/graficos.html";
+  const { findings } = await lintSource(path, await readFile(path, "utf8"), { strict: true });
+  expect(findings).toEqual([]);
 });
 it("aceita fim de linha do Windows e não sobrescreve edição local sem --yes", async () => {
   await run();

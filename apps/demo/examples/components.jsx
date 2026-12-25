@@ -36,7 +36,7 @@ const seriesTable = (t, count) => {
 const chartWords = (t) => t(undefined, {
   table: "See the numbers", reference: "middle value", missing: (n) => `${n} more to compare`, provisional: "still measuring", excluded: "left out", noData: "no data",
   noDataCount: (n) => `${n} with no data`, provisionalCount: (n) => `${n} still measuring`, omitted: (n) => `${n} with no data not drawn.`, count: (n) => `${n} ${n === 1 ? "item" : "items"}`,
-  loading: "Loading chart", emptyTitle: "Nothing to show yet", emptyHint: "Numbers appear here after the first measurement.",
+  span: (from, to) => `${from} to ${to}`, loading: "Loading chart", emptyTitle: "Nothing to show yet", emptyHint: "Numbers appear here after the first measurement.",
   neutral: "equal", luck: "may be luck", direction: "suggests a direction", firm: "firm difference", times: (n) => `${n}×`, range: (value, low, high) => `${value}, from ${low} to ${high}`,
   inTen: (n) => `${n} in 10`, belowOneInTen: "less than 1 in 10", aboveNineInTen: "more than 9 in 10", before: (text) => `before, ${text}`, progress: (current, target) => `${current} of ${target}`,
   normalRange: "normal range", below: "below", above: "above", together: "Changed together: effects cannot be told apart.", ownScale: "Each panel has its own scale; heights do not compare.",
@@ -264,7 +264,7 @@ export const examples = {
       { label: t("Outubro", "October"), value: 12 },
       { label: t("Novembro", "November"), value: 18 },
       { label: t("Dezembro", "December"), value: 9 },
-    ]} />
+    ]} labels={{ series: t("Série", "Series"), value: t("Valor", "Value"), data: t("dados", "data"), table: t("Ver os números", "See the numbers") }} />
   ),
   PageTemplate: ({ t }) => (
     <I.PageTemplate title={t("Projeto", "Project")}><I.Card>{t("Conteúdo da página.", "Page content.")}</I.Card></I.PageTemplate>

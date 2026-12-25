@@ -138,6 +138,23 @@ describe("dados honestos", () => {
       ]),
     ).toBe(reference([]));
   });
+  it("número pequeno não vira 0 e quantidade tem ponto de milhar", () => {
+    const html = (type: string) => {
+      const c = chartCases.find(
+        (c) => c.type === type && c.state === "extremo",
+      )!;
+      return render(c.component, c.props);
+    };
+    expect(html("intervalos")).toMatch(/in-chart__text[^>]*>0,001</);
+    expect(html("matriz")).toContain("12.000 itens");
+  });
+  it("fileira conta o item provisório mesmo com valor", () => {
+    const html = render(charts.StripChart, {
+      ...common,
+      items: [item("a", 5, { state: "provisional" })],
+    });
+    expect(html).toContain("0 itens, 1 ainda medindo");
+  });
   it("com poucos itens tira o traço e diz quantos faltam", () => {
     const html = render(charts.DotChart, { ...common, items: [item("a", 5)] });
     expect(html).toContain("Faltam 2 para comparar");

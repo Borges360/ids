@@ -459,9 +459,9 @@ export function StageChart(props: StageChartProps) {
         const at = place(domain, scale);
         const flag = (v: number) =>
           band && v < band.low
-            ? `↓ ${t.below}`
+            ? (["↓", t.below] as const)
             : band && v > band.high
-              ? `↑ ${t.above}`
+              ? (["↑", t.above] as const)
               : null;
         const names = stackLabels(
           own.map((o) => ((100 - at(o.value)) / 100) * PLOT),
@@ -480,10 +480,14 @@ export function StageChart(props: StageChartProps) {
           return k;
         });
         const left = 14 + (Math.max(1, tracks.length) - 1) * MARK;
-        const lines = own.map(({ item, value }) => ({
-          name: item.shortLabel ?? item.label,
-          text: [format(value), flag(value)].filter(Boolean).join(" "),
-        }));
+        const lines = own.map(({ item, value }) => {
+          const [arrow, word] = flag(value) ?? [];
+          return {
+            name: item.shortLabel ?? item.label,
+            text: arrow ? `${format(value)} ${arrow}` : format(value),
+            word: word ? ` ${word}` : "",
+          };
+        });
         return h(
           "li",
           { key: stage.id, className: "in-chart__stage" },
@@ -498,7 +502,7 @@ export function StageChart(props: StageChartProps) {
                 Canvas,
                 {
                   ctx,
-                  label: `${stage.label}, ${stage.unit}: ${lines.map((l) => `${l.name} ${l.text}`).join("; ")}`,
+                  label: `${stage.label}, ${stage.unit}: ${lines.map((l) => `${l.name} ${l.text}${l.word}`).join("; ")}`,
                   yTicks: axis(ticks(domain, scale), at, format),
                   xTicks: [],
                   before: band
@@ -549,6 +553,13 @@ export function StageChart(props: StageChartProps) {
                         "tspan",
                         { className: "in-chart__number" },
                         lines[k]!.text,
+                        lines[k]!.word
+                          ? h(
+                              "tspan",
+                              { className: "in-chart__word" },
+                              lines[k]!.word,
+                            )
+                          : null,
                       ),
                     ),
                   );
@@ -690,7 +701,7 @@ export function MatrixChart(props: MatrixChartProps) {
                       "data-in-level": l,
                       "aria-hidden": true,
                     }),
-                    a === b ? t.count(a) : `${format(a)} a ${t.count(b)}`,
+                    a === b ? t.count(a) : t.span(format(a), t.count(b)),
                   ),
                 ),
               ),

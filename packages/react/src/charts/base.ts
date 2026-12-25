@@ -40,6 +40,8 @@ export interface ChartLabels {
   provisionalCount: (n: number) => string;
   omitted: (n: number) => string;
   count: (n: number) => string;
+  /** Intervalo de datas ou quantidades. */
+  span: (from: string, to: string) => string;
   loading: string;
   emptyTitle: string;
   emptyHint: string;
@@ -70,7 +72,7 @@ export interface ChartLabels {
   moment: string;
 }
 const plural = (n: number, one: string, many: string) =>
-  `${n} ${n === 1 ? one : many}`;
+  `${defaultFormat(n)} ${n === 1 ? one : many}`;
 export const chartLabels: ChartLabels = {
   table: "Ver os números",
   reference: "valor do meio",
@@ -85,6 +87,7 @@ export const chartLabels: ChartLabels = {
       ? "1 item sem dado não aparece no desenho."
       : `${n} itens sem dado não aparecem no desenho.`,
   count: (n) => plural(n, "item", "itens"),
+  span: (from, to) => `${from} a ${to}`,
   loading: "Carregando gráfico",
   emptyTitle: "Ainda não há o que mostrar",
   emptyHint: "Os números aparecem aqui depois da primeira medição.",
@@ -170,7 +173,12 @@ export interface ChartItem {
 const numberFormat = new Intl.NumberFormat("pt-BR", {
   maximumFractionDigits: 2,
 });
-export const defaultFormat = (n: number) => numberFormat.format(n);
+const smallFormat = new Intl.NumberFormat("pt-BR", {
+  maximumSignificantDigits: 2,
+});
+/** Valor pequeno não vira "0": 0,001 continua 0,001. */
+export const defaultFormat = (n: number) =>
+  (n && Math.abs(n) < 0.01 ? smallFormat : numberFormat).format(n);
 export const short = (o: { label: string; shortLabel?: string }) => {
   const text = o.shortLabel ?? o.label;
   return text.length > 24 ? `${text.slice(0, 23).trimEnd()}…` : text;
