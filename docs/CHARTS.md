@@ -92,6 +92,8 @@ Resultados com duas casas. Todas estão em `cases.json`, com entrada e valor esp
 
 Quem já calculou o valor do meio no servidor passa `reference` na coluna ou na fileira.
 
+Em `etapas`, número muito grande com nome longo não cabe em 320 px. Passe `formatValue` na etapa para abreviar (“1,2 mi”); a tabela guarda o valor inteiro.
+
 ## Acessibilidade
 
 - A figura tem o título como nome; a `description` diz tipo, maior, menor e destaque.
