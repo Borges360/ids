@@ -40,6 +40,8 @@ Barra, linha e pizza simples continuam no `Chart`.
 O `inteiro vendor` entrega `charts.css`, `inteiro-charts.js` e `charts-cases.json`.
 
 ```html
+<link rel="stylesheet" href="/vendor/inteiro/fonts.css">
+<link rel="stylesheet" href="/vendor/inteiro/tokens.css">
 <link rel="stylesheet" href="/vendor/inteiro/components.css">
 <link rel="stylesheet" href="/vendor/inteiro/charts.css">
 <script src="/vendor/inteiro/inteiro-charts.js" defer></script>
@@ -79,6 +81,9 @@ Resultados com duas casas. Todas estão em `cases.json`, com entrada e valor esp
 | escala `log` | `p(v) = sinal(v) × log10(1 + \|v\|)`. Aceita zero e negativo |
 | escala `ratio` | `p(v) = ln(v)`. O dobro e a metade ficam à mesma distância do 1 |
 | `domainOf` | Passo 1, 2 ou 5 × 10ⁿ em até 4 partes. O zero entra se o menor valor é até metade do maior. `log`: próximo 1, 2 ou 5 × 10ⁿ |
+| `ticks`, `linear` | Múltiplos do mesmo passo de `domainOf`, dentro do domínio |
+| `ticks`, `log` | Os extremos e o zero entram sempre. Entre eles, 10ⁿ; se der menos de 4 números, 1, 2 e 5 × 10ⁿ. Do maior para o menor, fica o que está a 12 pontos ou mais do anterior. O menor extremo toma o lugar do vizinho que estiver perto demais |
+| `fitTicks` | Números do eixo horizontal que cabem em 240 px, a 7,4 px por letra e com 8 px de folga. Extremos primeiro, depois da esquerda para a direita. A 2% ou menos da ponta, o texto começa nela; a 98% ou mais, termina nela |
 | `neutralDomain` | Simétrico em torno do neutro |
 | `median` | Valor do meio; com quantidade par, a média dos dois centrais. Só itens `final` |
 | `lanes` | Fileiras: ordena por posição; cada ponto vai para a primeira faixa livre entre 0, +1, −1, +2, −2, +3, −3. Livre é a 12 px do anterior, numa caixa de 240 px |
@@ -92,7 +97,7 @@ Resultados com duas casas. Todas estão em `cases.json`, com entrada e valor esp
 
 Quem já calculou o valor do meio no servidor passa `reference` na coluna ou na fileira.
 
-Em `etapas`, número muito grande com nome longo não cabe em 320 px. Passe `formatValue` na etapa para abreviar (“1,2 mi”); a tabela guarda o valor inteiro.
+Em `etapas`, o espaço ao lado da marca é curto: de 100 mil em diante o número é abreviado (“1,25 mi”) e o nome que não cabe termina em reticências. O resumo e a tabela trazem os dois inteiros. Para escolher a abreviação, use `shortLabel` no item e `formatValue` na etapa.
 
 ## Acessibilidade
 

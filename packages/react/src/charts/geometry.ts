@@ -283,3 +283,32 @@ export function inTen(chance: number): {
   const n = Math.round(round(chance * 10, 6));
   return n >= 10 ? { n: 9, edge: "high" } : { n, edge: null };
 }
+
+/** Âncora do texto no eixo: os nomes das pontas não passam da caixa. */
+export const anchor = (at: number) =>
+  at <= 2 ? "start" : at >= 98 ? "end" : "middle";
+/** Nomes do eixo que cabem lado a lado na menor caixa; os extremos têm prioridade. */
+export function fitTicks<T extends { at: number; label: string }>(
+  list: readonly T[],
+  width = NOMINAL_WIDTH,
+) {
+  const span = (tick: T) => {
+    const size = tick.label.length * 7.4;
+    const x = (tick.at / 100) * width;
+    const from = { start: x, end: x - size, middle: x - size / 2 }[
+      anchor(tick.at)
+    ];
+    return [from, from + size] as const;
+  };
+  const free = (tick: T, kept: T[]) => {
+    const [a, b] = span(tick);
+    return kept.every((k) => {
+      const [c, d] = span(k);
+      return b + 8 <= c || a >= d + 8;
+    });
+  };
+  const kept: T[] = [];
+  for (const tick of [list[0], list.at(-1), ...list.slice(1, -1)])
+    if (tick && !kept.includes(tick) && free(tick, kept)) kept.push(tick);
+  return kept.sort((a, b) => a.at - b.at);
+}

@@ -4,7 +4,6 @@ import {
   axis,
   Canvas,
   counted,
-  fitTicks,
   Frame,
   groupsIn,
   Item,
@@ -27,6 +26,7 @@ import {
   type Reference,
 } from "./base.ts";
 import {
+  fitTicks,
   domainOf,
   isNumber,
   lanes,

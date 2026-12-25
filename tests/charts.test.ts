@@ -29,7 +29,7 @@ const render = (component: unknown, props: unknown) =>
 
 describe("casos de posição publicados", () => {
   it("cobrem todas as fórmulas do contrato", () => {
-    expect(new Set(published.casos.map((c) => c.formula)).size).toBe(13);
+    expect(new Set(published.casos.map((c) => c.formula)).size).toBe(14);
     expect(published.constantes).toEqual({
       marca: geometry.MARK,
       larguraNominal: geometry.NOMINAL_WIDTH,
@@ -96,6 +96,16 @@ describe("marcação", () => {
       props.items.length,
     );
   });
+});
+
+it("nome longo e número grande cabem na etapa, e o resumo diz o valor inteiro", () => {
+  const c = chartCases.find(
+    (c) => c.type === "etapas" && c.state === "extremo",
+  )!;
+  const html = render(c.component, c.props);
+  expect(html).toMatch(/1,25\smi/);
+  expect(html).toMatch(/aria-label="[^"]*História em primeira pessoa 980\.000/);
+  expect(html).toContain("1.250.000");
 });
 
 describe("dados honestos", () => {

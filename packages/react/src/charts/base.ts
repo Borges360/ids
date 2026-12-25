@@ -7,9 +7,10 @@ import {
 } from "react";
 import { enhanceChart } from "./behavior.ts";
 import {
+  anchor,
+  fitTicks,
   isNumber,
   median,
-  NOMINAL_WIDTH,
   pct,
   position,
   round,
@@ -179,10 +180,21 @@ const smallFormat = new Intl.NumberFormat("pt-BR", {
 /** Valor pequeno não vira "0": 0,001 continua 0,001. */
 export const defaultFormat = (n: number) =>
   (n && Math.abs(n) < 0.01 ? smallFormat : numberFormat).format(n);
-export const short = (o: { label: string; shortLabel?: string }) => {
+/** Largura média de uma letra de 12 px na voz de leitura, em negrito. */
+export const LETTER = 6.9;
+export const short = (o: { label: string; shortLabel?: string }, max = 24) => {
   const text = o.shortLabel ?? o.label;
-  return text.length > 24 ? `${text.slice(0, 23).trimEnd()}…` : text;
+  return text.length > max
+    ? `${text.slice(0, Math.max(1, max - 1)).trimEnd()}…`
+    : text;
 };
+const compactFormat = new Intl.NumberFormat("pt-BR", {
+  notation: "compact",
+  maximumFractionDigits: 2,
+});
+/** A partir de 100 mil, "1,25 mi" onde o espaço é curto; o valor inteiro fica na tabela. */
+export const compact = (n: number) =>
+  Math.abs(n) < 100_000 ? defaultFormat(n) : compactFormat.format(n);
 /** Largura reservada para texto de 12 px na voz de máquina. */
 export const textWidth = (texts: readonly string[], pad = 12) =>
   Math.ceil(Math.max(0, ...texts.map((t) => t.length)) * 7.4 + pad);
@@ -627,30 +639,6 @@ export interface Tick {
   label: string;
 }
 export const PLOT = 200;
-const anchor = (at: number) =>
-  at <= 2 ? "start" : at >= 98 ? "end" : "middle";
-/** Nomes do eixo que cabem lado a lado na menor caixa; os extremos têm prioridade. */
-export function fitTicks(list: readonly Tick[], width = NOMINAL_WIDTH) {
-  const span = (tick: Tick) => {
-    const size = tick.label.length * 7.4;
-    const x = (tick.at / 100) * width;
-    const from = { start: x, end: x - size, middle: x - size / 2 }[
-      anchor(tick.at)
-    ];
-    return [from, from + size] as const;
-  };
-  const free = (tick: Tick, kept: Tick[]) => {
-    const [a, b] = span(tick);
-    return kept.every((k) => {
-      const [c, d] = span(k);
-      return b + 8 <= c || a >= d + 8;
-    });
-  };
-  const kept: Tick[] = [];
-  for (const tick of [list[0], list.at(-1), ...list.slice(1, -1)])
-    if (tick && !kept.includes(tick) && free(tick, kept)) kept.push(tick);
-  return kept.sort((a, b) => a.at - b.at);
-}
 /** Desenho com eixo vertical fixo, grade e eixo horizontal. Altura em px, largura em %. */
 export function Canvas({
   ctx,

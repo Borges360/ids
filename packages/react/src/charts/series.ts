@@ -3,7 +3,6 @@ import { createElement as h, type ReactNode } from "react";
 import {
   axis,
   Canvas,
-  fitTicks,
   Frame,
   Item,
   on,
@@ -20,6 +19,7 @@ import {
   type Tick,
 } from "./base.ts";
 import {
+  fitTicks,
   domainOf,
   isNumber,
   parseTime,
@@ -357,7 +357,10 @@ export function LineChart(props: LineChartProps) {
               "svg",
               {
                 className: "in-chart__ends",
-                width: textWidth(placed.map(short), 16),
+                width: textWidth(
+                  placed.map((o) => short(o)),
+                  16,
+                ),
                 height: top + PLOT + 32,
                 "data-in-flow": "inline",
                 "aria-hidden": true,

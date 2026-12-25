@@ -1156,7 +1156,7 @@ export function Chart({
     h(
       "details",
       { className: "in-chart__data", open: tableOpen },
-      h("summary", null, labels.table ?? "Ver os números"),
+      h("summary", null, labels.table ?? (labels.data === "dados" ? "Ver os números" : labels.data)),
       h(
       "table",
       { className: "in-table" },

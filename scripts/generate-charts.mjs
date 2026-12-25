@@ -32,7 +32,8 @@ const page = `<!doctype html>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gráficos de análise: HTML de referência</title>
-    <!-- No sistema: /vendor/inteiro/tokens.css, components.css, charts.css, inteiro-charts.js -->
+    <!-- No sistema: /vendor/inteiro/fonts.css, tokens.css, components.css, charts.css, inteiro-charts.js -->
+    <link rel="stylesheet" href="../../composition/src/fonts.css">
     <link rel="stylesheet" href="../../tokens/dist/css/inteiro.css">
     <link rel="stylesheet" href="../src/components.css">
     <link rel="stylesheet" href="../src/charts.css">

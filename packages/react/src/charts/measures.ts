@@ -1,6 +1,10 @@
 /* Gráficos de medida: intervalos, barras de chance, progresso, etapas, matriz. */
 import { createElement as h, Fragment, type ReactNode } from "react";
 import {
+  compact,
+  short,
+  textWidth,
+  LETTER,
   axis,
   Canvas,
   Frame,
@@ -418,6 +422,7 @@ export interface StageChartProps extends Omit<ChartBaseProps, "domain"> {
   stages: ChartStage[];
   items: StageItem[];
 }
+const SMALLEST = 220;
 export function StageChart(props: StageChartProps) {
   const { stages, items, highlight, scale = "linear" } = props;
   const ctx = useChart(props);
@@ -446,6 +451,8 @@ export function StageChart(props: StageChartProps) {
       { className: "in-chart__stages" },
       stages.map((stage) => {
         const format = stage.formatValue ?? ctx.format;
+        /* Onde o espaço é curto, 1.250.000 vira "1,25 mi"; o resumo diz o valor inteiro. */
+        const tight = stage.formatValue ?? props.formatValue ?? compact;
         const own = items.flatMap((item, i) => {
           const value = item.values[stage.id];
           return isNumber(value) ? [{ item, i, value }] : [];
@@ -480,12 +487,21 @@ export function StageChart(props: StageChartProps) {
           return k;
         });
         const left = 14 + (Math.max(1, tracks.length) - 1) * MARK;
+        const yTicks = axis(ticks(domain, scale), at, tight);
+        /* Letras que cabem na menor caixa (320 px, densidade calm), depois da marca, do valor e da seta. */
+        const room =
+          (SMALLEST - textWidth(yTicks.map((tick) => tick.label)) - left - 18) /
+          LETTER;
         const lines = own.map(({ item, value }) => {
           const [arrow, word] = flag(value) ?? [];
+          const text = arrow ? `${tight(value)} ${arrow}` : tight(value);
           return {
-            name: item.shortLabel ?? item.label,
-            text: arrow ? `${format(value)} ${arrow}` : format(value),
+            name: short(item, Math.floor(room - text.length - 1)),
+            text,
             word: word ? ` ${word}` : "",
+            full: [item.label, format(value), arrow, word]
+              .filter(Boolean)
+              .join(" "),
           };
         });
         return h(
@@ -502,8 +518,8 @@ export function StageChart(props: StageChartProps) {
                 Canvas,
                 {
                   ctx,
-                  label: `${stage.label}, ${stage.unit}: ${lines.map((l) => `${l.name} ${l.text}${l.word}`).join("; ")}`,
-                  yTicks: axis(ticks(domain, scale), at, format),
+                  label: `${stage.label}, ${stage.unit}: ${lines.map((l) => l.full).join("; ")}`,
+                  yTicks,
                   xTicks: [],
                   before: band
                     ? h("rect", {

@@ -475,6 +475,7 @@ function stages(state: ChartState) {
     ],
     extremo: [
       ["Pergunta direta", v(1_250_000, 100, 340)],
+      ["História em primeira pessoa", v(980_000, 62, 104)],
       ["Lista", v(0, 0, 0)],
     ],
   };

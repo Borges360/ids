@@ -83,6 +83,70 @@ for (const width of [320, 768, 1440])
       }
   });
 
+/* scrollWidth não vê texto que sai de um SVG: mede cada um, na fonte real. */
+for (const [width, dir] of [
+  [320, "ltr"],
+  [320, "rtl"],
+  [768, "ltr"],
+  [1440, "ltr"],
+] as const)
+  test(`nenhum texto do desenho sai da caixa nem cobre outro em ${width} px ${dir}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const density of ["calm", "focus"]) {
+      await open(page, { density, dir });
+      await page.evaluate(() => document.fonts.ready);
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        let loaded = 0;
+        document.fonts.forEach((f) => {
+          if (f.status === "loaded") loaded++;
+        });
+        if (!loaded) out.push("fonte real não carregou");
+        document
+          .querySelectorAll<HTMLElement>("section[data-case]")
+          .forEach((section) => {
+            const card = section.getBoundingClientRect();
+            const texts = Array.from(section.querySelectorAll("svg text"))
+              .map((node) => ({
+                text: node.textContent,
+                box: node.getBoundingClientRect(),
+                scroll: node.closest(".in-chart__scroll"),
+              }))
+              .filter((t) => t.box.width);
+            texts.forEach((a, i) => {
+              /* Na caixa que rola, conta o que a rolagem alcança. */
+              const area = a.scroll?.getBoundingClientRect() ?? card;
+              const more = a.scroll
+                ? a.scroll.scrollWidth - a.scroll.clientWidth
+                : 0;
+              if (
+                a.box.left < area.left - more - 1 ||
+                a.box.right > area.right + more + 1
+              )
+                out.push(`${section.dataset.case}: "${a.text}" sai da caixa`);
+              for (const b of texts.slice(i + 1)) {
+                if (a.scroll !== b.scroll) continue;
+                const x =
+                  Math.min(a.box.right, b.box.right) -
+                  Math.max(a.box.left, b.box.left);
+                const y =
+                  Math.min(a.box.bottom, b.box.bottom) -
+                  Math.max(a.box.top, b.box.top);
+                if (x > 1 && y > 4)
+                  out.push(
+                    `${section.dataset.case}: "${a.text}" × "${b.text}"`,
+                  );
+              }
+            });
+          });
+        return out;
+      });
+      expect(found, density).toEqual([]);
+    }
+  });
+
 test("o gráfico é uma parada de Tab; setas, Home, End e Esc funcionam", async ({
   page,
 }) => {

@@ -22,23 +22,12 @@
 [data-in-density="focus"] .in-chart[data-in-chart] {
   --row: var(--in-space-800);
 }
-:where([data-in-chart]).in-chart svg {
+:where([data-in-chart]:not([data-in-chart="basico"])).in-chart svg {
   inline-size: auto;
   max-block-size: none;
 }
 .in-chart .in-chart__shapes {
   position: absolute;
-}
-.in-chart__head {
-  display: grid;
-  gap: var(--in-space-100);
-}
-.in-chart__title {
-  font-size: var(--in-type-heading-h3-size);
-  line-height: var(--in-type-heading-h3-line-height);
-  font-weight: var(--in-type-heading-h3-weight);
-  letter-spacing: var(--in-type-heading-h3-tracking);
-  text-wrap: balance;
 }
 .in-chart__summary,
 .in-chart__note {
@@ -107,8 +96,7 @@
   font-weight: var(--in-font-weight-semibold);
 }
 .in-chart__key:focus-visible,
-.in-chart__scroll:focus-visible,
-.in-chart__data > summary:focus-visible {
+.in-chart__scroll:focus-visible {
   outline: var(--in-border-focus) solid var(--in-color-focus-ring);
   outline-offset: 2px;
 }
@@ -639,24 +627,6 @@ a.in-chart__item {
   min-block-size: 0;
   block-size: calc(var(--row) - var(--in-space-200));
   margin-block: var(--in-space-100);
-}
-.in-chart__data > summary {
-  inline-size: fit-content;
-  align-content: center;
-  min-block-size: var(--in-touch-target-min);
-  padding-inline-end: var(--in-space-200);
-  border-radius: var(--in-radius-xs);
-  color: var(--in-color-text-secondary);
-  cursor: pointer;
-}
-.in-chart__data > summary:hover {
-  color: var(--in-color-text-primary);
-}
-
-/* ---- Chart (barra, linha e pizza): desenho antigo sobre a mesma base ---- */
-.in-chart[data-in-chart="basico"] > svg {
-  inline-size: 100%;
-  max-block-size: 20rem;
 }
 
 /* ---- Faísca: cabe na célula; não é caixa de consulta, senão perderia a largura ---- */
