@@ -689,6 +689,39 @@ select[multiple].in-input {
   inline-size: 100%;
   max-block-size: 20rem;
 }
+/* Base partilhada com os gráficos de análise (charts.css). */
+.in-chart[data-in-chart] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--in-space-400);
+}
+.in-chart__head {
+  display: grid;
+  gap: var(--in-space-100);
+}
+.in-chart__title {
+  font-size: var(--in-type-heading-h3-size);
+  line-height: var(--in-type-heading-h3-line-height);
+  font-weight: var(--in-type-heading-h3-weight);
+  letter-spacing: var(--in-type-heading-h3-tracking);
+  text-wrap: balance;
+}
+.in-chart__data > summary {
+  inline-size: fit-content;
+  align-content: center;
+  min-block-size: var(--in-touch-target-min);
+  padding-inline-end: var(--in-space-200);
+  border-radius: var(--in-radius-xs);
+  color: var(--in-color-text-secondary);
+  cursor: pointer;
+}
+.in-chart__data > summary:hover {
+  color: var(--in-color-text-primary);
+}
+.in-chart__data > summary:focus-visible {
+  outline: var(--in-border-focus) solid var(--in-color-focus-ring);
+  outline-offset: 2px;
+}
 .in-sr-only {
   position: absolute;
   inline-size: 1px;

@@ -29,7 +29,10 @@ export async function vendorFiles(): Promise<{
   const files = new Map<string, Buffer>([
     ["tokens.css", await read("tokens/dist/css/inteiro.css")],
     ["components.css", await read("design-system/src/components.css")],
+    ["charts.css", await read("design-system/src/charts.css")],
     ["inteiro.js", await read("design-system/src/inteiro.js")],
+    ["inteiro-charts.js", await read("design-system/src/inteiro-charts.js")],
+    ["charts-cases.json", await read("design-system/charts/cases.json")],
     ["theme.js", await read("design-system/src/theme.js")],
     [
       "fonts.css",

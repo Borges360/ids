@@ -16,8 +16,9 @@ Prioridade = projetos distintos × maior importância × média de relevância. 
 | 6 | [Conversa com assistente](./conversa-assistente/especificacao.md) | padrao | aberta | 32 | 2 | 4 | 4 | 2 | saude-financeira, lume |
 | 7 | [Rótulo de contexto (eyebrow)](./rotulo-de-contexto/especificacao.md) | componente | planejada | 30 | 3 | 2 | 5 | 46 | revisor, saude-financeira, lume |
 | 8 | [Normalização de Button e da tabela rolável](./normalizacao-botao-e-tabela/especificacao.md) | variante | planejada | 30 | 2 | 3 | 5 | 6 | saude-financeira, lume |
-| 9 | [Cartão de escolha (radio/checkbox em cartão)](./cartao-de-escolha/especificacao.md) | variante | planejada | 16 | 1 | 4 | 4 | 7 | revisor |
-| 10 | [Barra de ações em lote](./barra-de-acoes-em-lote/especificacao.md) | componente | planejada | 12 | 1 | 3 | 4 | 1 | saude-financeira |
+| 9 | [Gráficos de análise (família de 12 tipos sobre uma base comum)](./graficos-de-analise/especificacao.md) | componente | planejada | 20 | 1 | 4 | 5 | 14 | reelpost |
+| 10 | [Cartão de escolha (radio/checkbox em cartão)](./cartao-de-escolha/especificacao.md) | variante | planejada | 16 | 1 | 4 | 4 | 7 | revisor |
+| 11 | [Barra de ações em lote](./barra-de-acoes-em-lote/especificacao.md) | componente | planejada | 12 | 1 | 3 | 4 | 1 | saude-financeira |
 
 ## Implementadas e recusadas
 

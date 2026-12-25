@@ -4,8 +4,13 @@ import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 await build({
   absWorkingDir: process.cwd(),
-  entryPoints: ["packages/react/src/index.ts"],
-  outfile: "packages/react/dist/index.js",
+  // Gráficos em entrada própria (@inteiro/react/charts): quem não usa não baixa.
+  // Sem divisão em pedaços: cada arquivo é medido inteiro por check:bundle.
+  entryPoints: {
+    index: "packages/react/src/index.ts",
+    charts: "packages/react/src/charts/index.ts",
+  },
+  outdir: "packages/react/dist",
   bundle: true,
   format: "esm",
   platform: "browser",

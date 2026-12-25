@@ -60,6 +60,74 @@ function translatedColor() {
     return { id: section.id, title: ["Semantic roles", "Primitive, semantic, component", "Contrast meter"][index], html };
   });
 }
+// Analysis charts: when to use each one (library page only), example text and accessibility.
+const chartWhen = [
+  ["Como foi cada item, por grupo ou rodada. Poucos grupos e muitos itens. Com muitas opções de nome longo, use StripChart.", "How each item did, by group or round. Few groups and many items. For many options with long names, use StripChart."],
+  ["Qual opção rendeu mais. Muitas opções com nome longo, uma fileira para cada. Mostra o que aconteceu; para saber se a diferença é firme, use IntervalChart.", "Which option performed best. Many options with long names, one row each. It shows what happened; to know whether the difference is firm, use IntervalChart."],
+  ["A diferença é de verdade? Efeito com margem, contra a linha de igual. Recebe os números prontos; não calcula estatística.", "Is the difference real? Effect with its margin, against the equal line. It takes finished numbers and computes no statistics."],
+  ["Como evoluiu. Até 3 séries, ou mais com uma em destaque e as outras neutras. Acima de 4 sem destaque, use SmallMultiples.", "How it evolved. Up to 3 series, or more with one highlighted and the others neutral. Above 4 without a highlight, use SmallMultiples."],
+  ["O que mudou depois de quê. Itens por data, com eventos numerados. Mostra sequência, não causa.", "What changed after what. Items by date, with numbered events. It shows sequence, not cause."],
+  ["O mesmo desenho por grupo, na mesma escala. Use acima de 4 séries. Escala própria (sharedScale={false}) só quando o formato importa mais que a altura.", "The same drawing per group, on the same scale. Use above 4 series. Separate scales (sharedScale={false}) only when shape matters more than height."],
+  ["Em que etapa se perde. Cada etapa tem escala própria e faixa normal ao fundo. Até 6 opções.", "At which stage people drop off. Each stage has its own scale and normal range behind it. Up to 6 options."],
+  ["O que há em cada combinação de duas listas. quantity: quantos itens; coverage: o que falta testar; check: esperado contra obtido. A cor mostra quantidade, nunca resultado.", "What is in each combination of two lists. quantity: how many items; coverage: what is still untested; check: expected against actual. Color shows quantity, never the result."],
+  ["Qual a chance de cada opção, em linguagem comum: 7 em cada 10. Aceita antes e depois. Não use para resultado medido.", "The chance of each option in plain language: 7 in 10. Accepts before and after. Do not use it for measured results."],
+  ["Quanto falta para concluir ou comparar. Casas até 12; acima disso, barra com a meta marcada. Para tarefa em andamento, use Progress.", "How much is left to finish or compare. Slots up to 12; above that, a bar with the target marked. For a running task, use Progress."],
+  ["Dois valores andam juntos? Um ponto por item, com o valor do meio dos dois lados e nome nos quatro cantos.", "Do two values move together? One point per item, with the middle value on both sides and names in the four corners."],
+  ["Para onde vai, dentro de uma célula de tabela ou indicador. Sem eixo, com o último valor escrito. Para ler valores, use LineChart.", "Where it is heading, inside a table cell or indicator. No axis, with the last value written. To read values, use LineChart."],
+  ["Quando usar:", "When to use:"],
+];
+const chartExamples = [
+  ["Um vídeo na rodada 1, com 34 visualizações.", "One video in round 1, with 34 views."],
+  ["Pergunta direta, um vídeo com 34 visualizações.", "Direct question, one video with 34 views."],
+  ["Pergunta direta: 1,4 vez, de 0,7 a 2,6.", "Direct question: 1.4 times, from 0.7 to 2.6."],
+  ["Subiu de 30 para 41.", "Rose from 30 to 41."],
+  ["Subiu de 30 para 84.", "Rose from 30 to 84."],
+  ["Um vídeo antes da legenda maior.", "One video before the larger caption."],
+  ["Um quadro por opção, na mesma escala.", "One panel per option, on the same scale."],
+  ["Pergunta direta: 63% passam do início.", "Direct question: 63% get past the start."],
+  ["Pergunta direta com narradora: 6 vídeos.", "Direct question with female voice: 6 videos."],
+  ["Narradora, 7 em cada 10.", "Female voice, 7 in 10."],
+  ["Pergunta direta: 3 de 5.", "Direct question: 3 of 5."],
+  ["V01: 34 visualizações, 58% assistidos.", "V01: 34 views, 58% watched."],
+  ["Como foi cada vídeo?", "How did each video do?"],
+  ["O que rendeu mais?", "What performed best?"],
+  ["Dá para confiar?", "Can we trust it?"],
+  ["O canal está melhorando?", "Is the channel improving?"],
+  ["O que veio depois da mudança?", "What came after the change?"],
+  ["Como cada opção cresce?", "How does each option grow?"],
+  ["Onde se perde gente?", "Where do people drop off?"],
+  ["O que já foi testado?", "What has been tested?"],
+  ["Em qual opção apostar?", "Which option to bet on?"],
+  ["Quanto falta para comparar?", "How much is left to compare?"],
+  ["Quem apareceu muito foi assistido?", "Did reach bring attention?"],
+  ["Visualizações por rodada", "Views per round"],
+  ["Quanto assistiram (%)", "Watched (%)"],
+  ["Assistiram (%)", "Watched (%)"],
+  ["Passaram do início", "Past the start"],
+  ["Legenda maior", "Larger caption"],
+  ["De 42 para 56", "From 42 to 56"],
+  ["Pergunta direta", "Direct question"],
+  ["Rodada 1", "Round 1"],
+  ["Rodada", "Round"],
+  ["Visualizações", "Views"],
+  ["Vídeos", "Videos"],
+  ["Vídeo", "Video"],
+  ["Abertura", "Opening"],
+  ["Efeito", "Effect"],
+  ["\"De\"", "\"From\""],
+  ["\"Até\"", "\"To\""],
+  ["Canal", "Channel"],
+  ["\"Data\"", "\"Date\""],
+  ["Manhã", "Morning"],
+  ["Noite", "Night"],
+  ["Narradora", "Female voice"],
+  ["Narrador", "Male voice"],
+  ["\"Voz\"", "\"Voice\""],
+  ["Medidos", "Measured"],
+  ["Mínimo", "Minimum"],
+];
+const chartAccess = ["Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.", "Figure named by its title, with a screen reader summary and a table with the same numbers. One Tab stop: arrows, Home and End move between marks; Enter opens the link; Esc closes the hint. Group by shape, not color; null is “no data”, never zero."];
+const longestFirst = (list) => [...list].sort((a, b) => b[0].length - a[0].length);
 const componentTranslations = {
   "components/button": [["Revisar", "Review"], ["Favoritar", "Add to favorites"]],
   "components/card": [["Projeto", "Project"], ["Revisar", "Review"], ["Conteúdo", "Content"], ["Detalhes", "Details"]],
@@ -67,6 +135,7 @@ const componentTranslations = {
   "components/input": [["Informe um e-mail válido.", "Enter a valid email."], ["Descrição", "Description"], ["Ambiente", "Environment"], ["Produção", "Production"], ["Equipes", "Teams"], ["Pesquisar", "Search"], ["Aceito os termos", "I accept the terms"], ["Receber avisos", "Receive notifications"], ['label="Data"', 'label="Date"'], ["Horário", "Time"], ["Nome", "Name"], ["Salvar", "Save"]],
   "components/specified": [["Revisar", "Review"], ["Confira as alterações.", "Review the changes."], ["Filtros", "Filters"], ["Conteúdo", "Content"], ["Contexto adicional", "Additional context"], ["Ajuda", "Help"], ["Opções", "Options"], ["Não foi possível salvar", "Could not save"], ["Verifique a conexão.", "Check the connection."], ["Manutenção programada", "Scheduled maintenance"], ["Alterações salvas", "Changes saved"], ["Carregando dados", "Loading data"], ["Início", "Home"], ["Projetos", "Projects"], ["Projeto", "Project"], ["Visão geral", "Overview"], ["Resumo", "Summary"], ["Nome", "Name"], ["Entregas", "Deliveries"], ["Outubro", "October"], ["Operação", "Operations"], ["Hoje", "Today"], ["Detalhes", "Details"], ["Avisos", "Notifications"], ["Ativo", "Active"], ["Crie o primeiro projeto.", "Create the first project."]],
 };
+componentTranslations["components/specified"] = longestFirst([...componentTranslations["components/specified"], ...chartExamples, chartAccess]);
 // The catalog combines all component examples. Longest phrases must be
 // translated first so a shorter label does not split a longer sentence.
 componentTranslations["components/catalog"] = [...new Map([
@@ -81,9 +150,9 @@ function translatedLibrary() {
   const targetText = 'Use an accessible name and semantic HTML. Visible focus, dynamic text and support for dir="rtl".';
   const sourceOverlay = 'Dialog e Drawer usam dialog.showModal: foco contido nativo, Escape, restauração de foco. Tooltip abre em foco/hover, fecha por Escape; Popover fecha por Escape ou clique externo.';
   const targetOverlay = 'Dialog and Drawer use dialog.showModal: native focus containment, Escape and focus restoration. Tooltip opens on focus or hover and closes on Escape; Popover closes on Escape or an outside click.';
-  if (!page || !page.sections.length || page.sections.some((section) => (!section.html.includes(sourceText) && !section.html.includes(sourceOverlay)) || !section.html.includes('<pre tabindex="0"><code>'))) return undefined;
+  if (!page || !page.sections.length || page.sections.some((section) => (!section.html.includes(sourceText) && !section.html.includes(sourceOverlay) && !section.html.includes(chartAccess[0])) || !section.html.includes('<pre tabindex="0"><code>'))) return undefined;
   const combined = page.sections.map((section) => section.html).join("\n");
-  const replacements = componentTranslations["components/catalog"];
+  const replacements = longestFirst([...componentTranslations["components/catalog"], ...chartWhen]);
   if (replacements.some(([source]) => !combined.includes(source))) return undefined;
   return page.sections.map((section) => {
     let html = section.html.replaceAll(sourceText, targetText).replaceAll(sourceOverlay, targetOverlay);

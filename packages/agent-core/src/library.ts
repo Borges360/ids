@@ -7,6 +7,10 @@ export interface ComponentContract {
   example: string;
   accessibility: string[];
   states: string[];
+  /** Quando escolher este componente e quando preferir outro. */
+  when?: string;
+  /** Uso sem React: tipo em `data-in-chart` e página com a marcação completa. */
+  html?: { type: string; reference: string; script: string };
   props: { name: string; required: boolean; type: string }[];
 }
 const groups: Record<string, string[]> = {
@@ -45,7 +49,22 @@ const groups: Record<string, string[]> = {
   overlays: ["Dialog", "Drawer", "Tooltip", "Popover"],
   feedback: ["Alert", "Banner", "Toast", "Progress", "Spinner", "Skeleton"],
   navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
-  data: ["DataTable", "Chart"],
+  data: [
+    "DataTable",
+    "Chart",
+    "DotChart",
+    "StripChart",
+    "IntervalChart",
+    "LineChart",
+    "EventTimeline",
+    "SmallMultiples",
+    "StageChart",
+    "MatrixChart",
+    "ChanceBars",
+    "SampleProgress",
+    "ScatterChart",
+    "Sparkline",
+  ],
   templates: [
     "PageTemplate",
     "AppShell",
@@ -58,7 +77,73 @@ const groups: Record<string, string[]> = {
     "ErrorTemplate",
   ],
 };
+/** Gráficos de análise: tipo no HTML e quando usar cada um. Contrato em docs/CHARTS.md. */
+const charts: Record<string, [type: string, when: string]> = {
+  DotChart: [
+    "pontos",
+    "Como foi cada item, por grupo ou rodada. Poucos grupos e muitos itens. Com muitas opções de nome longo, use StripChart.",
+  ],
+  StripChart: [
+    "fileiras",
+    "Qual opção rendeu mais. Muitas opções com nome longo, uma fileira para cada. Mostra o que aconteceu; para saber se a diferença é firme, use IntervalChart.",
+  ],
+  IntervalChart: [
+    "intervalos",
+    "A diferença é de verdade? Efeito com margem, contra a linha de igual. Recebe os números prontos; não calcula estatística.",
+  ],
+  LineChart: [
+    "linhas",
+    "Como evoluiu. Até 3 séries, ou mais com uma em destaque e as outras neutras. Acima de 4 sem destaque, use SmallMultiples.",
+  ],
+  EventTimeline: [
+    "linha-do-tempo",
+    "O que mudou depois de quê. Itens por data, com eventos numerados. Mostra sequência, não causa.",
+  ],
+  SmallMultiples: [
+    "quadros",
+    "O mesmo desenho por grupo, na mesma escala. Use acima de 4 séries. Escala própria (sharedScale={false}) só quando o formato importa mais que a altura.",
+  ],
+  StageChart: [
+    "etapas",
+    "Em que etapa se perde. Cada etapa tem escala própria e faixa normal ao fundo. Até 6 opções.",
+  ],
+  MatrixChart: [
+    "matriz",
+    "O que há em cada combinação de duas listas. quantity: quantos itens; coverage: o que falta testar; check: esperado contra obtido. A cor mostra quantidade, nunca resultado.",
+  ],
+  ChanceBars: [
+    "barras-chance",
+    "Qual a chance de cada opção, em linguagem comum: 7 em cada 10. Aceita antes e depois. Não use para resultado medido.",
+  ],
+  SampleProgress: [
+    "progresso",
+    "Quanto falta para concluir ou comparar. Casas até 12; acima disso, barra com a meta marcada. Para tarefa em andamento, use Progress.",
+  ],
+  ScatterChart: [
+    "dispersao",
+    "Dois valores andam juntos? Um ponto por item, com o valor do meio dos dois lados e nome nos quatro cantos.",
+  ],
+  Sparkline: [
+    "faisca",
+    "Para onde vai, dentro de uma célula de tabela ou indicador. Sem eixo, com o último valor escrito. Para ler valores, use LineChart.",
+  ],
+};
+const tableExample = (columns: string, row: string) =>
+  `table={{columns:[${columns}],rows:[[${row}]]}}`;
 const examples: Record<string, string> = {
+  DotChart: `<DotChart title="Como foi cada vídeo?" description="Um vídeo na rodada 1, com 34 visualizações." columns={[{id:"g1",label:"Rodada 1"}]} items={[{id:"v1",label:"V01",column:"g1",value:34}]} ${tableExample('"Vídeo","Visualizações"', '"V01",34')} />`,
+  StripChart: `<StripChart title="O que rendeu mais?" description="Pergunta direta, um vídeo com 34 visualizações." rows={[{id:"pergunta",label:"Pergunta direta"}]} items={[{id:"v1",label:"V01",row:"pergunta",value:34}]} ${tableExample('"Vídeo","Visualizações"', '"V01",34')} />`,
+  IntervalChart: `<IntervalChart title="Dá para confiar?" description="Pergunta direta: 1,4 vez, de 0,7 a 2,6." items={[{id:"pergunta",label:"Pergunta direta",effect:1.4,low:0.7,high:2.6,verdict:"none"}]} ${tableExample('"Abertura","Efeito","De","Até"', '"Pergunta direta",1.4,0.7,2.6')} />`,
+  LineChart: `<LineChart title="O canal está melhorando?" description="Subiu de 30 para 41." series={[{id:"canal",label:"Canal",points:[{x:"G1",y:30},{x:"G2",y:41}]}]} ${tableExample('"Rodada","Canal"', '"G1",30')} />`,
+  EventTimeline: `<EventTimeline title="O que veio depois da mudança?" description="Um vídeo antes da legenda maior." items={[{id:"v1",label:"V01",date:"2026-12-14",value:34}]} events={[{date:"2026-12-15",label:"Legenda maior",changes:["De 42 para 56"]}]} ${tableExample('"Vídeo","Data","Visualizações"', '"V01","14/12",34')} />`,
+  SmallMultiples: `<SmallMultiples title="Como cada opção cresce?" description="Um quadro por opção, na mesma escala." series={[{id:"manha",label:"Manhã",points:[{x:"G1",y:30},{x:"G2",y:41}]},{id:"noite",label:"Noite",points:[{x:"G1",y:28},{x:"G2",y:26}]}]} ${tableExample('"Rodada","Manhã","Noite"', '"G1",30,28')} />`,
+  StageChart: `<StageChart title="Onde se perde gente?" description="Pergunta direta: 63% passam do início." stages={[{id:"inicio",label:"Passaram do início",unit:"%",normal:{low:55,high:72}}]} items={[{id:"pergunta",label:"Pergunta direta",values:{inicio:63}}]} ${tableExample('"Abertura","Passaram do início"', '"Pergunta direta",63')} />`,
+  MatrixChart: `<MatrixChart title="O que já foi testado?" description="Pergunta direta com narradora: 6 vídeos." mode="coverage" rows={[{id:"pergunta",label:"Pergunta direta"}]} columns={[{id:"narradora",label:"Narradora"}]} cells={[{row:"pergunta",column:"narradora",count:6}]} ${tableExample('"Abertura","Voz","Vídeos"', '"Pergunta direta","Narradora",6')} />`,
+  ChanceBars: `<ChanceBars title="Em qual opção apostar?" description="Narradora, 7 em cada 10." highlight="narradora" items={[{id:"narradora",label:"Narradora",chance:0.72},{id:"narrador",label:"Narrador",chance:0.28}]} ${tableExample('"Voz","Chance"', '"Narradora","72%"')} />`,
+  SampleProgress: `<SampleProgress title="Quanto falta para comparar?" description="Pergunta direta: 3 de 5." items={[{id:"pergunta",label:"Pergunta direta",current:3,target:5}]} ${tableExample('"Abertura","Medidos","Mínimo"', '"Pergunta direta",3,5')} />`,
+  ScatterChart: `<ScatterChart title="Quem apareceu muito foi assistido?" description="V01: 34 visualizações, 58% assistidos." x={{label:"Visualizações"}} y={{label:"Quanto assistiram (%)"}} items={[{id:"v1",label:"V01",x:34,y:58}]} ${tableExample('"Vídeo","Visualizações","Assistiram (%)"', '"V01",34,58')} />`,
+  Sparkline:
+    '<Sparkline title="Visualizações por rodada" description="Subiu de 30 para 84." series={[{id:"canal",label:"Canal",points:[{x:"G1",y:30},{x:"G2",y:84}]}]} />',
   Button: '<Button variant="outline" size="md">Revisar</Button>',
   IconButton: '<IconButton label="Favoritar">☆</IconButton>',
   TextField:
@@ -131,17 +216,34 @@ const examples: Record<string, string> = {
 };
 export const COMPONENTS: ComponentContract[] = Object.entries(groups).flatMap(
   ([category, names]) =>
-    names.map((name) => ({
+    names.map((name): ComponentContract => ({
       name,
       props:
         (componentProps as Record<string, ComponentContract["props"]>)[name] ??
         [],
       category,
-      import: `import { ${name} } from "@inteiro/react";`,
-      css: "@inteiro/design-system/css/components",
+      import: `import { ${name} } from "@inteiro/react${charts[name] ? "/charts" : ""}";`,
+      css: charts[name]
+        ? "@inteiro/design-system/css/components e @inteiro/design-system/css/charts"
+        : "@inteiro/design-system/css/components",
+      ...(charts[name]
+        ? {
+            when: charts[name][1],
+            html: {
+              type: charts[name][0],
+              reference: "packages/design-system/examples/graficos.html",
+              script: "inteiro-charts.js (opcional)",
+            },
+          }
+        : {}),
       example: examples[name]!,
-      accessibility:
-        category === "overlays"
+      accessibility: charts[name]
+        ? [
+            "Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números.",
+            "Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica.",
+            "Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.",
+          ]
+        : category === "overlays"
           ? [
               "Dialog e Drawer usam dialog.showModal: foco contido nativo, Escape, restauração de foco.",
               "Tooltip abre em foco/hover, fecha por Escape; Popover fecha por Escape ou clique externo.",
@@ -150,16 +252,29 @@ export const COMPONENTS: ComponentContract[] = Object.entries(groups).flatMap(
               "Usar nome acessível e HTML semântico.",
               'Foco visível, textos dinâmicos e suporte a dir="rtl".',
             ],
-      states: [
-        "rest",
-        "hover",
-        "focus-visible",
-        "disabled",
-        "error",
-        "loading",
-      ].filter(
-        (s) => !["display", "templates"].includes(category) || s === "rest",
-      ),
+      states: charts[name]
+        ? [
+            "rest",
+            "hover",
+            "focus-visible",
+            "active",
+            "selected",
+            "provisional",
+            "excluded",
+            "empty",
+            "loading",
+            "error",
+          ]
+        : [
+            "rest",
+            "hover",
+            "focus-visible",
+            "disabled",
+            "error",
+            "loading",
+          ].filter(
+            (s) => !["display", "templates"].includes(category) || s === "rest",
+          ),
     })),
 );
 export function getComponentContract(name?: string) {

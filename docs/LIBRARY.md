@@ -4,6 +4,8 @@ Instale `@inteiro/react` e importe `@inteiro/tokens/css` e `@inteiro/design-syst
 
 `DatePicker` e `TimePicker` usam seletores nativos do navegador; o calendário e as interações variam por plataforma. `MultiSelect` usa select múltiplo nativo. Labels e conteúdos são props traduzíveis.
 
+Os gráficos de análise vêm de `@inteiro/react/charts` e pedem também `@inteiro/design-system/css/charts`. Escolha, HTML e fórmulas em [Gráficos](CHARTS.md).
+
 A API completa de props usa atributos HTML nativos e os tipos publicados em `@inteiro/react`. Execute `npm run storybook` para controles, variantes e exemplos interativos.
 
 ## Button
@@ -863,11 +865,465 @@ import { Chart } from "@inteiro/react";
 | title | sim | `string` |
 | data | sim | `ChartPoint[]` |
 | kind | não | `"line" \| "bar" \| "pie" \| undefined` |
-| labels | não | `{ series: string; value: string; data: string; } \| undefined` |
+| labels | não | `{ series: string; value: string; data: string; table?: string \| undefined; } \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## DotChart
+
+Categoria: data.
+
+Quando usar: Como foi cada item, por grupo ou rodada. Poucos grupos e muitos itens. Com muitas opções de nome longo, use StripChart.
+
+Em HTML: `data-in-chart="pontos"`, com `charts.css`.
+
+```tsx
+import { DotChart } from "@inteiro/react/charts";
+<DotChart title="Como foi cada vídeo?" description="Um vídeo na rodada 1, com 34 visualizações." columns={[{id:"g1",label:"Rodada 1"}]} items={[{id:"v1",label:"V01",column:"g1",value:34}]} table={{columns:["Vídeo","Visualizações"],rows:[["V01",34]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `DotItem[]` |
+| columns | não | `ChartBand[] \| undefined` |
+| sort | não | `Sort \| undefined` |
+| groups | não | `ChartGroup[] \| undefined` |
+| reference | não | `Reference \| undefined` |
+| minForReference | não | `number \| undefined` |
+| id | não | `string \| undefined` |
+| title | sim | `string` |
+| summary | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| domain | não | `Domain \| undefined` |
+| note | não | `string \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## StripChart
+
+Categoria: data.
+
+Quando usar: Qual opção rendeu mais. Muitas opções com nome longo, uma fileira para cada. Mostra o que aconteceu; para saber se a diferença é firme, use IntervalChart.
+
+Em HTML: `data-in-chart="fileiras"`, com `charts.css`.
+
+```tsx
+import { StripChart } from "@inteiro/react/charts";
+<StripChart title="O que rendeu mais?" description="Pergunta direta, um vídeo com 34 visualizações." rows={[{id:"pergunta",label:"Pergunta direta"}]} items={[{id:"v1",label:"V01",row:"pergunta",value:34}]} table={{columns:["Vídeo","Visualizações"],rows:[["V01",34]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `StripItem[]` |
+| rows | não | `ChartBand[] \| undefined` |
+| sort | não | `Sort \| undefined` |
+| groups | não | `ChartGroup[] \| undefined` |
+| reference | não | `Reference \| undefined` |
+| minForReference | não | `number \| undefined` |
+| id | não | `string \| undefined` |
+| title | sim | `string` |
+| summary | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| domain | não | `Domain \| undefined` |
+| note | não | `string \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## IntervalChart
+
+Categoria: data.
+
+Quando usar: A diferença é de verdade? Efeito com margem, contra a linha de igual. Recebe os números prontos; não calcula estatística.
+
+Em HTML: `data-in-chart="intervalos"`, com `charts.css`.
+
+```tsx
+import { IntervalChart } from "@inteiro/react/charts";
+<IntervalChart title="Dá para confiar?" description="Pergunta direta: 1,4 vez, de 0,7 a 2,6." items={[{id:"pergunta",label:"Pergunta direta",effect:1.4,low:0.7,high:2.6,verdict:"none"}]} table={{columns:["Abertura","Efeito","De","Até"],rows:[["Pergunta direta",1.4,0.7,2.6]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `IntervalItem[]` |
+| neutral | não | `number \| undefined` |
+| unit | não | `"ratio" \| "difference" \| undefined` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| domain | não | `Domain \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## LineChart
+
+Categoria: data.
+
+Quando usar: Como evoluiu. Até 3 séries, ou mais com uma em destaque e as outras neutras. Acima de 4 sem destaque, use SmallMultiples.
+
+Em HTML: `data-in-chart="linhas"`, com `charts.css`.
+
+```tsx
+import { LineChart } from "@inteiro/react/charts";
+<LineChart title="O canal está melhorando?" description="Subiu de 30 para 41." series={[{id:"canal",label:"Canal",points:[{x:"G1",y:30},{x:"G2",y:41}]}]} table={{columns:["Rodada","Canal"],rows:[["G1",30]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| series | sim | `ChartSeries[]` |
+| xType | não | `XType \| undefined` |
+| formatX | não | `((x: string \| number) => string) \| undefined` |
+| breaks | não | `ChartBreak[] \| undefined` |
+| id | não | `string \| undefined` |
+| title | sim | `string` |
+| summary | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| domain | não | `Domain \| undefined` |
+| note | não | `string \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## EventTimeline
+
+Categoria: data.
+
+Quando usar: O que mudou depois de quê. Itens por data, com eventos numerados. Mostra sequência, não causa.
+
+Em HTML: `data-in-chart="linha-do-tempo"`, com `charts.css`.
+
+```tsx
+import { EventTimeline } from "@inteiro/react/charts";
+<EventTimeline title="O que veio depois da mudança?" description="Um vídeo antes da legenda maior." items={[{id:"v1",label:"V01",date:"2026-12-14",value:34}]} events={[{date:"2026-12-15",label:"Legenda maior",changes:["De 42 para 56"]}]} table={{columns:["Vídeo","Data","Visualizações"],rows:[["V01","14/12",34]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `TimelineItem[]` |
+| events | não | `TimelineEvent[] \| undefined` |
+| segmentReference | não | `"median" \| null \| undefined` |
+| formatDate | não | `((ms: number) => string) \| undefined` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| groups | não | `ChartGroup[] \| undefined` |
+| minForReference | não | `number \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| domain | não | `Domain \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## SmallMultiples
+
+Categoria: data.
+
+Quando usar: O mesmo desenho por grupo, na mesma escala. Use acima de 4 séries. Escala própria (sharedScale={false}) só quando o formato importa mais que a altura.
+
+Em HTML: `data-in-chart="quadros"`, com `charts.css`.
+
+```tsx
+import { SmallMultiples } from "@inteiro/react/charts";
+<SmallMultiples title="Como cada opção cresce?" description="Um quadro por opção, na mesma escala." series={[{id:"manha",label:"Manhã",points:[{x:"G1",y:30},{x:"G2",y:41}]},{id:"noite",label:"Noite",points:[{x:"G1",y:28},{x:"G2",y:26}]}]} table={{columns:["Rodada","Manhã","Noite"],rows:[["G1",30,28]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| sharedScale | não | `boolean \| undefined` |
+| series | sim | `ChartSeries[]` |
+| xType | não | `XType \| undefined` |
+| formatX | não | `((x: string \| number) => string) \| undefined` |
+| breaks | não | `ChartBreak[] \| undefined` |
+| id | não | `string \| undefined` |
+| title | sim | `string` |
+| summary | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| domain | não | `Domain \| undefined` |
+| note | não | `string \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## StageChart
+
+Categoria: data.
+
+Quando usar: Em que etapa se perde. Cada etapa tem escala própria e faixa normal ao fundo. Até 6 opções.
+
+Em HTML: `data-in-chart="etapas"`, com `charts.css`.
+
+```tsx
+import { StageChart } from "@inteiro/react/charts";
+<StageChart title="Onde se perde gente?" description="Pergunta direta: 63% passam do início." stages={[{id:"inicio",label:"Passaram do início",unit:"%",normal:{low:55,high:72}}]} items={[{id:"pergunta",label:"Pergunta direta",values:{inicio:63}}]} table={{columns:["Abertura","Passaram do início"],rows:[["Pergunta direta",63]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| stages | sim | `ChartStage[]` |
+| items | sim | `StageItem[]` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## MatrixChart
+
+Categoria: data.
+
+Quando usar: O que há em cada combinação de duas listas. quantity: quantos itens; coverage: o que falta testar; check: esperado contra obtido. A cor mostra quantidade, nunca resultado.
+
+Em HTML: `data-in-chart="matriz"`, com `charts.css`.
+
+```tsx
+import { MatrixChart } from "@inteiro/react/charts";
+<MatrixChart title="O que já foi testado?" description="Pergunta direta com narradora: 6 vídeos." mode="coverage" rows={[{id:"pergunta",label:"Pergunta direta"}]} columns={[{id:"narradora",label:"Narradora"}]} cells={[{row:"pergunta",column:"narradora",count:6}]} table={{columns:["Abertura","Voz","Vídeos"],rows:[["Pergunta direta","Narradora",6]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| rows | sim | `{ id: string; label: string; }[]` |
+| columns | sim | `{ id: string; label: string; }[]` |
+| cells | sim | `MatrixCell[]` |
+| mode | não | `"quantity" \| "coverage" \| "check" \| undefined` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## ChanceBars
+
+Categoria: data.
+
+Quando usar: Qual a chance de cada opção, em linguagem comum: 7 em cada 10. Aceita antes e depois. Não use para resultado medido.
+
+Em HTML: `data-in-chart="barras-chance"`, com `charts.css`.
+
+```tsx
+import { ChanceBars } from "@inteiro/react/charts";
+<ChanceBars title="Em qual opção apostar?" description="Narradora, 7 em cada 10." highlight="narradora" items={[{id:"narradora",label:"Narradora",chance:0.72},{id:"narrador",label:"Narrador",chance:0.28}]} table={{columns:["Voz","Chance"],rows:[["Narradora","72%"]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `ChanceItem[]` |
+| phrasing | não | `"in-ten" \| "percent" \| undefined` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## SampleProgress
+
+Categoria: data.
+
+Quando usar: Quanto falta para concluir ou comparar. Casas até 12; acima disso, barra com a meta marcada. Para tarefa em andamento, use Progress.
+
+Em HTML: `data-in-chart="progresso"`, com `charts.css`.
+
+```tsx
+import { SampleProgress } from "@inteiro/react/charts";
+<SampleProgress title="Quanto falta para comparar?" description="Pergunta direta: 3 de 5." items={[{id:"pergunta",label:"Pergunta direta",current:3,target:5}]} table={{columns:["Abertura","Medidos","Mínimo"],rows:[["Pergunta direta",3,5]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `ProgressItem[]` |
+| form | não | `"bar" \| "slots" \| undefined` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## ScatterChart
+
+Categoria: data.
+
+Quando usar: Dois valores andam juntos? Um ponto por item, com o valor do meio dos dois lados e nome nos quatro cantos.
+
+Em HTML: `data-in-chart="dispersao"`, com `charts.css`.
+
+```tsx
+import { ScatterChart } from "@inteiro/react/charts";
+<ScatterChart title="Quem apareceu muito foi assistido?" description="V01: 34 visualizações, 58% assistidos." x={{label:"Visualizações"}} y={{label:"Quanto assistiram (%)"}} items={[{id:"v1",label:"V01",x:34,y:58}]} table={{columns:["Vídeo","Visualizações","Assistiram (%)"],rows:[["V01",34,58]]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `ScatterItem[]` |
+| groups | não | `ChartGroup[] \| undefined` |
+| x | sim | `ScatterAxis` |
+| y | sim | `ScatterAxis` |
+| dividers | não | `"median" \| null \| undefined` |
+| minForReference | não | `number \| undefined` |
+| corners | não | `[string, string, string, string] \| undefined` |
+| summary | não | `string \| undefined` |
+| table | sim | `ChartTable` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| error | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| description | sim | `string` |
+| highlight | não | `string \| null \| undefined` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| empty | não | `ChartEmpty \| undefined` |
+| tableOpen | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
+
+## Sparkline
+
+Categoria: data.
+
+Quando usar: Para onde vai, dentro de uma célula de tabela ou indicador. Sem eixo, com o último valor escrito. Para ler valores, use LineChart.
+
+Em HTML: `data-in-chart="faisca"`, com `charts.css`.
+
+```tsx
+import { Sparkline } from "@inteiro/react/charts";
+<Sparkline title="Visualizações por rodada" description="Subiu de 30 para 84." series={[{id:"canal",label:"Canal",points:[{x:"G1",y:30},{x:"G2",y:84}]}]} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| series | sim | `ChartSeries[]` |
+| xType | não | `XType \| undefined` |
+| table | não | `ChartTable \| undefined` |
+| title | sim | `string` |
+| id | não | `string \| undefined` |
+| loading | não | `boolean \| undefined` |
+| description | sim | `string` |
+| formatValue | não | `((n: number) => string) \| undefined` |
+| scale | não | `"log" \| "linear" \| undefined` |
+| domain | não | `Domain \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
+
+Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, active, selected, provisional, excluded, empty, loading, error.
 
 ## PageTemplate
 

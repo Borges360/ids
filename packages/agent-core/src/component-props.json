@@ -697,7 +697,12 @@
     {
       "name": "labels",
       "required": false,
-      "type": "{ series: string; value: string; data: string; } | undefined"
+      "type": "{ series: string; value: string; data: string; table?: string | undefined; } | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
     }
   ],
   "Panel": [
@@ -922,6 +927,1095 @@
       "name": "rows",
       "required": true,
       "type": "{ id: string; name: string; status: string; }[]"
+    }
+  ],
+  "DotChart": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "DotItem[]"
+    },
+    {
+      "name": "columns",
+      "required": false,
+      "type": "ChartBand[] | undefined"
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "Sort | undefined"
+    },
+    {
+      "name": "groups",
+      "required": false,
+      "type": "ChartGroup[] | undefined"
+    },
+    {
+      "name": "reference",
+      "required": false,
+      "type": "Reference | undefined"
+    },
+    {
+      "name": "minForReference",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "StripChart": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "StripItem[]"
+    },
+    {
+      "name": "rows",
+      "required": false,
+      "type": "ChartBand[] | undefined"
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "Sort | undefined"
+    },
+    {
+      "name": "groups",
+      "required": false,
+      "type": "ChartGroup[] | undefined"
+    },
+    {
+      "name": "reference",
+      "required": false,
+      "type": "Reference | undefined"
+    },
+    {
+      "name": "minForReference",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "EventTimeline": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "TimelineItem[]"
+    },
+    {
+      "name": "events",
+      "required": false,
+      "type": "TimelineEvent[] | undefined"
+    },
+    {
+      "name": "segmentReference",
+      "required": false,
+      "type": "\"median\" | null | undefined"
+    },
+    {
+      "name": "formatDate",
+      "required": false,
+      "type": "((ms: number) => string) | undefined"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "groups",
+      "required": false,
+      "type": "ChartGroup[] | undefined"
+    },
+    {
+      "name": "minForReference",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "ScatterChart": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "ScatterItem[]"
+    },
+    {
+      "name": "groups",
+      "required": false,
+      "type": "ChartGroup[] | undefined"
+    },
+    {
+      "name": "x",
+      "required": true,
+      "type": "ScatterAxis"
+    },
+    {
+      "name": "y",
+      "required": true,
+      "type": "ScatterAxis"
+    },
+    {
+      "name": "dividers",
+      "required": false,
+      "type": "\"median\" | null | undefined"
+    },
+    {
+      "name": "minForReference",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "corners",
+      "required": false,
+      "type": "[string, string, string, string] | undefined"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "LineChart": [
+    {
+      "name": "series",
+      "required": true,
+      "type": "ChartSeries[]"
+    },
+    {
+      "name": "xType",
+      "required": false,
+      "type": "XType | undefined"
+    },
+    {
+      "name": "formatX",
+      "required": false,
+      "type": "((x: string | number) => string) | undefined"
+    },
+    {
+      "name": "breaks",
+      "required": false,
+      "type": "ChartBreak[] | undefined"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "SmallMultiples": [
+    {
+      "name": "sharedScale",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "series",
+      "required": true,
+      "type": "ChartSeries[]"
+    },
+    {
+      "name": "xType",
+      "required": false,
+      "type": "XType | undefined"
+    },
+    {
+      "name": "formatX",
+      "required": false,
+      "type": "((x: string | number) => string) | undefined"
+    },
+    {
+      "name": "breaks",
+      "required": false,
+      "type": "ChartBreak[] | undefined"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "Sparkline": [
+    {
+      "name": "series",
+      "required": true,
+      "type": "ChartSeries[]"
+    },
+    {
+      "name": "xType",
+      "required": false,
+      "type": "XType | undefined"
+    },
+    {
+      "name": "table",
+      "required": false,
+      "type": "ChartTable | undefined"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "ChanceBars": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "ChanceItem[]"
+    },
+    {
+      "name": "phrasing",
+      "required": false,
+      "type": "\"in-ten\" | \"percent\" | undefined"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "IntervalChart": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "IntervalItem[]"
+    },
+    {
+      "name": "neutral",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "unit",
+      "required": false,
+      "type": "\"ratio\" | \"difference\" | undefined"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "domain",
+      "required": false,
+      "type": "Domain | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "MatrixChart": [
+    {
+      "name": "rows",
+      "required": true,
+      "type": "{ id: string; label: string; }[]"
+    },
+    {
+      "name": "columns",
+      "required": true,
+      "type": "{ id: string; label: string; }[]"
+    },
+    {
+      "name": "cells",
+      "required": true,
+      "type": "MatrixCell[]"
+    },
+    {
+      "name": "mode",
+      "required": false,
+      "type": "\"quantity\" | \"coverage\" | \"check\" | undefined"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "SampleProgress": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "ProgressItem[]"
+    },
+    {
+      "name": "form",
+      "required": false,
+      "type": "\"bar\" | \"slots\" | undefined"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    }
+  ],
+  "StageChart": [
+    {
+      "name": "stages",
+      "required": true,
+      "type": "ChartStage[]"
+    },
+    {
+      "name": "items",
+      "required": true,
+      "type": "StageItem[]"
+    },
+    {
+      "name": "summary",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "table",
+      "required": true,
+      "type": "ChartTable"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "highlight",
+      "required": false,
+      "type": "string | null | undefined"
+    },
+    {
+      "name": "formatValue",
+      "required": false,
+      "type": "((n: number) => string) | undefined"
+    },
+    {
+      "name": "scale",
+      "required": false,
+      "type": "\"log\" | \"linear\" | undefined"
+    },
+    {
+      "name": "empty",
+      "required": false,
+      "type": "ChartEmpty | undefined"
+    },
+    {
+      "name": "tableOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
     }
   ]
 }
