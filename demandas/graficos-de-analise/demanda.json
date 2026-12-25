@@ -4,7 +4,7 @@
   "titulo": "Gráficos de análise (família de 12 tipos sobre uma base comum)",
   "tipo": "componente",
   "categoria": "data",
-  "status": "planejada",
+  "status": "implementada",
   "sinonimos": [
     "gráfico de pontos",
     "dot plot",
@@ -40,5 +40,5 @@
       "provisorio": "nucleo/app/src/main/java/dev/luizfelipeborges/reelpost/app/painel/Desenho.java + nucleo/app/src/main/resources/templates/desenhos.html + nucleo/app/src/main/resources/static/css/painel.css (.tira, .fileiras, .mapa, .serie)"
     }
   ],
-  "release": null
+  "release": "2.3.0"
 }
