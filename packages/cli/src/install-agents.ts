@@ -166,7 +166,7 @@ export async function installHarness(
     const plugin = {
       $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
       name: "inteiro",
-      version: "2.2.1",
+      version: "2.3.0",
       description: "INTEIRO Identity Design System for Codex",
       license: "MIT",
       keywords: ["design-system", "inteiro", "tokens"],
@@ -184,7 +184,7 @@ export async function installHarness(
         JSON.stringify(
           {
             name: "inteiro",
-            version: "2.2.1",
+            version: "2.3.0",
             description: "INTEIRO for Codex",
             skills: "./.agents/skills/",
             mcpServers: "mcp.json",
@@ -208,7 +208,7 @@ export async function installHarness(
           {
             name: "inteiro",
             displayName: "INTEIRO",
-            version: "2.2.1",
+            version: "2.3.0",
             description: "Identity Design System INTEIRO",
             author: { name: "INTEIRO" },
             license: "MIT",
@@ -278,7 +278,7 @@ ${topLevelSkills()[0]!.body}
         JSON.stringify(
           {
             name: "inteiro",
-            version: "2.2.1",
+            version: "2.3.0",
             description: "INTEIRO Cursor plugin",
             skills: "./.cursor/skills",
             rules: "./.cursor/rules",
@@ -297,7 +297,7 @@ ${topLevelSkills()[0]!.body}
             $schema:
               "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             name: "inteiro",
-            version: "2.2.1",
+            version: "2.3.0",
             description: "INTEIRO Agent Plugin",
             license: "MIT",
           },
@@ -346,7 +346,7 @@ ${topLevelSkills()[0]!.body}
             $schema:
               "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             name: "inteiro",
-            version: "2.2.1",
+            version: "2.3.0",
             license: "MIT",
           },
           null,
@@ -364,7 +364,7 @@ ${topLevelSkills()[0]!.body}
       JSON.stringify(
         {
           harness: id,
-          version: "2.2.1",
+          version: "2.3.0",
           mechanism: opts.contextOnly ? 'AGENTS.md + Agent Skills (.agents/skills)' : harness.mechanism,
           ...(opts.contextOnly ? { integrationMode: 'context-only' } : {}),
           verified: harness.verified,

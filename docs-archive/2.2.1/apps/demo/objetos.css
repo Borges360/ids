@@ -1,0 +1,72 @@
+/* Catálogo de objetos 3D e 2D. */
+.obj-catalogo { display: grid; gap: var(--in-space-500); }
+.obj-filtros { display: flex; flex-wrap: wrap; gap: var(--in-space-300); align-items: end; }
+.obj-filtros .in-field { flex: 1 1 10rem; }
+.obj-filtros .in-field:first-child { flex-grow: 2; }
+.obj-contagem { color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
+.obj-temas { display: grid; gap: var(--in-space-600); }
+.obj-temas[hidden], .obj-categoria[hidden], .obj-grade[hidden] { display: none; }
+.obj-total { color: var(--in-color-text-tertiary); font-weight: var(--in-font-weight-regular); }
+.obj-categoria h3, .obj-grupo h3 { margin: 0 0 var(--in-space-300); }
+.obj-catalogo .obj-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: var(--in-space-300); }
+.obj-catalogo .obj-grade > li { margin: 0; max-inline-size: none; }
+.obj-cartao {
+  display: grid;
+  gap: var(--in-space-100);
+  inline-size: 100%;
+  block-size: 100%;
+  align-content: start;
+  padding: var(--in-space-200);
+  border: var(--in-border-hairline) solid var(--in-color-border-subtle);
+  border-radius: var(--in-radius-md);
+  background: var(--in-color-background-surface);
+  color: var(--in-color-text-primary);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.obj-cartao:hover { border-color: var(--in-color-border-strong); }
+.obj-tela { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--in-radius-sm); background: var(--in-color-background-sunken); }
+.obj-tela > * { display: block; inline-size: 100%; block-size: 100%; }
+.obj-nome { font-size: var(--in-type-label-size); font-weight: var(--in-font-weight-medium); }
+.obj-origem { font-size: var(--in-type-caption-size); color: var(--in-color-text-tertiary); }
+.obj-movimento { font-size: var(--in-type-caption-size); color: var(--in-color-text-secondary); }
+
+.obj-painel { inline-size: min(70rem, calc(100% - 2rem)); }
+.obj-painel[open] { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--in-space-500); align-items: start; }
+.obj-topo { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: start; gap: var(--in-space-400); }
+.obj-topo .in-button { flex: none; white-space: nowrap; }
+.obj-topo p { color: var(--in-color-text-secondary); }
+.obj-id { overflow-wrap: anywhere; font-size: var(--in-type-caption-size); }
+.obj-sub { margin: 0 0 var(--in-space-300); font-size: var(--in-type-label-size); }
+.obj-palco { display: grid; gap: var(--in-space-300); }
+.obj-tela--grande { inline-size: 100%; max-block-size: 60dvh; margin-inline: auto; }
+.obj-tela--grande[data-transparente] {
+  background: repeating-conic-gradient(var(--in-color-background-raised) 0 25%, var(--in-color-background-sunken) 0 50%) 0 0 / 1.5rem 1.5rem;
+}
+.obj-tempo { display: flex; align-items: center; gap: var(--in-space-300); }
+.obj-tempo label { flex: 1; }
+.obj-painel input[type="range"] { inline-size: 100%; min-block-size: 2rem; accent-color: var(--in-color-identity-primary); }
+.obj-painel input[type="color"] { inline-size: 100%; block-size: 2.25rem; padding: 0; border: var(--in-border-hairline) solid var(--in-color-border-interactive); border-radius: var(--in-radius-sm); background: transparent; }
+.obj-campos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--in-space-300); margin-block-end: var(--in-space-300); }
+.obj-largo, .obj-marca { grid-column: 1 / -1; }
+.obj-marca { display: flex; align-items: center; gap: var(--in-space-200); min-block-size: 2.25rem; }
+.obj-codigos { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--in-space-500); min-inline-size: 0; }
+@media (max-width: 48rem) {
+  .obj-painel[open] { grid-template-columns: minmax(0, 1fr); }
+  .obj-catalogo .obj-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.obj-opcao { white-space: nowrap; }
+.obj-codigos details { display: grid; gap: var(--in-space-400); }
+.obj-codigos summary { min-block-size: 2.25rem; cursor: pointer; font-weight: var(--in-font-weight-medium); }
+
+/* Castor, o mascote. */
+.castor-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--in-space-400); }
+.castor-par figure { margin: 0; }
+.castor-par figcaption { margin-block-start: var(--in-space-200); color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
+.castor-par inteiro-objeto, .castor-tracos inteiro-objeto { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--in-radius-md); background: var(--in-color-background-sunken); }
+ul.castor-tracos.castor-tracos { list-style: none; margin: 0 0 var(--in-space-500); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--in-space-400); }
+ul.castor-tracos.castor-tracos > li { margin: 0; max-inline-size: none; }
+.castor-tracos inteiro-objeto { margin-block-end: var(--in-space-200); }
+.castor-tracos span:last-child { display: block; color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
