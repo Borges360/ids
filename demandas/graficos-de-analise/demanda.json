@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "graficos-de-analise",
+  "titulo": "Gráficos de análise (família de 12 tipos sobre uma base comum)",
+  "tipo": "componente",
+  "categoria": "data",
+  "status": "planejada",
+  "sinonimos": [
+    "gráfico de pontos",
+    "dot plot",
+    "fileiras",
+    "intervalo de confiança",
+    "margem de erro",
+    "linha do tempo com eventos",
+    "pequenos múltiplos",
+    "etapas",
+    "funil",
+    "matriz",
+    "mapa de calor",
+    "cobertura",
+    "dispersão",
+    "sparkline",
+    "dataviz"
+  ],
+  "resumo": "Família de gráficos para comparar itens, mostrar incerteza, evolução, etapas e cobertura, em HTML e CSS com tokens e em React com a mesma marcação.",
+  "criadaEm": "2026-12-25",
+  "atualizadaEm": "2026-12-25",
+  "ocorrencias": [
+    {
+      "projeto": "reelpost",
+      "rotas": [
+        "/painel/experimentos/{canal}/{formato}/resultados",
+        "/painel/experimentos",
+        "/painel/analise"
+      ],
+      "usos": 14,
+      "importancia": 4,
+      "relevancia": 5,
+      "registradaEm": "2026-12-25",
+      "provisorio": "nucleo/app/src/main/java/dev/luizfelipeborges/reelpost/app/painel/Desenho.java + nucleo/app/src/main/resources/templates/desenhos.html + nucleo/app/src/main/resources/static/css/painel.css (.tira, .fileiras, .mapa, .serie)"
+    }
+  ],
+  "release": null
+}

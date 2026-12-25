@@ -4,6 +4,7 @@
 import { createElement, useState } from "react";
 import { createRoot } from "react-dom/client";
 import * as I from "../../../packages/react/src/index.ts";
+import * as C from "../../../packages/react/src/charts/index.ts";
 
 const severities = ["success", "warning", "danger", "info"];
 
@@ -16,6 +17,31 @@ function Open({ label, children }) {
     </>
   );
 }
+
+/* Dados comuns dos gráficos de análise. */
+const chartItems = [["1", "a", 18, "control"], ["1", "b", 34, "control"], ["1", "a", 27, "test"], ["2", "a", 41, "control"], ["2", "b", 58, "test"], ["2", "b", 72, "test"]]
+  .map(([column, row, value, group], i) => ({ id: `v${i + 1}`, label: `V0${i + 1}`, value, group, column, row, date: `2026-12-1${4 + Math.floor(i / 2)}T1${i}:00` }));
+const chartGroups = (t) => [{ id: "control", label: t("Controle", "Control"), shape: "square" }, { id: "test", label: t("Teste", "Test"), shape: "triangle" }];
+const itemTable = (t) => ({
+  columns: [t("Vídeo", "Video"), t("Grupo", "Group"), t("Visualizações", "Views")],
+  rows: chartItems.map((i) => [i.label, chartGroups(t).find((g) => g.id === i.group).label, i.value]),
+});
+const chartSeries = (t) => [["test", t("Teste", "Test"), [30, 46, 58, 84]], ["control", t("Controle", "Control"), [30, 34, 33, 38]], ["free", t("Livre", "Free"), [28, 26, 35, 31]]]
+  .map(([id, label, ys]) => ({ id, label, points: ys.map((y, i) => ({ x: `G${i + 1}`, y })) }));
+const seriesTable = (t, count) => {
+  const list = chartSeries(t).slice(0, count);
+  return { columns: [t("Rodada", "Round"), ...list.map((s) => s.label)], rows: list[0].points.map((p, i) => [p.x, ...list.map((s) => s.points[i].y)]) };
+};
+/* Em português vale o texto padrão; em inglês, as palavras do próprio gráfico também mudam. */
+const chartWords = (t) => t(undefined, {
+  table: "See the numbers", reference: "middle value", missing: (n) => `${n} more to compare`, provisional: "still measuring", excluded: "left out", noData: "no data",
+  noDataCount: (n) => `${n} with no data`, provisionalCount: (n) => `${n} still measuring`, omitted: (n) => `${n} with no data not drawn.`, count: (n) => `${n} ${n === 1 ? "item" : "items"}`,
+  span: (from, to) => `${from} to ${to}`, loading: "Loading chart", emptyTitle: "Nothing to show yet", emptyHint: "Numbers appear here after the first measurement.",
+  neutral: "equal", luck: "may be luck", direction: "suggests a direction", firm: "firm difference", times: (n) => `${n}×`, range: (value, low, high) => `${value}, from ${low} to ${high}`,
+  inTen: (n) => `${n} in 10`, belowOneInTen: "less than 1 in 10", aboveNineInTen: "more than 9 in 10", before: (text) => `before, ${text}`, progress: (current, target) => `${current} of ${target}`,
+  normalRange: "normal range", below: "below", above: "above", together: "Changed together: effects cannot be told apart.", ownScale: "Each panel has its own scale; heights do not compare.",
+  cellEmpty: "empty", planned: "planned", matched: "as planned", diverged: "differs from plan", highlighted: "highlighted", less: "less", more: "more", moment: "Moment",
+});
 
 export const examples = {
   Button: ({ t }) => (
@@ -238,7 +264,7 @@ export const examples = {
       { label: t("Outubro", "October"), value: 12 },
       { label: t("Novembro", "November"), value: 18 },
       { label: t("Dezembro", "December"), value: 9 },
-    ]} />
+    ]} labels={{ series: t("Série", "Series"), value: t("Valor", "Value"), data: t("dados", "data"), table: t("Ver os números", "See the numbers") }} />
   ),
   PageTemplate: ({ t }) => (
     <I.PageTemplate title={t("Projeto", "Project")}><I.Card>{t("Conteúdo da página.", "Page content.")}</I.Card></I.PageTemplate>
@@ -268,6 +294,79 @@ export const examples = {
   ),
   ErrorTemplate: ({ t }) => (
     <I.ErrorTemplate code="404" title={t("Página não encontrada", "Page not found")} description={t("Confira o endereço ou volte ao início.", "Check the address or go back home.")} />
+  ),
+  DotChart: ({ t }) => (
+    <C.DotChart title={t("Como foi cada vídeo?", "How did each video do?")} summary={t("A rodada 2 ficou acima da primeira.", "Round 2 landed above the first.")}
+      description={t("Duas rodadas, três vídeos em cada. O maior tem 72.", "Two rounds, three videos each. The highest is 72.")}
+      groups={chartGroups(t)} highlight="test" columns={[{ id: "1", label: t("Rodada 1", "Round 1") }, { id: "2", label: t("Rodada 2", "Round 2") }]} items={chartItems}
+      labels={chartWords(t)} table={itemTable(t)} />
+  ),
+  StripChart: ({ t }) => (
+    <C.StripChart title={t("O que rendeu mais?", "What performed best?")} description={t("Pergunta direta está na frente.", "The direct question leads.")}
+      groups={chartGroups(t)} highlight="b" rows={[{ id: "a", label: t("Lista", "List") }, { id: "b", label: t("Pergunta direta", "Direct question") }]} items={chartItems}
+      labels={chartWords(t)} table={itemTable(t)} />
+  ),
+  IntervalChart: ({ t }) => (
+    <C.IntervalChart title={t("Dá para confiar?", "Can we trust it?")} description={t("Só a promessa com prazo se separa do igual.", "Only the deadline promise clears the equal line.")}
+      items={[
+        { id: "a", label: t("Pergunta direta", "Direct question"), effect: 1.4, low: 0.7, high: 2.6, verdict: "none" },
+        { id: "b", label: t("Promessa com prazo", "Deadline promise"), effect: 2.1, low: 1.3, high: 3.4, verdict: "firm" },
+      ]}
+      labels={chartWords(t)} table={{ columns: [t("Abertura", "Opening"), t("Efeito", "Effect"), t("De", "From"), t("Até", "To")], rows: [[t("Pergunta direta", "Direct question"), 1.4, 0.7, 2.6], [t("Promessa com prazo", "Deadline promise"), 2.1, 1.3, 3.4]] }} />
+  ),
+  LineChart: ({ t }) => (
+    <C.LineChart title={t("O canal está melhorando?", "Is the channel improving?")} description={t("O teste subiu de 30 para 84; o controle ficou no lugar.", "The test went from 30 to 84; control stayed flat.")}
+      series={chartSeries(t).slice(0, 2)} highlight="test" labels={chartWords(t)} table={seriesTable(t, 2)} />
+  ),
+  EventTimeline: ({ t }) => (
+    <C.EventTimeline title={t("O que veio depois da mudança?", "What came after the change?")} description={t("Três vídeos antes e três depois da legenda maior.", "Three videos before and three after the larger caption.")}
+      groups={chartGroups(t)} items={chartItems} events={[{ date: "2026-12-15T12:00", label: t("Legenda maior", "Larger caption"), changes: [t("De 42 para 56", "From 42 to 56")] }]}
+      labels={chartWords(t)} table={itemTable(t)} />
+  ),
+  SmallMultiples: ({ t }) => (
+    <C.SmallMultiples title={t("Como cada opção cresce?", "How does each option grow?")} description={t("Três quadros na mesma escala; só o teste cresce.", "Three panels on one scale; only the test grows.")}
+      series={chartSeries(t)} labels={chartWords(t)} table={seriesTable(t, 3)} />
+  ),
+  StageChart: ({ t }) => (
+    <C.StageChart title={t("Onde se perde gente?", "Where do people drop off?")} description={t("A pergunta direta passa bem do início e cai no fim.", "The direct question holds the start and drops at the end.")}
+      stages={[
+        { id: "start", label: t("Passaram do início", "Past the start"), unit: "%", normal: { low: 55, high: 72 } },
+        { id: "end", label: t("Chegaram ao fim", "Reached the end"), unit: "%", normal: { low: 30, high: 45 } },
+      ]}
+      items={[{ id: "a", label: t("Pergunta direta", "Direct question"), values: { start: 74, end: 22 } }, { id: "b", label: t("Lista", "List"), values: { start: 61, end: 38 } }]}
+      highlight="a" labels={chartWords(t)} table={{ columns: [t("Abertura", "Opening"), t("Início (%)", "Start (%)"), t("Fim (%)", "End (%)")], rows: [[t("Pergunta direta", "Direct question"), 74, 22], [t("Lista", "List"), 61, 38]] }} />
+  ),
+  MatrixChart: ({ t }) => {
+    const rows = [{ id: "a", label: t("Pergunta direta", "Direct question") }, { id: "b", label: t("Lista", "List") }];
+    const columns = [{ id: "x", label: t("Narradora", "Female voice") }, { id: "y", label: t("Sem voz", "No voice") }];
+    const cells = [["a", "x", 6], ["a", "y", 2], ["b", "x", 3], ["b", "y", 0]].map(([row, column, count]) => ({ row, column, count }));
+    const name = (list, id) => list.find((i) => i.id === id).label;
+    return (
+      <C.MatrixChart title={t("O que há em cada combinação?", "What is in each combination?")} description={t("Falta testar lista sem voz.", "List with no voice is still untested.")}
+        rows={rows} columns={columns} cells={cells} labels={chartWords(t)}
+        table={{ columns: [t("Abertura", "Opening"), t("Voz", "Voice"), t("Vídeos", "Videos")], rows: cells.map((c) => [name(rows, c.row), name(columns, c.column), c.count]) }} />
+    );
+  },
+  ChanceBars: ({ t }) => (
+    <C.ChanceBars title={t("Em qual opção apostar?", "Which option to bet on?")} description={t("Narradora, 7 em cada 10.", "Female voice, 7 in 10.")} highlight="a"
+      items={[{ id: "a", label: t("Narradora", "Female voice"), chance: 0.72 }, { id: "b", label: t("Narrador", "Male voice"), chance: 0.24 }, { id: "c", label: t("Sem voz", "No voice"), chance: 0.04 }]}
+      note={t("É um palpite, não uma prova.", "It is a guess, not proof.")} labels={chartWords(t)}
+      table={{ columns: [t("Voz", "Voice"), t("Chance (%)", "Chance (%)")], rows: [[t("Narradora", "Female voice"), 72], [t("Narrador", "Male voice"), 24], [t("Sem voz", "No voice"), 4]] }} />
+  ),
+  SampleProgress: ({ t }) => (
+    <C.SampleProgress title={t("Quanto falta para comparar?", "How much is left to compare?")} description={t("Pergunta direta tem 3 de 5; o programa, 12 de 32.", "Direct question has 3 of 5; the program, 12 of 32.")}
+      items={[{ id: "a", label: t("Programa inteiro", "Whole program"), current: 12, target: 32 }, { id: "b", label: t("Pergunta direta", "Direct question"), current: 3, target: 5 }]}
+      labels={chartWords(t)} table={{ columns: [t("Abertura", "Opening"), t("Medidos", "Measured"), t("Mínimo", "Minimum")], rows: [[t("Programa inteiro", "Whole program"), 12, 32], [t("Pergunta direta", "Direct question"), 3, 5]] }} />
+  ),
+  ScatterChart: ({ t }) => (
+    <C.ScatterChart title={t("Quem apareceu muito foi assistido?", "Did reach bring attention?")} description={t("O vídeo com mais alcance foi o menos assistido.", "The video with the most reach was watched the least.")}
+      groups={chartGroups(t)} x={{ label: t("Visualizações", "Views") }} y={{ label: t("Quanto assistiram (%)", "Watched (%)") }}
+      corners={[t("pouca gente, muita atenção", "few people, high attention"), t("muita gente, muita atenção", "many people, high attention"), t("pouca gente, pouca atenção", "few people, low attention"), t("muita gente, pouca atenção", "many people, low attention")]}
+      items={chartItems.map(({ id, label, group, value }, i) => ({ id, label, group, x: value, y: [61, 48, 70, 55, 66, 32][i] }))} highlight="v6"
+      labels={chartWords(t)} table={{ columns: [t("Vídeo", "Video"), t("Visualizações", "Views"), t("Assistiram (%)", "Watched (%)")], rows: chartItems.map((i, n) => [i.label, i.value, [61, 48, 70, 55, 66, 32][n]]) }} />
+  ),
+  Sparkline: ({ t }) => (
+    <C.Sparkline title={t("Visualizações por rodada", "Views per round")} description={t("Subiu de 30 para 84 em quatro rodadas.", "Rose from 30 to 84 in four rounds.")} series={chartSeries(t).slice(0, 1)} labels={chartWords(t)} />
   ),
 };
 

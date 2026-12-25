@@ -49,6 +49,7 @@ const primitives = new Set(
 );
 const publicCss = [
   "../../design-system/src/components.css",
+  "../../design-system/src/charts.css",
   "../../design-system/src/inteiro.css",
   "../../composition/src/composition.css",
 ].map((p) => readFile(new URL(p, import.meta.url), "utf8"));
@@ -245,7 +246,7 @@ export async function lintSource(
         );
       if (
         n.tagName === "table" &&
-        !/\bin-(?:data-)?table\b/.test(attrs.class ?? "") &&
+        !/\bin-(?:(?:data-)?table|chart__matrix)\b/.test(attrs.class ?? "") &&
         attrs["data-in-sort"] === undefined
       )
         guide(
@@ -417,7 +418,7 @@ export async function lintSource(
           );
         if (
           tag === "table" &&
-          !/\bin-(?:data-)?table\b/.test(attrs.className ?? "") &&
+          !/\bin-(?:(?:data-)?table|chart__matrix)\b/.test(attrs.className ?? "") &&
           !("data-in-sort" in attrs)
         )
           guide(

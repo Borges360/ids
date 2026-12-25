@@ -12,7 +12,7 @@ Sem npm (Java, PHP, HTML), a partir do repositório do IDS:
 node packages/cli/src/cli.ts vendor --out <sistema>/static/vendor/inteiro
 ```
 
-A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`, `inteiro.js` e `inteiro.json` (versão e hashes). Os nomes não mudam entre versões: para atualizar, rode o mesmo comando. No CI, `vendor --out <pasta> --check` acusa cópia editada ou desatualizada.
+A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`, `inteiro.js`, `charts.css`, `inteiro-charts.js`, `charts-cases.json` e `inteiro.json` (versão e hashes). Os nomes não mudam entre versões: para atualizar, rode o mesmo comando. No CI, `vendor --out <pasta> --check` acusa cópia editada ou desatualizada.
 
 ```html
 <html lang="pt-BR" data-in-theme="auto" data-in-density="focus">
@@ -49,6 +49,26 @@ Toda `table.in-table` ordena por todas as colunas, sem marcação extra. O scrip
 | Tabela em React | `DataTable`, ou `useSort` com `SortHeader` |
 
 O script não toca em calendário, coluna de ações, tabela com célula mesclada, tabela do React e tabela ao lado de uma paginação. Nesse último caso, ordenar só a página visível daria a impressão de ordenar a lista toda.
+
+## Gráficos de análise
+
+Doze tipos em HTML e CSS, sem biblioteca de terceiros. Junte `charts.css` à página e, para dica e setas do teclado, `inteiro-charts.js` com `defer`. Copie a marcação do caso igual em [`graficos.html`](../packages/design-system/examples/graficos.html).
+
+| Pergunta da tela | Tipo |
+| --- | --- |
+| Como foi cada item? | `pontos` |
+| Qual opção rendeu mais? | `fileiras` |
+| Dá para confiar na diferença? | `intervalos` |
+| Como evoluiu? | `linhas`; acima de 4 séries, `quadros` |
+| O que veio depois da mudança? | `linha-do-tempo` |
+| Onde se perde? | `etapas` |
+| O que há, ou falta, em cada combinação? | `matriz` |
+| Qual a chance? | `barras-chance` |
+| Quanto falta? | `progresso` |
+| Dois valores andam juntos? | `dispersao` |
+| Para onde vai, dentro da tabela ou do indicador? | `faisca` |
+
+O servidor calcula as posições; as fórmulas e o arquivo de casos estão em [Gráficos](CHARTS.md).
 
 ## Peças
 
