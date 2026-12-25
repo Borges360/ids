@@ -2,7 +2,7 @@ import { getDemandProcess } from "@inteiro/agent-core";
 import { allTokens, catalogStats } from "@inteiro/tokens";
 import { callMcpTool, MCP_TOOLS } from "./tools.ts";
 
-export const SERVER_VERSION = "2.2.1";
+export const SERVER_VERSION = "2.3.0";
 
 export interface Rpc {
   jsonrpc: "2.0";

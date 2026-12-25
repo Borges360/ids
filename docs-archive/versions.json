@@ -1,9 +1,14 @@
 {
   "versions": [
     {
-      "version": "2.2.1",
+      "version": "2.3.0",
       "status": "atual",
       "path": "/"
+    },
+    {
+      "version": "2.2.1",
+      "status": "arquivada",
+      "path": "/v/2.2.1/"
     },
     {
       "version": "2.2.0",
