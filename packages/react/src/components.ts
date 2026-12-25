@@ -1083,11 +1083,14 @@ export function Chart({
   data,
   kind = "bar",
   labels = { series: "Série", value: "Valor", data: "dados" },
+  tableOpen = true,
 }: {
   title: string;
   data: ChartPoint[];
   kind?: "bar" | "line" | "pie";
-  labels?: { series: string; value: string; data: string };
+  labels?: { series: string; value: string; data: string; table?: string };
+  /** A tabela nasce aberta, como sempre foi. */
+  tableOpen?: boolean;
 }) {
   const id = useId();
   const max = Math.max(
@@ -1098,8 +1101,12 @@ export function Chart({
   let angle = -Math.PI / 2;
   return h(
     "figure",
-    { className: "in-chart" },
-    h("figcaption", { id }, title),
+    { className: "in-chart", "data-in-chart": "basico", "aria-labelledby": id },
+    h(
+      "figcaption",
+      { className: "in-chart__head" },
+      h("strong", { className: "in-chart__title", id }, title),
+    ),
     h(
       "svg",
       { viewBox: "0 0 320 180", role: "img", "aria-labelledby": id },
@@ -1147,6 +1154,10 @@ export function Chart({
           }),
     ),
     h(
+      "details",
+      { className: "in-chart__data", open: tableOpen },
+      h("summary", null, labels.table ?? "Ver os números"),
+      h(
       "table",
       { className: "in-table" },
       h("caption", null, `${title} — ${labels.data}`),
@@ -1172,6 +1183,7 @@ export function Chart({
           ),
         ),
       ),
+    ),
     ),
   );
 }

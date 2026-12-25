@@ -1,9 +1,13 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { COMPONENTS } from "../packages/agent-core/src/library.ts";
 import { build } from "esbuild";
 import ts from "typescript";
 import { resolve } from "node:path";
-const program = ts.createProgram(["packages/react/src/index.ts"], {
+const entries = [
+  "packages/react/src/index.ts",
+  "packages/react/src/charts/index.ts",
+];
+const program = ts.createProgram(entries, {
   module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext,
   allowImportingTsExtensions: true,
@@ -12,10 +16,13 @@ const program = ts.createProgram(["packages/react/src/index.ts"], {
   strict: true,
 });
 const checker = program.getTypeChecker();
-const source = program.getSourceFile(resolve("packages/react/src/index.ts"));
-const moduleSymbol = checker.getSymbolAtLocation(source);
 const apiProps = {};
-for (const exported of checker.getExportsOfModule(moduleSymbol)) {
+for (const [source, exported] of entries.flatMap((entry) => {
+  const file = program.getSourceFile(resolve(entry));
+  return checker
+    .getExportsOfModule(checker.getSymbolAtLocation(file))
+    .map((symbol) => [file, symbol]);
+})) {
   const signature = checker
     .getTypeOfSymbolAtLocation(exported, source)
     .getCallSignatures()[0];
@@ -61,14 +68,14 @@ const table = (c) =>
         .join("\n")
     : "Atributos HTML nativos do elemento correspondente.";
 const intro =
-  "# Biblioteca React e templates\n\nInstale `@inteiro/react` e importe `@inteiro/tokens/css` e `@inteiro/design-system/css/components`. Envolva a aplicação em `InteiroProvider`. Componentes usam elementos nativos, CSS lógico, quatro temas e duas densidades.\n\n`DatePicker` e `TimePicker` usam seletores nativos do navegador; o calendário e as interações variam por plataforma. `MultiSelect` usa select múltiplo nativo. Labels e conteúdos são props traduzíveis.\n\nA API completa de props usa atributos HTML nativos e os tipos publicados em `@inteiro/react`. Execute `npm run storybook` para controles, variantes e exemplos interativos.\n\n";
+  "# Biblioteca React e templates\n\nInstale `@inteiro/react` e importe `@inteiro/tokens/css` e `@inteiro/design-system/css/components`. Envolva a aplicação em `InteiroProvider`. Componentes usam elementos nativos, CSS lógico, quatro temas e duas densidades.\n\n`DatePicker` e `TimePicker` usam seletores nativos do navegador; o calendário e as interações variam por plataforma. `MultiSelect` usa select múltiplo nativo. Labels e conteúdos são props traduzíveis.\n\nOs gráficos de análise vêm de `@inteiro/react/charts` e pedem também `@inteiro/design-system/css/charts`. Escolha, HTML e fórmulas em [Gráficos](CHARTS.md).\n\nA API completa de props usa atributos HTML nativos e os tipos publicados em `@inteiro/react`. Execute `npm run storybook` para controles, variantes e exemplos interativos.\n\n";
 writeFileSync(
   "docs/LIBRARY.md",
   intro +
     components
       .map(
         (c) =>
-          `## ${c.name}\n\nCategoria: ${c.category}.\n\n\`\`\`tsx\n${c.import}\n${c.example}\n\`\`\`\n\n${table(c)}\n\n${c.accessibility.join(" ")}\n\nEstados aplicáveis à categoria: ${c.states.join(", ")}.\n`,
+          `## ${c.name}\n\nCategoria: ${c.category}.\n\n${c.when ? `Quando usar: ${c.when}\n\nEm HTML: \`data-in-chart="${c.html.type}"\`, com \`charts.css\`.\n\n` : ""}\`\`\`tsx\n${c.import}\n${c.example}\n\`\`\`\n\n${table(c)}\n\n${c.accessibility.join(" ")}\n\nEstados aplicáveis à categoria: ${c.states.join(", ")}.\n`,
       )
       .join("\n"),
 );
@@ -81,7 +88,7 @@ const page = {
   sections: components.map((c) => ({
     id: c.name.toLowerCase(),
     title: c.name,
-    html: `<div class="component-example" data-component-example="${c.name}"></div><p>${c.category} · ${c.accessibility.join(" ")}</p><pre tabindex="0"><code>${(c.import + "\n" + c.example).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code></pre>`,
+    html: `<div class="component-example" data-component-example="${c.name}"></div>${c.when ? `<p><strong>Quando usar:</strong> ${c.when}</p>` : ""}<p>${c.category} · ${c.accessibility.join(" ")}</p><pre tabindex="0"><code>${(c.import + "\n" + c.example).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</code></pre>`,
   })),
 };
 writeFileSync(
@@ -163,3 +170,12 @@ await build({
   define: { "process.env.NODE_ENV": '"production"' },
   banner: { js: "// Gerado por scripts/generate-library-docs.mjs" },
 });
+// A imagem do site só serve components.css do design-system: o CSS dos gráficos vai junto dos exemplos.
+writeFileSync(
+  "apps/demo/examples/charts.css",
+  "/* Gerado por scripts/generate-library-docs.mjs */\n" +
+    readFileSync("packages/design-system/src/charts.css", "utf8").replaceAll(
+      "\r\n",
+      "\n",
+    ),
+);

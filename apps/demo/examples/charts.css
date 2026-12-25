@@ -1,0 +1,785 @@
+/* Gerado por scripts/generate-library-docs.mjs */
+/* INTEIRO: gráficos de análise. CSS puro, sobre components.css. Contrato em docs/CHARTS.md.
+   Violeta escolhe; o resto é neutro. A Costura marca onde algo muda. O texto nunca encolhe com o desenho. */
+
+/* ---- Base ---- */
+.in-chart[data-in-chart] {
+  container: in-chart / inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--in-space-400);
+  inline-size: 100%;
+  max-inline-size: var(--in-layout-content-standard);
+  color: var(--in-color-text-primary);
+  font-family: var(--in-font-family-sans);
+  font-size: var(--in-type-body-sm-size);
+  line-height: var(--in-type-body-sm-line-height);
+  --row: var(--in-space-1200);
+}
+[data-in-density="focus"] .in-chart[data-in-chart] {
+  --row: var(--in-space-800);
+}
+:where([data-in-chart]).in-chart svg {
+  inline-size: auto;
+  max-block-size: none;
+}
+.in-chart .in-chart__shapes {
+  position: absolute;
+}
+.in-chart__head {
+  display: grid;
+  gap: var(--in-space-100);
+}
+.in-chart__title {
+  font-size: var(--in-type-heading-h3-size);
+  line-height: var(--in-type-heading-h3-line-height);
+  font-weight: var(--in-type-heading-h3-weight);
+  letter-spacing: var(--in-type-heading-h3-tracking);
+  text-wrap: balance;
+}
+.in-chart__summary,
+.in-chart__note {
+  max-inline-size: var(--in-layout-content-reading);
+  color: var(--in-color-text-secondary);
+}
+.in-chart__note {
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
+.in-chart__note p {
+  margin: 0;
+}
+.in-chart__note p + p {
+  margin-block-start: var(--in-space-100);
+}
+.in-chart small {
+  color: var(--in-color-text-secondary);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+  letter-spacing: var(--in-type-caption-tracking);
+}
+
+/* ---- Legenda ---- */
+.in-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--in-space-400);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.in-chart__legend[data-in-when="narrow"] {
+  display: none;
+}
+.in-chart__key,
+.in-chart__sample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--in-space-150);
+  min-block-size: var(--in-space-600);
+  color: var(--in-color-text-secondary);
+}
+.in-chart__key svg,
+.in-chart__sample svg {
+  flex: none;
+  overflow: visible;
+}
+.in-chart__key[role="button"] {
+  min-block-size: var(--in-touch-target-min);
+  padding-inline: var(--in-space-200);
+  margin-inline: calc(-1 * var(--in-space-200));
+  border-radius: var(--in-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.in-chart__key[role="button"]:hover,
+.in-chart__key[aria-pressed="true"] {
+  color: var(--in-color-text-primary);
+}
+.in-chart__key[role="button"]:hover {
+  background: color-mix(in srgb, var(--in-color-text-primary) 6%, transparent);
+}
+.in-chart__key[aria-pressed="true"] {
+  font-weight: var(--in-font-weight-semibold);
+}
+.in-chart__key:focus-visible,
+.in-chart__scroll:focus-visible,
+.in-chart__data > summary:focus-visible {
+  outline: var(--in-border-focus) solid var(--in-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---- Marcas: a cor desce do <use> para o símbolo ---- */
+.in-chart__mark,
+.in-chart__tip-dot {
+  fill: var(--in-color-dataviz-categorical-08);
+  stroke: var(--in-color-background-surface);
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+.in-chart [data-in-emphasis] > .in-chart__mark,
+.in-chart [data-in-emphasis] > svg > .in-chart__mark,
+.in-chart__mark[data-in-emphasis],
+.in-chart__tip-dot[data-in-emphasis] {
+  fill: var(--in-color-dataviz-categorical-01);
+}
+.in-chart [data-in-series="1"] > .in-chart__mark {
+  fill: var(--in-color-dataviz-categorical-01);
+}
+.in-chart [data-in-series="3"] > .in-chart__mark {
+  fill: var(--in-color-dataviz-categorical-06);
+}
+/* Vazado é só para dado provisório. */
+.in-chart [data-in-state="provisional"] > .in-chart__mark {
+  fill: var(--in-color-background-surface);
+  stroke: var(--in-color-dataviz-categorical-08);
+  paint-order: normal;
+}
+.in-chart [data-in-state="provisional"][data-in-emphasis] > .in-chart__mark {
+  stroke: var(--in-color-dataviz-categorical-01);
+}
+.in-chart [data-in-state="excluded"] > .in-chart__mark {
+  fill: color-mix(
+    in srgb,
+    var(--in-color-dataviz-categorical-08) 45%,
+    var(--in-color-background-surface)
+  );
+}
+.in-chart__strike {
+  stroke: var(--in-color-text-primary);
+  stroke-width: var(--in-border-emphasis);
+}
+.in-chart__hit {
+  fill: transparent;
+  stroke: none;
+}
+.in-chart__item {
+  outline: none;
+}
+a.in-chart__item {
+  cursor: pointer;
+}
+.in-chart__item[data-in-quiet]:not([data-in-active], :hover, :focus)
+  > .in-chart__mark {
+  opacity: 0;
+}
+.in-chart__item:is([data-in-active], :hover) > .in-chart__hit {
+  stroke: var(--in-color-border-strong);
+  stroke-width: var(--in-border-hairline);
+}
+.in-chart__item:focus-visible > .in-chart__hit {
+  stroke: var(--in-color-focus-ring);
+  stroke-width: var(--in-border-focus);
+}
+@media (pointer: coarse) {
+  .in-chart__hit {
+    r: calc(var(--in-touch-target-min) / 2);
+  }
+  .in-chart__item:is([data-in-active], :focus-visible) > .in-chart__hit {
+    r: 12px;
+  }
+}
+
+/* ---- Grade, referência, linha ---- */
+.in-chart__grid {
+  stroke: var(--in-color-border-subtle);
+  stroke-width: var(--in-chart-grid-width);
+}
+.in-chart__seam {
+  stroke: var(--in-color-text-primary);
+  stroke-width: var(--in-border-seam);
+}
+.in-chart__interval {
+  stroke: var(--in-color-text-secondary);
+  stroke-width: var(--in-border-emphasis);
+}
+.in-chart__leader {
+  stroke: var(--in-color-border-interactive);
+  stroke-width: var(--in-border-hairline);
+}
+.in-chart__band {
+  fill: var(--in-color-identity-subtle);
+}
+.in-chart__line {
+  fill: none;
+  stroke: var(--in-color-dataviz-categorical-08);
+  stroke-width: var(--in-border-emphasis);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.in-chart [data-in-series="1"] .in-chart__line,
+.in-chart__line[data-in-series="1"] {
+  stroke: var(--in-color-dataviz-categorical-01);
+}
+.in-chart [data-in-series="2"] .in-chart__line,
+.in-chart__line[data-in-series="2"] {
+  stroke-dasharray: 8 6;
+}
+.in-chart [data-in-series="3"] .in-chart__line,
+.in-chart__line[data-in-series="3"] {
+  stroke: var(--in-color-dataviz-categorical-06);
+  stroke-dasharray: 1 6;
+}
+.in-chart [data-in-emphasis] .in-chart__line,
+.in-chart__line[data-in-emphasis] {
+  stroke: var(--in-color-dataviz-categorical-01);
+  stroke-width: var(--in-chart-line-width);
+}
+
+/* ---- Destaque escolhido na legenda ---- */
+.in-chart [data-in-picked="off"] > .in-chart__mark,
+.in-chart [data-in-picked="off"] > svg > .in-chart__mark,
+.in-chart__mark[data-in-picked="off"] {
+  fill: var(--in-color-dataviz-categorical-08);
+}
+.in-chart [data-in-picked="on"] > .in-chart__mark,
+.in-chart [data-in-picked="on"] > svg > .in-chart__mark,
+.in-chart__mark[data-in-picked="on"] {
+  fill: var(--in-color-dataviz-categorical-01);
+}
+.in-chart [data-in-state="provisional"][data-in-picked] > .in-chart__mark {
+  fill: var(--in-color-background-surface);
+  stroke: var(--in-color-dataviz-categorical-08);
+}
+.in-chart [data-in-state="provisional"][data-in-picked="on"] > .in-chart__mark {
+  stroke: var(--in-color-dataviz-categorical-01);
+}
+.in-chart [data-in-picked="off"] .in-chart__line,
+.in-chart__line[data-in-picked="off"] {
+  stroke: var(--in-color-dataviz-categorical-08);
+  stroke-width: var(--in-border-emphasis);
+}
+.in-chart [data-in-picked="on"] .in-chart__line,
+.in-chart__line[data-in-picked="on"] {
+  stroke: var(--in-color-dataviz-categorical-01);
+  stroke-width: var(--in-chart-line-width);
+}
+
+/* ---- Texto do desenho: tamanho em px, posição em % ---- */
+.in-chart__text {
+  fill: var(--in-color-text-secondary);
+  font-family: var(--in-font-family-machine);
+  font-size: var(--in-type-caption-size);
+  font-variation-settings: var(--in-font-voice-machine);
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+.in-chart__text[data-in-strong],
+.in-chart__number,
+.in-chart__ends .in-chart__text,
+.in-chart__stage .in-chart__canvas .in-chart__text {
+  fill: var(--in-color-text-primary);
+}
+.in-chart__ends .in-chart__text,
+.in-chart__stage .in-chart__canvas .in-chart__text {
+  font-family: var(--in-font-family-sans);
+  font-variation-settings: var(--in-font-voice-rational);
+}
+.in-chart__stage .in-chart__canvas .in-chart__text {
+  paint-order: stroke;
+  stroke: var(--in-color-background-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.in-chart__number {
+  font-variation-settings: var(--in-font-voice-machine);
+}
+.in-chart [data-in-emphasis] > .in-chart__text,
+.in-chart [data-in-picked="on"] > .in-chart__text {
+  font-weight: var(--in-font-weight-semibold);
+}
+.in-chart [data-in-picked="off"] > .in-chart__text {
+  font-weight: inherit;
+}
+
+/* ---- Desenho com dois eixos ---- */
+.in-chart__plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.in-chart__plot svg {
+  display: block;
+}
+.in-chart__area {
+  min-inline-size: 0;
+  padding-inline: var(--in-space-200);
+}
+.in-chart__area > .in-chart__canvas {
+  inline-size: 100%;
+  overflow: visible;
+}
+/* Abre nas colunas mais recentes, sem script: o fim da ordem é o começo da rolagem. */
+.in-chart__scroll {
+  /* Prende o texto só para leitor de tela; sem isto ele alarga a página. */
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--in-color-border-interactive) transparent;
+}
+.in-chart__scroll > .in-chart__canvas {
+  flex: 1 0 auto;
+  min-inline-size: 100%;
+}
+.in-chart__axis-name {
+  margin: 0;
+  color: var(--in-color-text-secondary);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
+.in-chart__cross {
+  display: grid;
+  gap: var(--in-space-100);
+}
+.in-chart__axis-name[data-in-axis="x"] {
+  text-align: end;
+}
+/* Tempo e ordem seguem a leitura: o desenho espelha e o texto volta. */
+[dir="rtl"] .in-chart [data-in-flow="inline"] {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .in-chart [data-in-flow="inline"] .in-chart__text {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Eixo de número continua da esquerda para a direita. */
+[dir="rtl"]
+  .in-chart[data-in-chart="dispersao"]
+  .in-chart__axis-name[data-in-axis="x"] {
+  direction: ltr;
+}
+/* Os nomes dos cantos ficam fora do desenho: nunca cobrem um ponto. */
+.in-chart__corners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--in-space-400);
+  padding-inline-start: var(--in-space-1000);
+  direction: ltr;
+  color: var(--in-color-text-secondary);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
+.in-chart__corners > :nth-child(even) {
+  text-align: end;
+}
+
+/* ---- Fileiras ---- */
+.in-chart__rows {
+  display: grid;
+  grid-template-columns: fit-content(14rem) minmax(0, 1fr) fit-content(12rem);
+  column-gap: var(--in-space-400);
+}
+.in-chart__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-block-size: var(--row);
+}
+.in-chart__row > svg {
+  grid-column: 2;
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--row);
+  overflow: visible;
+}
+.in-chart__row > .in-chart__canvas:not([height]) {
+  block-size: var(--row);
+}
+.in-chart__row[data-in-axis] {
+  min-block-size: 0;
+}
+.in-chart__row > .in-chart__axis {
+  min-block-size: 0;
+}
+.in-chart__label {
+  overflow-wrap: break-word;
+  min-inline-size: 0;
+}
+.in-chart__row[data-in-emphasis] > .in-chart__label {
+  font-weight: var(--in-font-weight-semibold);
+}
+.in-chart__value {
+  font-family: var(--in-font-family-machine);
+  font-variation-settings: var(--in-font-voice-machine);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+  font-variant-numeric: tabular-nums;
+}
+.in-chart__row > .in-chart__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--in-space-200);
+}
+.in-chart__row small {
+  font-family: var(--in-font-family-sans);
+  font-variation-settings: var(--in-font-voice-rational);
+}
+.in-chart__value[data-in-muted],
+.in-chart__row[data-in-muted] > .in-chart__value {
+  color: var(--in-color-text-secondary);
+}
+.in-chart__track {
+  fill: color-mix(in srgb, var(--in-color-text-primary) 8%, transparent);
+}
+.in-chart__bar,
+.in-chart__slot[data-in-filled] {
+  fill: var(--in-color-dataviz-categorical-08);
+}
+.in-chart__bar[data-in-emphasis],
+.in-chart__slot[data-in-filled][data-in-emphasis] {
+  fill: var(--in-color-dataviz-categorical-01);
+}
+.in-chart__slot:not([data-in-filled]) {
+  fill: none;
+  stroke: var(--in-color-border-interactive);
+  stroke-width: var(--in-border-hairline);
+  stroke-dasharray: 3 2;
+}
+
+/* ---- Eventos ---- */
+.in-chart__events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--in-space-300) var(--in-space-600);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: in-chart-event;
+}
+.in-chart__events > li {
+  counter-increment: in-chart-event;
+  display: grid;
+  align-content: start;
+  padding-inline-start: var(--in-space-300);
+  border-inline-start: var(--in-border-seam) solid var(--in-color-text-primary);
+}
+.in-chart__events time {
+  color: var(--in-color-text-secondary);
+  font-family: var(--in-font-family-machine);
+  font-variation-settings: var(--in-font-voice-machine);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
+.in-chart__events time::before {
+  content: counter(in-chart-event) " · ";
+  color: var(--in-color-text-primary);
+}
+.in-chart__events strong {
+  font-weight: var(--in-font-weight-semibold);
+}
+
+/* ---- Quadros e etapas ---- */
+.in-chart__panels,
+.in-chart__stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--in-space-600);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.in-chart__panel,
+.in-chart__stage {
+  min-inline-size: 0;
+}
+.in-chart__panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--in-space-200);
+  margin-block-end: var(--in-space-100);
+}
+.in-chart__stage .in-chart__canvas {
+  direction: ltr;
+}
+.in-chart__absent {
+  margin: 0;
+  color: var(--in-color-text-secondary);
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
+
+/* ---- Matriz ---- */
+.in-chart[data-in-chart="matriz"] .in-chart__scroll {
+  display: block;
+}
+.in-chart__matrix {
+  border-collapse: separate;
+  border-spacing: var(--in-space-050);
+  font-size: var(--in-type-body-sm-size);
+  line-height: var(--in-type-body-sm-line-height);
+}
+.in-chart__matrix th {
+  padding: var(--in-space-100) var(--in-space-200);
+  color: var(--in-color-text-secondary);
+  font-weight: var(--in-font-weight-medium);
+  text-align: start;
+  vertical-align: bottom;
+}
+.in-chart__matrix th[data-in-emphasis] {
+  color: var(--in-color-text-primary);
+  font-weight: var(--in-font-weight-semibold);
+}
+.in-chart__matrix tbody th,
+.in-chart__matrix thead td {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  min-inline-size: 6rem;
+  max-inline-size: 12rem;
+  background: var(--in-color-background-surface);
+  vertical-align: middle;
+}
+.in-chart__matrix tbody td {
+  min-inline-size: 5rem;
+  block-size: var(--row);
+  padding: var(--in-space-100) var(--in-space-200);
+  border: var(--in-border-hairline) solid transparent;
+  border-radius: var(--in-radius-xs);
+}
+.in-chart__cell {
+  display: grid;
+  line-height: var(--in-type-caption-line-height);
+}
+.in-chart__matrix td[data-in-empty] {
+  border: var(--in-border-hairline) dashed var(--in-color-border-interactive);
+}
+.in-chart__matrix[data-in-mode="quantity"]
+  td[data-in-empty]:not([data-in-mark]) {
+  border-color: var(--in-color-border-subtle);
+}
+.in-chart__matrix td[data-in-mark="highlight"] {
+  outline: var(--in-border-emphasis) solid
+    var(--in-color-dataviz-categorical-01);
+  outline-offset: -2px;
+}
+.in-chart__matrix td[data-in-mark="diverged"] {
+  border-inline-start: var(--in-border-seam) solid var(--in-color-text-primary);
+  background: var(--in-color-identity-subtle);
+}
+.in-chart__quiet {
+  color: var(--in-color-text-tertiary);
+}
+.in-chart [data-in-level] {
+  background: color-mix(
+    in srgb,
+    var(--in-color-dataviz-categorical-01) var(--level),
+    var(--in-color-background-surface)
+  );
+}
+.in-chart [data-in-level="1"] {
+  --level: 8%;
+}
+.in-chart [data-in-level="2"] {
+  --level: 16%;
+}
+.in-chart [data-in-level="3"] {
+  --level: 24%;
+}
+.in-chart [data-in-level="4"] {
+  --level: 36%;
+}
+.in-chart [data-in-level="5"] {
+  --level: 48%;
+}
+.in-chart [data-in-level] small {
+  color: var(--in-color-text-primary);
+}
+.in-chart__swatch {
+  inline-size: 16px;
+  block-size: 16px;
+  border: var(--in-border-hairline) solid var(--in-color-border-interactive);
+  border-radius: var(--in-radius-xs);
+}
+
+/* ---- Dica, vazio, espera, tabela ---- */
+.in-chart__tip {
+  display: grid;
+  inset: auto;
+  max-inline-size: min(18rem, 100%);
+  overflow-wrap: break-word;
+  font-size: var(--in-type-caption-size);
+  line-height: var(--in-type-caption-line-height);
+}
+.in-chart__tip[hidden] {
+  display: none;
+}
+.in-chart__empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--in-space-100);
+  padding-block: var(--in-space-400);
+  color: var(--in-color-text-secondary);
+}
+.in-chart__empty > strong {
+  color: var(--in-color-text-primary);
+  font-weight: var(--in-font-weight-semibold);
+}
+.in-chart__empty > .in-button {
+  margin-block-start: var(--in-space-200);
+}
+.in-chart__loading {
+  display: grid;
+}
+.in-chart .in-skeleton[data-in-size="plot"] {
+  block-size: 248px;
+}
+.in-chart .in-skeleton[data-in-size="row"] {
+  min-block-size: 0;
+  block-size: calc(var(--row) - var(--in-space-200));
+  margin-block: var(--in-space-100);
+}
+.in-chart__data > summary {
+  inline-size: fit-content;
+  align-content: center;
+  min-block-size: var(--in-touch-target-min);
+  padding-inline-end: var(--in-space-200);
+  border-radius: var(--in-radius-xs);
+  color: var(--in-color-text-secondary);
+  cursor: pointer;
+}
+.in-chart__data > summary:hover {
+  color: var(--in-color-text-primary);
+}
+
+/* ---- Chart (barra, linha e pizza): desenho antigo sobre a mesma base ---- */
+.in-chart[data-in-chart="basico"] > svg {
+  inline-size: 100%;
+  max-block-size: 20rem;
+}
+
+/* ---- Faísca: cabe na célula; não é caixa de consulta, senão perderia a largura ---- */
+.in-chart[data-in-chart="faisca"] {
+  container: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--in-space-200);
+  inline-size: auto;
+  vertical-align: middle;
+}
+.in-chart[data-in-chart="faisca"] .in-chart__canvas {
+  flex: none;
+  overflow: visible;
+}
+.in-chart .in-skeleton[data-in-size="spark"] {
+  min-block-size: 0;
+  inline-size: 128px;
+  block-size: 24px;
+}
+.in-chart[data-in-chart="faisca"] .in-chart__line {
+  stroke-width: var(--in-border-emphasis);
+}
+
+/* ---- Largura da caixa, não da janela ---- */
+@container in-chart (min-width: 34rem) {
+  .in-chart__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .in-chart__stages {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+@container in-chart (min-width: 60rem) {
+  .in-chart__panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container in-chart (max-width: 33.99rem) {
+  .in-chart__legend[data-in-when="narrow"] {
+    display: flex;
+  }
+  .in-chart__plot > .in-chart__ends {
+    display: none;
+  }
+  .in-chart__rows {
+    grid-template-columns: minmax(50%, 1fr) minmax(0, auto);
+  }
+  .in-chart__row {
+    padding-block: var(--in-space-100);
+  }
+  .in-chart__row > .in-chart__label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .in-chart__row > .in-chart__value {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    max-inline-size: 11rem;
+    text-align: end;
+  }
+  .in-chart__row > svg {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---- Entrada: uma vez, curta ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .in-chart__canvas {
+    animation: in-chart-enter var(--in-motion-normal) var(--in-ease-enter);
+  }
+  @keyframes in-chart-enter {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .in-chart__mark,
+  .in-chart__bar,
+  .in-chart__slot[data-in-filled],
+  .in-chart [data-in-picked="off"] > .in-chart__mark {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+  .in-chart__line,
+  .in-chart__seam,
+  .in-chart__interval,
+  .in-chart__strike,
+  .in-chart [data-in-picked="off"] .in-chart__line {
+    stroke: CanvasText;
+  }
+  .in-chart__text,
+  .in-chart__number {
+    fill: CanvasText;
+  }
+  .in-chart [data-in-emphasis] > .in-chart__mark,
+  .in-chart [data-in-picked="on"] > .in-chart__mark,
+  .in-chart__mark[data-in-emphasis],
+  .in-chart__bar[data-in-emphasis],
+  .in-chart__slot[data-in-filled][data-in-emphasis] {
+    fill: Highlight;
+    stroke: CanvasText;
+  }
+  .in-chart [data-in-emphasis] .in-chart__line,
+  .in-chart__line[data-in-emphasis] {
+    stroke: Highlight;
+  }
+  .in-chart [data-in-state="provisional"] > .in-chart__mark {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .in-chart__track,
+  .in-chart__band {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .in-chart__grid {
+    stroke: GrayText;
+  }
+  .in-chart__matrix td {
+    border-color: CanvasText;
+  }
+}

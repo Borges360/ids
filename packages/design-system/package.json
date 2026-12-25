@@ -10,12 +10,16 @@
     ".": "./src/index.ts",
     "./css": "./src/inteiro.css",
     "./css/components": "./src/components.css",
+    "./css/charts": "./src/charts.css",
     "./js": "./src/inteiro.js",
+    "./js/charts": "./src/inteiro-charts.js",
+    "./charts/cases.json": "./charts/cases.json",
     "./theme": "./src/theme.js",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "charts",
     "dist",
     "examples",
     "README.md"

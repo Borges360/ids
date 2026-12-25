@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Gráficos de análise**: doze tipos sobre a mesma base, em HTML e CSS com tokens e em React com a mesma marcação (`@inteiro/react/charts`): pontos, fileiras, intervalos, linhas, linha do tempo, quadros, etapas, matriz, barras de chance, progresso, dispersão e faísca. Mostram margem, dado provisório e falta de dado; têm tabela, teclado, RTL e funcionam sem JavaScript, sob política de segurança estrita. `inteiro vendor` entrega `charts.css`, `inteiro-charts.js` e os casos de posição. Guia em `docs/CHARTS.md`. Demanda `graficos-de-analise`.
+- `Chart` usa a mesma base: a tabela fica em “Ver os números”, aberta como antes; `tableOpen={false}` recolhe.
 - **Castor**, o mascote oficial, com seção própria na documentação: 54 animações iguais em 3D e 2D (presença, conversa, resultado, sentimentos, reações e ações), nove traços em 3D e quatro em 2D. O item `3d-geral-mascote` passa a ser o castor. O catálogo vai a 604 por dimensão, 1.208 no total.
 - Uso mais simples dos objetos: um arquivo (`inteiro-elemento.js`), a tag `<inteiro-objeto>` ou `InteiroObjeto.montar()` com uma lista de parâmetros no início. No pacote, `@inteiro/motion/elemento`, com tipos. `inteiro motion add --inserir` põe a cena e os scripts no `index.html` do vídeo. `criar` e `pintar` continuam para quem controla cada quadro.
 - Opção `traco` em todo o catálogo de objetos, com a mesma linguagem do castor. O padrão continua `liso`, o traço de sempre; `traco: "inteiro"` e os demais são escolha de quem usa. Só o castor nasce em `inteiro`.

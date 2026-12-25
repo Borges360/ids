@@ -157,7 +157,7 @@ São dez skills de entrada: `inteiro`, `inteiro-interface`, `inteiro-audit`, `in
 
 Tudo em português brasileiro. Identificadores de API em inglês.
 
-**Usar** — [Começar](docs/GETTING_STARTED.md) · [CLI](docs/CLI.md) · [Quick-start para agentes](docs/QUICKSTART.md) · [Temas](docs/THEMING.md) · [Integrações](docs/INTEGRATIONS.md) · [Componentes](docs/COMPONENTS.md) · [Sistemas e painéis](docs/SYSTEMS.md)
+**Usar** — [Começar](docs/GETTING_STARTED.md) · [CLI](docs/CLI.md) · [Quick-start para agentes](docs/QUICKSTART.md) · [Temas](docs/THEMING.md) · [Integrações](docs/INTEGRATIONS.md) · [Componentes](docs/COMPONENTS.md) · [Sistemas e painéis](docs/SYSTEMS.md) · [Gráficos](docs/CHARTS.md)
 
 **Decidir** — [Marca](docs/BRAND.md) · [Voz](docs/VOICE_AND_TONE.md) · [Tokens](docs/TOKENS.md) · [Acessibilidade](docs/ACCESSIBILITY.md) · [Arquitetura](docs/ARCHITECTURE.md)
 

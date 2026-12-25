@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "55 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "67 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -236,6 +236,66 @@ export const libraryPages = [
         "id": "chart",
         "title": "Chart",
         "html": "<div class=\"component-example\" data-component-example=\"Chart\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Chart } from \"@inteiro/react\";\n&lt;Chart title=\"Entregas\" kind=\"bar\" data={[{label:\"Outubro\",value:12}]} /&gt;</code></pre>"
+      },
+      {
+        "id": "dotchart",
+        "title": "DotChart",
+        "html": "<div class=\"component-example\" data-component-example=\"DotChart\"></div><p><strong>Quando usar:</strong> Como foi cada item, por grupo ou rodada. Poucos grupos e muitos itens. Com muitas opções de nome longo, use StripChart.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { DotChart } from \"@inteiro/react/charts\";\n&lt;DotChart title=\"Como foi cada vídeo?\" description=\"Um vídeo na rodada 1, com 34 visualizações.\" columns={[{id:\"g1\",label:\"Rodada 1\"}]} items={[{id:\"v1\",label:\"V01\",column:\"g1\",value:34}]} table={{columns:[\"Vídeo\",\"Visualizações\"],rows:[[\"V01\",34]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "stripchart",
+        "title": "StripChart",
+        "html": "<div class=\"component-example\" data-component-example=\"StripChart\"></div><p><strong>Quando usar:</strong> Qual opção rendeu mais. Muitas opções com nome longo, uma fileira para cada. Mostra o que aconteceu; para saber se a diferença é firme, use IntervalChart.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { StripChart } from \"@inteiro/react/charts\";\n&lt;StripChart title=\"O que rendeu mais?\" description=\"Pergunta direta, um vídeo com 34 visualizações.\" rows={[{id:\"pergunta\",label:\"Pergunta direta\"}]} items={[{id:\"v1\",label:\"V01\",row:\"pergunta\",value:34}]} table={{columns:[\"Vídeo\",\"Visualizações\"],rows:[[\"V01\",34]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "intervalchart",
+        "title": "IntervalChart",
+        "html": "<div class=\"component-example\" data-component-example=\"IntervalChart\"></div><p><strong>Quando usar:</strong> A diferença é de verdade? Efeito com margem, contra a linha de igual. Recebe os números prontos; não calcula estatística.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { IntervalChart } from \"@inteiro/react/charts\";\n&lt;IntervalChart title=\"Dá para confiar?\" description=\"Pergunta direta: 1,4 vez, de 0,7 a 2,6.\" items={[{id:\"pergunta\",label:\"Pergunta direta\",effect:1.4,low:0.7,high:2.6,verdict:\"none\"}]} table={{columns:[\"Abertura\",\"Efeito\",\"De\",\"Até\"],rows:[[\"Pergunta direta\",1.4,0.7,2.6]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "linechart",
+        "title": "LineChart",
+        "html": "<div class=\"component-example\" data-component-example=\"LineChart\"></div><p><strong>Quando usar:</strong> Como evoluiu. Até 3 séries, ou mais com uma em destaque e as outras neutras. Acima de 4 sem destaque, use SmallMultiples.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { LineChart } from \"@inteiro/react/charts\";\n&lt;LineChart title=\"O canal está melhorando?\" description=\"Subiu de 30 para 41.\" series={[{id:\"canal\",label:\"Canal\",points:[{x:\"G1\",y:30},{x:\"G2\",y:41}]}]} table={{columns:[\"Rodada\",\"Canal\"],rows:[[\"G1\",30]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "eventtimeline",
+        "title": "EventTimeline",
+        "html": "<div class=\"component-example\" data-component-example=\"EventTimeline\"></div><p><strong>Quando usar:</strong> O que mudou depois de quê. Itens por data, com eventos numerados. Mostra sequência, não causa.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { EventTimeline } from \"@inteiro/react/charts\";\n&lt;EventTimeline title=\"O que veio depois da mudança?\" description=\"Um vídeo antes da legenda maior.\" items={[{id:\"v1\",label:\"V01\",date:\"2026-12-14\",value:34}]} events={[{date:\"2026-12-15\",label:\"Legenda maior\",changes:[\"De 42 para 56\"]}]} table={{columns:[\"Vídeo\",\"Data\",\"Visualizações\"],rows:[[\"V01\",\"14/12\",34]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "smallmultiples",
+        "title": "SmallMultiples",
+        "html": "<div class=\"component-example\" data-component-example=\"SmallMultiples\"></div><p><strong>Quando usar:</strong> O mesmo desenho por grupo, na mesma escala. Use acima de 4 séries. Escala própria (sharedScale={false}) só quando o formato importa mais que a altura.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { SmallMultiples } from \"@inteiro/react/charts\";\n&lt;SmallMultiples title=\"Como cada opção cresce?\" description=\"Um quadro por opção, na mesma escala.\" series={[{id:\"manha\",label:\"Manhã\",points:[{x:\"G1\",y:30},{x:\"G2\",y:41}]},{id:\"noite\",label:\"Noite\",points:[{x:\"G1\",y:28},{x:\"G2\",y:26}]}]} table={{columns:[\"Rodada\",\"Manhã\",\"Noite\"],rows:[[\"G1\",30,28]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "stagechart",
+        "title": "StageChart",
+        "html": "<div class=\"component-example\" data-component-example=\"StageChart\"></div><p><strong>Quando usar:</strong> Em que etapa se perde. Cada etapa tem escala própria e faixa normal ao fundo. Até 6 opções.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { StageChart } from \"@inteiro/react/charts\";\n&lt;StageChart title=\"Onde se perde gente?\" description=\"Pergunta direta: 63% passam do início.\" stages={[{id:\"inicio\",label:\"Passaram do início\",unit:\"%\",normal:{low:55,high:72}}]} items={[{id:\"pergunta\",label:\"Pergunta direta\",values:{inicio:63}}]} table={{columns:[\"Abertura\",\"Passaram do início\"],rows:[[\"Pergunta direta\",63]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "matrixchart",
+        "title": "MatrixChart",
+        "html": "<div class=\"component-example\" data-component-example=\"MatrixChart\"></div><p><strong>Quando usar:</strong> O que há em cada combinação de duas listas. quantity: quantos itens; coverage: o que falta testar; check: esperado contra obtido. A cor mostra quantidade, nunca resultado.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { MatrixChart } from \"@inteiro/react/charts\";\n&lt;MatrixChart title=\"O que já foi testado?\" description=\"Pergunta direta com narradora: 6 vídeos.\" mode=\"coverage\" rows={[{id:\"pergunta\",label:\"Pergunta direta\"}]} columns={[{id:\"narradora\",label:\"Narradora\"}]} cells={[{row:\"pergunta\",column:\"narradora\",count:6}]} table={{columns:[\"Abertura\",\"Voz\",\"Vídeos\"],rows:[[\"Pergunta direta\",\"Narradora\",6]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "chancebars",
+        "title": "ChanceBars",
+        "html": "<div class=\"component-example\" data-component-example=\"ChanceBars\"></div><p><strong>Quando usar:</strong> Qual a chance de cada opção, em linguagem comum: 7 em cada 10. Aceita antes e depois. Não use para resultado medido.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { ChanceBars } from \"@inteiro/react/charts\";\n&lt;ChanceBars title=\"Em qual opção apostar?\" description=\"Narradora, 7 em cada 10.\" highlight=\"narradora\" items={[{id:\"narradora\",label:\"Narradora\",chance:0.72},{id:\"narrador\",label:\"Narrador\",chance:0.28}]} table={{columns:[\"Voz\",\"Chance\"],rows:[[\"Narradora\",\"72%\"]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "sampleprogress",
+        "title": "SampleProgress",
+        "html": "<div class=\"component-example\" data-component-example=\"SampleProgress\"></div><p><strong>Quando usar:</strong> Quanto falta para concluir ou comparar. Casas até 12; acima disso, barra com a meta marcada. Para tarefa em andamento, use Progress.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { SampleProgress } from \"@inteiro/react/charts\";\n&lt;SampleProgress title=\"Quanto falta para comparar?\" description=\"Pergunta direta: 3 de 5.\" items={[{id:\"pergunta\",label:\"Pergunta direta\",current:3,target:5}]} table={{columns:[\"Abertura\",\"Medidos\",\"Mínimo\"],rows:[[\"Pergunta direta\",3,5]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "scatterchart",
+        "title": "ScatterChart",
+        "html": "<div class=\"component-example\" data-component-example=\"ScatterChart\"></div><p><strong>Quando usar:</strong> Dois valores andam juntos? Um ponto por item, com o valor do meio dos dois lados e nome nos quatro cantos.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { ScatterChart } from \"@inteiro/react/charts\";\n&lt;ScatterChart title=\"Quem apareceu muito foi assistido?\" description=\"V01: 34 visualizações, 58% assistidos.\" x={{label:\"Visualizações\"}} y={{label:\"Quanto assistiram (%)\"}} items={[{id:\"v1\",label:\"V01\",x:34,y:58}]} table={{columns:[\"Vídeo\",\"Visualizações\",\"Assistiram (%)\"],rows:[[\"V01\",34,58]]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "sparkline",
+        "title": "Sparkline",
+        "html": "<div class=\"component-example\" data-component-example=\"Sparkline\"></div><p><strong>Quando usar:</strong> Para onde vai, dentro de uma célula de tabela ou indicador. Sem eixo, com o último valor escrito. Para ler valores, use LineChart.</p><p>data · Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.</p><pre tabindex=\"0\"><code>import { Sparkline } from \"@inteiro/react/charts\";\n&lt;Sparkline title=\"Visualizações por rodada\" description=\"Subiu de 30 para 84.\" series={[{id:\"canal\",label:\"Canal\",points:[{x:\"G1\",y:30},{x:\"G2\",y:84}]}]} /&gt;</code></pre>"
       },
       {
         "id": "pagetemplate",
