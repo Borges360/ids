@@ -7,6 +7,7 @@
 //   cena.fazer("api", "conferir", "f2:prazo", { item: "prazo", ok: false });
 //   cena.realcar("token.valido-ate", "f2:prazo");       // cada parte tem endereço: serve de ponta de seta, de alvo da câmera…
 //
+// objetos: { "nome do item": "geral-cadeado" } põe um objeto do catálogo em cada item, nos mecanismos com figuras: true. Vira a parte "<item>.objeto".
 // x e y são o centro do mecanismo. Verbos que recebem "o próximo" (mensagem, elo, camada) seguem a ordem em que foram escritos.
 (function (g) {
   "use strict";
@@ -14,7 +15,7 @@
   if (!Cena) throw new Error("INTEIRO Mecanismos: carregue assets/inteiro-cena.js antes de assets/inteiro-mecanismos.js");
   const { erro } = Cena.util, novo = Cena.mecanismo, lista = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
   /** Nome de parte a partir de um texto: "válido até" → "valido-ate". */
-  const nomeDe = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const { nomeDe } = Cena.ajudantes;
   const exige = (c, nomes) => nomes.forEach((n) => { if (c.o[n] === undefined) throw erro(`"${c.id}" precisa de ${n}.`); });
   const cabe = (c, s, f, w, mono) => { if (c.largura(String(s), f, mono) > w + 0.5) throw erro(`"${s}" não cabe em "${c.id}": pede ${Math.ceil(c.largura(String(s), f, mono))} px e há ${Math.floor(w)}. Corte palavras ou aumente w.`); return s; };
   const entre = (c, n, max, o) => { if (!(Number.isInteger(n) && n >= 1 && n <= max)) throw erro(`"${c.id}" tem ${max} ${o}; "${n}" não existe.`); return n; };
@@ -86,9 +87,10 @@
 
   // ---------- Cadeia: elos ligados, em que cada um depende do anterior ----------
   novo("cadeia", {
+    figuras: true,
     montar(c, o) {
-      exige(c, ["elos"]); const es = o.elos.map((e) => (typeof e === "string" ? { titulo: e } : e)), col = o.direcao === "coluna", w = o.lw || 250, h = o.lh || (es.some((e) => e.texto) ? 130 : 96), vao = o.vao || (col ? 64 : 76), n = es.length, W = col ? w : n * w + (n - 1) * vao, H = col ? n * h + (n - 1) * vao : h, vis = o.visiveis === undefined ? n : o.visiveis; Object.assign(c.d, { n, w, h, vis, col });
-      es.forEach((e, i) => { const x = col ? 0 : -W / 2 + w / 2 + i * (w + vao), y = col ? -H / 2 + h / 2 + i * (h + vao) : 0; c.caixa(String(i + 1), { x, y, w, h, titulo: e.titulo, texto: e.texto, cor: e.cor || "neutro", camada: 1, z: 0, prof: 30, visivel: i < vis }); });
+      exige(c, ["elos"]); const es = o.elos.map((e) => (typeof e === "string" ? { titulo: e } : e)), col = o.direcao === "coluna", w = o.lw || (c.figuras && col ? 420 : 250), h = o.lh || (es.some((e) => e.texto) ? 130 : 96) + (c.figuras ? (col ? 14 : 110) : 0), vao = o.vao || (col ? 64 : 76), n = es.length, W = col ? w : n * w + (n - 1) * vao, H = col ? n * h + (n - 1) * vao : h, vis = o.visiveis === undefined ? n : o.visiveis; Object.assign(c.d, { n, w, h, vis, col });
+      es.forEach((e, i) => { const x = col ? 0 : -W / 2 + w / 2 + i * (w + vao), y = col ? -H / 2 + h / 2 + i * (h + vao) : 0; c.caixa(String(i + 1), { x, y, w, h, titulo: e.titulo, texto: e.texto, objeto: c.figura(e.titulo), cor: e.cor || "neutro", camada: 1, z: 0, prof: 30, visivel: i < vis }); });
       es.slice(1).forEach((_, i) => c.seta(`liga-${i + 1}`, { de: String(i + 1), ate: String(i + 2), tipo: "poder", folga: 8, camada: 0, visivel: i + 1 < vis })); return { w: W, h: H };
     },
     verbos: {
@@ -107,10 +109,11 @@
 
   // ---------- Conversa: quem fala com quem, na ordem ----------
   novo("conversa", {
+    figuras: true,
     montar(c, o) {
-      exige(c, ["lados"]); const ls = o.lados, n = ls.length, w = o.w || (c.vertical ? 760 : 1200), passos = o.passos || 4, f = c.tipo.label, passo = o.passo || Math.round(f * 3), lw = Math.min(o.lw || 280, (w - (n - 1) * 24) / n), lh = Math.round(c.tipo.caption * 1.375 + 34), h = lh + 20 + passos * passo + 20; if (n < 2 || n > 4) throw erro(`"${c.id}" aceita de 2 a 4 lados.`);
+      exige(c, ["lados"]); const ls = o.lados, n = ls.length, w = o.w || (c.vertical ? 760 : 1200), passos = o.passos || 4, f = c.tipo.label, passo = o.passo || Math.round(f * 3), lw = Math.min(o.lw || 280, (w - (n - 1) * 24) / n), lh = Math.round(c.tipo.caption * 1.375 + 34) + (c.figuras ? 120 : 0), h = lh + 20 + passos * passo + 20; if (n < 2 || n > 4) throw erro(`"${c.id}" aceita de 2 a 4 lados.`);
       Object.assign(c.d, { ls, n, passos, passo, feitas: 0, y0: -h / 2 + lh + 20, x: ls.map((_, i) => -w / 2 + lw / 2 + (i * (w - lw)) / (n - 1)) });
-      ls.forEach((l, i) => { c.tracado(`vida-${i + 1}`, { x: c.d.x[i], y: 0, pontos: [[0, -h / 2 + lh], [0, h / 2]], cor: "borda", largura: 3, camada: 0 }); c.caixa(nomeDe(l), { x: c.d.x[i], y: -h / 2 + lh / 2, w: lw, h: lh, titulo: l, r: 12 }); }); return { w, h };
+      ls.forEach((l, i) => { c.tracado(`vida-${i + 1}`, { x: c.d.x[i], y: 0, pontos: [[0, -h / 2 + lh], [0, h / 2]], cor: "borda", largura: 3, camada: 0 }); c.caixa(nomeDe(l), { x: c.d.x[i], y: -h / 2 + lh / 2, w: lw, h: lh, titulo: l, objeto: c.figura(l), r: 12 }); }); return { w, h };
     },
     verbos: {
       /** A próxima mensagem. de, ate (nomes dos lados), texto, tipo ("poder", "pedido" ou "recusa"). Uma recusa não chega. */
@@ -148,12 +151,12 @@
 
   // ---------- Máquina: algo entra, algo sai ----------
   novo("maquina", {
-    principal: ["corpo"], texto: "nome",
+    figuras: true, principal: ["corpo"], texto: "nome",
     montar(c, o) {
       exige(c, ["nome"]); const cw = o.corpo || Math.max(260, c.largura(o.nome, c.tipo.caption) * 1.1 + 60), h = o.h || 230, pista = o.pista === undefined ? 250 : o.pista, w = cw + 2 * pista; Object.assign(c.d, { cw, h, pista, vez: 0, giro: 0 });
       c.bloco("boca-entrada", { x: -cw / 2, y: 20, w: 26, h: 84, r: 6, camada: 0, prof: 50, nivel: 0.25, cor: "neutro" }); c.bloco("boca-saida", { x: cw / 2, y: 20, w: 26, h: 84, r: 6, camada: 0, prof: 50, nivel: 0.25, cor: "neutro" });
       c.bloco("corpo", { x: 0, y: 0, w: cw, h, r: 18, camada: 1, z: 0, prof: 60, cor: o.cor || "escolha" }); c.rotulo("nome", { x: 0, y: -h / 2 + c.tipo.caption, texto: cabe(c, o.nome, c.tipo.caption, cw - 30), f: c.tipo.caption, peso: 700, camada: 2, z: 36 });
-      c.setor("engrenagem", { x: 0, y: 26, r: 46, r0: 32, de: 20, ate: 320, cor: o.cor || "escolha", camada: 2, z: 38, prof: 10 }); return { w, h };
+      const fig = c.figura(o.nome); if (fig) c.objeto("figura", { ...fig, x: 0, y: c.tipo.caption * 0.8, w: cw - 60, h: h - c.tipo.caption * 2 - 26, camada: 2, z: 90, parado: true }); else c.setor("engrenagem", { x: 0, y: 26, r: 46, r0: 32, de: 20, ate: 320, cor: o.cor || "escolha", camada: 2, z: 38, prof: 10 }); return { w, h };
     },
     verbos: {
       /** Uma volta da máquina. entra e sai: textos (um pode faltar); dur: segundos lá dentro. O que saiu antes dá lugar ao novo. */
@@ -161,7 +164,7 @@
         const k = ++c.d.vez, dentro = o.dur === undefined ? c.D.slow : o.dur, y = 20, meio = c.d.cw / 2 + c.d.pista / 2, f = c.tipo.label; let t = at;
         const peca = (n, s, x) => { cabe(c, s, f, c.d.pista - 24 - f * 1.3, true); c.ficha(n, { x, y, texto: String(s), mono: true, f, camada: 0, z: 0, prof: 18, visivel: false }); };
         if (o.entra !== undefined) { peca(`entra-${k}`, o.entra, -meio); c.mostrar(`entra-${k}`, at); c.mover(`entra-${k}`, { x: 0, escala: 0.6 }, at + c.D.normal, { dur: c.D.deliberate }); c.esconder(`entra-${k}`, at + c.D.normal + c.D.deliberate * 0.6, { dur: 0.2 }); t = at + c.D.normal + c.D.deliberate; }
-        c.d.giro += 360; c.mover("engrenagem", { giro: c.d.giro }, t - 0.2, { dur: dentro + 0.2 }); c.realcar("corpo", t - 0.2, { por: dentro }); if (c.d.saiu) c.esconder(c.d.saiu, t);
+        c.d.giro += 360; if (c.tem("figura")) c.tocar("figura", t - 0.2, { de: 0 }); else c.mover("engrenagem", { giro: c.d.giro }, t - 0.2, { dur: dentro + 0.2 }); c.realcar("corpo", t - 0.2, { por: dentro }); if (c.d.saiu) c.esconder(c.d.saiu, t);
         if (o.sai !== undefined) { const n = (c.d.saiu = `sai-${k}`); peca(n, o.sai, 0); c.mover(n, { escala: 0.6 }, 0, { dur: 0 }); c.mostrar(n, t + dentro, { dur: 0.2, distancia: 0 }); c.mover(n, { x: meio, escala: 1 }, t + dentro, { dur: c.D.deliberate }); return t + dentro + c.D.deliberate; } return t + dentro;
       },
       /** Troca a máquina por outra, no mesmo lugar. */
@@ -193,10 +196,11 @@
 
   // ---------- Porta: confere, abre ou recusa ----------
   novo("porta", {
-    principal: ["batente"], texto: "nome",
+    figuras: true, principal: ["batente"], texto: "nome",
     montar(c, o) {
       const its = lista(o.exige), f = c.tipo.label, vw = o.vw || 190, vh = o.vh || 260, topo = o.nome ? c.tipo.caption * 1.6 : 0, passo = Math.round(f * 1.7), w = Math.max(vw + 40, o.nome ? c.largura(o.nome, c.tipo.caption) * 1.1 : 0, ...its.map((s) => c.largura(s, f) + 64)), h = topo + vh + (its.length ? 24 + its.length * passo : 0), y = -h / 2 + topo + vh / 2; Object.assign(c.d, { its, vw, vh, y, passo, y1: -h / 2 + topo + vh + 24, w });
       if (o.nome) c.rotulo("nome", { x: 0, y: -h / 2 + c.tipo.caption * 0.65, texto: o.nome, f: c.tipo.caption, peso: 700 });
+      const fig = c.figura(o.nome || "vao"); if (fig) c.objeto("dentro", { ...fig, x: 0, y: y + 14, w: vw - 36, h: vh - 60, camada: 0, z: -90 }); // atrás da folha: aparece quando a porta abre
       c.tracado("batente", { x: 0, y, pontos: [[-vw / 2, vh / 2], [-vw / 2, -vh / 2], [vw / 2, -vh / 2], [vw / 2, vh / 2]], cor: "neutro", largura: 14, camada: 2, z: 0 }); c.bloco("folha", { x: -vw / 2 + 10, y: y + 4, w: vw - 20, h: vh - 8, origem: [-1, 0], cor: o.cor || "neutro", nivel: 0.35, camada: 1, z: 0, prof: 14, r: 4 }); c.ponto("macaneta", { x: vw / 2 - 34, y: y + 8, r: 8, cor: "texto2", camada: 3, z: 12 });
       its.forEach((s, i) => { const Y = c.d.y1 + passo * (i + 0.5); c.rotulo(`exige-${nomeDe(s)}`, { x: -w / 2 + 56, y: Y, texto: s, f, cor: "texto2", alinha: "esquerda" }); c.tracado(`vaga-${i + 1}`, { x: -w / 2 + 24, y: Y, pontos: [[-14, -14], [14, -14], [14, 14], [-14, 14]], fecha: true, nivel: 0, cor: "neutro", largura: 3 }); }); return { w, h };
     },
@@ -318,11 +322,11 @@
 
   // ---------- Cópias: o mesmo dado em vários lugares ----------
   novo("copias", {
-    texto: "original",
+    figuras: true, texto: "original",
     montar(c, o) {
-      exige(c, ["original", "lugares"]); const ls = o.lugares, f = c.tipo.label, cw = o.cw || Math.max(170, c.largura(o.original, f, true) + 44), ch = 66, passo = ch + 26, lw = Math.max(...ls.map((s) => c.largura(s, f))), vao = o.vao || 200, w = cw + vao + cw + 24 + lw, h = Math.max(ls.length * passo - 26, ch + 50), x0 = -w / 2 + cw / 2, x1 = x0 + cw + vao; Object.assign(c.d, { ls, cw, ch, x0, x1, y: ls.map((_, i) => (i - (ls.length - 1) / 2) * passo) });
+      exige(c, ["original", "lugares"]); const ls = o.lugares, f = c.tipo.label, cw = o.cw || Math.max(170, c.largura(o.original, f, true) + 44), ch = c.figuras ? 92 : 66, fw = c.figuras ? 116 : 0, passo = ch + 26, lw = Math.max(...ls.map((s) => c.largura(s, f))) + (fw ? fw + 16 : 0), vao = o.vao || 200, w = cw + vao + cw + 24 + lw, h = Math.max(ls.length * passo - 26, ch + 50), x0 = -w / 2 + cw / 2, x1 = x0 + cw + vao; Object.assign(c.d, { ls, cw, ch, x0, x1, y: ls.map((_, i) => (i - (ls.length - 1) / 2) * passo) });
       c.bloco("original", { x: x0, y: 0, w: cw, h: ch, r: 12, texto: o.original, mono: true, f, cor: o.cor || "escolha", nivel: 0.25, camada: 3, z: 30 }); if (o.nome) c.rotulo("nome", { x: x0, y: -ch / 2 - f * 0.9, texto: o.nome, f, cor: "texto2" });
-      ls.forEach((s, i) => { const Y = c.d.y[i]; c.tracado(`vaga-${i + 1}`, { x: x1, y: Y, pontos: [[-cw / 2, -ch / 2], [cw / 2, -ch / 2], [cw / 2, ch / 2], [-cw / 2, ch / 2]], fecha: true, nivel: 0, tracejado: [10, 9], cor: "neutro", largura: 3, camada: 0 }); c.rotulo(`lugar-${i + 1}`, { x: x1 + cw / 2 + 24, y: Y, texto: s, f, cor: "texto2", alinha: "esquerda" }); }); return { w, h: o.nome ? Math.max(h, ch + 2 * f * 1.6) : h };
+      ls.forEach((s, i) => { const Y = c.d.y[i], fig = c.figura(s); if (fig) c.objeto(`lugar-${i + 1}-figura`, { ...fig, x: x1 + cw / 2 + 24 + fw / 2, y: Y, w: fw, h: ch + 12 }); c.tracado(`vaga-${i + 1}`, { x: x1, y: Y, pontos: [[-cw / 2, -ch / 2], [cw / 2, -ch / 2], [cw / 2, ch / 2], [-cw / 2, ch / 2]], fecha: true, nivel: 0, tracejado: [10, 9], cor: "neutro", largura: 3, camada: 0 }); c.rotulo(`lugar-${i + 1}`, { x: x1 + cw / 2 + 24 + (fw ? fw + 16 : 0), y: Y, texto: s, f, cor: "texto2", alinha: "esquerda" }); }); return { w, h: o.nome ? Math.max(h, ch + 2 * f * 1.6) : h };
     },
     verbos: {
       /** Uma cópia sai do original e fica no lugar n. n: número, nome ou "todas"; texto: quando a cópia sai diferente. */
@@ -338,9 +342,10 @@
 
   // ---------- Comparação: dois lados, linha a linha ----------
   novo("comparacao", {
+    figuras: true,
     montar(c, o) {
-      exige(c, ["a", "b"]); const f = c.tipo.label, w = o.w || 900, meio = 110, cw = (w - meio) / 2, n = Math.max(o.a.itens.length, o.b.itens.length), passo = o.passo || Math.round(f * 2.3), topo = c.tipo.caption * 2, h = topo + n * passo; if (o.a.itens.length !== o.b.itens.length) throw erro(`"${c.id}": os dois lados precisam do mesmo número de itens.`); Object.assign(c.d, { n, passo, y0: -h / 2 + topo, a: [...o.a.itens], b: [...o.b.itens], f, cw });
-      [["a", -1], ["b", 1]].forEach(([l, s]) => { const x = s * (w / 2 - cw / 2); c.rotulo(`${l}-titulo`, { x, y: -h / 2 + topo / 2 - 4, texto: cabe(c, o[l].titulo, c.tipo.caption, cw), f: c.tipo.caption, peso: 700 }); o[l].itens.forEach((t, i) => c.bloco(`${l}-${i + 1}`, { x, y: -h / 2 + topo + passo * (i + 0.5), w: cw, h: passo - 12, r: 8, texto: String(t), mono: o.mono, f, linhas: 1, cor: "neutro", visivel: !o.fechada })); }); return { w, h };
+      exige(c, ["a", "b"]); const f = c.tipo.label, w = o.w || 900, meio = 110, cw = (w - meio) / 2, n = Math.max(o.a.itens.length, o.b.itens.length), passo = o.passo || Math.round(f * 2.3), fg = c.figuras ? 170 : 0, topo = c.tipo.caption * 2 + fg, h = topo + n * passo; if (o.a.itens.length !== o.b.itens.length) throw erro(`"${c.id}": os dois lados precisam do mesmo número de itens.`); Object.assign(c.d, { n, passo, y0: -h / 2 + topo, a: [...o.a.itens], b: [...o.b.itens], f, cw });
+      [["a", -1], ["b", 1]].forEach(([l, s]) => { const x = s * (w / 2 - cw / 2); c.rotulo(`${l}-titulo`, { x, y: -h / 2 + fg + (topo - fg) / 2 - 4, texto: cabe(c, o[l].titulo, c.tipo.caption, cw), f: c.tipo.caption, peso: 700 }); const fig = c.figura(o[l].titulo); if (fig) c.objeto(`${l}-figura`, { ...fig, x, y: -h / 2 + fg / 2, w: Math.min(cw, 240), h: fg - 10 }); o[l].itens.forEach((t, i) => c.bloco(`${l}-${i + 1}`, { x, y: -h / 2 + topo + passo * (i + 0.5), w: cw, h: passo - 12, r: 8, texto: String(t), mono: o.mono, f, linhas: 1, cor: "neutro", visivel: !o.fechada })); }); return { w, h };
     },
     verbos: {
       /** Mostra a linha n nos dois lados. */
@@ -354,14 +359,15 @@
 
   // ---------- Fila: quem chega espera, quem é atendido abre lugar ----------
   novo("fila", {
+    figuras: "depois",
     montar(c, o) {
-      const n = o.lugares || 5, v = o.vagas || 1, lado = o.lado || 104, h1 = 66, f = c.tipo.label, vw = o.vw || 190, vh = 104, vao = 70, w = n * (lado + 12) - 12 + vao + vw, h = Math.max(h1 + 60, v * (vh + 20) - 20) + f * 1.8, xs = Array.from({ length: n }, (_, i) => -w / 2 + n * (lado + 12) - 12 - lado / 2 - i * (lado + 12)), y = f * 0.9; Object.assign(c.d, { n, v, lado, h1, xs, y, fila: [], ocupadas: Array(v).fill(null), ultimo: 0, k: 0, xv: w / 2 - vw / 2, yv: Array.from({ length: v }, (_, i) => y + (i - (v - 1) / 2) * (vh + 20)), w });
+      const n = o.lugares || 5, v = o.vagas || 1, lado = o.lado || (c.figuras ? 140 : 104), h1 = c.figuras ? 150 : 66, f = c.tipo.label, vw = o.vw || 190, vh = h1 + 38, vao = 70, w = n * (lado + 12) - 12 + vao + vw, h = Math.max(h1 + 60, v * (vh + 20) - 20) + f * 1.8, xs = Array.from({ length: n }, (_, i) => -w / 2 + n * (lado + 12) - 12 - lado / 2 - i * (lado + 12)), y = f * 0.9; Object.assign(c.d, { n, v, lado, h1, xs, y, fila: [], ocupadas: Array(v).fill(null), ultimo: 0, k: 0, xv: w / 2 - vw / 2, yv: Array.from({ length: v }, (_, i) => y + (i - (v - 1) / 2) * (vh + 20)), w });
       xs.forEach((x, i) => c.tracado(`lugar-${i + 1}`, { x, y, pontos: [[-lado / 2, h1 / 2 + 8], [lado / 2, h1 / 2 + 8]], cor: "neutro", largura: 4, camada: 0 })); c.d.yv.forEach((Y, i) => c.bloco(`vaga-${i + 1}`, { x: c.d.xv, y: Y, w: vw, h: vh, r: 14, cor: "escolha", nivel: 0.08, camada: 0, z: 0 }));
       c.rotulo("nome", { x: xs[n - 1] - lado / 2, y: y - h1 / 2 - f * 1.1, texto: o.nome || "fila", f, cor: "texto2", alinha: "esquerda" }); c.rotulo("nome-da-vaga", { x: c.d.xv, y: c.d.yv[0] - vh / 2 - f * 0.8, texto: o.nomeDaVaga || "atendimento", f, cor: "texto2" }); return { w, h };
     },
     verbos: {
       /** Alguém entra no fim da fila. quem: texto curto. */
-      chegar(c, at, o) { ordem(c, at); if (c.d.fila.length >= c.d.n) throw erro(`"${c.id}" tem ${c.d.n} lugares e está cheia. Atenda alguém antes ou aumente lugares.`); const id = `pessoa-${++c.d.k}`, x = c.d.xs[c.d.fila.length]; c.bloco(id, { x: -c.d.w / 2 - 40, y: c.d.y, w: c.d.lado - 10, h: c.d.h1, r: 33, texto: String(o.quem || c.d.k), f: c.tipo.label, linhas: 1, cor: o.cor || "neutro", nivel: 0.3, camada: 2, z: 14, visivel: false }); c.mostrar(id, at, { distancia: 0, dur: 0.2 }); c.mover(id, { x }, at, { dur: c.D.normal }); c.d.fila.push(id); return at + c.D.normal; },
+      chegar(c, at, o) { ordem(c, at); if (c.d.fila.length >= c.d.n) throw erro(`"${c.id}" tem ${c.d.n} lugares e está cheia. Atenda alguém antes ou aumente lugares.`); const id = `pessoa-${++c.d.k}`, x = c.d.xs[c.d.fila.length]; c.bloco(id, { x: -c.d.w / 2 - 40, y: c.d.y, w: c.d.lado - 10, h: c.d.h1, r: c.figuras ? 18 : 33, texto: String(o.quem || c.d.k), objeto: c.figura(o.quem || c.d.k), f: c.tipo.label, linhas: 1, cor: o.cor || "neutro", nivel: 0.3, camada: 2, z: 14, visivel: false }); c.mostrar(id, at, { distancia: 0, dur: 0.2 }); c.mover(id, { x }, at, { dur: c.D.normal }); c.d.fila.push(id); return at + c.D.normal; },
       /** O primeiro da fila vai para a vaga livre e todos andam um lugar. */
       atender(c, at) { ordem(c, at); const v = c.d.ocupadas.indexOf(null), id = c.d.fila.shift(); if (!id) throw erro(`"${c.id}": não há ninguém na fila em ${at.toFixed(2)} s.`); if (v < 0) throw erro(`"${c.id}": as ${c.d.v} vagas estão ocupadas em ${at.toFixed(2)} s. Use sair antes.`); c.d.ocupadas[v] = id; c.mover(id, { x: c.d.xv, y: c.d.yv[v] }, at, { dur: c.D.normal }); c.realcar(`vaga-${v + 1}`, at + 0.3); c.d.fila.forEach((q, i) => c.mover(q, { x: c.d.xs[i] }, at + 0.15 + i * 0.06, { dur: c.D.normal })); return at + c.D.deliberate; },
       /** Quem estava na vaga vai embora. vaga: número (1). */
@@ -372,12 +378,13 @@
 
   // ---------- Grafo: quem depende de quem ----------
   novo("grafo", {
+    figuras: true,
     montar(c, o) {
       exige(c, ["nos"]); const nomes = Object.keys(o.nos), id = Object.fromEntries(nomes.map((n) => [n, nomeDe(n)])), f = c.tipo.label, prof = {}, fundo = (n, pilha) => { if (!(n in o.nos)) throw erro(`"${c.id}": "${n}" é citado mas não está em nos.`); if (pilha.includes(n)) throw erro(`"${c.id}": ${[...pilha, n].join(" → ")} dá uma volta. Um grafo de dependências não tem ciclo.`); if (prof[n] === undefined) prof[n] = Math.max(-1, ...lista(o.nos[n]).map((d) => fundo(d, [...pilha, n]))) + 1; return prof[n]; }; nomes.forEach((n) => fundo(n, []));
-      const niveis = Math.max(...Object.values(prof)) + 1, bw = o.bw || Math.max(150, ...nomes.map((n) => c.largura(n, f) + 40)), bh = o.bh || 68, cols = Array.from({ length: niveis }, (_, i) => nomes.filter((n) => prof[n] === i)), alto = Math.max(...cols.map((q) => q.length)), col = o.direcao === "coluna", w = o.w || (col ? alto * (bw + 40) - 40 : niveis * bw + (niveis - 1) * 100), h = o.h || (col ? niveis * bh + (niveis - 1) * 76 : alto * (bh + 34) - 34);
+      const niveis = Math.max(...Object.values(prof)) + 1, bw = o.bw || Math.max(c.figuras ? 180 : 150, ...nomes.map((n) => c.largura(n, f) + 40)), bh = o.bh || (c.figuras ? 164 : 68), cols = Array.from({ length: niveis }, (_, i) => nomes.filter((n) => prof[n] === i)), alto = Math.max(...cols.map((q) => q.length)), col = o.direcao === "coluna", w = o.w || (col ? alto * (bw + 40) - 40 : niveis * bw + (niveis - 1) * 100), h = o.h || (col ? niveis * bh + (niveis - 1) * 76 : alto * (bh + 34) - 34);
       const lugar = {}, minimo = 1 / alto; cols.forEach((q) => { // cada nó fica na altura média daquilo de que depende, sem encostar no vizinho
         const quer = (n, j) => { const ds = lista(o.nos[n]); return ds.length ? ds.reduce((a, d) => a + lugar[d], 0) / ds.length : (j + 0.5) / q.length; }, v = q.map((n, j) => [n, quer(n, j)]).sort((a, b2) => a[1] - b2[1]); v.forEach((k, j) => { k[1] = Math.max(k[1], j ? v[j - 1][1] + minimo : minimo / 2); }); for (let j = v.length - 1, teto = 1 - minimo / 2; j >= 0; j--, teto -= minimo) v[j][1] = Math.min(v[j][1], teto); v.forEach(([n, y]) => (lugar[n] = y)); });
-      cols.forEach((q, i) => q.forEach((n) => { const a = niveis > 1 ? i / (niveis - 1) : 0.5, m = lugar[n]; c.bloco(id[n], { x: col ? -w / 2 + w * m : -w / 2 + bw / 2 + a * (w - bw), y: col ? -h / 2 + bh / 2 + a * (h - bh) : -h / 2 + h * m, w: bw, h: bh, r: 12, texto: n, f, linhas: 1, cor: "neutro", camada: 2, z: 0, prof: 26 }); }));
+      cols.forEach((q, i) => q.forEach((n) => { const a = niveis > 1 ? i / (niveis - 1) : 0.5, m = lugar[n]; c.bloco(id[n], { x: col ? -w / 2 + w * m : -w / 2 + bw / 2 + a * (w - bw), y: col ? -h / 2 + bh / 2 + a * (h - bh) : -h / 2 + h * m, w: bw, h: bh, r: 12, texto: n, objeto: c.figura(n), f, linhas: 1, cor: "neutro", camada: 2, z: 0, prof: 26 }); }));
       const setas = []; nomes.forEach((n) => lista(o.nos[n]).forEach((d) => { const s = `${id[d]}-${id[n]}`; setas.push([d, n, s]); c.seta(s, { de: id[d], ate: id[n], tipo: "poder", cor: "neutro", folga: 8, camada: 1, z: 0, saiPor: col ? "baixo" : "direita", chegaPor: col ? "cima" : "esquerda" }); })); Object.assign(c.d, { nomes, id, prof, setas, niveis, bw, bh }); return { w, h };
     },
     verbos: {
@@ -392,9 +399,10 @@
 
   // ---------- Estados: em que situação algo está, e o que o faz mudar ----------
   novo("estados", {
+    figuras: true,
     montar(c, o) {
-      exige(c, ["estados", "passagens"]); const es = o.estados, n = es.length, f = c.tipo.label, bw = o.bw || Math.max(170, ...es.map((s) => c.largura(s, f) + 44)), bh = 74, linha = o.forma ? o.forma === "linha" : n <= 3, textos = o.passagens.map((p) => (p[2] ? c.largura(p[2], f) : 0)), vao = Math.max(110, Math.max(0, ...textos) + 50), w = o.w || (linha ? n * bw + (n - 1) * vao : Math.max(2 * bw + vao, 700)), h = o.h || (linha ? bh + 200 : 440), ids = es.map(nomeDe); if (n < 2 || n > 6) throw erro(`"${c.id}" aceita de 2 a 6 estados.`);
-      es.forEach((s, i) => { const a = (i / n) * 2 * Math.PI - (n === 4 ? (3 * Math.PI) / 4 : Math.PI / 2), k = n === 4 ? Math.SQRT2 : 1, x = linha ? -w / 2 + bw / 2 + (i * (w - bw)) / (n - 1) : Math.cos(a) * k * (w / 2 - bw / 2), y = linha ? 0 : Math.sin(a) * k * (h / 2 - bh / 2); c.bloco(ids[i], { x, y, w: bw, h: bh, r: 37, texto: s, f, linhas: 1, cor: "neutro", camada: 2, z: 0, prof: 26 }); });
+      exige(c, ["estados", "passagens"]); const es = o.estados, n = es.length, f = c.tipo.label, bw = o.bw || Math.max(170, ...es.map((s) => c.largura(s, f) + 44)), bh = c.figuras ? 170 : 74, linha = o.forma ? o.forma === "linha" : n <= 3, textos = o.passagens.map((p) => (p[2] ? c.largura(p[2], f) : 0)), vao = Math.max(110, Math.max(0, ...textos) + 50), w = o.w || (linha ? n * bw + (n - 1) * vao : Math.max(2 * bw + vao, 700)), h = o.h || (linha ? bh + 200 : 440), ids = es.map(nomeDe); if (n < 2 || n > 6) throw erro(`"${c.id}" aceita de 2 a 6 estados.`);
+      es.forEach((s, i) => { const a = (i / n) * 2 * Math.PI - (n === 4 ? (3 * Math.PI) / 4 : Math.PI / 2), k = n === 4 ? Math.SQRT2 : 1, x = linha ? -w / 2 + bw / 2 + (i * (w - bw)) / (n - 1) : Math.cos(a) * k * (w / 2 - bw / 2), y = linha ? 0 : Math.sin(a) * k * (h / 2 - bh / 2); c.bloco(ids[i], { x, y, w: bw, h: bh, r: c.figuras ? 18 : 37, texto: s, objeto: c.figura(s), f, linhas: 1, cor: "neutro", camada: 2, z: 0, prof: 26 }); });
       const tem = (a, b) => o.passagens.some((p) => p[0] === a && p[1] === b); c.d.ps = o.passagens.map(([a, b, texto, curva]) => { const i = qual(c, es, a, "estados") - 1, j = qual(c, es, b, "estados") - 1, id = `${ids[i]}-${ids[j]}`, longe = linha && Math.abs(i - j) > 1, k = curva !== undefined ? curva : longe ? 90 : tem(b, a) ? 34 : 0, perto = longe ? { saiPor: i < j ? "cima" : "baixo", chegaPor: i < j ? "cima" : "baixo" } : {}; c.seta(id, { de: ids[i], ate: ids[j], tipo: "poder", cor: "neutro", texto, f, curva: k, folga: 10, camada: 1, ...(linha ? { ladoDoTexto: i < j ? "cima" : "baixo" } : {}), ...perto }); return { a: ids[i], b: ids[j], id }; }); Object.assign(c.d, { ids, es, em: ids[qual(c, es, o.inicial === undefined ? 1 : o.inicial, "estados") - 1] });
       const e0 = c.cena.achar(`${c.id}.${c.d.em}`); e0.cor.v0 = c.cor("escolha"); e0.nivel.v0 = 0.35; return { w, h };
     },
@@ -408,9 +416,10 @@
 
   // ---------- Camadas: uma pilha que cresce, se abre e perde partes ----------
   novo("camadas", {
+    figuras: true,
     montar(c, o) {
-      exige(c, ["itens"]); const n = o.itens.length, w = o.w || 520, ch = o.ch || 70, vao = o.vao === undefined ? 10 : o.vao, folga = o.folga === undefined ? 26 : o.folga, h = n * (ch + vao) - vao + (n - 1) * folga; Object.assign(c.d, { n, w, ch, folga, its: o.itens.map((s) => (typeof s === "string" ? s : s.texto)), vis: o.visiveis === undefined ? n : o.visiveis, y: o.itens.map((_, i) => ((n - 1) * (ch + vao)) / 2 - i * (ch + vao)) });
-      o.itens.forEach((s, i) => { const q = typeof s === "string" ? { texto: s } : s; c.bloco(String(i + 1), { x: 0, y: c.d.y[i], w, h: ch, r: 10, texto: q.texto, f: c.tipo.label, linhas: 1, cor: q.cor || "neutro", nivel: q.cor ? 0.3 : 0.12, camada: 1, z: 0, prof: 90, visivel: i < c.d.vis }); }); return { w, h };
+      exige(c, ["itens"]); const n = o.itens.length, w = o.w || 520, ch = o.ch || (c.figuras ? 104 : 70), vao = o.vao === undefined ? 10 : o.vao, folga = o.folga === undefined ? 26 : o.folga, h = n * (ch + vao) - vao + (n - 1) * folga; Object.assign(c.d, { n, w, ch, folga, its: o.itens.map((s) => (typeof s === "string" ? s : s.texto)), vis: o.visiveis === undefined ? n : o.visiveis, y: o.itens.map((_, i) => ((n - 1) * (ch + vao)) / 2 - i * (ch + vao)) });
+      o.itens.forEach((s, i) => { const q = typeof s === "string" ? { texto: s } : s; c.bloco(String(i + 1), { x: 0, y: c.d.y[i], w, h: ch, r: 10, texto: q.texto, objeto: c.figura(q.texto), f: c.tipo.label, linhas: 1, cor: q.cor || "neutro", nivel: q.cor ? 0.3 : 0.12, camada: 1, z: 0, prof: 90, visivel: i < c.d.vis }); }); return { w, h };
     },
     verbos: {
       /** Põe a próxima camada em cima. */
@@ -425,10 +434,11 @@
 
   // ---------- Árvore: um todo que se abre em ramos ----------
   novo("arvore", {
+    figuras: true,
     montar(c, o) {
-      exige(c, ["raiz", "ramos"]); const f = c.tipo.label, nos = [], le = (t, pai, nivel) => { const q = typeof t === "string" ? { texto: t } : t, no = { texto: q.texto, id: q.id || nomeDe(q.texto), pai, nivel, filhos: [] }; if (nos.some((k) => k.id === no.id)) throw erro(`"${c.id}" tem dois nós "${no.id}". Dê um id a um deles.`); nos.push(no); no.filhos = lista(q.ramos).map((r2) => le(r2, no, nivel + 1)); return no; }, raiz = le({ texto: o.raiz, ramos: o.ramos }, null, 0), niveis = Math.max(...nos.map((q) => q.nivel)) + 1, bh = o.bh || 66, vy = o.vao || 74, vx = 26, h = niveis * bh + (niveis - 1) * vy, larg = Array.from({ length: niveis }, (_, i) => o.bw || Math.max(130, ...nos.filter((q) => q.nivel === i).map((q) => c.largura(q.texto, f) + 34)));
+      exige(c, ["raiz", "ramos"]); const f = c.tipo.label, nos = [], le = (t, pai, nivel) => { const q = typeof t === "string" ? { texto: t } : t, no = { texto: q.texto, id: q.id || nomeDe(q.texto), pai, nivel, filhos: [] }; if (nos.some((k) => k.id === no.id)) throw erro(`"${c.id}" tem dois nós "${no.id}". Dê um id a um deles.`); nos.push(no); no.filhos = lista(q.ramos).map((r2) => le(r2, no, nivel + 1)); return no; }, raiz = le({ texto: o.raiz, ramos: o.ramos }, null, 0), niveis = Math.max(...nos.map((q) => q.nivel)) + 1, bh = o.bh || (c.figuras ? 150 : 66), vy = o.vao || 74, vx = 26, h = niveis * bh + (niveis - 1) * vy, larg = Array.from({ length: niveis }, (_, i) => o.bw || Math.max(c.figuras ? 160 : 130, ...nos.filter((q) => q.nivel === i).map((q) => c.largura(q.texto, f) + 34)));
       const mede = (q) => (q.lw = Math.max(larg[q.nivel], q.filhos.reduce((a, k) => a + mede(k) + vx, -vx))), w = mede(raiz), poe = (q, x) => { q.x = x + q.lw / 2; let a = x + (q.lw - q.filhos.reduce((s2, k) => s2 + k.lw + vx, -vx)) / 2; q.filhos.forEach((k) => { poe(k, a); a += k.lw + vx; }); }; poe(raiz, -w / 2);
-      nos.forEach((q) => { const y = -h / 2 + bh / 2 + q.nivel * (bh + vy), vis = o.niveis === undefined || q.nivel < o.niveis; q.y = y; c.bloco(q.id, { x: q.x, y, w: larg[q.nivel], h: bh, r: 12, texto: q.texto, f, linhas: 1, cor: q.nivel ? "neutro" : "escolha", nivel: q.nivel ? 0.08 : 0.25, camada: 2, z: 0, prof: 26, visivel: vis }); }); nos.filter((q) => q.pai).forEach((q) => c.seta(`${q.pai.id}-${q.id}`, { de: q.pai.id, ate: q.id, tipo: "poder", cor: "neutro", folga: 6, saiPor: "baixo", chegaPor: "cima", camada: 1, z: 0, visivel: o.niveis === undefined || q.nivel < o.niveis })); Object.assign(c.d, { nos, niveis, vis: o.niveis === undefined ? niveis : o.niveis }); return { w, h };
+      nos.forEach((q) => { const y = -h / 2 + bh / 2 + q.nivel * (bh + vy), vis = o.niveis === undefined || q.nivel < o.niveis; q.y = y; c.bloco(q.id, { x: q.x, y, w: larg[q.nivel], h: bh, r: 12, texto: q.texto, objeto: c.figura(q.texto), f, linhas: 1, cor: q.nivel ? "neutro" : "escolha", nivel: q.nivel ? 0.08 : 0.25, camada: 2, z: 0, prof: 26, visivel: vis }); }); nos.filter((q) => q.pai).forEach((q) => c.seta(`${q.pai.id}-${q.id}`, { de: q.pai.id, ate: q.id, tipo: "poder", cor: "neutro", folga: 6, saiPor: "baixo", chegaPor: "cima", camada: 1, z: 0, visivel: o.niveis === undefined || q.nivel < o.niveis })); Object.assign(c.d, { nos, niveis, vis: o.niveis === undefined ? niveis : o.niveis }); return { w, h };
     },
     verbos: {
       /** Abre o próximo nível. nivel: um certo (2 é o primeiro abaixo da raiz). */

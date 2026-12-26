@@ -65,7 +65,7 @@
   const PECAS = {
     caixa(e, m, k, C, n) {
       const d = e.o.prof || PROF; const moldar = placa(k, m.w, m.h, m.r, d, C.painel);
-      const f = folha(k, m.w, m.h, d / 2 + 2, k.raiz, n, (q, v) => { if (m.titulo) bloco(q, m.titulo, v[0], v[1], { p: 700, cor: C.texto }); if (m.texto) bloco(q, m.texto, v[2], v[3], { cor: C.texto2 }); });
+      const f = folha(k, m.w, m.h, d / 2 + 2, k.raiz, n, (q, v) => { if (m.titulo) bloco(q, m.titulo, v[0], v[1], { x: m.titulo.x, p: 700, cor: C.texto }); if (m.texto) bloco(q, m.texto, v[2], v[3], { x: m.texto.x, cor: C.texto2 }); });
       return (s) => { moldar(s); f.desenha([s.campos.titulo.i, passo(s.campos.titulo.a), s.campos.texto.i, passo(s.campos.texto.a)]); };
     },
     ficha(e, m, k, C, n) {
@@ -79,7 +79,7 @@
       const d = e.o.prof || PROF, cresce = e.w.segs.length || e.h.segs.length, mat = new T.MeshBasicMaterial(); k.lixo.push(mat); let moldar = null, corpo = null, face;
       if (cresce) { const G = new T.BoxGeometry(1, 1, d / U), lado = new T.MeshToonMaterial({ gradientMap: k.mat(C.elevado).gradientMap }); corpo = new T.Mesh(G, lado); face = new T.Mesh(new T.PlaneGeometry(1, 1), mat); k.lixo.push(G, lado, face.geometry); k.raiz.add(corpo); }
       else { if (e.o.borda !== false) moldar = placa(k, m.w, m.h, m.r, d, C.painel); else k.placa(m.w / U, m.h / U, d / U, C.painel, 0, 0, 0, k.raiz, Math.min(m.r, m.h / 2 - 0.5) / U, 0); face = new T.Mesh(new T.ShapeGeometry(k.ret(m.w / U, m.h / U, Math.min(m.r, m.w / 2, m.h / 2) / U), 12), mat); k.lixo.push(face.geometry); }
-      face.position.z = (d / 2 + 1) / U; k.raiz.add(face); const f = m.texto ? folha(k, Math.max(m.w, e.o.larguraDoTexto || 0), Math.max(m.h, m.texto.alto + 8), d / 2 + 3, k.raiz, n, (q, v) => bloco(q, m.texto, v[0], v[1], { p: e.o.peso || 600, cor: v[2], mono: e.o.mono })) : null;
+      face.position.z = (d / 2 + 1) / U; k.raiz.add(face); const f = m.texto ? folha(k, Math.max(m.w, e.o.larguraDoTexto || 0), Math.max(m.h, m.texto.alto + 8), d / 2 + 3, k.raiz, n, (q, v) => bloco(q, m.texto, v[0], v[1], { x: m.texto.x, p: e.o.peso || 600, cor: v[2], mono: e.o.mono })) : null;
       return (s) => { const c = tom(C.painel, s.cor, s.nivel); tinge(mat, e.o.borda === false || cresce ? tom(c, s.corRealce, s.realce) : c); if (moldar) moldar(s); if (corpo) { const w = Math.max(0.001, s.w / U), h = Math.max(0.001, s.h / U), v = s.w > 0.5 && s.h > 0.5; corpo.visible = face.visible = v; corpo.scale.set(w, h, 1); face.scale.set(w, h, 1); tinge(corpo.material, c); } if (f) f.desenha([s.campos.texto.i, passo(s.campos.texto.a), sobre(c)]); };
     },
     /** Linha em tubo; a área, quando existe, fica logo atrás. Refeita só quando os pontos ou o progresso mudam. */

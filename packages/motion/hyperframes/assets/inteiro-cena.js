@@ -71,30 +71,39 @@
   // ---------- Peças: medida e validação de cada tipo ----------
   const TIPOS_DE_SETA = { poder: { cor: "escolha", alcance: 1 }, pedido: { cor: "escolha", alcance: 1, traco: [18, 14] }, recusa: { cor: "perigo", alcance: 0.8 } };
   const SINAIS = { certo: "ok", errado: "perigo" }, LADOS = { cima: [0, -1], baixo: [0, 1], esquerda: [-1, 0], direita: [1, 0] };
+  /** Nome de parte a partir de um texto: "válido até" → "valido-ate". */
+  const nomeDe = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  /** Figura: um objeto do catálogo dentro de uma caixa ou de um bloco. Em cima do texto; ao lado dele quando a peça é larga. */
+  const FIGURA = 64;
+  function figura(e, o, t) {
+    if (!o.objeto) return null; if (e.figura) return e.figura; const w = o.w || 320, h = o.h || 170, f = o.f || (e.tipo === "caixa" ? Math.round(t.caption * 1.1) : t.label), textos = [e.campos.titulo, e.campos.texto].filter((c) => c && c.vs.some(Boolean)), lado = w >= h * 2 && textos.length > 0, pe = lado || !textos.length ? 0 : Math.ceil(textos.length * f * 1.25 + 8);
+    const fh = h - 24 - pe, fw = lado ? Math.min(fh * 1.3, w * 0.42) : Math.min(w - 24, fh * 1.4); if (Math.min(fw, fh) < FIGURA) throw erro(`a figura de "${e.id}" ficaria com ${Math.max(0, Math.floor(Math.min(fw, fh)))} px. Aumente ${fh < FIGURA ? "h" : "w"} para ela ter ${FIGURA} px ou mais.`);
+    return (e.figura = { x: lado ? -w / 2 + 14 + fw / 2 : 0, y: lado ? 0 : -h / 2 + 12 + fh / 2, w: fw, h: fh, texto: lado ? { x: (fw + 6) / 2, y: 0, w: w - fw - 34, h: h - 24 } : { x: 0, y: h / 2 - 12 - pe / 2, w: w - (e.tipo === "caixa" ? 28 : 4), h: pe } });
+  }
   const pede = (o, id, nomes) => nomes.forEach((n) => { if (!num(o[n])) throw erro(`"${id}" precisa de ${n}, em px.`); });
   /** Maior tamanho em que todas as versões do texto cabem em `linhas` linhas. */
   const cabem = (vs, f, w, linhas, id) => { const m = vs.map((s) => (s ? caber(s, f, w, linhas, `Cena, "${id}"`) : { f, linhas: [] })), fm = Math.min(...m.map((x) => x.f)); return { f: fm, vs: vs.map((s) => quebrar(s, fm, w)) }; };
   /** Mede o elemento e devolve o que os palcos precisam para desenhá-lo. Refaz se um texto novo for declarado. */
   const MEDIDA = {
     caixa(e, o, t) {
-      const w = o.w || 320, h = o.h || 170, dentro = w - 40, ti = e.campos.titulo, te = e.campos.texto, temTi = ti.vs.some(Boolean), temTe = te.vs.some(Boolean), livre = h - 32;
+      const w = o.w || 320, h = o.h || 170, fig = figura(e, o, t), dentro = fig ? fig.texto.w : w - 40, ti = e.campos.titulo, te = e.campos.texto, temTi = ti.vs.some(Boolean), temTe = te.vs.some(Boolean), livre = fig ? fig.texto.h : h - 32, x = fig ? fig.texto.x : 0, y = fig ? fig.texto.y : 0;
       const T1 = temTi ? cabem(ti.vs, o.f || Math.round(t.caption * 1.1), dentro, temTe || livre < 90 ? 1 : 2, e.id) : null, a1 = T1 ? T1.f * 1.25 * Math.max(...T1.vs.map((l) => l.length)) : 0;
       const n2 = Math.max(1, Math.floor((livre - a1) / (T0.type.floor * 1.25))), T2 = temTe ? cabem(te.vs, Math.max(T0.type.floor, Math.round((o.f || t.caption) * 0.92)), dentro, n2, e.id) : null, a2 = T2 ? T2.f * 1.25 * Math.max(...T2.vs.map((l) => l.length)) : 0;
       if (a1 + a2 > livre + 1) throw erro(`os textos de "${e.id}" pedem ${Math.ceil(a1 + a2 + 32)} px de altura e a caixa tem ${h}. Aumente h ou corte palavras.`);
-      return { w, h, r: o.r === undefined ? 14 : o.r, titulo: T1 && { ...T1, y: -(a1 + a2) / 2, alto: a1 }, texto: T2 && { ...T2, y: -(a1 + a2) / 2 + a1, alto: a2 } };
+      return { w, h, r: o.r === undefined ? 14 : o.r, titulo: T1 && { ...T1, x, y: y - (a1 + a2) / 2, alto: a1 }, texto: T2 && { ...T2, x, y: y - (a1 + a2) / 2 + a1, alto: a2 } };
     },
     ficha(e, o, t) { const f = o.f || t.caption, vs = e.campos.texto.vs, h = o.h || Math.round(f * 1.9), w = o.w || Math.ceil(Math.max(h, ...vs.map((s) => largura(s, f, o.mono) + f * 1.3))); vs.forEach((s) => { if (largura(s, f, o.mono) > w - f * 0.6) throw erro(`"${s}" não cabe na ficha "${e.id}" de ${w} px. Tire w ou corte letras.`); }); return { w, h, r: h / 2, f }; },
     rotulo(e, o, t) { const f = o.f || t.caption, vs = e.campos.texto.vs.map((s) => String(s).split("\n").flatMap((l) => (o.w ? quebrar(l, f, o.w) : [l]))); return { f, vs, w: o.w || Math.ceil(Math.max(1, ...vs.flat().map((l) => largura(l, f, o.voz === "machine")))), h: Math.ceil(Math.max(...vs.map((l) => l.length)) * f * 1.25) }; },
     // Formas básicas dos mecanismos. grupo e vazio não têm desenho: um reúne partes, o outro marca um lugar que se pode apontar e realçar.
     grupo(e, o) { return { w: o.w, h: o.h }; },
     vazio(e, o) { return { w: o.w || 0, h: o.h || 0, r: o.r === undefined ? 8 : o.r }; },
-    bloco(e, o, t) { const f = o.f || t.label, vs = e.campos.texto.vs, m = { w: o.w, h: o.h, r: o.r === undefined ? 10 : o.r }; if (vs.some(Boolean)) { const q = o.mono ? { f, vs: vs.map((s) => [s]) } : cabem(vs, f, (o.larguraDoTexto || o.w) - 14, o.linhas || Math.max(1, Math.floor((o.alturaDoTexto || o.h) / (T0.type.floor * 1.25))), e.id), alto = q.f * 1.25 * Math.max(...q.vs.map((l) => l.length)); if (o.mono) vs.forEach((s) => { if (largura(s, f, true) > (o.larguraDoTexto || o.w) - 8) throw erro(`"${s}" não cabe em "${e.id}", de ${Math.round(o.w)} px. Corte letras ou aumente a peça.`); }); m.texto = { ...q, y: -alto / 2, alto }; } return m; },
+    bloco(e, o, t) { const f = o.f || t.label, vs = e.campos.texto.vs, m = { w: o.w, h: o.h, r: o.r === undefined ? 10 : o.r }, fig = figura(e, o, t), lw = fig ? fig.texto.w : o.larguraDoTexto || o.w; if (vs.some(Boolean)) { const q = o.mono ? { f, vs: vs.map((s) => [s]) } : cabem(vs, f, lw - 14, o.linhas || Math.max(1, Math.floor((fig ? fig.texto.h : o.alturaDoTexto || o.h) / (T0.type.floor * 1.25))), e.id), alto = q.f * 1.25 * Math.max(...q.vs.map((l) => l.length)); if (o.mono) vs.forEach((s) => { if (largura(s, f, true) > lw - 8) throw erro(`"${s}" não cabe em "${e.id}", de ${Math.round(o.w)} px. Corte letras ou aumente a peça.`); }); m.texto = { ...q, x: fig ? fig.texto.x : 0, y: (fig ? fig.texto.y : 0) - alto / 2, alto }; } return m; },
     tracado(e, o) { const ps = typeof o.pontos === "function" ? o.pontos(0) : o.pontos, X = ps.map((p) => Math.abs(p[0])), Y = ps.map((p) => Math.abs(p[1])); return { w: o.w || 2 * Math.max(1, ...X), h: o.h || 2 * Math.max(1, ...Y) }; },
     setor(e, o) { return { w: 2 * o.r, h: 2 * o.r }; },
     malha(e, o, t) { const g = o.folga === undefined ? 6 : o.folga, cw = o.cw || o.lado, ch = o.ch || o.lado, tem = e.celulas.some((c) => c.texto.vs.some(Boolean)); let f = o.f || t.label; if (tem) e.celulas.forEach((c) => c.texto.vs.forEach((s) => { while (f > T0.type.floor && largura(s, f, o.mono) > cw - 8) f -= 1; if (largura(s, f, o.mono) > cw - 4) throw erro(`"${s}" não cabe numa célula de ${Math.round(cw)} px de "${e.id}". Corte letras ou aumente a peça.`); })); return { g, cw, ch, f, w: o.cols * (cw + g) - g, h: o.lins * (ch + g) - g }; },
     ponto(e, o) { const r = o.r || 14; return { w: 2 * r, h: 2 * r, r }; },
     sinal(e, o) { const w = o.tam || 96; return { w, h: w }; },
-    objeto(e, o) { return { w: o.w || 320, h: o.h || o.w || 320 }; },
+    objeto(e, o, t) { return { w: o.w || 320, h: o.h || o.w || 320, pe: o.nome ? Math.ceil((o.f || t.caption) * 1.5) : 0 }; },
     contador(e, o, t) { const f = o.f || t.title, s = formato(e), w = Math.ceil(Math.max(...alvos(e).map((v) => s(v).length)) * f * 0.62), fr = t.caption; return { f, fr, w: o.w || Math.ceil(Math.max(w, o.rotulo ? largura(o.rotulo, fr) * 1.1 + 8 : 0)), h: Math.ceil(f * 1.2 + (o.rotulo ? fr * 1.4 : 0)) }; },
     barra(e, o, t) { const f = t.caption; return { w: o.w || 640, h: o.h || 32, f, topo: o.rotulo || o.numero !== false ? f * 1.45 : 0 }; },
     terminal(e, o) {
@@ -165,10 +174,10 @@
     function centro(id, t) { const e = achar(id); if (e.tipo === "seta") throw erro(`"${id}" é uma seta e não tem posição própria.`); if (++fundo > 40) { fundo = 0; throw erro(`as posições de "${id}" e de quem o leva dependem uma da outra.`); } let p = [valor(e.x, t), valor(e.y, t), valor(e.z, t)]; if (e.origem) { const m = medidaEm(e, t), k = valor(e.escala, t) / 2; p = [p[0] - e.origem[0] * m.w * k, p[1] - e.origem[1] * m.h * k, p[2]]; } p = fora(e.pai, p, t); fundo--; return p; }
     function ancora(ref, rumo, lado, t, folga, pai) {
       if (Array.isArray(ref)) return fora(pai, v3(ref), t);
-      const e = achar(ref), c = centro(ref, t), m = medidaEm(e, t), k = escalaEm(e, t), hw = (m.w * k) / 2 + folga, topo = e.tipo === "barra" ? m.topo * k : 0, hh = (m.h * k) / 2 + folga;
-      if (lado) { const d = LADOS[lado]; if (!d) throw erro(`o lado "${lado}" não existe. Use cima, baixo, esquerda ou direita.`); return [c[0] + d[0] * hw, c[1] + d[1] * hh - (d[1] < 0 ? topo : 0), c[2]]; }
+      const e = achar(ref), c = centro(ref, t), m = medidaEm(e, t), k = escalaEm(e, t), hw = (m.w * k) / 2 + folga, topo = e.tipo === "barra" ? m.topo * k : 0, hh = (m.h * k) / 2 + folga, pe = (m.pe || 0) * k;
+      if (lado) { const d = LADOS[lado]; if (!d) throw erro(`o lado "${lado}" não existe. Use cima, baixo, esquerda ou direita.`); return [c[0] + d[0] * hw, c[1] + d[1] * hh - (d[1] < 0 ? topo : 0) + (d[1] > 0 ? pe : 0), c[2]]; }
       const dx = rumo[0] - c[0], dy = rumo[1] - c[1], L = Math.hypot(dx, dy); if (L < 1) return c;
-      const q = e.tipo === "ponto" || e.tipo === "sinal" || e.tipo === "setor" ? hw / L : Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity), u = Math.min(q, 0.49);
+      const q = e.tipo === "ponto" || e.tipo === "sinal" || e.tipo === "setor" ? hw / L : Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? (hh + (dy > 0 ? pe : 0)) / Math.abs(dy) : Infinity), u = Math.min(q, 0.49);
       return [c[0] + dx * u, c[1] + dy * u, c[2]];
     }
     /** Percurso inteiro de uma seta no instante t: as pontas acompanham os elementos. */
@@ -191,7 +200,7 @@
     /** Caixa que envolve os elementos no instante t. */
     function limites(ids, t) {
       const b = [Infinity, Infinity, -Infinity, -Infinity], põe = (x, y, X, Y) => { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], X); b[3] = Math.max(b[3], Y); };
-      lista(ids).forEach((id) => { const e = achar(id); if (e.tipo === "seta") { const c = percursoDaSeta(e, t); c.entre(0, c.total).forEach((p) => põe(p[0], p[1], p[0], p[1])); return; } const p = centro(id, t), m = medidaEm(e, t), k = escalaEm(e, t) / 2; põe(p[0] - m.w * k, p[1] - m.h * k - (m.topo || 0) * 2 * k, p[0] + m.w * k, p[1] + m.h * k); });
+      lista(ids).forEach((id) => { const e = achar(id); if (e.tipo === "seta") { const c = percursoDaSeta(e, t); c.entre(0, c.total).forEach((p) => põe(p[0], p[1], p[0], p[1])); return; } const p = centro(id, t), m = medidaEm(e, t), k = escalaEm(e, t) / 2; põe(p[0] - m.w * k, p[1] - m.h * k - (m.topo || 0) * 2 * k, p[0] + m.w * k, p[1] + m.h * k + (m.pe || 0) * 2 * k); });
       return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, w: b[2] - b[0], h: b[3] - b[1] };
     }
 
@@ -202,9 +211,11 @@
       for (const s of c.trocas) { if (t < s.at) break; const q = t - s.at; if (s.i === i) continue; if (q < sai) { a *= 1 - E.exit(q / sai); break; } i = s.i; a = E.enter(limitar((q - sai) / entra, 0, 1)); }
       return { i, a };
     }
+    /** Instante em que o elemento surge: o primeiro em que ele e tudo o que o leva têm opacidade. */
+    const surge = (e) => { const f = e.opacidade, s = valor(f, 0) > 0.001 ? null : f.segs.find((q) => valor(f, q.at + q.dur) > 0.001); return Math.max(valor(f, 0) > 0.001 ? 0 : s ? s.at : Infinity, e.pai ? surge(e.pai) : 0); };
     function tempoDoObjeto(e, t) {
       if (e.tempo.segs.length || e.o.parado) return valor(e.tempo, t);
-      const s = e.opacidade.segs[0], q = (e.o.t0 || 0) + Math.max(0, t - (e.o.visivel ? 0 : s ? s.at : Infinity)); // sem ordem própria, toca uma vez a partir de quando aparece
+      const q = (e.o.t0 || 0) + Math.max(0, t - surge(e)); // sem ordem própria, toca uma vez a partir de quando aparece
       return Number.isFinite(q) ? (e.x3 && e.x3.continuo ? q : Math.min(q, duracao(e))) : e.o.t0 || 0;
     }
     const duracao = (e) => (e.x3 ? e.x3.duracao : 4);
@@ -231,8 +242,8 @@
       zoomMaximo: () => Math.max(1, ...cam.zoom.segs.map((s) => valor(cam.zoom, s.at + s.dur))),
 
       // ---------- Peças ----------
-      /** Caixa com moldura. o: x, y, w, h, titulo, texto, cor (da moldura), f, z, fixo, visivel, camada. */
-      caixa(id, op) { pede(op, id, ["x", "y"]); novo("caixa", id, op, { titulo: op.titulo, texto: op.texto }); return id; },
+      /** Caixa com moldura. o: x, y, w, h, titulo, texto, cor (da moldura), f, z, fixo, visivel, camada, objeto (figura do catálogo, que vira a parte "<id>.objeto"). */
+      caixa(id, op) { pede(op, id, ["x", "y"]); novo("caixa", id, op, { titulo: op.titulo, texto: op.texto }); return porFigura(id); },
       /** Ficha: um texto curto numa pílula que se mede sozinha. o: x, y, texto, mono, f. */
       ficha(id, op) { pede(op, id, ["x", "y"]); novo("ficha", id, op, { texto: op.texto }); return id; },
       /** Texto solto. o: x, y, texto (\n quebra a linha), f, cor, voz, peso, w (largura em que quebra), alinha ("esquerda" ou "direita": x passa a ser essa borda). */
@@ -257,17 +268,19 @@
         pede(op, id, ["x", "y"]); const e = novo("terminal", id, op, {}), ls = Array.isArray(op.linhas) ? op.linhas : String(op.linhas || "").split("\n"); if (!ls.length || !ls.some(Boolean)) throw erro(`o terminal "${id}" está sem linhas.`);
         e.linhas = ls.map((s) => { const c = "$+!".includes(s[0] || " ") ? s[0] : ""; return { tipo: c, texto: c === "+" ? `✓${s.slice(1)}` : c === "!" ? `✗${s.slice(1)}` : s, opacidade: faixa(op.visivel && op.linhasVisiveis !== false ? 1 : 0) }; }); return id;
       },
-      /** Objeto do catálogo, com relógio próprio. o: x, y, w, h, objeto, t0, parado, tema, texto, valor, giro, inclinacao, aproximar, traco, cores. */
+      /** Objeto do catálogo, com relógio próprio. o: x, y, w, h, objeto ("3d-…", "2d-…" ou sem prefixo, que segue o palco), nome (escrito embaixo), t0, parado, tema, texto, valor, giro, inclinacao, aproximar, traco, cores. */
       objeto(id, op) {
-        pede(op, id, ["x", "y"]); if (tresD && String(op.objeto).startsWith("2d-") && !op.fixo) throw erro(`"${op.objeto}" é plano e não entra no mundo 3D. Use um item 3d-… ou fixo: true, que o põe na frente da câmera.`);
+        pede(op, id, ["x", "y"]); if (typeof op.objeto !== "string") throw erro(`"${id}" precisa de objeto: o id de um item do catálogo.`); op = { ...op, objeto: /^[23]d-/.test(op.objeto) ? op.objeto : `${dim}-${op.objeto}` };
+        if (tresD && op.objeto.startsWith("2d-") && !(op.pai ? op.pai.fixo : op.fixo)) throw erro(`"${op.objeto}" é plano e não entra no mundo 3D. Use um item 3d-… ou fixo: true, que o põe na frente da câmera.`);
         const m = P.motorDoObjeto(op.objeto, `Cena, "${id}"`), e = novo("objeto", id, op, {}); e.motor = m; e.plano = op.objeto.startsWith("2d-");
         const { w, h } = medida(e), abrir = { tema: op.tema || "noite", texto: op.texto, valor: op.valor, giro: op.giro, inclinacao: op.inclinacao, aproximar: op.aproximar, imagemA: op.imagemA, imagemB: op.imagemB, traco: op.traco, cores: { ...o.cores, ...op.cores }, fundo: false, ...(e.plano ? { proporcao: w / h } : {}) };
-        e.montar = () => (e.x3 = m.criar(op.objeto, abrir)); e.montar(); return id;
+        e.montar = () => (e.x3 = m.criar(op.objeto, abrir)); e.montar();
+        if (op.nome) { const f = op.f || tipo.caption; api.rotulo(`${id}.nome`, { x: 0, y: h / 2 + f * 0.85, texto: op.nome, f, peso: 600, pai: e, visivel: true, camada: 1 }); } return id;
       },
 
       // ---------- Formas básicas, para montar mecanismos ----------
       /** Retângulo que muda de tamanho e se enche. o: x, y, w, h, r, cor, nivel (0 a 1, quanto a cor enche), texto, mono, origem ([-1..1, -1..1]: que ponto do bloco fica em x, y). */
-      bloco(id, op) { pede(op, id, ["x", "y", "w", "h"]); novo("bloco", id, op, { texto: op.texto }); return id; },
+      bloco(id, op) { pede(op, id, ["x", "y", "w", "h"]); novo("bloco", id, op, { texto: op.texto }); return porFigura(id); },
       /** Linha por pontos relativos a x, y, que se desenha. o: pontos (lista ou função de t), cor, largura, tracejado, base (px: pinta a área até essa altura), fecha (preenche a forma). */
       tracado(id, op) { pede(op, id, ["x", "y"]); if (typeof op.pontos !== "function" && !(Array.isArray(op.pontos) && op.pontos.length > 1)) throw erro(`o traçado "${id}" precisa de dois ou mais pontos.`); novo("tracado", id, op, {}); return id; },
       /** Fatia de anel. o: x, y, r, r0 (raio de dentro), de, ate (graus, 0 em cima, no sentido do relógio), cor. */
@@ -299,7 +312,7 @@
             if (["w", "h", "nivel", "de", "ate"].includes(n) && !e[n]) throw erro(`"${e.id}" não tem ${n} para mudar.`);
             if (n === "cor" && e.mec) { principais(e).forEach((q) => trecho(q.cor, at, dur, (a, k) => tom(a, cor(v), k))); continue; }
             if (e.tipo === "seta" && !["opacidade", "cor"].includes(n)) throw erro(`a seta "${e.id}" acompanha os elementos em que está presa. Mova os elementos.`);
-            if (n === "cor") trecho(e.cor, at, dur, (a, k) => tom(a, cor(v), k)); else if (n[0] === "d" && n.length === 2) trecho(e[n[1]], at, dur, (a, k) => a + v * k); else trecho(e[n], at, dur, para(v));
+            if (n === "cor") { semCor(e, "Escolha as cores ao criar, com cores: { … }, ou ponha-o numa caixa: a moldura muda."); trecho(e.cor, at, dur, (a, k) => tom(a, cor(v), k)); } else if (n[0] === "d" && n.length === 2) trecho(e[n[1]], at, dur, (a, k) => a + v * k); else trecho(e[n], at, dur, para(v));
           }
           return at + dur;
         });
@@ -337,7 +350,7 @@
       /** Leva o número do contador ou da barra do valor atual até o novo. */
       contar(id, v, ref, op) { op = op || {}; const e = achar(id), at = quando(ref), dur = op.dur === undefined ? D.slow : op.dur; if (e.tipo !== "contador" && e.tipo !== "barra") throw erro(`"${id}" não é contador nem barra.`); if (!num(v)) throw erro(`o valor "${v}" não é um número.`); if (e.tipo === "barra") confereBarra(e, v); e.alvos.push(v); e.m = null; trecho(e.valor, at, dur, para(v), E.enter); return marca(at + dur); },
       /** Acende a moldura; com { por: segundos }, ela volta sozinha. { cor: "real" } é o laranja, uma vez por peça. { ligado: false } apaga. */
-      realcar(ids, ref, op) { op = op || {}; return cada(ids, ref, op, (e, at) => { const c = cor(op.cor || "escolha"), d = D.fast; if (e.mec) return Math.max(at, ...principais(e).map((q) => api.realcar(q.id, at, op))); if (op.ligado !== false) trecho(e.corRealce, at, 0, () => c); trecho(e.realce, at, d, para(op.ligado === false ? 0 : 1)); if (op.por) { trecho(e.realce, at + Math.max(d, op.por), d, para(0)); return at + Math.max(d, op.por) + d; } return at + d; }); },
+      realcar(ids, ref, op) { op = op || {}; return cada(ids, ref, op, (e, at) => { const c = cor(op.cor || "escolha"), d = D.fast; if (e.tipo === "objeto") { const n = `${e.id}.contorno`, m = medida(e); if (!els.has(n)) api.vazio(n, { x: 0, y: m.pe / 2, w: m.w, h: m.h + m.pe, r: 16, pai: e, visivel: true, camada: 0 }); return api.realcar(n, at, op); } if (e.mec) return Math.max(at, ...principais(e).map((q) => api.realcar(q.id, at, op))); if (op.ligado !== false) trecho(e.corRealce, at, 0, () => c); trecho(e.realce, at, d, para(op.ligado === false ? 0 : 1)); if (op.por) { trecho(e.realce, at + Math.max(d, op.por), d, para(0)); return at + Math.max(d, op.por) + d; } return at + d; }); },
       /** Mostra linhas do terminal, cada uma inteira. n: número (a partir de 1), lista ou "todas". o: intervalo. */
       linha(id, n, ref, op) {
         op = op || {}; const e = achar(id), at = quando(ref), passo = op.intervalo === undefined ? 0.6 : op.intervalo, ns = n === "todas" ? e.linhas.map((_, i) => i + 1) : lista(n); if (!e.linhas.length) throw erro(`"${id}" não é um terminal.`);
@@ -378,12 +391,23 @@
     /** Partes que respondem quando o realce ou a cor são pedidos ao mecanismo inteiro. */
     const principais = (e) => { const ps = (e.mec.def.principal || []).map((n) => els.get(`${e.id}.${n}`)).filter(Boolean); if (!ps.length) throw erro(`diga que parte de "${e.id}" realçar, como "${e.id}.<parte>".`); return ps; };
 
+    /** Põe o objeto de uma caixa ou de um bloco no lugar dele, como parte "<id>.objeto". No 3D, à frente da face. */
+    function porFigura(id) {
+      const e = els.get(id); if (!e.o.objeto) return id; medida(e); const q = e.figura, o2 = typeof e.o.objeto === "string" ? { objeto: e.o.objeto } : e.o.objeto, n = `${id}.objeto`; api.objeto(n, { aproximar: tresD ? 0.86 : 1.2, ...o2, x: q.x, y: q.y, w: q.w, h: q.h, z: 0, pai: e, visivel: true, camada: 1 });
+      if (tresD) { const x = els.get(n).x3, a = ((x.giro || 0) * Math.PI) / 180, s = Math.min(q.w / (Math.abs(x.tamanho.x * Math.cos(a)) + Math.abs(x.tamanho.z * Math.sin(a))), q.h / x.tamanho.y) / 1.14; els.get(n).z.v0 = (e.o.prof || 36) / 2 + 6 + Math.min(Math.min(q.w, q.h) * 0.3, x.pintar || x.traco !== "liso" ? q.w * 0.3 : ((Math.abs(x.tamanho.x * Math.sin(a)) + Math.abs(x.tamanho.z * Math.cos(a))) * s) / 2); } // muito à frente, o giro da câmera o tiraria do meio da caixa
+      return id;
+    }
+    const semCor = (e, o) => { if (e.tipo === "objeto") throw erro(`"${e.id}" é um objeto e não muda de cor na cena. ${o}`); };
+
     // ---------- Mecanismos: um grupo de peças com verbos próprios ----------
     const PARTES = ["caixa", "ficha", "rotulo", "ponto", "seta", "sinal", "contador", "barra", "terminal", "objeto", "bloco", "tracado", "setor", "malha", "vazio"];
     /** O que o mecanismo recebe para se montar e agir. Os nomes das partes valem sem o nome dele na frente. */
     function oficina(e) {
       const nome = (n) => (typeof n === "string" && els.has(`${e.id}.${n}`) ? `${e.id}.${n}` : n), nomes = (n) => (Array.isArray(n) && typeof n[0] === "string" ? n.map(nome) : nome(n));
-      const c = { id: e.id, e, o: e.o, d: {}, cena: api, tipo, vertical, tresD, D, T: T0, P, erro, cor, limitar, mistura, largura, tem: (n) => els.has(`${e.id}.${n}`), parte: nome };
+      const figs = Object.entries(e.o.objetos || {}), vistos = []; if (figs.length && !e.mec.def.figuras) throw erro(`${e.mec.nome} não recebe objetos. Recebem: ${Object.entries(MECANISMOS).filter(([, q]) => q.figuras).map(([n]) => n).join(", ")}. Aqui, ponha o objeto ao lado, com cena.objeto.`);
+      const c = { id: e.id, e, o: e.o, d: {}, /** Quantos itens têm figura. */ figuras: figs.length,
+        /** O objeto pedido para um item, em objetos: { nome: id }. */ figura: (n) => { const k = nomeDe(n), q = figs.find(([a]) => nomeDe(a) === k); vistos.push([k, String(n)]); return q && (typeof q[1] === "string" ? { objeto: q[1] } : { ...q[1] }); },
+        /** Erro se algum nome de objetos não é de nenhum item. */ conferirFiguras: () => figs.forEach(([a]) => { if (!vistos.some(([k]) => k === nomeDe(a))) throw erro(`"${e.id}" não tem "${a}" para receber um objeto. Itens: ${[...new Set(vistos.map((q) => q[1]))].join(", ") || "nenhum"}.`); }), cena: api, tipo, vertical, tresD, D, T: T0, P, erro, cor, limitar, mistura, largura, tem: (n) => els.has(`${e.id}.${n}`), parte: nome };
       PARTES.forEach((t) => { c[t] = (n, op) => { const q = { camada: 1, prof: 14, ...op, pai: e }; q.visivel = q.visivel !== false; if (q.z === undefined) q.z = q.camada * 22; if (t === "seta") { q.de = nome(q.de); q.ate = nome(q.ate); } api[t](`${e.id}.${n}`, q); return n; }; });
       ["mostrar", "esconder", "escrever", "realcar", "prender", "contar", "linha", "tocar", "tempo", "mover", "celula", "viajar"].forEach((g2) => { c[g2] = (n, ...r2) => api[g2](nomes(n), ...(g2 === "prender" || g2 === "viajar" ? [nomes(r2[0]), ...r2.slice(1)] : r2)); });
       /** Número com nome que muda no tempo, para desenhos calculados: c.numero("x", 0); c.levar("x", 10, at, dur); c.ler("x", t). */
@@ -395,7 +419,7 @@
     Object.entries(MECANISMOS).forEach(([n, def]) => {
       if (n in api) throw erro(`o mecanismo "${n}" tem o nome de algo que a cena já faz.`);
       /** o: x, y e o que o mecanismo pedir. */
-      api[n] = (id, op) => { pede(op || {}, id, ["x", "y"]); const e = novo("grupo", id, op, {}); e.mec = { nome: n, def, c: oficina(e) }; const m = def.montar(e.mec.c, e.o); if (!m || !num(m.w) || !num(m.h)) throw erro(`o mecanismo ${n} não disse o tamanho de "${id}".`); e.o.w = m.w; e.o.h = m.h; e.m = null; return id; };
+      api[n] = (id, op) => { pede(op || {}, id, ["x", "y"]); const e = novo("grupo", id, op, {}); e.mec = { nome: n, def }; e.mec.c = oficina(e); const m = def.montar(e.mec.c, e.o); if (!m || !num(m.w) || !num(m.h)) throw erro(`o mecanismo ${n} não disse o tamanho de "${id}".`); e.o.w = m.w; e.o.h = m.h; e.m = null; if (def.figuras !== "depois") e.mec.c.conferirFiguras(); return id; };
     });
     const segue = (por, i, v, k, t) => { const c = percurso(por, t), q = 0.2; return k < q ? mistura(v, c.em(0).p[i], k / q) : c.em((c.total * (k - q)) / (1 - q)).p[i]; }; // o primeiro quinto leva a câmera até o começo do percurso
     const confereBarra = (e, v) => { if (v < 0 || v > e.o.max) throw erro(`a barra "${e.id}" vai de 0 a ${e.o.max} e recebeu ${v}.`); };
@@ -422,14 +446,14 @@
   const moldura = (s) => ({ cor: tom(s.cor, s.corRealce, s.realce), l: f2(3 + 2 * s.realce) });
   const DESENHO = {
     caixa(e, m, q, C) {
-      const r = el("rect", { x: -m.w / 2, y: -m.h / 2, width: m.w, height: m.h, rx: m.r, fill: C.painel }, q), ti = m.titulo && versoes(q, m.titulo, { p: 700, cor: C.texto }), te = m.texto && versoes(q, m.texto, { cor: C.texto2 });
+      const r = el("rect", { x: -m.w / 2, y: -m.h / 2, width: m.w, height: m.h, rx: m.r, fill: C.painel }, q), ti = m.titulo && versoes(q, m.titulo, { x: m.titulo.x, p: 700, cor: C.texto }), te = m.texto && versoes(q, m.texto, { x: m.texto.x, cor: C.texto2 });
       return (s) => { const b = moldura(s); poe(r, "stroke", b.cor); poe(r, "stroke-width", b.l); if (ti) ti(s.campos.titulo); if (te) te(s.campos.texto); };
     },
     ficha(e, m, q, C) { const r = el("rect", { x: -m.w / 2, y: -m.h / 2, width: m.w, height: m.h, rx: m.r, fill: C.elevado }, q), te = versoes(q, { f: m.f, y: -m.f * 0.625, alto: m.f * 1.25, vs: e.campos.texto.vs.map((s) => [s]) }, { p: 600, v: e.o.mono ? "machine" : "rational" }); return (s) => { const b = moldura(s); poe(r, "stroke", b.cor); poe(r, "stroke-width", b.l); te(s.campos.texto); }; },
     rotulo(e, m, q) { const te = versoes(q, { f: m.f, y: -m.h / 2, alto: m.h, vs: m.vs }, { p: e.o.peso || 500, v: e.o.voz, ...ALINHA[e.o.alinha] && { a: ALINHA[e.o.alinha][0], x: (ALINHA[e.o.alinha][1] * m.w) / 2 } }); return (s) => te(s.campos.texto, tom(s.cor, s.corRealce, s.realce)); },
     vazio(e, m, q) { const r = el("rect", { x: -m.w / 2 - 4, y: -m.h / 2 - 4, width: m.w + 8, height: m.h + 8, rx: m.r + 4, fill: "none", "stroke-width": 5 }, q); return (s) => { poe(r, "stroke", s.corRealce); poe(r, "opacity", f2(s.realce)); }; },
     bloco(e, m, q, C) {
-      const r = el("rect", { rx: m.r }, q), te = m.texto && versoes(q, m.texto, { p: e.o.peso || 600, v: e.o.mono ? "machine" : "rational" });
+      const r = el("rect", { rx: m.r }, q), te = m.texto && versoes(q, m.texto, { x: m.texto.x, p: e.o.peso || 600, v: e.o.mono ? "machine" : "rational" });
       return (s) => { const f = tom(C.painel, s.cor, s.nivel), b = moldura(s), w = Math.max(0, s.w), h = Math.max(0, s.h), some = w < 0.5 || h < 0.5; poe(r, "x", f2(-w / 2)); poe(r, "y", f2(-h / 2)); poe(r, "width", f2(w)); poe(r, "height", f2(h)); poe(r, "rx", f2(Math.min(m.r, w / 2, h / 2))); poe(r, "fill", f); poe(r, "stroke", b.cor); poe(r, "stroke-width", some ? 0 : e.o.borda === false ? f2(5 * s.realce) : b.l); if (te) te(s.campos.texto, sobre(f)); };
     },
     tracado(e, m, q, C) {
@@ -535,6 +559,7 @@
         agora = t;
         if (!mundo) { // o palco nasce no primeiro quadro, quando a cena inteira já foi escrita
           [...ordenados(r, false), ...ordenados(r, true)].forEach(({ pai: p }) => { if (p && p.usado && !p.opacidade.v0 && !p.opacidade.segs.length) throw erro(`"${p.id}" recebeu "${p.usado}", mas nunca aparece. Chame cena.mostrar("${p.id}", quando) antes.`); });
+          r.elementos.forEach((e) => { if (e.mec) e.mec.c.conferirFiguras(); });
           const raiz = P.caixa({ position: "absolute", left: "0", top: "0", width: `${largura}px`, height: `${altura}px`, overflow: "hidden", ...(o.fundo === false ? {} : { background: "var(--in-color-background-canvas)" }) }, no); if (getComputedStyle(no).position === "static") no.style.position = "relative";
           mundo = palcos[dim](r, raiz, () => mundo(agora)); topo = frente(r, raiz);
         }
@@ -558,7 +583,7 @@
     mecanismo: (nome, def) => { if (MECANISMOS[nome]) throw erro(`o mecanismo "${nome}" já existe.`); MECANISMOS[nome] = def; }, mecanismos: MECANISMOS,
     /** Registra um modelo de cena: { dados, marcos, montar(cena, dados, marcos) }. Use com cena.modelo(nome, dados, marcos). */
     modelo: (nome, def) => { if (MODELOS[nome]) throw erro(`o modelo "${nome}" já existe.`); MODELOS[nome] = def; }, modelos: MODELOS,
-    /** Funções que os arquivos de mecanismos, gráficos e modelos dividem entre si. */ ajudantes: {},
+    /** Funções que os arquivos de mecanismos, gráficos e modelos dividem entre si. */ ajudantes: { nomeDe },
     /** Usado por inteiro-cena-3d.js: acrescenta um palco e reaproveita o que é igual nos dois. */
     palco: (nome, fabrica) => { palcos[nome] = fabrica; }, util: Object.freeze({ erro, cor, tom, rgb, caminho, pontaDaSeta, ladoDoTexto, moldura, SINAIS, CORES_DO_TERMINAL, valor, zoomDe, ordenados, sobre }),
   });
