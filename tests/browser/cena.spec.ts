@@ -39,3 +39,18 @@ for (const dimensao of ["2d", "3d"] as const) {
     for (const [i, t] of [...ts.entries()].reverse()) { await foto(5.9); await foto(0); expect((await foto(t)) === frio[i], `quadro ${t} s`).toBe(true); }
   });
 }
+
+// Nestes a pose muda a opacidade ou troca o material; o castor e a gravura entram em cartão.
+test("objetos que animam a própria opacidade não herdam a do quadro anterior", async ({ page }) => {
+  const itens: [string, string?][] = [["3d-castor-acenar"], ["3d-geral-cadeado", "inteiro"], ["3d-historia-radio-antigo"], ["3d-astronomia-supernova"], ["3d-seguranca-escudo-digital"]];
+  for (const f of new Set(["inteiro-motion.tokens.js", ...arquivos, ...arquivosDaCena({ dimensao: "3d", objetos: itens.map(([id]) => id) })])) await page.addScriptTag({ url: `http://cena.test/${f}` });
+  await page.evaluate(async (itens) => {
+    const c = ((window as any).cena = (window as any).InteiroCena.criar("#palco", { dimensao: "3d", segundos: 8, largura: 960, altura: 540 }));
+    itens.forEach(([objeto, traco], i) => { c.objeto(`o${i}`, { x: 110 + i * 185, y: 270, w: 170, h: 220, objeto, traco }); c.mostrar(`o${i}`, 0.2); c.esconder(`o${i}`, 5); });
+    c.pintar(0); await document.fonts.ready; await Promise.all(itens.map((_, i) => c.achar(`o${i}`).x3.pronto)); await new Promise((ok) => setTimeout(ok, 400));
+  }, itens);
+  const foto = async (t: number) => { await page.evaluate((t) => (window as any).cena.pintar(t), t); return (await page.locator("#palco").screenshot()).toString("base64"); };
+  const ts = [0.4, 2.4, 5.1], frio: string[] = [];
+  for (const t of ts) frio.push(await foto(t));
+  for (const [i, t] of ts.entries()) { await foto(7); await foto(0); expect((await foto(t)) === frio[i], `quadro ${t} s`).toBe(true); }
+});

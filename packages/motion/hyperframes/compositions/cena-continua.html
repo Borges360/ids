@@ -53,7 +53,7 @@
         cena.mostrar("responde", "f2:responde");
         cena.viajar("dado", "responde", "f2:responde+0,2", { some: true });
         cena.mostrar("veredito", "f2:responde+0,4");
-        cena.escrever("app", { texto: "tem o dado" }, "f2:responde+1");
+        cena.escrever("app", { texto: "tem o dado" }, "f2:responde+0,2");
         cena.mostrar(["registro", "total"], "f2:banco");
         cena.linha("registro", [1, 2], "f2:confere", { intervalo: 1.3 });
         cena.contar("total", 1, "f2:confere", { dur: 0.3 });
@@ -61,7 +61,7 @@
         // Frase 3: mesmo caminho, outro fim. Cada coisa parte de onde está.
         cena.esconder(["pede", "responde", "veredito"], "f3");
         cena.tempo("cadeado", 1.2, "f3", { dur: 0.6 });
-        cena.escrever("app", { texto: "pede de novo" }, "f3:sem");
+        cena.escrever("app", { texto: "pede de novo" }, "f3:pedido");
         cena.mostrar("barra", "f3:pedido");
         cena.escrever("veredito", "errado", "f3:chave");
         cena.mostrar("veredito", "f3:recusado");

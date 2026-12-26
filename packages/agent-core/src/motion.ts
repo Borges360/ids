@@ -90,7 +90,7 @@ export const MOTION_SCENE = {
   create: 'window.__timelines["<id>"] = InteiroCena.compor("#<id>-palco", { dimensao: "2d" | "3d", fala }, (cena) => { … })',
   speech: 'InteiroFala.criar({ cues, palavras, desde? }) lê os .cues.json e .words.json da narração. "quando" é um número em segundos ou "frase:palavra", com "#2" para a segunda vez e "+0,3" para deslocar. Palavra que não foi dita é erro.',
   contract:
-    "Cada elemento guarda o próprio estado e cada gesto parte dele; a ordem das linhas não importa e qualquer quadro pode ser pedido em qualquer ordem. Coordenadas em px do quadro, com x e y no centro do elemento. fixo: true prende à frente da câmera. No 3D, z em px traz para perto.",
+    "Cada elemento guarda o próprio estado e cada gesto parte dele; a ordem das linhas não importa e qualquer quadro pode ser pedido em qualquer ordem. Coordenadas em px do quadro, com x e y no centro do elemento. fixo: true prende à frente da câmera. No 3D, z em px traz para perto. A câmera é exceção ao limite de zoom de interface (safety.maxZoom): enquadra até 2× por padrão e gira de -40 a 40 graus, um movimento por vez.",
   start: "npx inteiro motion add cena-continua --id <nome> --out <pasta> --inserir (ou cena-continua-3d)",
   functions: [
     { name: "caixa", signature: "caixa(id, { x, y, w?, h?, titulo?, texto?, cor? })", does: "Caixa com moldura, título e texto." },

@@ -27,6 +27,21 @@ describe("inteiro motion add --inserir", () => {
     expect(html.indexOf('data-composition-id="barras"')).toBeLessThan(html.indexOf('window.__timelines["main"]'));
   });
 
+  it("copia a cena contínua com outro id, e o palco 3D carrega por último", async () => {
+    pasta = await mkdtemp(join(tmpdir(), "inteiro-motion-"));
+    const cli = (...a: string[]) => main([...a, "--cwd", pasta, "--quiet"]);
+    expect(await cli("motion", "init", "--out", "v")).toBe(0);
+    expect(await cli("motion", "add", "cena-continua-3d", "--id", "minha-cena", "--out", "v", "--inserir", "--inicio", "3")).toBe(0);
+    const cena = await readFile(join(pasta, "v/compositions/minha-cena.html"), "utf8"), html = await readFile(join(pasta, "v/index.html"), "utf8");
+    expect(cena).not.toContain("cena-continua");
+    for (const trecho of ['data-composition-id="minha-cena"', 'id="minha-cena-palco"', 'window.__timelines["minha-cena"]', 'compor("#minha-cena-palco"']) expect(cena).toContain(trecho);
+    expect(html).toMatch(/data-composition-id="minha-cena"[^>]*\s+data-start="3" data-duration="14"/);
+    const ordem = [...html.matchAll(/<script src="assets\/([^"]+)"/g)].map((m) => m[1]!);
+    expect(new Set(ordem).size).toBe(ordem.length);
+    for (const [antes, depois] of [["inteiro-pecas.js", "inteiro-cena.js"], ["inteiro-fala.js", "inteiro-cena.js"], ["vendor/three.min.js", "objetos/motor-3d.js"], ["objetos/motor-3d.js", "objetos/3d-geral.js"]] as const) expect(ordem.indexOf(antes), `${antes} antes de ${depois}`).toBeLessThan(ordem.indexOf(depois));
+    expect(ordem.at(-1)).toBe("inteiro-cena-3d.js");
+  });
+
   it("não mexe num index que não reconhece", async () => {
     expect(inserirNoIndex("<p>outro</p>", "a", [], "<div></div>")).toBeNull();
     pasta = await mkdtemp(join(tmpdir(), "inteiro-motion-"));

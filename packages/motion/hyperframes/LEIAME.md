@@ -55,7 +55,7 @@ window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dim
   cena.mover("banco", { y: 760 }, "f2:desce");      // sai de onde está; a seta acompanha
   cena.escrever("app", "Recebeu", "f2:responde");   // troca no lugar
   cena.camera("banco", "f2:perto");
-  cena.legenda();
+  if (cena.vertical) cena.legenda();                  // vídeo deitado sai com .srt, sem legenda na imagem
 });
 ```
 
@@ -63,7 +63,7 @@ window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dim
 - **Peças**: `caixa`, `ficha`, `rotulo`, `ponto`, `seta` (`poder`, `pedido`, `recusa`), `sinal`, `contador`, `barra`, `terminal`, `objeto`.
 - **Gestos**: `mostrar`, `esconder`, `mover`, `viajar`, `escrever`, `contar`, `realcar`, `linha`, `tocar`, `tempo`, `camera`, `legenda`. Todos devolvem o instante em que terminam.
 - **Coordenadas**: px do quadro, com `x` e `y` no centro. `cena.vertical` diz se o quadro é 9:16. `fixo: true` tira o elemento da câmera.
-- **Câmera**: um nome ou uma lista enquadra; `{ por: "seta" }` ou `{ por: ["a", "b"] }` percorre; `"tudo"` volta. No vertical, o alvo fica acima da legenda.
+- **Câmera**: um nome ou uma lista enquadra; `{ por: "seta" }` ou `{ por: ["a", "b"] }` percorre; `"tudo"` volta. No vertical, o alvo fica acima da legenda. O enquadramento automático vai até 2×; `zoomMaximo` muda.
 - **3D**: a mesma cena com `dimensao: "3d"`. `z` (px) traz para perto; `giro` vai de -40 a 40 graus. Itens `2d-` só entram com `fixo: true`. O castor e os traços de gravura entram num cartão virado para a câmera.
 
 Scripts, depois dos do kit: `arquivosDaCena({ dimensao, objetos })`, de `@inteiro/motion/pecas`, dá a lista na ordem.

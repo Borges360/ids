@@ -27,12 +27,18 @@
   const bloco = (q, b, i, a, o) => { const ls = b.vs[i], alto = ls.length * b.f * 1.25; ls.forEach((l, j) => escreve(q, l, o.x || 0, b.y + (b.alto - alto) / 2 + b.f * (0.98 + j * 1.25), { ...o, f: b.f, a })); };
   const dado = (...v) => JSON.stringify(v), passo = (a) => Math.round(a * 50) / 50;
 
-  /** Opacidade do grupo inteiro. O corpo é pintado antes do contorno: sem isso, a casca apareceria através dele. */
-  function apaga(grupo, a) {
-    grupo.traverse((M) => {
-      if (!M.material) return; if (M.userData.casca) M.renderOrder = 1;
-      const m = M.material, b = m.userData.base || (m.userData.base = { opacity: m.opacity, transparent: m.transparent }); m.transparent = a < 0.999 || b.transparent; m.opacity = b.opacity * a;
-    });
+  /**
+   * Opacidade do elemento inteiro. Muitos objetos do catálogo animam a própria opacidade, escrevendo no material ou
+   * trocando-o por outro na pose. Por isso todo material que já passou pela peça volta à origem antes da pose, e só depois
+   * dela a opacidade do elemento multiplica o que ficou.
+   */
+  function veu(grupo) {
+    const origem = new Map(), cada = (fn) => grupo.traverse((M) => { if (M.userData.casca) M.renderOrder = 1; if (M.material) [].concat(M.material).forEach(fn); }); // o corpo antes do contorno: sem isso, a casca apareceria através dele
+    const guarda = (m) => { if (!origem.has(m)) origem.set(m, { opacity: m.opacity, transparent: m.transparent }); };
+    return {
+      limpa() { cada(guarda); origem.forEach((o, m) => { m.opacity = o.opacity; m.transparent = o.transparent; }); },
+      cobre(a) { const usados = new Set(); cada((m) => { guarda(m); usados.add(m); }); if (a < 0.999) usados.forEach((m) => { m.transparent = true; m.opacity *= a; }); },
+    };
   }
   const semCasca = (q) => { q.traverse((M) => { if (M.userData.casca) M.visible = false; }); return q; };
   /** Placa com moldura lisa: um corpo e, atrás da face, a borda na cor do token. Devolve moldar(estado), que cuida de cor e espessura. */
@@ -115,16 +121,16 @@
     const nitido = Math.min(3, r.zoomMaximo() * 1.25), centrado = (p) => [p[0] - W / 2, p[1] - H / 2, p[2]];
     const nos = [...r.elementos.values()].filter((e) => !e.fixo).map((e) => {
       const k = m3.oficina({ tema: "noite" }), m = r.medida(e), fora = new T.Group(); fora.add(k.raiz); cena.add(fora);
-      return { e, k, fora, pinta: PECAS[e.tipo](e, m, k, C, Math.min(4, nitido * zoomDe(e)), e.tipo === "contador" || e.tipo === "barra" ? r.formato(e) : null) };
+      return { e, k, fora, luz: veu(fora), pinta: PECAS[e.tipo](e, m, k, C, Math.min(4, nitido * zoomDe(e)), e.tipo === "contador" || e.tipo === "barra" ? r.formato(e) : null) };
     });
     const pintar = (t) => {
       const c = r.estadoDaCamera(t), dist = H / 2 / U / tg / c.zoom, gi = rad(c.giro), inc = rad(c.inclinacao), alvo = new T.Vector3((c.x - W / 2) / U, -(c.y - H / 2) / U, 0);
       cam.position.set(alvo.x + dist * Math.sin(gi) * Math.cos(inc), alvo.y + dist * Math.sin(inc), alvo.z + dist * Math.cos(gi) * Math.cos(inc)); cam.lookAt(alvo); cam.updateMatrixWorld();
-      nos.forEach(({ e, fora, pinta }) => {
+      nos.forEach(({ e, fora, luz, pinta }) => {
         const s = r.estado(e, t); fora.visible = s.opacidade > 0.001; if (!fora.visible) return;
         if (e.tipo === "seta") { const p = s.percurso; s.percurso = caminho(p.entre(0, p.total).map(centrado)); }
         else { fora.position.set((s.x - W / 2) / U, -(s.y - H / 2) / U, s.z / U); fora.rotation.z = rad(-s.giro); fora.scale.setScalar(Math.max(0.001, s.escala)); }
-        pinta(s, cam); apaga(fora, s.opacidade); if (e.tipo === "seta") fora.traverse((M) => { if (M.userData.a !== undefined) M.material.opacity *= M.userData.a; });
+        luz.limpa(); pinta(s, cam); luz.cobre(s.opacidade); if (e.tipo === "seta") fora.traverse((M) => { if (M.userData.a !== undefined) M.material.opacity *= M.userData.a; });
       });
       // O renderizador é um só na página: os cartões acima já foram pintados com ele quando o mundo é desenhado.
       const R = m3.renderizador(), tam = R.getSize(new T.Vector2()); if (tam.x !== W || tam.y !== H) R.setSize(W, H, false); R.setClearColor(0x000000, 0); R.render(cena, cam); const q = tela.getContext("2d"); q.clearRect(0, 0, W, H); q.drawImage(R.domElement, 0, 0, W, H);
