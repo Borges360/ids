@@ -209,4 +209,291 @@ export const mecanismos = [
         cena.fazer("publica", "abrir", 5.6);
       }],
     ]),
+  m("cofre", ["Cofre com gavetas", "Vault with drawers"], ["Gavetas que se abrem, guardam o que entra, devolvem e são trancadas.", "Drawers that open, store what goes in, give it back and get locked."], "Chaves, segredos, banco de dados, estoque, arquivo.",
+    "gavetas (lista de textos), nome, w, gh, cor", { abrir: "n", fechar: "n", guardar: "quem, n", tirar: "quem, n, ate", trancar: "", destrancar: "", trocar: "n, texto, cor?" }, [
+      ["Guardar uma chave", "Storing a key", 9, (cena) => {
+        cena.cofre("cofre", { x: 780, y: 337, nome: "Cofre", gavetas: ["chaves", "senhas", "certificados"] });
+        cena.ficha("chave", { x: 240, y: 337, texto: "chave nova" });
+        cena.mostrar(["cofre", "chave"], 0.2);
+        cena.fazer("cofre", "guardar", 1.6, { quem: "chave", n: "chaves" });
+        cena.fazer("cofre", "trancar", 4);
+      }],
+      ["Estoque da farmácia", "Pharmacy stock", 9, (cena) => {
+        cena.cofre("estoque", { x: 780, y: 337, w: 400, nome: "Estoque", gavetas: ["soro: 12", "gaze: 40", "luvas: 8"] });
+        cena.ficha("pedido", { x: 240, y: 337, texto: "1 soro", visivel: false });
+        cena.mostrar("estoque", 0.2);
+        cena.fazer("estoque", "tirar", 1.6, { quem: "pedido", n: 1, ate: [240, 337] });
+        cena.fazer("estoque", "trocar", 4, { n: 1, texto: "soro: 11" });
+      }],
+      ["Arquivo de cartório", "Registry archive", 9, (cena) => {
+        cena.cofre("arquivo", { x: 780, y: 337, w: 380, nome: "Arquivo", gavetas: ["nascimento", "casamento", "imóveis", "empresas"] });
+        cena.ficha("escritura", { x: 240, y: 337, texto: "escritura" });
+        cena.mostrar(["arquivo", "escritura"], 0.2);
+        cena.fazer("arquivo", "abrir", 1.2, { n: "empresas" });
+        cena.fazer("arquivo", "fechar", 2.4, { n: "empresas" });
+        cena.fazer("arquivo", "guardar", 3.6, { quem: "escritura", n: "imóveis" });
+      }],
+    ]),
+  m("equacao", ["Equação montada", "Built equation"], ["Uma fórmula que se monta termo a termo; cada termo ganha uma nota ou vira o seu valor.", "A formula built term by term; each term gets a note or turns into its value."], "Fórmula, regra, condição, conta, definição.",
+    "termos (textos ou { texto, id, cor, ou, expoente }), notas (reserva o lugar das notas), fechada, f, vao, w", { montar: "intervalo?", explicar: "termo, texto, acima?", trocar: "termo, texto" }, [
+      ["Juros compostos", "Compound interest", 10, (cena) => {
+        cena.equacao("juros", { x: 600, y: 337, fechada: true, notas: true, f: 68, vao: 14, termos: ["total", "=", { texto: "valor", ou: ["1000"] }, "×", "(1 +", { texto: "taxa", ou: ["0,01"] }, ")", { texto: "meses", expoente: true }] });
+        cena.mostrar("juros", 0);
+        cena.fazer("juros", "montar", 0.3);
+        cena.fazer("juros", "explicar", 3.2, { termo: "taxa", texto: "por mês" });
+        cena.fazer("juros", "explicar", 4.8, { termo: "meses", texto: "é o expoente", acima: true });
+        cena.fazer("juros", "trocar", 6.6, { termo: "valor", texto: "1000" });
+        cena.fazer("juros", "trocar", 7.6, { termo: "taxa", texto: "0,01" });
+      }],
+      ["Quando aceitar um login", "When to accept a login", 9, (cena) => {
+        cena.equacao("aceito", { x: 600, y: 337, notas: true, f: 60, termos: ["aceito", "=", "senha", "e", "código", "e", "prazo"] });
+        cena.mostrar("aceito", 0.2);
+        cena.fazer("aceito", "explicar", 1.6, { termo: "senha", texto: "algo que sei" });
+        cena.fazer("aceito", "explicar", 3.2, { termo: "código", texto: "algo que tenho", acima: true });
+        cena.fazer("aceito", "explicar", 4.8, { termo: "prazo", texto: "ainda vale" });
+      }],
+      ["Velocidade média", "Average speed", 9, (cena) => {
+        cena.equacao("media", { x: 600, y: 337, fechada: true, notas: true, f: 76, termos: [{ texto: "velocidade", ou: ["80 km/h"] }, "=", { texto: "distância", ou: ["240 km"] }, "÷", { texto: "tempo", ou: ["3 h"] }] });
+        cena.mostrar("media", 0);
+        cena.fazer("media", "montar", 0.3, { intervalo: 0.35 });
+        cena.fazer("media", "trocar", 3.4, { termo: "distância", texto: "240 km" });
+        cena.fazer("media", "trocar", 4.4, { termo: "tempo", texto: "3 h" });
+        cena.fazer("media", "trocar", 5.8, { termo: "velocidade", texto: "80 km/h" });
+      }],
+    ]),
+  m("anel", ["Anel", "Ring"], ["Casas em círculo e um ponteiro que anda, dá a volta e para.", "Cells in a circle and a pointer that moves, wraps around and stops."], "Aritmética do relógio, rodízio, ciclo, calendário.",
+    "casas (quantidade ou lista), r, inicio, centro, cor", { andar: "passos, dur?, cor?", marcar: "casa, cor?", apagar: "" }, [
+      ["Contas módulo 12", "Arithmetic modulo 12", 9, (cena) => {
+        cena.anel("doze", { x: 600, y: 337, r: 270, casas: 12, inicio: 9, centro: true });
+        cena.mostrar("doze", 0.2);
+        cena.fazer("doze", "marcar", 1, { casa: 9 });
+        cena.fazer("doze", "andar", 2.2, { passos: 5, cor: "ok" });
+      }],
+      ["Rodízio da louça", "Dishwashing rota", 9, (cena) => {
+        cena.anel("louca", { x: 600, y: 337, r: 270, casas: ["Ana", "Beto", "Caio", "Duda"], cor: "info" });
+        cena.mostrar("louca", 0.2);
+        cena.fazer("louca", "marcar", 0.9, { casa: "Ana" });
+        cena.fazer("louca", "apagar", 2.4);
+        cena.fazer("louca", "andar", 2.6, { passos: 1 });
+        cena.fazer("louca", "apagar", 4.6);
+        cena.fazer("louca", "andar", 4.8, { passos: 1 });
+      }],
+      ["As estações do ano", "The seasons", 9, (cena) => {
+        cena.anel("ano", { x: 600, y: 337, r: 280, casas: ["verão", "outono", "inverno", "primavera"], cor: "alerta" });
+        cena.mostrar("ano", 0.2);
+        cena.fazer("ano", "andar", 1.4, { passos: 2, dur: 1.6, cor: "info" });
+        cena.fazer("ano", "andar", 4.6, { passos: 2, dur: 1.6 });
+      }],
+    ]),
+  m("curva", ["Curva com ponto", "Curve with a point"], ["Uma função que se desenha, muda de forma e tem um ponto que anda por ela.", "A function that draws itself, changes shape and has a point moving along it."], "Crescimento, custo, distribuição, tendência, física.",
+    "fn (x => y), depois (lista de fn), de, ate, min, max, w, h, em, eixoX, eixoY, desenhada, cor", { desenhar: "dur?", andar: "x, dur?", area: "de?, ate?, cor?, dur?", trocar: "dur?", marcar: "x, texto?, cor?" }, [
+      ["Custo de uma busca", "Cost of a search", 10, (cena) => {
+        cena.curva("custo", { x: 600, y: 337, w: 860, h: 420, ate: 100, max: 100, fn: (x) => x, depois: [(x) => Math.log2(x + 1) * 6], eixoX: "itens", eixoY: "passos" });
+        cena.mostrar("custo", 0.2);
+        cena.fazer("custo", "andar", 2, { x: 80 });
+        cena.fazer("custo", "trocar", 4.6);
+        cena.fazer("custo", "marcar", 6.6, { x: 80, texto: "80 itens" });
+      }],
+      ["Altura de uma bola", "Height of a ball", 9, (cena) => {
+        cena.curva("bola", { x: 600, y: 337, w: 860, h: 420, ate: 4, max: 22, fn: (x) => 20 * x - 5 * x * x, eixoX: "segundos", eixoY: "metros", cor: "info" });
+        cena.mostrar("bola", 0.2);
+        cena.fazer("bola", "andar", 1.8, { x: 2, dur: 1.6 });
+        cena.fazer("bola", "marcar", 3.6, { x: 2, texto: "ponto mais alto" });
+        cena.fazer("bola", "andar", 5.2, { x: 4, dur: 1.6 });
+      }],
+      ["Tempo de espera", "Waiting time", 9, (cena) => {
+        cena.curva("espera", { x: 600, y: 337, w: 860, h: 420, ate: 30, max: 1.15, fn: (x) => Math.exp(-((x - 12) ** 2) / 40), eixoX: "minutos", eixoY: "pessoas", cor: "ok" });
+        cena.mostrar("espera", 0.2);
+        cena.fazer("espera", "marcar", 2, { x: 18, texto: "18 min" });
+        cena.fazer("espera", "area", 3.4, { de: 0, ate: 18 });
+        cena.fazer("espera", "area", 5.4, { de: 18, ate: 30, cor: "perigo" });
+      }],
+    ]),
+  m("area", ["Área que cresce", "Growing area"], ["Duas medidas que se multiplicam; o total acompanha.", "Two quantities multiplied together; the total follows."], "Preço por quantidade, combinações, tempo por pessoas, superfície.",
+    "maxX, maxY, vx, vy, w, h, eixoX, eixoY, total (false tira), casas, prefixo, sufixo, cor", { crescer: "x?, y?, dur?" }, [
+      ["Combinações de senha", "Password combinations", 8, (cena) => {
+        cena.area("senhas", { x: 600, y: 350, w: 760, h: 400, maxX: 26, maxY: 26, vx: 10, vy: 10, eixoX: "1ª letra", eixoY: "2ª letra", sufixo: " pares" });
+        cena.mostrar("senhas", 0.2);
+        cena.fazer("senhas", "crescer", 1.6, { x: 26 });
+        cena.fazer("senhas", "crescer", 4, { y: 26 });
+      }],
+      ["Conta do restaurante", "Restaurant bill", 8, (cena) => {
+        cena.area("conta", { x: 600, y: 350, w: 760, h: 400, maxX: 8, maxY: 60, vx: 2, vy: 45, eixoX: "pessoas", eixoY: "preço por pessoa", prefixo: "R$ ", cor: "ok" });
+        cena.mostrar("conta", 0.2);
+        cena.fazer("conta", "crescer", 1.8, { x: 6 });
+        cena.fazer("conta", "crescer", 4.2, { y: 30 });
+      }],
+      ["Pintar uma parede", "Painting a wall", 8, (cena) => {
+        cena.area("parede", { x: 600, y: 350, w: 760, h: 400, maxX: 6, maxY: 3, vx: 1, vy: 3, eixoX: "largura (m)", eixoY: "altura (m)", sufixo: " m²", cor: "info" });
+        cena.mostrar("parede", 0.2);
+        cena.fazer("parede", "crescer", 1.8, { x: 5, dur: 2 });
+      }],
+    ]),
+  m("copias", ["Cópias", "Copies"], ["Um original que se espalha; cada cópia pode envelhecer ou ser anulada.", "An original that spreads; each copy can go stale or be voided."], "Cache, réplica, backup, chave copiada, documento distribuído.",
+    "original, lugares (lista), nome, cw, vao, cor", { copiar: "n?, texto?, intervalo?", anular: "n", trocar: "n, texto, cor?", mudarOriginal: "texto" }, [
+      ["Cache desatualizado", "Stale cache", 9, (cena) => {
+        cena.copias("preco", { x: 600, y: 337, nome: "banco", original: "R$ 10", lugares: ["cache", "celular", "relatório"] });
+        cena.mostrar("preco", 0.2);
+        cena.fazer("preco", "copiar", 1.2);
+        cena.fazer("preco", "mudarOriginal", 3.6, { texto: "R$ 12" });
+        cena.fazer("preco", "trocar", 5.2, { n: "cache", texto: "R$ 12", cor: "ok" });
+      }],
+      ["Chave de casa", "House key", 9, (cena) => {
+        cena.copias("chave", { x: 600, y: 337, nome: "dona da casa", original: "chave", lugares: ["filha", "vizinho", "diarista"] });
+        cena.mostrar("chave", 0.2);
+        cena.fazer("chave", "copiar", 1.2, { n: "filha" });
+        cena.fazer("chave", "copiar", 2.2, { n: "vizinho" });
+        cena.fazer("chave", "copiar", 3.2, { n: "diarista" });
+        cena.fazer("chave", "anular", 5.4, { n: "vizinho" });
+      }],
+      ["Boato que muda", "A rumor that changes", 9, (cena) => {
+        cena.copias("boato", { x: 600, y: 337, cw: 260, nome: "o que foi dito", original: "vai chover", lugares: ["1ª pessoa", "2ª pessoa", "3ª pessoa"] });
+        cena.mostrar("boato", 0.2);
+        cena.fazer("boato", "copiar", 1.2, { intervalo: 0.8 });
+        cena.fazer("boato", "trocar", 4, { n: 2, texto: "vai ventar" });
+        cena.fazer("boato", "trocar", 5.2, { n: 3, texto: "vai alagar", cor: "perigo" });
+      }],
+    ]),
+  m("comparacao", ["Comparação lado a lado", "Side by side"], ["Dois lados conferidos linha a linha: igual ou diferente.", "Two sides checked line by line: equal or different."], "Antes e depois, dois planos, original e adulterado, esperado e recebido.",
+    "a e b ({ titulo, itens }), w, passo, mono, fechada", { abrir: "n?, intervalo?", conferir: "n?, igual?, intervalo?", trocar: "lado, n, texto" }, [
+      ["Resumo de um arquivo", "File checksum", 9, (cena) => {
+        cena.comparacao("resumo", { x: 600, y: 337, mono: true, a: { titulo: "Publicado", itens: ["9f2c", "a71b", "04de"] }, b: { titulo: "Baixado", itens: ["9f2c", "a71b", "04de"] } });
+        cena.mostrar("resumo", 0.2);
+        cena.fazer("resumo", "conferir", 1.2);
+        cena.fazer("resumo", "trocar", 4, { lado: "b", n: 2, texto: "c33e" });
+        cena.fazer("resumo", "conferir", 5.4, { n: 2 });
+      }],
+      ["Dois planos de celular", "Two phone plans", 8, (cena) => {
+        cena.comparacao("planos", { x: 600, y: 337, fechada: true, a: { titulo: "Básico", itens: ["10 GB", "ligações livres", "sem viagem"] }, b: { titulo: "Completo", itens: ["40 GB", "ligações livres", "com viagem"] } });
+        cena.mostrar("planos", 0.2);
+        cena.fazer("planos", "abrir", 0.8, { intervalo: 0.8 });
+        cena.fazer("planos", "conferir", 4, { n: 2 });
+      }],
+      ["Lista de compras", "Shopping list", 9, (cena) => {
+        cena.comparacao("compras", { x: 600, y: 337, a: { titulo: "Pedido", itens: ["arroz", "feijão", "café", "leite"] }, b: { titulo: "Entregue", itens: ["arroz", "feijão", "chá", "leite"] } });
+        cena.mostrar("compras", 0.2);
+        cena.fazer("compras", "conferir", 1.4, { intervalo: 0.9 });
+      }],
+    ]),
+  m("fila", ["Fila com vagas", "Queue with slots"], ["Quem chega espera; quem é atendido abre lugar e a fila anda.", "Arrivals wait; serving someone frees a spot and the line moves."], "Processador, atendimento, tarefas, pedidos, trânsito.",
+    "lugares, vagas, nome, nomeDaVaga, lado, vw", { chegar: "quem?, cor?", atender: "", sair: "vaga?" }, [
+      ["Tarefas de um servidor", "Server jobs", 10, (cena) => {
+        cena.fila("tarefas", { x: 640, y: 337, lugares: 5, vagas: 2, nome: "espera", nomeDaVaga: "2 processos" });
+        cena.mostrar("tarefas", 0.2);
+        ["A", "B", "C", "D"].forEach((quem, i) => cena.fazer("tarefas", "chegar", 0.8 + i * 0.5, { quem }));
+        cena.fazer("tarefas", "atender", 3.2);
+        cena.fazer("tarefas", "atender", 4.2);
+        cena.fazer("tarefas", "sair", 6, { vaga: 1 });
+        cena.fazer("tarefas", "atender", 7);
+      }],
+      ["Pronto-socorro", "Emergency room", 9, (cena) => {
+        cena.fila("socorro", { x: 640, y: 337, lugares: 4, lado: 130, nome: "sala de espera", nomeDaVaga: "médica" });
+        cena.mostrar("socorro", 0.2);
+        cena.fazer("socorro", "chegar", 0.8, { quem: "Rui" });
+        cena.fazer("socorro", "chegar", 1.5, { quem: "Lia" });
+        cena.fazer("socorro", "chegar", 2.2, { quem: "Téo", cor: "perigo" });
+        cena.fazer("socorro", "atender", 3.6);
+        cena.fazer("socorro", "sair", 5.4);
+        cena.fazer("socorro", "atender", 6.2);
+      }],
+      ["Caixa do mercado", "Grocery checkout", 9, (cena) => {
+        cena.fila("caixa", { x: 640, y: 337, lugares: 6, lado: 96, nome: "fila", nomeDaVaga: "caixa 3" });
+        cena.mostrar("caixa", 0.2);
+        [1, 2, 3, 4, 5].forEach((quem, i) => cena.fazer("caixa", "chegar", 0.7 + i * 0.35, { quem, cor: "info" }));
+        cena.fazer("caixa", "atender", 3.4);
+        cena.fazer("caixa", "sair", 5);
+        cena.fazer("caixa", "atender", 5.8);
+      }],
+    ]),
+  m("grafo", ["Grafo de dependências", "Dependency graph"], ["Quem depende de quem: liga na ordem certa e mostra o que cai junto.", "What depends on what: starts in the right order and shows what falls together."], "Serviços, tarefas, receitas, matérias de um curso.",
+    "nos ({ nome: [de quem depende] }), direcao (\"linha\" ou \"coluna\"), w, h, bw, bh", { acender: "no?, cor?, intervalo?", falhar: "no, cascata?", apagar: "" }, [
+      ["Serviços de uma loja", "Store services", 10, (cena) => {
+        cena.grafo("loja", { x: 600, y: 337, h: 440, bw: 220, nos: { Banco: [], Fila: [], Pedidos: ["Banco", "Fila"], Estoque: ["Banco"], Site: ["Pedidos", "Estoque"] } });
+        cena.mostrar("loja", 0.2);
+        cena.fazer("loja", "acender", 1.6);
+        cena.fazer("loja", "falhar", 5, { no: "Fila" });
+      }],
+      ["Fazer um bolo", "Baking a cake", 9, (cena) => {
+        cena.grafo("bolo", { x: 600, y: 337, h: 440, bw: 200, nos: { Comprar: [], Forno: [], Massa: ["Comprar"], Assar: ["Massa", "Forno"], Servir: ["Assar"] } });
+        cena.mostrar("bolo", 0.2);
+        cena.fazer("bolo", "acender", 1.8, { intervalo: 1.1 });
+      }],
+      ["Matérias do curso", "Course subjects", 9, (cena) => {
+        cena.grafo("curso", { x: 600, y: 337, direcao: "coluna", w: 900, bw: 250, nos: { "Cálculo 1": [], "Física 1": [], "Cálculo 2": ["Cálculo 1"], "Física 2": ["Física 1", "Cálculo 1"], Circuitos: ["Cálculo 2", "Física 2"] } });
+        cena.mostrar("curso", 0.2);
+        cena.fazer("curso", "acender", 1.6, { no: "Física 1" });
+        cena.fazer("curso", "falhar", 3.6, { no: "Cálculo 1" });
+      }],
+    ]),
+  m("estados", ["Máquina de estados", "State machine"], ["Em que situação algo está e quais mudanças são permitidas.", "What state something is in and which changes are allowed."], "Pedido, conexão, semáforo, documento, matéria.",
+    "estados (lista de 2 a 6), passagens ([de, para, texto?, curva?]), inicial, forma (\"linha\" ou \"anel\"), w, h, bw", { ir: "para, cor?", negar: "" }, [
+      ["Pedido de uma loja", "Store order", 10, (cena) => {
+        cena.estados("pedido", { x: 600, y: 337, estados: ["aberto", "pago", "enviado"], passagens: [["aberto", "pago", "paga"], ["pago", "enviado", "despacha"]] });
+        cena.mostrar("pedido", 0.2);
+        cena.fazer("pedido", "negar", 1.6);
+        cena.fazer("pedido", "ir", 3.4, { para: "pago" });
+        cena.fazer("pedido", "ir", 6, { para: "enviado", cor: "ok" });
+      }],
+      ["Semáforo", "Traffic light", 9, (cena) => {
+        cena.estados("sinal", { x: 600, y: 337, forma: "anel", w: 860, h: 460, estados: ["verde", "amarelo", "vermelho"], passagens: [["verde", "amarelo"], ["amarelo", "vermelho"], ["vermelho", "verde"]] });
+        cena.mostrar("sinal", 0.2);
+        cena.fazer("sinal", "ir", 1.6, { para: "amarelo", cor: "alerta" });
+        cena.fazer("sinal", "ir", 3.8, { para: "vermelho", cor: "perigo" });
+        cena.fazer("sinal", "ir", 6, { para: "verde", cor: "ok" });
+      }],
+      ["Água", "Water", 9, (cena) => {
+        cena.estados("agua", { x: 600, y: 337, bw: 210, estados: ["gelo", "líquida", "vapor"], inicial: "líquida", passagens: [["gelo", "líquida", "derrete"], ["líquida", "gelo", "congela"], ["líquida", "vapor", "ferve"], ["vapor", "líquida", "condensa"]] });
+        cena.mostrar("agua", 0.2);
+        cena.fazer("agua", "ir", 1.6, { para: "vapor", cor: "perigo" });
+        cena.fazer("agua", "ir", 3.8, { para: "líquida" });
+        cena.fazer("agua", "ir", 6, { para: "gelo", cor: "info" });
+      }],
+    ]),
+  m("camadas", ["Pilha de camadas", "Layer stack"], ["Camadas que se empilham, se afastam para mostrar o meio e saem.", "Layers that stack up, spread apart to show the middle, and leave."], "Arquitetura, defesa, rede, solo, sanduíche.",
+    "itens (textos ou { texto, cor }, de baixo para cima), visiveis, w, ch, vao, folga", { empilhar: "n?", tirar: "n", abrir: "", fechar: "" }, [
+      ["Camadas de um sistema", "System layers", 10, (cena) => {
+        cena.camadas("sistema", { x: 600, y: 337, visiveis: 1, itens: ["Máquina", "Sistema", "Programa", { texto: "Tela", cor: "escolha" }] });
+        cena.mostrar("sistema", 0.2);
+        cena.fazer("sistema", "empilhar", 1.2);
+        cena.fazer("sistema", "empilhar", 2.2);
+        cena.fazer("sistema", "empilhar", 3.2);
+        cena.fazer("sistema", "abrir", 5);
+        cena.fazer("sistema", "fechar", 7.6);
+      }],
+      ["Solo de um terreno", "Soil layers", 8, (cena) => {
+        cena.camadas("solo", { x: 600, y: 337, w: 640, ch: 84, vao: 4, itens: [{ texto: "rocha", cor: "neutro" }, { texto: "areia", cor: "alerta" }, { texto: "terra", cor: "ok" }] });
+        cena.mostrar("solo", 0.2);
+        cena.fazer("solo", "abrir", 1.8);
+        cena.realcar("solo.2", 3.4, { por: 1.6 });
+        cena.fazer("solo", "fechar", 5.6);
+      }],
+      ["Proteções de uma conta", "Account protections", 8, (cena) => {
+        cena.camadas("conta", { x: 540, y: 337, itens: ["senha", "código no celular", "aviso de acesso"] });
+        cena.mostrar("conta", 0.2);
+        cena.fazer("conta", "tirar", 2, { n: "código no celular" });
+        cena.realcar("conta.1", 3.8, { cor: "perigo" });
+      }],
+    ]),
+  m("arvore", ["Árvore", "Tree"], ["Um todo que se abre em ramos; um caminho acende e um ramo é podado.", "A whole that opens into branches; a path lights up and a branch is pruned."], "Decisão, pastas, busca, organograma, classificação.",
+    "raiz, ramos (textos ou { texto, id, ramos }), niveis, bw, bh, vao", { abrir: "nivel?", caminho: "ate, cor?", podar: "no" }, [
+      ["Decidir um conserto", "Deciding on a repair", 9, (cena) => {
+        cena.arvore("conserto", { x: 600, y: 337, niveis: 1, raiz: "Quebrou?", ramos: [{ texto: "na garantia", ramos: ["loja troca", "loja conserta"] }, { texto: "fora dela", ramos: ["consertar", "comprar"] }] });
+        cena.mostrar("conserto", 0.2);
+        cena.fazer("conserto", "abrir", 1);
+        cena.fazer("conserto", "abrir", 2.6);
+        cena.fazer("conserto", "podar", 4.6, { no: "na garantia" });
+        cena.fazer("conserto", "caminho", 5.8, { ate: "consertar" });
+      }],
+      ["Pastas de um projeto", "Project folders", 8, (cena) => {
+        cena.arvore("pastas", { x: 600, y: 337, raiz: "projeto", ramos: [{ texto: "fontes", ramos: ["telas", "dados"] }, { texto: "testes" }, { texto: "textos", ramos: ["guia"] }] });
+        cena.mostrar("pastas", 0.2);
+        cena.fazer("pastas", "caminho", 2.4, { ate: "dados", cor: "escolha" });
+      }],
+      ["Classificar um animal", "Classifying an animal", 9, (cena) => {
+        cena.arvore("bicho", { x: 600, y: 337, raiz: "tem ossos?", ramos: [{ texto: "sim", ramos: ["mamífero", "ave", "peixe"] }, { texto: "não", ramos: ["inseto", "molusco"] }] });
+        cena.mostrar("bicho", 0.2);
+        cena.fazer("bicho", "podar", 2.2, { no: "não" });
+        cena.fazer("bicho", "caminho", 3.6, { ate: "ave" });
+      }],
+    ]),
 ];

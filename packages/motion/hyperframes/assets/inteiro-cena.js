@@ -324,7 +324,7 @@
         medida(e); return marca(at + Math.max(0, cs.length - 1) * passo + dur);
       },
       /** Pede a um mecanismo um dos verbos dele: fazer("token", "lacrar", "f2:assina"). dados: o que o verbo recebe. */
-      fazer(id, verbo, ref, dados) { const e = achar(id); if (!e.mec) throw erro(`"${id}" não é um mecanismo. Peças simples usam mostrar, mover, escrever…`); const v = e.mec.def.verbos && e.mec.def.verbos[verbo]; if (!v) throw erro(`${e.mec.nome} "${id}" não sabe "${verbo}". Verbos: ${Object.keys(e.mec.def.verbos || {}).join(", ") || "nenhum"}.`); const at = quando(ref), f = v(e.mec.c, at, dados || {}); return marca(num(f) ? f : at + D.normal); },
+      fazer(id, verbo, ref, dados) { const e = achar(id); if (!e.mec) throw erro(`"${id}" não é um mecanismo. Peças simples usam mostrar, mover, escrever…`); const v = e.mec.def.verbos && e.mec.def.verbos[verbo]; if (!v) throw erro(`${e.mec.nome} "${id}" não sabe "${verbo}". Verbos: ${Object.keys(e.mec.def.verbos || {}).join(", ") || "nenhum"}.`); const at = quando(ref), f = v(e.mec.c, at, dados || {}); e.usado = verbo; return marca(num(f) ? f : at + D.normal); },
       /** Troca o texto no lugar. texto: um valor, ou { titulo, texto } na caixa. No sinal, "certo" ou "errado". */
       escrever(id, texto, ref) {
         const e = achar(id), at = quando(ref); if (e.mec) { const n = e.mec.def.texto, ps = texto !== null && typeof texto === "object" ? texto : n ? { [n]: texto } : null; if (!ps) throw erro(`diga que parte de "${id}" muda: escrever("${id}", { parte: "texto" }, …).`); return Math.max(...Object.entries(ps).map(([q, v]) => api.escrever(`${id}.${q}`, v, ref))); }
@@ -532,6 +532,7 @@
       pintar: { value: (t) => {
         agora = t;
         if (!mundo) { // o palco nasce no primeiro quadro, quando a cena inteira já foi escrita
+          [...ordenados(r, false), ...ordenados(r, true)].forEach(({ pai: p }) => { if (p && p.usado && !p.opacidade.v0 && !p.opacidade.segs.length) throw erro(`"${p.id}" recebeu "${p.usado}", mas nunca aparece. Chame cena.mostrar("${p.id}", quando) antes.`); });
           const raiz = P.caixa({ position: "absolute", left: "0", top: "0", width: `${largura}px`, height: `${altura}px`, overflow: "hidden", ...(o.fundo === false ? {} : { background: "var(--in-color-background-canvas)" }) }, no); if (getComputedStyle(no).position === "static") no.style.position = "relative";
           mundo = palcos[dim](r, raiz, () => mundo(agora)); topo = frente(r, raiz);
         }
