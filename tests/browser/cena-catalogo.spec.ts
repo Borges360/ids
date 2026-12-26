@@ -79,5 +79,9 @@ test("a página do catálogo monta só o que aparece, e troca de assunto e de pa
   await expect(quadro).toHaveCount(0);
   expect(await quadros.count()).toBeLessThanOrEqual(4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  // Trocar de idioma redesenha a página por outro caminho: as prévias precisam voltar.
+  const idioma = page.locator("select").filter({ has: page.locator('option[value="pt-BR"]') }).first();
+  await idioma.selectOption((await idioma.inputValue()) === "en" ? "pt-BR" : "en");
+  await expect.poll(() => quadros.count()).toBeGreaterThan(0);
   expect(falhas).toEqual([]);
 });

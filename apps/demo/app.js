@@ -273,6 +273,7 @@ function refreshLocaleChrome() {
     renderPage(page, group);
     buildToc();
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
+    bindCena(article);
     bindObjetos(article, activeLocale);
     void bindExamples();
     if (filterValue !== undefined) {
