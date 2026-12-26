@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/motion",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "INTEIRO Motion: linguagem de movimento para vídeo, tokens de vídeo e kit HyperFrames na identidade INTEIRO",
   "license": "MIT",
   "type": "module",
@@ -12,6 +12,10 @@
     "./pecas": {
       "types": "./src/pecas.d.ts",
       "default": "./src/pecas.js"
+    },
+    "./cena": {
+      "types": "./src/mecanismos.d.ts",
+      "default": "./src/mecanismos.js"
     },
     "./objetos": {
       "types": "./src/objetos.d.ts",

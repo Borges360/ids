@@ -2,6 +2,8 @@
 // Uma fonte para os dois idiomas: cada seção é uma função de t(pt, en). Os números vêm de @inteiro/motion,
 // pela cópia gerada motion-data.js: o site publicado só serve apps/demo.
 import { esc } from "./format.js";
+import { roteiro as roteiroDaCena } from "./cena-exemplo.js";
+import { codigoDoExemplo, itensDaCena } from "./cena-catalogo.js";
 import {
   FPS, UI_TO_VIDEO, durations, easings, formats, hold, holdFor, loudness, safety, seconds, stagger, typeScale, voices,
 } from "./motion-data.js";
@@ -33,6 +35,20 @@ function stage(t, { title, note, inner, cls = "", format, cycle }) {
   if (cycle) attrs.push(`style="--in-mo-cycle:${cycle}"`);
   return `<figure class="in-mo-figure"><div ${attrs.join(" ")}><div class="in-mo-frame" aria-hidden="true">${inner}</div></div><figcaption><span><strong>${title}</strong> · ${note}</span><button type="button" class="in-mo-toggle" data-mo-toggle aria-pressed="false" data-on="${t("Pausar", "Pause")}" data-off="${t("Reproduzir", "Play")}">${t("Pausar", "Pause")}</button></figcaption></figure>`;
 }
+/** Cena contínua tocando de verdade: o iframe isola as cores do vídeo do tema da página. */
+const cenaAoVivo = (t, palco) => stage(t, { title: t(`Palco ${palco.toUpperCase()}`, `${palco.toUpperCase()} stage`), note: `cena-continua${palco === "3d" ? "-3d" : ""}.html · 14 s`, inner: `<iframe class="in-mo-cena" src="${new URL(`../kit/cena.html?palco=${palco}`, import.meta.url).href}" title="${t("Cena contínua", "Continuous scene")} ${palco.toUpperCase()}" tabindex="-1" loading="lazy"></iframe>` });
+/** Um item do catálogo de cena. A prévia só é montada quando aparece na tela (apps/demo/cena.js). */
+function cartaoDeCena(t, x) {
+  const nome = t(x.nome.pt, x.nome.en), inicial = Math.max(0, x.exemplos.findIndex((s) => s.comObjetos)), e = x.exemplos[inicial], assunto = (s) => t(s.assunto.pt, s.assunto.en), modelo = x.grupo === "modelo";
+  const verbos = Object.entries(x.verbos).map(([v, dados]) => `<li><code>${esc(v)}</code>${dados ? `: ${esc(dados)}` : ""}</li>`).join("");
+  return `<article class="cena-cartao" data-cena-item="${x.item}"><h3 id="${x.item}">${nome}</h3><p>${t(x.descricao.pt, x.descricao.en)}</p>
+<figure class="in-mo-figure"><div class="in-mo-stage" data-in-theme="dark" role="img" aria-label="${esc(`${nome}. ${t(x.descricao.pt, x.descricao.en)}`)}"><div class="in-mo-frame" aria-hidden="true" data-cena-palco></div></div><figcaption><span class="in-voice-machine">${x.item}</span><button type="button" class="in-mo-toggle" data-mo-toggle aria-pressed="false" aria-label="${esc(t(`Pausar ou reproduzir: ${nome}`, `Pause or play: ${nome}`))}" data-on="${t("Pausar", "Pause")}" data-off="${t("Reproduzir", "Play")}">${t("Pausar", "Pause")}</button></figcaption></figure>
+<div class="cena-escolhas">${x.exemplos.length > 1 ? `<label class="in-field"><span class="in-field__label">${t("Assunto", "Subject")}</span><select class="in-input" data-cena-assunto>${x.exemplos.map((s, i) => `<option value="${i}"${i === inicial ? " selected" : ""}>${esc(assunto(s))}</option>`).join("")}</select></label>` : ""}<label class="in-field"><span class="in-field__label">${t("Palco", "Stage")}</span><select class="in-input" data-cena-dimensao><option value="2d">2D</option><option value="3d">3D</option></select></label></div>
+<details><summary>${t("Código e opções", "Code and options")}</summary>${codeBlock(t, "js", codigoDoExemplo(e))}${t(`<p><strong>Quando usar</strong>: ${esc(x.quando)}</p>`, "")}<p><strong>${t("Recebe", "Takes")}</strong>: ${esc(x.opcoes)}</p><p><strong>${modelo ? t("Momentos que aceitam marco", "Moments you can time") : t("Verbos", "Verbs")}</strong></p><ul>${verbos}</ul></details></article>`;
+}
+const gradeDeCena = (t, grupo) => `<div class="cena-grade">${itensDaCena.filter((x) => x.grupo === grupo).map((x) => cartaoDeCena(t, x)).join("")}</div>`;
+const totalDeCena = (grupo) => itensDaCena.filter((x) => x.grupo === grupo).length;
+const trechoDaCena = roteiroDaCena.slice(roteiroDaCena.indexOf("// Frase 3"), roteiroDaCena.indexOf("// Frase 4")).trim();
 const d = (seconds) => `style="--d:${seconds}s"`;
 const words = (text, cls = "in-mo-word in-mo-anim in-mo-assentar", start = 0, step = 0.067) =>
   text.split(" ").map((word, index) => `<span class="${cls}" style="--d:${(start + index * step).toFixed(3)}s">${esc(word)}</span>`).join(" ");
@@ -320,7 +336,7 @@ const definitions = [
       "Opening, chapter, identification, interface callout, metric, two truths, reflection, caption and closing. Each one exists in the HyperFrames kit.",
     ],
     status: ["novo", "new"],
-    keywords: ["lower third", "título", "title", "callout", "legenda", "caption", "end card", "encerramento", "métrica", "kit"],
+    keywords: ["lower third", "título", "title", "callout", "legenda", "caption", "end card", "encerramento", "métrica", "kit", "cena contínua", "continuous scene", "InteiroCena", "seta", "câmera", "terminal"],
     sections: [
       {
         id: "abertura",
@@ -348,9 +364,51 @@ const definitions = [
         html: (t) => `<p>${t("Marca, tese em voz humana e, se houver, uma ação real em laranja: o único laranja da peça. Sem ação, sem laranja.", "Brand, thesis in the human voice and, if there is one, a real action in orange: the only orange in the piece. No action, no orange.")}</p>${stage(t, { title: t("Encerramento", "Closing"), note: "encerramento.html · 5 s", inner: specimen.encerramento(t) })}`,
       },
       {
+        id: "cena",
+        title: ["Cena contínua, 2D e 3D", "Continuous scene, 2D and 3D"],
+        html: (t) => `<p>${t("Para explicar algo ao longo de uma narração. Os elementos têm nome, ficam na tela e guardam o próprio estado; cada gesto parte de onde eles estão e pode ser preso à palavra falada. A mesma cena roda em 2D e em 3D: muda só <code>dimensao</code>.", "For explaining something over a narration. Elements have names, stay on screen and keep their own state; each gesture starts from where they are and can be tied to the spoken word. The same scene runs in 2D and 3D: only <code>dimensao</code> changes.")}</p>${cenaAoVivo(t, "2d")}${cenaAoVivo(t, "3d")}<p>${t("As prévias rodam o exemplo do kit, sem som. A legenda acende cada palavra no instante em que ela seria dita: repare que a seta sai em “pede” e o X aparece em “recusado”.", "The previews run the kit example, without sound; the narration is in Portuguese. The caption lights each word when it would be spoken: notice the arrow leaving on “pede” (asks) and the X appearing on “recusado” (refused).")}</p><h3>${t("O trecho que faz isso", "The code behind it")}</h3>${codeBlock(t, "js", trechoDaCena)}<details><summary>${t("Ver o roteiro completo do exemplo", "See the full example script")}</summary>${codeBlock(t, "js", roteiroDaCena)}</details><ul><li>${t("<strong>Seta</strong>: poder é cheia, pedido é tracejado, recusa para antes do destino e termina em X. A forma diz o tipo sem depender da cor.", "<strong>Arrow</strong>: power is solid, request is dashed, refusal stops short and ends in an X. The shape tells the type without relying on color.")}</li><li>${t("<strong>Peças</strong>: caixa, ficha, rótulo, ponto que viaja, terminal, barra, contador, sinal de certo ou errado e qualquer objeto do catálogo, com tempo próprio.", "<strong>Pieces</strong>: box, chip, label, traveling dot, terminal, bar, counter, right or wrong mark and any catalog object, with its own clock.")}</li><li>${t("<strong>Câmera</strong>: enquadra um elemento, percorre uma seta ou lista e volta ao todo. No 3D, o giro vai de -40 a 40 graus: ela enquadra, não rodopia.", "<strong>Camera</strong>: frames an element, follows an arrow or list and returns to the whole. In 3D, rotation ranges from -40 to 40 degrees: it frames, it does not spin.")}</li><li>${t("<strong>Legenda falada</strong>: acende cada palavra no instante da transcrição, fora da câmera e acima da interface das plataformas no vertical.", "<strong>Spoken caption</strong>: lights each word at its transcript time, outside the camera and above the platform interface in vertical.")}</li></ul><p>${t("Para partir deste exemplo num vídeo:", "To start a video from this example:")}</p>${codeBlock(t, "bash", "npx inteiro motion add cena-continua --id minha-cena --out . --inserir   # ou cena-continua-3d")}`,
+      },
+      {
         id: "kit",
         title: ["Usar o kit", "Using the kit"],
         html: (t) => `<p>${t("O kit é um projeto HyperFrames completo. O gerador o entrega ao estúdio de vídeo com a Recursive embutida; depois, cada vídeo copia o kit para a pasta de trabalho do projeto.", "The kit is a complete HyperFrames project. The generator delivers it to the video studio with Recursive embedded; then each video copies the kit into the project's working folder.")}</p>${codeBlock(t, "powershell", "node scripts/generate-motion.mjs --to ..\\..\\edicao-videos\\engines\\hyperframes\\inteiro\n# no estúdio\nCopy-Item -Recurse engines\\hyperframes\\inteiro projetos\\<proj>\\06_trabalho\\hyperframes\\<nome>\n.\\vh.ps1 studio projetos\\<proj>\\06_trabalho\\hyperframes\\<nome>\n.\\vh.ps1 hf check --json")}${codeBlock(t, "html", `<div id="lower-third" data-composition-id="lower-third"\n  data-composition-src="compositions/lower-third.html"\n  data-start="8.4" data-duration="6" data-track-index="2"\n  data-variable-values='{"nome":"Nome da Pessoa","papel":"O que ela faz"}'></div>`)}${codeBlock(t, "js", `const M = window.InteiroMotion;\nconst tl = gsap.timeline({ paused: true });\nlet at = M.costurar(tl, "#costura", 0.2);\nat = M.assentar(tl, M.palavras("#titulo"), at);\nM.trocarVoz(tl, "#sub", at, { to: "human" });\nM.sair(tl, ["#titulo", "#sub"], 4.5);\nwindow.__timelines["minha-cena"] = tl;`)}<p>${t("O kit passa em <code>hf lint</code> e <code>hf check</code> sem erros; o único aviso esperado é a ausência de som. A tabela completa de cenas e variáveis está em <code>packages/motion/hyperframes/LEIAME.md</code>.", "The kit passes <code>hf lint</code> and <code>hf check</code> without errors; the only expected warning is the absence of sound. The full table of scenes and variables is in <code>packages/motion/hyperframes/LEIAME.md</code>.")}</p>`,
+      },
+    ],
+  },
+  {
+    id: "motion/scene",
+    title: ["Catálogo de cena", "Scene catalog"],
+    lede: [
+      "Cenas prontas, mecanismos e gráficos que se combinam numa cena contínua. Tudo roda em 2D e em 3D, com os seus dados.",
+      "Ready-made scenes, mechanisms and charts that combine in one continuous scene. Everything runs in 2D and 3D, with your data.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["cena", "mecanismo", "modelo", "explicação", "2d", "3d", "InteiroCena", ...itensDaCena.flatMap((x) => [x.nome.pt, x.nome.en])],
+    sections: [
+      {
+        id: "modelos",
+        title: ["Modelos", "Models"],
+        html: (t) => `<p>${t(`${totalDeCena("modelo")} histórias que se repetem em qualquer assunto. O modelo recebe os textos e os números, monta a cena e a encaixa no quadro, na horizontal ou na vertical. Cada momento pode ser preso a uma palavra da narração.`, `${totalDeCena("modelo")} stories that recur in any subject. A model takes the text and numbers, builds the scene and fits it to the frame, horizontal or vertical. Each moment can be tied to a spoken word.`)}</p>${gradeDeCena(t, "modelo")}`,
+      },
+      {
+        id: "objetos-na-cena",
+        title: ["Objetos dentro da cena", "Objects inside the scene"],
+        html: (t) => `<p>${t(`Os itens do <a href="#/3d/catalog">catálogo 3D</a> e do <a href="#/2d/catalog">catálogo 2D</a> entram nas cenas. Em ${itensDaCena.filter((x) => x.opcoes.includes("objetos (")).length} modelos e mecanismos, escolha um objeto pelo nome do item; todo modelo também aceita um personagem ao lado. Os 3D servem aos dois palcos. O objeto pode agir numa palavra da narração.`, `Items from the <a href="#/3d/catalog">3D catalog</a> and the <a href="#/2d/catalog">2D catalog</a> go into the scenes. In ${itensDaCena.filter((x) => x.opcoes.includes("objetos (")).length} models and mechanisms, pick an object by item name; every model also takes a character at its side. 3D objects work on both stages. An object can act on a spoken word.`)}</p>${codeBlock(t, "js", 'cena.modelo("ataque-e-defesa", {\n  alvo: "Conta", ataque: "senha roubada", defesa: "código",\n  objetos: { Conta: "3d-seguranca-cofre-de-banco", "senha roubada": "3d-seguranca-anzol-com-envelope" },\n  quem: "castor-apontar",\n}, { defesa: "f2:código" });\n\n// Um objeto solto também recebe seta, câmera e tempo.\ncena.objeto("celular", { x: 400, y: 540, objeto: "3d-seguranca-celular-com-codigo", nome: "seu celular", parado: true });\ncena.tocar("celular", "f2:código");')}<p>${t("Pelo MCP, passe a frase da narração em inteiro_get_motion: a resposta traz a cena, os objetos e o roteiro já combinado.", "Through MCP, pass the narration sentence to inteiro_get_motion: the answer brings the scene, the objects and the combined script.")}</p>`,
+      },
+      {
+        id: "mecanismos",
+        title: ["Mecanismos", "Mechanisms"],
+        html: (t) => `<p>${t(`${totalDeCena("mecanismo")} peças com partes e verbos próprios. Troque o assunto e veja a mesma peça contar outra coisa. As partes aceitam seta, câmera e realce, e dois ou mais mecanismos convivem na mesma cena.`, `${totalDeCena("mecanismo")} pieces with their own parts and verbs. Change the subject and watch the same piece tell something else. Parts accept arrows, camera and highlights, and several mechanisms can share a scene. Example text and option names are in Portuguese.`)}</p>${gradeDeCena(t, "mecanismo")}`,
+      },
+      {
+        id: "graficos",
+        title: ["Gráficos na cena", "Charts in the scene"],
+        html: (t) => `<p>${t(`${totalDeCena("grafico")} gráficos que entram como mais uma peça: mudam de dados, destacam um item e recebem setas. Para um gráfico sozinho no quadro, continue usando as composições prontas do kit.`, `${totalDeCena("grafico")} charts that enter as one more piece: they change data, highlight an item and take arrows. For a chart alone in the frame, keep using the ready-made kit compositions.`)}</p>${gradeDeCena(t, "grafico")}`,
+      },
+      {
+        id: "usar",
+        title: ["Usar no vídeo", "Using it in a video"],
+        html: (t) => `<p>${t("O nome embaixo de cada prévia é o mesmo na linha de comando e no MCP.", "The name under each preview is the same on the command line and in MCP.")}</p>${codeBlock(t, "bash", "npx inteiro motion show mecanismo-porta\nnpx inteiro motion add modelo-ataque-e-defesa --id minha-cena --out . --inserir\nnpx inteiro motion add mecanismo-fila --id fila --palco 3d --assunto 2 --out . --inserir")}`,
       },
     ],
   },
@@ -385,7 +443,7 @@ const definitions = [
       {
         id: "acessibilidade",
         title: ["Acessibilidade", "Accessibility"],
-        html: (t) => `<ul><li>${t(`No máximo ${safety.maxFlashesPerSecond} flashes por segundo (WCAG 2.3.1). Respiro e Compromisso não piscam.`, `At most ${safety.maxFlashesPerSecond} flashes per second (WCAG 2.3.1). Breath and Commitment do not flash.`)}</li><li>${t(`Zoom de interface até ${num(safety.maxZoom, "pt")}×; parallax e câmera girando ficam de fora.`, `Interface zoom up to ${safety.maxZoom}×; parallax and spinning cameras stay out.`)}</li><li>${t(`Texto sobre vídeo sempre num painel com contraste de ${num(safety.minTextContrast, "pt")}:1 ou mais.`, `Text over video always sits on a panel with ${safety.minTextContrast}:1 contrast or more.`)}</li><li>${t("Legendas em toda peça com fala. Informação nunca só no áudio nem só na cor.", "Captions on every piece with speech. Information never only in audio or only in color.")}</li><li>${t("Nesta documentação, as prévias param com o botão e respeitam <code>prefers-reduced-motion</code>, mostrando a peça composta.", "In this documentation, previews pause with the button and honor <code>prefers-reduced-motion</code>, showing the composed piece.")}</li></ul>`,
+        html: (t) => `<ul><li>${t(`No máximo ${safety.maxFlashesPerSecond} flashes por segundo (WCAG 2.3.1). Respiro e Compromisso não piscam.`, `At most ${safety.maxFlashesPerSecond} flashes per second (WCAG 2.3.1). Breath and Commitment do not flash.`)}</li><li>${t(`Zoom de interface até ${num(safety.maxZoom, "pt")}×; parallax e câmera girando ficam de fora. Na cena contínua, a câmera pode chegar a 2× para enquadrar um elemento e inclinar até 40° no 3D: um movimento por vez, com desaceleração, sem volta completa.`, `Interface zoom up to ${safety.maxZoom}×; parallax and spinning cameras stay out. In a continuous scene the camera may reach 2× to frame an element and tilt up to 40° in 3D: one move at a time, easing out, never a full turn.`)}</li><li>${t(`Texto sobre vídeo sempre num painel com contraste de ${num(safety.minTextContrast, "pt")}:1 ou mais.`, `Text over video always sits on a panel with ${safety.minTextContrast}:1 contrast or more.`)}</li><li>${t("Legendas em toda peça com fala. Informação nunca só no áudio nem só na cor.", "Captions on every piece with speech. Information never only in audio or only in color.")}</li><li>${t("Nesta documentação, as prévias param com o botão e respeitam <code>prefers-reduced-motion</code>, mostrando a peça composta.", "In this documentation, previews pause with the button and honor <code>prefers-reduced-motion</code>, showing the composed piece.")}</li></ul>`,
       },
       {
         id: "fluxo",

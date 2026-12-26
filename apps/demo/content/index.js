@@ -100,6 +100,7 @@ export const nav = [
       { id: "motion/typography", label: "Tipografia cinética" },
       { id: "motion/transitions", label: "Transições" },
       { id: "motion/graphics", label: "Elementos gráficos" },
+      { id: "motion/scene", label: "Catálogo de cena" },
       { id: "motion/production", label: "Produção e entrega" }
     ]
   },

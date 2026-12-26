@@ -8,14 +8,16 @@
       font-family: var(--in-font-family-sans); font-size: 44px; line-height: 1.3; font-weight: 500;
       color: var(--in-color-text-secondary);
     }
+    /* Vertical: entre a área das peças e a interface das plataformas, sem encostar nos botões da direita. */
+    #lg-faixa.in-mo-vertical { bottom: 22%; width: max-content; max-width: 64.4%; font-size: 48px; }
     .in-mo-palavra { display: inline-block; }
   </style>
-  <!-- Legenda com a palavra falada em destaque. Texto até 42 caracteres por linha, 2 linhas.
-       A palavra atual ganha texto primário; nunca escala nem pula. Tempos: a variável "ritmo" (s por palavra)
-       ou, num projeto real, os tempos de words.json do transcrever. -->
+  <!-- Legenda com a palavra falada em destaque, em 16:9 e em 9:16. Texto até 42 caracteres por linha, 2 linhas.
+       A palavra atual ganha texto primário; nunca escala nem pula. Tempos: a variável "tempos", com o instante de cada
+       palavra (InteiroFala.tempos(frase) devolve pronto, a partir da narração). Vazia, vale o ritmo fixo da variável "ritmo". -->
   <div id="root" data-composition-id="legenda" data-width="1920" data-height="1080"
-    data-composition-variables='[{"id":"texto","type":"string","label":"Texto (até 84 caracteres)","default":"A estrutura pesa mais que a expressão."},{"id":"ritmo","type":"number","label":"Segundos por palavra","default":0.32,"min":0.15,"max":1,"step":0.01}]'>
-    <div id="lg-faixa" data-var-text="texto" data-layout-allow-caption-zone>A estrutura pesa mais que a expressão.</div>
+    data-composition-variables='[{"id":"texto","type":"string","label":"Texto (até 84 caracteres)","default":"A estrutura pesa mais que a expressão."},{"id":"ritmo","type":"number","label":"Segundos por palavra","default":0.32,"min":0.15,"max":1,"step":0.01},{"id":"tempos","type":"string","label":"Instante de cada palavra, em s: 0; 0,31; 0,62 (vazio = ritmo)","default":""}]'>
+    <div id="lg-faixa" data-var-text="texto" data-layout-allow-caption-zone data-layout-allow-safe-zone>A estrutura pesa mais que a expressão.</div>
   </div>
   <script>
     (function () {
@@ -23,15 +25,33 @@
       const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
       const ritmo = Number(vars.ritmo ?? 0.32);
       const tl = gsap.timeline({ paused: true });
-      const words = M.palavras("#lg-faixa");
+      const faixa = document.querySelector("#lg-faixa");
+      // A cena assume o tamanho de quem a monta: no vertical, muda a faixa e o corpo do texto.
+      const raiz = faixa.parentElement;
+      const host = raiz.parentElement && raiz.parentElement.closest("[data-composition-id]");
+      if (host && Number(host.getAttribute("data-width"))) {
+        raiz.style.width = host.getAttribute("data-width") + "px";
+        raiz.style.height = host.getAttribute("data-height") + "px";
+        faixa.classList.toggle("in-mo-vertical", Number(host.getAttribute("data-height")) > Number(host.getAttribute("data-width")) * 1.05);
+      }
+      const words = M.palavras(faixa);
+      const tempos = String(vars.tempos ?? "").split(";").map((v) => v.trim()).filter(Boolean).map((v) => Number(v.replace(",", ".")));
+      if (tempos.length && (tempos.length !== words.length || tempos.some((v, i) => !(v >= (tempos[i - 1] ?? 0))))) {
+        console.error("INTEIRO legenda: tempos precisa de " + words.length + " instantes em ordem crescente, um por palavra, e recebeu " + tempos.length + ".");
+        faixa.textContent = "tempos: " + tempos.length + " instantes para " + words.length + " palavras";
+        faixa.style.color = "var(--in-color-status-danger)";
+        window.__timelines["legenda"] = tl;
+        return;
+      }
+      const inicio = (index) => (tempos.length ? tempos[index] : 0.2 + index * ritmo);
       tl.fromTo("#lg-faixa", { opacity: 0 }, { opacity: 1, duration: M.dur.fast, ease: M.ease.enter }, 0);
       const apagada = M.cor("color-text-secondary");
       const falada = M.cor("color-text-primary");
       words.forEach(function (word, index) {
-        const at = 0.2 + index * ritmo;
+        const at = inicio(index);
         tl.fromTo(word, { color: apagada }, { color: falada, duration: M.dur.snap, ease: M.ease.standard }, at);
       });
-      const end = 0.2 + words.length * ritmo + 0.6;
+      const end = tempos.length ? tempos[tempos.length - 1] + 0.9 : 0.2 + words.length * ritmo + 0.6;
       M.sair(tl, "#lg-faixa", end, { duration: M.dur.fast * M.tokens.exitRatio });
       window.__timelines["legenda"] = tl;
     })();

@@ -1,0 +1,455 @@
+// Seção Motion da documentação: identidade INTEIRO em vídeo, motion graphics e transições.
+// Uma fonte para os dois idiomas: cada seção é uma função de t(pt, en). Os números vêm de @inteiro/motion,
+// pela cópia gerada motion-data.js: o site publicado só serve apps/demo.
+import { esc } from "./format.js";
+import {
+  FPS, UI_TO_VIDEO, durations, easings, formats, hold, holdFor, loudness, safety, seconds, stagger, typeScale, voices,
+} from "./motion-data.js";
+
+const UI_MS = { "motion.none": 0, "motion.snap": 90, "motion.fast": 140, "motion.normal": 200, "motion.deliberate": 320, "motion.slow": 480, "motion.ambient": 700 };
+const num = (value, lang) => String(value).replace(".", lang === "en" ? "." : ",");
+
+function codeBlock(t, language, source) {
+  return `<figure class="code"><figcaption><span class="in-voice-machine">${esc(language)}</span><button type="button" class="copy" data-copy>${t("Copiar", "Copy")}</button></figcaption><pre tabindex="0"><code>${esc(source.trim())}</code></pre></figure>`;
+}
+function pair(t, good, bad) {
+  return `<div class="pair"><article class="in-card" data-kind="reflection"><p class="pair__label">${t("Fazer", "Do")}</p>${good}</article><article class="in-card"><p class="pair__label pair__label--danger">${t("Evitar", "Avoid")}</p>${bad}</article></div>`;
+}
+function reflection(html) {
+  return `<aside class="callout callout--reflection"><div class="callout__body in-voice-human">${html}</div></aside>`;
+}
+function decision(t, html) {
+  return `<aside class="callout callout--commit"><p class="kicker">${t("Decisão", "Decision")}</p>${html}</aside>`;
+}
+function table(head, rows) {
+  return `<div class="table-wrap"><table><thead><tr>${head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const m = (value) => `<span class="in-voice-machine">${value}</span>`;
+
+/** Um quadro de vídeo em miniatura, sempre escuro, com pausa. */
+function stage(t, { title, note, inner, cls = "", format, cycle }) {
+  const attrs = [`class="in-mo-stage ${cls}"`, `data-in-theme="dark"`, `role="img"`, `aria-label="${esc(`${title}. ${note}`)}"`];
+  if (format) attrs.push(`data-in-video-format="${format}"`);
+  if (cycle) attrs.push(`style="--in-mo-cycle:${cycle}"`);
+  return `<figure class="in-mo-figure"><div ${attrs.join(" ")}><div class="in-mo-frame" aria-hidden="true">${inner}</div></div><figcaption><span><strong>${title}</strong> · ${note}</span><button type="button" class="in-mo-toggle" data-mo-toggle aria-pressed="false" data-on="${t("Pausar", "Pause")}" data-off="${t("Reproduzir", "Play")}">${t("Pausar", "Pause")}</button></figcaption></figure>`;
+}
+const d = (seconds) => `style="--d:${seconds}s"`;
+const words = (text, cls = "in-mo-word in-mo-anim in-mo-assentar", start = 0, step = 0.067) =>
+  text.split(" ").map((word, index) => `<span class="${cls}" style="--d:${(start + index * step).toFixed(3)}s">${esc(word)}</span>`).join(" ");
+
+// ---------- Espécimes ----------
+const specimen = {
+  abertura: (t, capa = false) => `<div class="in-mo-block"><span class="in-mo-seam${capa ? "" : " in-mo-anim in-mo-costurar"}"></span><div class="in-mo-kicker${capa ? "" : " in-mo-anim in-mo-assentar"}" ${d(0.3)}>INTEIRO MOTION · 01</div><div class="in-mo-display in-mo-gap-s">${capa ? t("Dar forma à tensão", "Give tension a form") : words(t("Dar forma à tensão", "Give tension a form"), undefined, 0.45)}</div><div class="in-mo-body in-mo-gap-m in-mo-anim in-mo-assentar" ${d(capa ? 0.3 : 0.9)}><span class="in-mo-anim in-mo-voz" ${d(capa ? 0.3 : 0.9)}>${t("O movimento só entra quando há algo a resolver.", "Motion only enters when something needs resolving.")}</span></div></div>`,
+  costurar: (t) => `<div class="in-mo-block"><span class="in-mo-seam in-mo-anim in-mo-costurar"></span><div class="in-mo-heading in-mo-anim in-mo-assentar" ${d(0.4)}>${t("Duas verdades", "Two truths")}</div><div class="in-mo-body in-mo-human in-mo-gap-s in-mo-anim in-mo-assentar" ${d(0.55)}>${t("no mesmo sistema", "in one system")}</div></div>`,
+  assentar: (t) => `<div class="in-mo-block" style="padding:0"><div class="in-mo-title">${words(t("Chega, desacelera e para.", "Arrives, slows, stops."))}</div><div class="in-mo-body in-mo-gap-s in-mo-anim in-mo-assentar" ${d(0.5)}>${t("Sem overshoot. Sem bounce.", "No overshoot. No bounce.")}</div></div>`,
+  escolher: (t) => {
+    const items = [t("Rascunho", "Draft"), t("Revisão", "Review"), t("Entrega", "Delivery")];
+    return `<div style="position:absolute;left:calc(560*var(--u));top:calc(300*var(--u));width:calc(800*var(--u))"><div class="in-mo-anim in-mo-escolher" style="position:absolute;inset-inline:0;top:0;height:calc(120*var(--u));background:var(--in-color-identity-subtle);border-inline-start:max(2px,calc(2*var(--u))) solid var(--in-color-identity-primary);border-radius:0 calc(8*var(--u)) calc(8*var(--u)) 0"></div>${items.map((item, index) => `<div class="in-mo-heading" style="position:relative;height:calc(120*var(--u));margin-top:${index ? "calc(12*var(--u))" : "0"};display:flex;align-items:center;padding-inline-start:calc(40*var(--u))">${item}</div>`).join("")}</div>`;
+  },
+  tornarReal: (t) => `<div class="in-mo-block" style="padding:0"><div class="in-mo-heading in-mo-anim in-mo-assentar">${t("Publicar a aula 03", "Publish lesson 03")}</div><div class="in-mo-gap-m" style="position:relative;display:inline-block;overflow:hidden;border-radius:calc(8*var(--u))"><span class="in-mo-anim in-mo-tornar-real in-mo-commit" style="position:absolute;inset:0"></span><span class="in-mo-heading" style="position:relative;display:block;padding:calc(18*var(--u)) calc(36*var(--u));color:var(--in-color-text-inverse)">${t("Publicado", "Published")}</span></div></div>`,
+  respirar: (t) => `<div class="in-mo-scene in-mo-scene--b">${t("Uma hora depois", "One hour later")}</div><div class="in-mo-cover in-mo-anim in-mo-respirar"></div><span class="in-mo-label">${t("canvas Obsidian, nunca preto", "Obsidian canvas, never black")}</span>`,
+  duasVerdades: (t) => `<div class="in-mo-anim in-mo-lado-a" style="position:absolute;inset:0 50% 0 0;background:var(--in-color-background-canvas);display:grid;place-items:center"><span class="in-mo-heading">${t("Antes", "Before")}</span></div><div class="in-mo-anim in-mo-lado-b" style="position:absolute;inset:0 0 0 50%;background:var(--in-color-background-surface);display:grid;place-items:center"><span class="in-mo-heading">${t("Depois", "After")}</span></div><span class="in-mo-seam in-mo-anim in-mo-costurar" style="inset-inline-start:calc(50% - 1px)" ${d(0.9)}></span>`,
+  voz: (t) => `<div class="in-mo-block" style="padding:0"><div class="in-mo-kicker">MONO 1 → MONO 0 → CASL 0.35</div><div class="in-mo-title in-mo-gap-s"><span class="in-mo-anim in-mo-voz" style="font-weight:500">${t("O dado vira leitura.", "Data becomes a reading.")}</span></div></div>`,
+  peso: (t) => `<div class="in-mo-block" style="padding:0"><div class="in-mo-title" style="font-weight:400;color:var(--in-color-text-secondary)">${t("Um", "One")} <span class="in-mo-anim in-mo-peso">primary</span> ${t("por contexto.", "per context.")}</div></div>`,
+  reflexao: (t) => `<div class="in-mo-block" style="left:calc(240*var(--u));width:calc(1400*var(--u))"><span class="in-mo-seam in-mo-anim in-mo-costurar"></span><div class="in-mo-title in-mo-reflection" style="font-weight:400;line-height:1.3">${words(t("Inteiro não é não ter partes em conflito.", "Whole does not mean having no parts in conflict."), undefined, 0.4, 0.1)}</div></div>`,
+  contar: (t) => `<div class="in-mo-block" style="padding:0"><div class="in-mo-body">${t("Tempo até a primeira entrega", "Time to first delivery")}</div><div class="in-mo-display in-mo-machine in-mo-gap-s" style="font-weight:600"><span class="in-mo-count in-mo-anim in-mo-contar" style="--to:38"></span> min</div><div class="in-mo-gap-m" style="width:calc(900*var(--u));height:calc(8*var(--u));border-radius:calc(4*var(--u));background:var(--in-color-background-raised);overflow:hidden"><div class="in-mo-anim in-mo-barra" style="width:62%;height:100%;background:var(--in-color-identity-primary)"></div></div></div>`,
+  capitulo: (t) => `<div class="in-mo-block" style="padding:0"><div class="in-mo-display in-mo-machine in-mo-anim in-mo-assentar" style="color:var(--in-color-text-tertiary)">02</div><span class="in-mo-seam in-mo-seam--inline in-mo-gap-m in-mo-anim in-mo-costurar-x" ${d(0.2)}></span><div class="in-mo-title in-mo-gap-m in-mo-anim in-mo-assentar" ${d(0.5)}>${t("Onde a estrutura cala", "Where structure goes quiet")}</div></div>`,
+  lowerThird: (t) => `<div class="in-mo-scene in-mo-scene--a" style="font-size:calc(40*var(--u))">${t("gravação", "footage")}</div><div style="position:absolute;left:calc(160*var(--u));bottom:calc(140*var(--u))"><div class="in-mo-panel in-mo-anim in-mo-aparecer" style="position:relative;padding:calc(22*var(--u)) calc(36*var(--u)) calc(24*var(--u)) calc(40*var(--u))"><span class="in-mo-seam in-mo-anim in-mo-costurar"></span><div class="in-mo-heading in-mo-anim in-mo-assentar" ${d(0.2)}>${t("Nome da Pessoa", "Person's Name")}</div><div class="in-mo-human in-mo-anim in-mo-assentar" ${d(0.33)} style="margin-top:calc(8*var(--u));font-size:calc(30*var(--u));color:var(--in-color-text-secondary)">${t("Escreve sistemas e grava as aulas", "Writes systems and records the lessons")}</div></div></div>`,
+  callout: (t, commit) => `<div style="position:absolute;inset:calc(110*var(--u)) calc(160*var(--u));border-radius:calc(12*var(--u));background:var(--in-color-background-surface)"></div><div style="position:absolute;left:28%;top:30%;width:44%;height:9%;border-radius:calc(8*var(--u));background:var(--in-color-background-raised)"></div><div style="position:absolute;left:28%;top:30%;width:44%;height:9%"><div class="in-mo-anim in-mo-aparecer" style="position:absolute;inset:calc(-12*var(--u));border-radius:calc(8*var(--u));box-shadow:0 0 0 9999px color-mix(in srgb, var(--in-color-background-canvas) 62%, transparent)"></div><div class="in-mo-anim in-mo-aparecer" ${d(0.1)} style="position:absolute;inset:calc(-12*var(--u));border:max(2px,calc(2*var(--u))) solid var(--in-color-identity-primary);border-radius:calc(8*var(--u))"></div>${commit ? `<div class="in-mo-anim in-mo-tornar-real" style="position:absolute;inset:calc(-12*var(--u));border:max(2px,calc(2*var(--u))) solid var(--in-color-identity-commit);background:color-mix(in srgb, var(--in-color-identity-commit) 16%, transparent);border-radius:calc(8*var(--u))"></div>` : ""}<div class="in-mo-anim in-mo-assentar" ${d(0.35)} style="position:absolute;left:calc(-12*var(--u));top:calc(100% + 28*var(--u));white-space:nowrap;padding:calc(14*var(--u)) calc(24*var(--u));background:var(--in-color-background-raised);border-inline-start:max(2px,calc(2*var(--u))) solid ${commit ? "var(--in-color-identity-commit)" : "var(--in-color-identity-primary)"};border-radius:0 calc(8*var(--u)) calc(8*var(--u)) 0;font-size:calc(34*var(--u));font-weight:600">${commit ? t("Publicar a aula", "Publish the lesson") : t("Escolha o projeto", "Choose the project")}</div></div>`,
+  legenda: (t) => {
+    const text = t("Um primary por contexto. O resto fica neutro.", "One primary per context. The rest stays neutral.").split(" ");
+    return `<div class="in-mo-scene in-mo-scene--a" style="font-size:calc(40*var(--u))">${t("gravação", "footage")}</div><div style="position:absolute;left:50%;bottom:calc(72*var(--u));translate:-50% 0;padding:calc(14*var(--u)) calc(28*var(--u));border-radius:calc(8*var(--u));background:color-mix(in srgb, var(--in-color-background-canvas) 84%, transparent);font-size:calc(var(--in-video-type-legend)*var(--u));font-weight:500;color:var(--in-color-text-secondary);white-space:nowrap">${text.map((word, index) => `<span class="in-mo-word in-mo-anim in-mo-falada" style="--d:${(index * 0.3).toFixed(2)}s">${esc(word)}</span>`).join(" ")}</div>`;
+  },
+  encerramento: (t) => `<div class="in-mo-block"><span class="in-mo-seam in-mo-anim in-mo-costurar"></span><div class="in-mo-display in-mo-anim in-mo-assentar" ${d(0.2)} style="font-weight:800;font-variation-settings:var(--in-font-voice-rational)">INTEIRO</div><div class="in-mo-body in-mo-human in-mo-gap-m in-mo-anim in-mo-assentar" ${d(0.6)}>${t("Não eliminar a tensão. Dar forma a ela.", "Do not eliminate tension. Give it a form.")}</div><div class="in-mo-gap-l" style="position:relative;display:inline-block;overflow:hidden;border-radius:calc(8*var(--u))"><span class="in-mo-anim in-mo-tornar-real in-mo-commit" style="position:absolute;inset:0"></span><span style="position:relative;display:block;padding:calc(18*var(--u)) calc(32*var(--u));font-size:calc(36*var(--u));font-weight:650;color:var(--in-color-text-inverse)">${t("Ler a documentação", "Read the documentation")}</span></div></div>`,
+};
+
+const ab = (t) => `<div class="in-mo-scene in-mo-scene--a">A</div><div class="in-mo-scene in-mo-scene--b in-mo-anim in-mo-b-corte">B</div>`;
+const transition = {
+  corte: (t) => ab(t),
+  costura: (t) => `${ab(t)}<div class="in-mo-cover in-mo-anim in-mo-tc-painel"></div><span class="in-mo-anim in-mo-tc-linha" style="position:absolute;inset-block:0;width:max(2px,calc(2*var(--u)));background:var(--in-color-identity-primary)"></span>`,
+  encontro: (t) => `${ab(t)}<div class="in-mo-half in-mo-anim in-mo-te-cima" style="top:0;background:var(--in-color-background-canvas)"></div><div class="in-mo-half in-mo-anim in-mo-te-baixo" style="bottom:0;background:var(--in-color-background-raised)"></div><span class="in-mo-anim in-mo-te-costura" style="position:absolute;inset-inline:0;top:calc(50% - 1px);height:max(2px,calc(2*var(--u)));background:var(--in-color-identity-primary)"></span>`,
+  respiro: (t) => `${ab(t)}<div class="in-mo-cover in-mo-anim in-mo-tr-veu"></div>`,
+  compromisso: (t) => `${ab(t)}<div class="in-mo-cover in-mo-anim in-mo-tm-painel"><span class="in-mo-anim in-mo-tm-borda" style="position:absolute;inset-inline:0;top:0;height:calc(6*var(--u));background:var(--in-color-identity-commit)"></span></div>`,
+};
+
+function easingSvg(item) {
+  const [x1, y1, x2, y2] = item.bezier;
+  const p = (x, y) => `${(x * 100).toFixed(1)},${((1 - y) * 100).toFixed(1)}`;
+  return `<svg viewBox="-6 -6 112 112" width="96" height="96" role="img" aria-label="cubic-bezier(${item.bezier.join(", ")})" style="display:block;overflow:visible"><rect x="0" y="0" width="100" height="100" fill="none" stroke="var(--in-color-border-subtle)"/><line x1="0" y1="100" x2="${(x1 * 100).toFixed(1)}" y2="${((1 - y1) * 100).toFixed(1)}" stroke="var(--in-color-border-interactive)" stroke-dasharray="2 3"/><line x1="100" y1="0" x2="${(x2 * 100).toFixed(1)}" y2="${((1 - y2) * 100).toFixed(1)}" stroke="var(--in-color-border-interactive)" stroke-dasharray="2 3"/><path d="M0,100 C${p(x1, y1)} ${p(x2, y2)} 100,0" fill="none" stroke="var(--in-color-identity-primary)" stroke-width="2.5"/></svg>`;
+}
+
+function safeArea(t, format) {
+  const reserved = format.reserved
+    ? `<div class="in-mo-reserved" style="top:0;height:${format.reserved.top * 100}%">${t("interface da plataforma", "platform interface")}</div><div class="in-mo-reserved" style="bottom:0;height:${format.reserved.bottom * 100}%">${t("interface da plataforma", "platform interface")}</div>`
+    : "";
+  return `<figure class="in-mo-figure"><div class="in-mo-stage" data-in-theme="dark" data-in-video-format="${format.id}" role="img" aria-label="${esc(`${format.ratio}: title safe ${Math.round(format.titleSafe * 100)}%`)}"><div class="in-mo-frame" aria-hidden="true">${reserved}<div class="in-mo-safe" style="--safe:${format.actionSafe}">action ${Math.round(format.actionSafe * 100)}%</div><div class="in-mo-safe" style="--safe:${format.titleSafe};--c:var(--in-color-identity-primary)">title ${Math.round(format.titleSafe * 100)}%</div></div></div><figcaption><span><strong>${format.ratio}</strong> · ${format.width}×${format.height}</span></figcaption></figure>`;
+}
+
+// ---------- Páginas ----------
+const definitions = [
+  {
+    id: "motion/overview",
+    title: ["INTEIRO Motion", "INTEIRO Motion"],
+    lede: [
+      "A identidade em movimento: vídeo, motion graphics e transições. O movimento só entra quando há tensão a resolver; o resto fica parado.",
+      "The identity in motion: video, motion graphics and transitions. Motion only enters when there is tension to resolve; everything else stays still.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["motion", "vídeo", "video", "motion graphics", "hyperframes", "animação", "reel"],
+    sections: [
+      {
+        id: "tese",
+        title: ["A tese", "The thesis"],
+        html: (t) => `<p>${t("Na interface, a pessoa provoca o movimento com um clique. No vídeo, ninguém clicou: o movimento precisa de um motivo visível. INTEIRO Motion estende as cinco leis para o tempo: a estrutura continua silenciosa, a personalidade aparece na decisão e o sistema não performa inteligência.", "In an interface, a person causes motion with a click. In video nobody clicked, so motion needs a visible reason. INTEIRO Motion extends the five laws into time: structure stays quiet, personality shows in decisions, and the system does not perform intelligence.")}</p>${stage(t, { title: t("Abertura", "Opening"), note: t("Costura, assentar e troca de voz", "Seam, settle and voice shift"), inner: specimen.abertura(t) })}${reflection(`<p>${t("Um título que pousou fica parado. O movimento passa para o próximo elemento.", "A title that has landed stays still. Motion moves on to the next element.")}</p>`)}`,
+      },
+      {
+        id: "e-nao-e",
+        title: ["O que é e o que não é", "What it is and is not"],
+        html: (t) => `<p>${t("É uma linguagem de gestos com causa, tempos medidos em quadros e um kit de cenas que leva a marca para o estúdio de vídeo sem redesenhar o estilo a cada peça.", "It is a language of gestures with a cause, timing measured in frames, and a kit of scenes that takes the brand into the video studio without redesigning the style for each piece.")}</p>${pair(t, `<p>${t("Costura que se desenha e prende o texto. Corte seco na maioria das passagens. Laranja uma vez, quando algo se torna real.", "A seam that draws itself and holds the text. Hard cuts for most transitions. Orange once, when something becomes real.")}</p>`, `<p>${t("Glitch, neon, whoosh em toda troca, glow violeta, bounce, títulos que respiram em loop, texto “digitado” como terminal fake.", "Glitch, neon, a whoosh on every change, violet glow, bounce, titles that breathe in a loop, text “typed” like a fake terminal.")}</p>`)}`,
+      },
+      {
+        id: "registros",
+        title: ["Dois registros", "Two registers"],
+        html: (t) => `<p>${t("As densidades da interface viram registros de vídeo. Mesma pessoa, ritmos diferentes.", "Interface densities become video registers. Same person, different rhythms.")}</p>${table(
+          [t("Registro", "Register"), t("Para", "For"), t("Tempo parado", "Hold time"), t("Transições", "Transitions")],
+          [
+            [`<code>focus</code>`, t("Tutorial, demonstração, aula prática, lançamento.", "Tutorial, demo, hands-on lesson, launch."), `${t("leitura", "reading")} × ${num(hold.focus, t("pt", "en"))}`, t("Corte seco, Costura.", "Hard cut, Seam.")],
+            [`<code>calm</code>`, t("Ensaio, reflexão, documentário, abertura de curso.", "Essay, reflection, documentary, course opening."), `${t("leitura", "reading")} × ${num(hold.calm, t("pt", "en"))}`, t("Respiro, Encontro.", "Breath, Meeting.")],
+          ],
+        )}<p>${t("A divisão segue a de motion produtivo e expressivo do IBM Carbon, com uma diferença: em INTEIRO o registro expressivo é mais lento, não mais exuberante.", "The split follows IBM Carbon's productive and expressive motion, with one difference: in INTEIRO the expressive register is slower, not more exuberant.")}</p>`,
+      },
+      {
+        id: "pacote",
+        title: ["O que vem no pacote", "What the package includes"],
+        html: (t) => `${table(
+          [t("Parte", "Part"), t("Caminho", "Path"), t("O que é", "What it is")],
+          [
+            [t("Vocabulário", "Vocabulary"), `<code>packages/motion/src/video-motion.js</code>`, t("Durações em quadros, easings do catálogo, intervalos, leitura, escala, formatos, acessibilidade, loudness. Fonte única.", "Durations in frames, catalog easings, staggers, reading time, scale, formats, accessibility, loudness. Single source.")],
+            [t("Tokens de vídeo", "Video tokens"), `<code>packages/motion/css/video-tokens.css</code>`, t("Variáveis <code>--in-video-*</code>, geradas.", "Generated <code>--in-video-*</code> variables.")],
+            [t("Espécimes", "Specimens"), `<code>packages/motion/css/specimens.css</code>`, t("As prévias desta seção, em CSS puro.", "This section's previews, in plain CSS.")],
+            [t("Kit HyperFrames", "HyperFrames kit"), `<code>packages/motion/hyperframes/</code>`, t("9 cenas e sobreposições, 4 transições, runtime <code>InteiroMotion</code> e um reel de 43 s.", "9 scenes and overlays, 4 transitions, the <code>InteiroMotion</code> runtime and a 43 s reel.")],
+          ],
+        )}${codeBlock(t, "bash", "node scripts/generate-motion.mjs            # gera a partir dos tokens\nnode scripts/generate-motion.mjs --check    # CI: falha se estiver desatualizado\nnode scripts/generate-motion.mjs --to ../../edicao-videos/engines/hyperframes/inteiro")}<p>${t("Veja <a href=\"#/motion/language\">Linguagem</a> para os gestos e <a href=\"#/motion/graphics/kit\">o kit</a> para usar no estúdio.", "See <a href=\"#/motion/language\">Language</a> for the gestures and <a href=\"#/motion/graphics/kit\">the kit</a> to use it in the studio.")}</p>`,
+      },
+    ],
+  },
+  {
+    id: "motion/language",
+    title: ["Linguagem de movimento", "Motion language"],
+    lede: [
+      "Seis gestos de assinatura, tempos em quadros e os mesmos easings da interface. Cada movimento tem causa; o que não tem, fica parado.",
+      "Six signature gestures, timing in frames and the same easings as the interface. Every motion has a cause; anything without one stays still.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["gesto", "gesture", "costura", "seam", "easing", "duração", "frames", "quadros", "ritmo"],
+    sections: [
+      {
+        id: "gestos",
+        title: ["Seis gestos", "Six gestures"],
+        html: (t) => `<p>${t("Todo movimento de uma peça INTEIRO é um destes seis, ou um corte.", "Every motion in an INTEIRO piece is one of these six, or a cut.")}</p><div class="in-mo-grid">${[
+          [t("Costurar", "Seam"), t("O traço de 2px se desenha no início lógico; o conteúdo se prende a ele. Entrada de assinatura.", "The 2px stroke draws at the logical start; content attaches to it. The signature entrance."), specimen.costurar(t)],
+          [t("Assentar", "Settle"), t("Chega pelo eixo de bloco, 12 px a 1080, desacelera e para.", "Arrives along the block axis, 12 px at 1080, slows and stops."), specimen.assentar(t)],
+          [t("Escolher", "Choose"), t("O violeta vai até o escolhido. Um escolhido por vez.", "Violet moves to the chosen item. One choice at a time."), specimen.escolher(t)],
+          [t("Tornar real", "Make real"), t("O laranja preenche do início ao fim e fica. Uma vez por peça.", "Orange fills from start to end and stays. Once per piece."), specimen.tornarReal(t)],
+          [t("Respirar", "Breathe"), t("Mergulha no canvas, segura, volta. Passagem de tempo.", "Dips to the canvas, holds, returns. Time passing."), specimen.respirar(t)],
+          [t("Duas verdades", "Two truths"), t("Dois lados chegam de direções opostas e se encontram na Costura.", "Two sides arrive from opposite directions and meet at the seam."), specimen.duasVerdades(t)],
+        ].map(([title, note, inner]) => stage(t, { title, note, inner })).join("")}</div>`,
+      },
+      {
+        id: "tempo",
+        title: ["Tempo em vídeo", "Timing in video"],
+        html: (t) => `<p>${t(`Quem assiste não provocou o movimento e precisa de tempo para lê-lo. As durações de vídeo ficam perto de ${num(UI_TO_VIDEO, "pt")}× o token de UI, arredondadas a quadros inteiros a ${FPS} fps. A 60 fps, os quadros dobram.`, `Viewers did not cause the motion and need time to read it. Video durations sit near ${UI_TO_VIDEO}× the UI token, rounded to whole frames at ${FPS} fps. At 60 fps, frame counts double.`)}</p>${table(
+          [t("Token de vídeo", "Video token"), "UI", `${t("Quadros", "Frames")} @30`, `${t("Quadros", "Frames")} @60`, t("Segundos", "Seconds"), t("Uso", "Use")],
+          durations.map((item) => [
+            `<code>--in-video-duration-${item.id}</code>`,
+            m(`${UI_MS[item.ui]}ms`),
+            m(item.frames),
+            m(item.frames * 2),
+            m(`${num(seconds(item.frames), t("pt", "en"))} s`),
+            {
+              cut: t("Corte seco. O padrão entre planos.", "Hard cut. The default between shots."),
+              snap: t("Destaque da palavra falada, sublinhado.", "Spoken-word highlight, underline."),
+              fast: t("Escolher, elementos pequenos, saída de legenda.", "Choose, small elements, caption exit."),
+              normal: t("Assentar. Entrada padrão de texto.", "Settle. Default text entrance."),
+              deliberate: t("Costurar, Tornar real, título.", "Seam, Make real, title."),
+              slow: t("Transições de quadro inteiro, contagem, troca de voz.", "Full-frame transitions, counting, voice shift."),
+              ambient: t("Só fundo. Nunca em texto.", "Background only. Never on text."),
+            }[item.id],
+          ]),
+        )}`,
+      },
+      {
+        id: "easing",
+        title: ["Easing", "Easing"],
+        html: (t) => `<p>${t("Os mesmos cinco easings da interface. O gerador falha se o vídeo divergir do catálogo. Nenhum passa de 1: não há overshoot, logo não há bounce.", "The same five easings as the interface. The generator fails if video diverges from the catalog. None exceeds 1: there is no overshoot, so there is no bounce.")}</p><div class="in-mo-grid">${easings.map((item) => `<figure class="in-mo-figure" style="flex-direction:row;align-items:center;gap:var(--in-space-400)">${easingSvg(item)}<figcaption style="flex-direction:column;align-items:flex-start"><span><strong>${item.id}</strong></span><span class="in-voice-machine">${item.bezier.join(", ")}</span><span>${{
+          enter: t("Chegadas. Cauda longa.", "Arrivals. Long tail."),
+          exit: t("Saídas. Acelera e some.", "Exits. Accelerates and leaves."),
+          standard: t("Deslocamentos de quadro, Escolher, Respirar.", "Frame moves, Choose, Breathe."),
+          emphasis: t("Costurar e Tornar real. Deliberado.", "Seam and Make real. Deliberate."),
+          linear: t("Só progresso e velocidade constante.", "Progress and constant speed only."),
+        }[item.id]}</span></figcaption></figure>`).join("")}</div>${codeBlock(t, "js", `const M = window.InteiroMotion;\ntl.fromTo("#titulo", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: M.dur.normal, ease: M.ease.enter }, 0.4);`)}`,
+      },
+      {
+        id: "ritmo",
+        title: ["Ritmo e leitura", "Rhythm and reading"],
+        html: (t) => {
+          const lang = t("pt", "en");
+          const sample = t("Um primary por contexto.", "One primary per context.");
+          const last = t("Não eliminar a tensão. Dar forma a ela.", "Do not eliminate tension. Give it a form.");
+          return `${table(
+            [t("Regra", "Rule"), t("Valor", "Value")],
+            [
+              [t("Intervalo entre letras", "Letter stagger"), m(`${stagger.letter} ${t("quadro", "frame")}`)],
+              [t("Intervalo entre palavras e itens", "Word and item stagger"), m(`${stagger.word} ${t("quadros", "frames")} · ${num(seconds(stagger.word), lang)} s`)],
+              [t("Intervalo entre linhas", "Line stagger"), m(`${stagger.line} ${t("quadros", "frames")} · ${num(seconds(stagger.line), lang)} s`)],
+              [t("Tempo parado de uma frase", "Hold for a sentence"), m(`${num(hold.base, lang)} s + ${num(hold.perWord, lang)} s × ${t("palavras", "words")}`)],
+              [t("Última frase da peça", "Last sentence of the piece"), m(`≥ ${hold.last} s`)],
+              [t("Saída", "Exit"), m(`${Math.round(0.6 * 100)}% ${t("da entrada", "of the entrance")}`)],
+              [t("Sobreposição", "Overlap"), t("O próximo começa quando o anterior está entre 30% e 50% feito.", "The next starts when the previous is 30–50% done.")],
+            ],
+          )}<p>${t("Exemplos calculados por <code>holdFor()</code>:", "Examples computed by <code>holdFor()</code>:")} “${sample}” ${m(`${num(holdFor(sample), lang)} s`)} ${t("em focus", "in focus")}, ${m(`${num(holdFor(sample, { density: "calm" }), lang)} s`)} ${t("em calm", "in calm")}; “${last}” ${t("como fecho", "as the closing line")}: ${m(`${num(holdFor(last, { last: true }), lang)} s`)}.</p>`;
+        },
+      },
+      {
+        id: "regras",
+        title: ["Regras", "Rules"],
+        html: (t) => `<ul><li>${t("Um primary por contexto: um só elemento violeta ativo por quadro.", "One primary per context: a single active violet element per frame.")}</li><li>${t("Laranja só quando algo sai para o mundo: publicar, lançar, um resultado. Uma vez por peça.", "Orange only when something goes out into the world: publish, launch, a result. Once per piece.")}</li><li>${t("Título que pousou fica parado. Nada de escala lenta, flutuação ou pulsação depois que assentou.", "A landed title stays still. No slow scale, floating or pulsing after it settles.")}</li><li>${t("Texto entra pelo eixo de bloco; deslocamentos laterais são de quadro, não de palavra.", "Text enters along the block axis; lateral moves belong to frames, not words.")}</li><li>${t("A Costura fica no início lógico. Em peças RTL, espelha.", "The seam stays at the logical start. In RTL pieces it mirrors.")}</li><li>${t("Varie a entrada dentro de uma peça: nem toda cena assenta igual.", "Vary entrances within a piece: not every scene settles the same way.")}</li></ul>${decision(t, `<p>${t("Sem bounce, sem spring com overshoot, sem elastic. Os easings do catálogo não passam de 1 e o vídeo não abre exceção.", "No bounce, no overshooting spring, no elastic. Catalog easings never exceed 1 and video makes no exception.")}</p>`)}`,
+      },
+    ],
+  },
+  {
+    id: "motion/typography",
+    title: ["Tipografia cinética", "Kinetic typography"],
+    lede: [
+      "A Recursive anima o que nenhuma outra fonte da marca faria: a voz muda de machine para racional e humana sem trocar de família.",
+      "Recursive animates what no other brand font could: the voice moves from machine to rational to human without changing family.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["tipografia", "typography", "recursive", "casl", "mono", "kinetic", "cinética", "voz"],
+    sections: [
+      {
+        id: "vozes",
+        title: ["A voz muda, a pessoa não", "The voice changes, the person does not"],
+        html: (t) => `<p>${t("Os eixos MONO e CASL são o gesto tipográfico de assinatura. Um número em machine se torna uma frase racional e, quando vira interpretação, ganha a voz humana.", "The MONO and CASL axes are the signature typographic gesture. A number in machine voice becomes a rational sentence and, once it turns into interpretation, takes on the human voice.")}</p>${stage(t, { title: t("Troca de voz", "Voice shift"), note: "machine → rational → human", inner: specimen.voz(t), cycle: "5s" })}${table(
+          [t("Voz", "Voice"), "MONO", "CASL", t("Em vídeo", "In video")],
+          [
+            ["machine", m(voices.machine.MONO), m(voices.machine.CASL), t("Números, códigos, rótulos, tempos.", "Numbers, codes, labels, timecodes.")],
+            ["rational", m(voices.rational.MONO), m(voices.rational.CASL), t("Corpo e explicação.", "Body and explanation.")],
+            ["signal", m(voices.signal.MONO), m(voices.signal.CASL), t("Títulos e decisões.", "Titles and decisions.")],
+            ["human", m(voices.human.MONO), m(voices.human.CASL), t("Papel no lower third, leitura de um dado.", "Role in a lower third, reading a data point.")],
+            ["reflection", m(voices.reflection.MONO), m(voices.reflection.CASL), t("Citação e reflexão.", "Quote and reflection.")],
+          ],
+        )}<p>${t(`Teto em vídeo: CASL ${voices.ceiling.CASL}. Acima disso a voz vira caricatura.`, `Video ceiling: CASL ${voices.ceiling.CASL}. Beyond it the voice becomes a caricature.`)}</p>`,
+      },
+      {
+        id: "enfase",
+        title: ["Ênfase por peso", "Emphasis by weight"],
+        html: (t) => `<p>${t("A palavra que importa ganha peso e texto primário, no lugar. Não cresce, não pula, não muda de cor de marca.", "The word that matters gains weight and primary text color in place. It does not grow, jump or switch to a brand color.")}</p>${stage(t, { title: t("Ênfase", "Emphasis"), note: "400 → 650", inner: specimen.peso(t) })}`,
+      },
+      {
+        id: "palavra",
+        title: ["Palavra a palavra e números", "Word by word and numbers"],
+        html: (t) => `<div class="in-mo-grid in-mo-grid--wide">${stage(t, { title: t("Reflexão", "Reflection"), note: t("palavra a palavra, CASL 0.40", "word by word, CASL 0.40"), inner: specimen.reflexao(t), cycle: "7s" })}${stage(t, { title: t("Contagem", "Count"), note: t("algarismos tabulares, voz machine", "tabular figures, machine voice"), inner: specimen.contar(t) })}</div>${pair(t, `<p>${t("Números contam do início ao valor final com algarismos tabulares, para a largura não tremer.", "Numbers count from the start to the final value with tabular figures, so the width does not jitter.")}</p>`, `<p>${t("Texto que aparece letra a letra com cursor piscando. É terminal fake.", "Text appearing letter by letter with a blinking cursor. That is a fake terminal.")}</p>`)}`,
+      },
+      {
+        id: "escala",
+        title: ["Escala para vídeo", "Scale for video"],
+        html: (t) => `<p>${t("Em px de quadro. O piso é 28 px: abaixo disso o texto não é legível num telefone.", "In frame pixels. The floor is 28 px: below it text is not legible on a phone.")}</p>${table(
+          [t("Papel", "Role"), "16:9 · 1:1", "9:16 · 4:5"],
+          Object.keys(typeScale.landscape).map((role) => [`<code>--in-video-type-${role}</code>`, m(`${typeScale.landscape[role]} px`), m(`${typeScale.portrait[role]} px`)]),
+        )}`,
+      },
+    ],
+  },
+  {
+    id: "motion/transitions",
+    title: ["Transições", "Transitions"],
+    lede: [
+      "O corte seco é o padrão. Quatro transições de autoria existem para quatro causas diferentes, e cada uma diz por que está ali.",
+      "The hard cut is the default. Four authored transitions exist for four different causes, and each one says why it is there.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["transição", "transition", "corte", "cut", "wipe", "costura", "respiro", "dip"],
+    sections: [
+      {
+        id: "corte",
+        title: ["Corte seco", "Hard cut"],
+        html: (t) => `<p>${t("Pelo menos dois terços das passagens de uma peça são cortes. Corte no quadro mais rápido de um movimento, com a mesma direção dos dois lados.", "At least two thirds of a piece's transitions are cuts. Cut on the fastest frame of a move, with the same direction on both sides.")}</p>${stage(t, { title: t("Corte", "Cut"), note: t("0 quadros", "0 frames"), inner: transition.corte(t), cls: "in-mo-stage--transicao" })}`,
+      },
+      {
+        id: "costura",
+        title: ["Costura", "Seam"],
+        html: (t) => `<p>${t("A costura atravessa o quadro levando a cena anterior e passa de novo entregando a próxima. Para troca de assunto.", "The seam crosses the frame taking the previous scene and crosses again delivering the next. For a change of subject.")} ${m(t("36 f · 1,2 s", "36 f · 1.2 s"))}</p>${stage(t, { title: t("Costura", "Seam"), note: t("troca de assunto", "change of subject"), inner: transition.costura(t), cls: "in-mo-stage--transicao" })}`,
+      },
+      {
+        id: "encontro",
+        title: ["Encontro", "Meeting"],
+        html: (t) => `<p>${t("Duas metades chegam de lados opostos e se encontram na costura. Para contraste, antes e depois, mudança de interpretação.", "Two halves arrive from opposite sides and meet at the seam. For contrast, before and after, a change of interpretation.")} ${m(t("36 f · 1,2 s", "36 f · 1.2 s"))}</p>${stage(t, { title: t("Encontro", "Meeting"), note: t("contraste", "contrast"), inner: transition.encontro(t), cls: "in-mo-stage--transicao" })}`,
+      },
+      {
+        id: "respiro",
+        title: ["Respiro", "Breath"],
+        html: (t) => `<p>${t("Mergulho no canvas Obsidian, pausa, volta. Para passagem de tempo e para dar fôlego em calm. Nunca preto puro.", "A dip to the Obsidian canvas, a pause, a return. For time passing and for breathing room in calm. Never pure black.")} ${m(t("39 f · 1,3 s", "39 f · 1.3 s"))}</p>${stage(t, { title: t("Respiro", "Breath"), note: t("passagem de tempo", "time passing"), inner: transition.respiro(t), cls: "in-mo-stage--transicao" })}`,
+      },
+      {
+        id: "compromisso",
+        title: ["Compromisso", "Commitment"],
+        html: (t) => `<p>${t("A borda laranja preenche, o painel sobe e entrega a cena. Só quando algo se torna real, uma vez por peça, e nunca junto de um encerramento com ação.", "The orange edge fills, the panel rises and delivers the scene. Only when something becomes real, once per piece, and never alongside a closing with an action.")} ${m(t("36 f · 1,2 s", "36 f · 1.2 s"))}</p>${stage(t, { title: t("Compromisso", "Commitment"), note: t("algo se tornou real", "something became real"), inner: transition.compromisso(t), cls: "in-mo-stage--transicao" })}`,
+      },
+      {
+        id: "escolher-transicao",
+        title: ["Como escolher", "How to choose"],
+        html: (t) => `${table(
+          [t("Causa na tela", "Cause on screen"), t("Transição", "Transition"), t("Limite", "Limit")],
+          [
+            [t("Próximo plano da mesma ideia", "Next shot of the same idea"), t("Corte", "Cut"), t("≥ 2/3 das passagens", "≥ 2/3 of transitions")],
+            [t("Novo assunto ou capítulo", "New subject or chapter"), t("Costura", "Seam"), "—"],
+            [t("Contraste, antes e depois", "Contrast, before and after"), t("Encontro", "Meeting"), "—"],
+            [t("Tempo passou; pausa reflexiva", "Time passed; reflective pause"), t("Respiro", "Breath"), "—"],
+            [t("Algo foi publicado, lançado, concluído", "Something was published, launched, completed"), t("Compromisso", "Commitment"), t("1 por peça", "1 per piece")],
+          ],
+        )}${pair(t, `<p>${t("Três a cinco tipos numa peça, cada um causado por algo na tela.", "Three to five kinds in a piece, each caused by something on screen.")}</p>`, `<p>${t("Crossfade entre mundos, whoosh em cada troca, a mesma transição em todos os cortes.", "Crossfades between worlds, a whoosh on every change, the same transition on every cut.")}</p>`)}`,
+      },
+    ],
+  },
+  {
+    id: "motion/graphics",
+    title: ["Elementos gráficos", "Graphic elements"],
+    lede: [
+      "Abertura, capítulo, identificação, destaque de interface, métrica, duas verdades, reflexão, legenda e encerramento. Cada um existe no kit HyperFrames.",
+      "Opening, chapter, identification, interface callout, metric, two truths, reflection, caption and closing. Each one exists in the HyperFrames kit.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["lower third", "título", "title", "callout", "legenda", "caption", "end card", "encerramento", "métrica", "kit"],
+    sections: [
+      {
+        id: "abertura",
+        title: ["Abertura e capítulo", "Opening and chapter"],
+        html: (t) => `<p>${t("Na abertura, o quadro 0 já é a capa: título assentado, porque é a miniatura nas redes. Só o subtítulo entra e troca de voz. O capítulo usa o número em machine e a costura horizontal.", "In the opening, frame 0 is already the cover: the title has settled, because it is the thumbnail on social platforms. Only the subtitle enters and shifts voice. The chapter card uses a machine-voice number and a horizontal seam.")}</p><div class="in-mo-grid in-mo-grid--wide">${stage(t, { title: t("Abertura", "Opening"), note: t("abertura.html · 5 s · quadro 0 é capa", "abertura.html · 5 s · frame 0 is the cover"), inner: specimen.abertura(t, true) })}${stage(t, { title: t("Capítulo", "Chapter"), note: "capitulo.html · 3 s", inner: specimen.capitulo(t), cycle: "4s" })}</div>`,
+      },
+      {
+        id: "identificacao",
+        title: ["Identificação e destaque", "Identification and callout"],
+        html: (t) => `<p>${t("O lower third fica acima da faixa de legenda e usa a costura como faixa. No destaque de interface, o violeta aponta a escolha; com <code>compromisso</code>, o laranja confirma que a ação teve efeito.", "The lower third sits above the caption band and uses the seam as its stripe. In an interface callout, violet points at the choice; with <code>compromisso</code>, orange confirms the action took effect.")}</p><div class="in-mo-grid in-mo-grid--wide">${stage(t, { title: "Lower third", note: "lower-third.html · 6 s", inner: specimen.lowerThird(t) })}${stage(t, { title: t("Destaque: escolha", "Callout: choice"), note: t("callout.html · 4,5 s", "callout.html · 4.5 s"), inner: specimen.callout(t, false) })}${stage(t, { title: t("Destaque: compromisso", "Callout: commitment"), note: "compromisso = true", inner: specimen.callout(t, true) })}</div>`,
+      },
+      {
+        id: "dados",
+        title: ["Métrica e duas verdades", "Metric and two truths"],
+        html: (t) => `<p>${t("Dado primeiro, interpretação depois: o número conta em machine, a barra cresce em violeta e a leitura entra na voz humana com a costura.", "Data first, interpretation after: the number counts in machine voice, the bar grows in violet and the reading enters in the human voice with the seam.")}</p><div class="in-mo-grid in-mo-grid--wide">${stage(t, { title: t("Métrica", "Metric"), note: "metrica.html · 5 s", inner: specimen.contar(t) })}${stage(t, { title: t("Duas verdades", "Two truths"), note: "duas-verdades.html · 6 s", inner: specimen.duasVerdades(t) })}</div>`,
+      },
+      {
+        id: "texto",
+        title: ["Reflexão e legenda", "Reflection and caption"],
+        html: (t) => `<p>${t(`Na legenda, a palavra falada ganha texto primário; nunca escala nem pula. Até ${safety.captionCharsPerLine} caracteres por linha, ${safety.captionLines} linhas, cerca de ${safety.captionCharsPerSecond} caracteres por segundo.`, `In captions, the spoken word takes primary text color; it never scales or jumps. Up to ${safety.captionCharsPerLine} characters per line, ${safety.captionLines} lines, about ${safety.captionCharsPerSecond} characters per second.`)}</p><div class="in-mo-grid in-mo-grid--wide">${stage(t, { title: t("Reflexão", "Reflection"), note: "reflexao.html · 7 s", inner: specimen.reflexao(t), cycle: "7s" })}${stage(t, { title: t("Legenda", "Caption"), note: "legenda.html", inner: specimen.legenda(t), cycle: "4s" })}</div>`,
+      },
+      {
+        id: "encerramento",
+        title: ["Encerramento", "Closing"],
+        html: (t) => `<p>${t("Marca, tese em voz humana e, se houver, uma ação real em laranja: o único laranja da peça. Sem ação, sem laranja.", "Brand, thesis in the human voice and, if there is one, a real action in orange: the only orange in the piece. No action, no orange.")}</p>${stage(t, { title: t("Encerramento", "Closing"), note: "encerramento.html · 5 s", inner: specimen.encerramento(t) })}`,
+      },
+      {
+        id: "kit",
+        title: ["Usar o kit", "Using the kit"],
+        html: (t) => `<p>${t("O kit é um projeto HyperFrames completo. O gerador o entrega ao estúdio de vídeo com a Recursive embutida; depois, cada vídeo copia o kit para a pasta de trabalho do projeto.", "The kit is a complete HyperFrames project. The generator delivers it to the video studio with Recursive embedded; then each video copies the kit into the project's working folder.")}</p>${codeBlock(t, "powershell", "node scripts/generate-motion.mjs --to ..\\..\\edicao-videos\\engines\\hyperframes\\inteiro\n# no estúdio\nCopy-Item -Recurse engines\\hyperframes\\inteiro projetos\\<proj>\\06_trabalho\\hyperframes\\<nome>\n.\\vh.ps1 studio projetos\\<proj>\\06_trabalho\\hyperframes\\<nome>\n.\\vh.ps1 hf check --json")}${codeBlock(t, "html", `<div id="lower-third" data-composition-id="lower-third"\n  data-composition-src="compositions/lower-third.html"\n  data-start="8.4" data-duration="6" data-track-index="2"\n  data-variable-values='{"nome":"Nome da Pessoa","papel":"O que ela faz"}'></div>`)}${codeBlock(t, "js", `const M = window.InteiroMotion;\nconst tl = gsap.timeline({ paused: true });\nlet at = M.costurar(tl, "#costura", 0.2);\nat = M.assentar(tl, M.palavras("#titulo"), at);\nM.trocarVoz(tl, "#sub", at, { to: "human" });\nM.sair(tl, ["#titulo", "#sub"], 4.5);\nwindow.__timelines["minha-cena"] = tl;`)}<p>${t("O kit passa em <code>hf lint</code> e <code>hf check</code> sem erros; o único aviso esperado é a ausência de som. A tabela completa de cenas e variáveis está em <code>packages/motion/hyperframes/LEIAME.md</code>.", "The kit passes <code>hf lint</code> and <code>hf check</code> without errors; the only expected warning is the absence of sound. The full table of scenes and variables is in <code>packages/motion/hyperframes/LEIAME.md</code>.")}</p>`,
+      },
+    ],
+  },
+  {
+    id: "motion/production",
+    title: ["Produção e entrega", "Production and delivery"],
+    lede: [
+      "Formatos, áreas seguras, legendas, som, acessibilidade e o fluxo no estúdio. Mais as referências que deram forma a esta seção.",
+      "Formats, safe areas, captions, sound, accessibility and the studio workflow. Plus the references that shaped this section.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["formato", "format", "9:16", "safe area", "loudness", "lufs", "legenda", "acessibilidade", "referências", "estúdio"],
+    sections: [
+      {
+        id: "formatos",
+        title: ["Formatos e áreas seguras", "Formats and safe areas"],
+        html: (t) => `<p>${t("Texto fica dentro da área de título; ação importante, dentro da área de ação. No vertical, topo e base pertencem à interface das plataformas: a faixa amarela é orientação, não contrato, e muda de app para app.", "Text stays inside the title-safe area; important action, inside the action-safe area. In vertical, top and bottom belong to platform interfaces: the yellow band is guidance, not a contract, and varies by app.")}</p><div class="in-mo-grid">${formats.map((format) => safeArea(t, format)).join("")}</div>`,
+      },
+      {
+        id: "legendas",
+        title: ["Legendas", "Captions"],
+        html: (t) => `<ul><li>${t(`Até ${safety.captionCharsPerLine} caracteres por linha, ${safety.captionLines} linhas, 1 a 7 s por bloco, cerca de ${safety.captionCharsPerSecond} caracteres por segundo.`, `Up to ${safety.captionCharsPerLine} characters per line, ${safety.captionLines} lines, 1–7 s per block, about ${safety.captionCharsPerSecond} characters per second.`)}</li><li>${t("Fundo canvas a 84% e texto secundário; a palavra falada vai a primário. Contraste mínimo de 4,5:1 sobre o fundo da faixa.", "Canvas background at 84% with secondary text; the spoken word goes to primary. Minimum 4.5:1 contrast against the band.")}</li><li>${t("Lower thirds e callouts ficam fora da faixa de legenda.", "Lower thirds and callouts stay out of the caption band.")}</li><li>${t("Os tempos vêm da transcrição (<code>words.json</code>), não de estimativa.", "Timing comes from the transcript (<code>words.json</code>), not from estimates.")}</li></ul>`,
+      },
+      {
+        id: "som",
+        title: ["Som", "Sound"],
+        html: (t) => `<p>${t("O som segue a mesma lei da cor: silêncio estrutural, um sinal na decisão. Nada de whoosh em cada transição; um tom curto e grave pode marcar o Compromisso.", "Sound follows the same law as color: structural silence, one signal at the decision. No whoosh on every transition; a short low tone may mark the Commitment.")}</p>${table(
+          [t("Destino", "Destination"), t("Loudness integrada", "Integrated loudness"), t("Pico verdadeiro", "True peak")],
+          loudness.map((item) => [{ online: t("Plataformas online", "Online platforms"), aula: t("Aula, corporativo", "Lesson, corporate"), broadcast: "Broadcast (EBU R128)" }[item.id], m(`${item.lufs} LUFS`), m(`${item.truePeak} dBTP`)]),
+        )}<p>${t("Toda música e efeito tem origem e licença anotadas em <code>03_assets/</code>.", "Every music track and effect has its source and license noted in <code>03_assets/</code>.")}</p>`,
+      },
+      {
+        id: "acessibilidade",
+        title: ["Acessibilidade", "Accessibility"],
+        html: (t) => `<ul><li>${t(`No máximo ${safety.maxFlashesPerSecond} flashes por segundo (WCAG 2.3.1). Respiro e Compromisso não piscam.`, `At most ${safety.maxFlashesPerSecond} flashes per second (WCAG 2.3.1). Breath and Commitment do not flash.`)}</li><li>${t(`Zoom de interface até ${num(safety.maxZoom, "pt")}×; parallax e câmera girando ficam de fora.`, `Interface zoom up to ${safety.maxZoom}×; parallax and spinning cameras stay out.`)}</li><li>${t(`Texto sobre vídeo sempre num painel com contraste de ${num(safety.minTextContrast, "pt")}:1 ou mais.`, `Text over video always sits on a panel with ${safety.minTextContrast}:1 contrast or more.`)}</li><li>${t("Legendas em toda peça com fala. Informação nunca só no áudio nem só na cor.", "Captions on every piece with speech. Information never only in audio or only in color.")}</li><li>${t("Nesta documentação, as prévias param com o botão e respeitam <code>prefers-reduced-motion</code>, mostrando a peça composta.", "In this documentation, previews pause with the button and honor <code>prefers-reduced-motion</code>, showing the composed piece.")}</li></ul>`,
+      },
+      {
+        id: "fluxo",
+        title: ["No estúdio", "In the studio"],
+        html: (t) => `<ol><li>${t("Briefing: registro (calm ou focus), formato, se há ação real (laranja).", "Briefing: register (calm or focus), format, whether there is a real action (orange).")}</li><li>${t("Narração antes da animação: os tempos de fala são o relógio.", "Narration before animation: speech timing is the clock.")}</li><li>${t("MakeMyClip limpa a gravação; o kit INTEIRO compõe por cima.", "MakeMyClip cleans the recording; the INTEIRO kit composes on top.")}</li><li>${t("Prévia curta, <code>hf check</code>, folha de contato.", "Short preview, <code>hf check</code>, contact sheet.")}</li><li>${t("Exportar com o preset da plataforma e inspecionar loudness.", "Export with the platform preset and inspect loudness.")}</li></ol>${table(
+          [t("Antes de entregar", "Before delivery"), ""],
+          [
+            [t("Quadro 0 é capa?", "Is frame 0 a cover?"), "☐"],
+            [t("Um primary por quadro? Laranja no máximo uma vez?", "One primary per frame? Orange at most once?"), "☐"],
+            [t("≥ 2/3 das passagens são cortes?", "≥ 2/3 of transitions are cuts?"), "☐"],
+            [t("Títulos parados depois de assentar?", "Titles still after they settle?"), "☐"],
+            [t("Texto ≥ 28 px e dentro da área de título?", "Text ≥ 28 px and inside title-safe?"), "☐"],
+            [t("Canvas Obsidian, nunca preto puro?", "Obsidian canvas, never pure black?"), "☐"],
+            [t("Legendas, loudness e licenças conferidas?", "Captions, loudness and licenses checked?"), "☐"],
+          ],
+        )}`,
+      },
+      {
+        id: "referencias",
+        title: ["Referências", "References"],
+        html: (t) => `<p>${t("O que se faz nesse tipo de trabalho, e o que INTEIRO tomou ou recusou de cada fonte.", "What this kind of work usually involves, and what INTEIRO took from or declined in each source.")}</p>${table(
+          [t("Fonte", "Source"), t("O que se aproveitou", "What was used")],
+          [
+            [`<a href="https://carbondesignsystem.com/elements/motion/overview/" rel="noopener">IBM Carbon · Motion</a>`, t("Motion produtivo e expressivo, curvas distintas para entrada e saída. Virou focus e calm.", "Productive and expressive motion, distinct entrance and exit curves. Became focus and calm.")],
+            [`<a href="https://m3.material.io/styles/motion/easing-and-duration" rel="noopener">Material 3 · Easing and duration</a>`, t("Durações e easings como tokens nomeados por papel.", "Durations and easings as tokens named by role.")],
+            [`<a href="https://atlassian.design/foundations/motion/applying-motion" rel="noopener">Atlassian · Applying motion</a>`, t("Movimento com propósito; aplicar só onde explica.", "Purposeful motion; apply only where it explains.")],
+            [`<a href="https://design.gitlab.com/brand-design/motion" rel="noopener">GitLab · Brand motion</a>`, t("Lower third com entrada, tempo em tela e saída definidos.", "Lower third with defined entrance, on-screen time and exit.")],
+            [`<a href="https://brand.vevo.com/motion/" rel="noopener">Vevo · Motion</a>`, t("Texto entra pelo eixo vertical, sem animação extra.", "Text enters along the vertical axis, with no extra animation.")],
+            [`<a href="https://brand.squareup.com/motion" rel="noopener">Square · Motion</a>`, t("Direção do movimento como decisão de marca.", "Direction of motion as a brand decision.")],
+            [`<a href="https://brand.ucsd.edu/using-the-brand/video/index.html" rel="noopener">UC San Diego · Video</a>`, t("End card obrigatório, com animação mínima.", "Mandatory end card, with minimal animation.")],
+            [`<a href="https://medium.com/fiverr-design/fiverr-motion-guidelines-b2195baaf814" rel="noopener">Fiverr · Motion guidelines</a>`, t("Kit de abertura e encerramento entregue a quem produz.", "Opening and closing kit handed to producers.")],
+            [`<a href="https://codepen.io/thundernixon/pen/dyGQZbx" rel="noopener">Recursive · CodePen</a>, <a href="https://helpx.adobe.com/after-effects/using/variable-font-axes-support.html" rel="noopener">After Effects · Variable font axes</a>`, t("Animar eixos de fonte variável. Aqui, só MONO e CASL, com teto.", "Animating variable font axes. Here, only MONO and CASL, with a ceiling.")],
+            [t("Referência de motion do HyperFrames (skill do estúdio)", "HyperFrames motion reference (studio skill)"), t("Chegar devagar e sair limpo, saídas 40–50% mais curtas, título parado depois de pousar, transição com causa.", "Arrive slow and leave clean, exits 40–50% shorter, titles still after landing, transitions with a cause.")],
+            [`<a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html" rel="noopener">WCAG 2.3.1</a>, <a href="https://tech.ebu.ch/publications/r128" rel="noopener">EBU R128</a>`, t("Limite de flashes e loudness de entrega.", "Flash limit and delivery loudness.")],
+          ],
+        )}${reflection(`<p>${t("Recusado de propósito: springs com overshoot, glitch, loops decorativos e qualquer coisa que pareça impressionante em cinco segundos.", "Declined on purpose: overshooting springs, glitch, decorative loops and anything that looks impressive for five seconds.")}</p>`)}`,
+      },
+    ],
+  },
+];
+
+function build(lang) {
+  const t = (pt, en) => (lang === "en" ? en : pt);
+  return definitions.map((definition) => ({
+    id: definition.id,
+    sections: definition.sections.map((section) => ({ id: section.id, title: t(...section.title), html: section.html(t) })),
+  }));
+}
+
+const portuguese = build("pt-BR");
+
+/** Páginas da seção Motion em português (a língua de origem da documentação). */
+export const motionPages = definitions.map((definition, index) => ({
+  id: definition.id,
+  title: definition.title[0],
+  lede: definition.lede[0],
+  status: definition.status[0],
+  source: "@inteiro/motion · packages/motion/",
+  keywords: definition.keywords,
+  sections: portuguese[index].sections,
+}));
+
+/** Corpo em inglês, com as mesmas âncoras. */
+export const motionEnglishSections = Object.fromEntries(build("en").map((page) => [page.id, page.sections]));
+
+/** Título e lede em inglês, para language.js. */
+export const motionEnglishPages = Object.fromEntries(definitions.map((definition) => [definition.id, [definition.title[1], definition.lede[1]]]));

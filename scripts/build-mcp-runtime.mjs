@@ -28,6 +28,7 @@ await build({
   platform: "node",
   format: "esm",
   target: "node22",
+  charset: "utf8", // o MCP devolve o código dos exemplos como texto: sem isto, os acentos sairiam como \\xF3
   outfile: join(out, "dist", "inteiro-mcp.mjs"),
   // Dependências CommonJS (ex.: yaml) chamam require() dentro de um pacote ESM.
   banner: { js: 'import { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },

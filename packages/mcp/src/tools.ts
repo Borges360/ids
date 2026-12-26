@@ -153,11 +153,11 @@ export const MCP_TOOLS = [
   {
     name: "inteiro_get_motion",
     description:
-      "INTEIRO Motion para vídeo e motion graphics: durações em quadros, easings, intervalos, tempo de leitura, formatos e áreas seguras, escala tipográfica, vozes da Recursive, gestos, transições, limites de acessibilidade, loudness, o kit HyperFrames (cenas, transições e variáveis) e o runtime InteiroMotion. Sem argumentos devolve tudo; query filtra por seção (durations, formats, transitions, compositions, runtime, safety, loudness...) ou busca cena/gesto/variável; text mede quanto tempo a frase precisa ficar parada.",
+      "INTEIRO Motion para vídeo e motion graphics: durações em quadros, easings, intervalos, tempo de leitura, formatos e áreas seguras, escala tipográfica, vozes da Recursive, gestos, transições, limites de acessibilidade, loudness, o kit HyperFrames (cenas, transições e variáveis) o runtime InteiroMotion e a cena contínua InteiroCena, 2D e 3D, presa à narração, com modelos de cena, mecanismos (porta, fila, cadeia, grafo, equação...), gráficos e os objetos 3D e 2D do catálogo agindo dentro deles. Para criar uma cena, comece aqui: passe em query o assunto ou a frase da narração (ex.: \"roubam a senha mas o código no celular barra\") e receba os modelos e mecanismos que a contam, os objetos que a mostram e um roteiro combinado que roda, com os scripts. O id de um item (modelo-ataque-e-defesa, mecanismo-porta) traz opções, verbos e exemplos. Sem argumentos devolve tudo; query também aceita uma seção (durations, formats, transitions, compositions, runtime, scene, safety, loudness...); text mede quanto tempo a frase precisa ficar parada.",
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", maxLength: 120 },
+        query: { type: "string", maxLength: 400 },
         text: { type: "string", maxLength: 2000 },
         density: { type: "string", enum: ["calm", "focus"] },
         last: { type: "boolean" },
@@ -168,7 +168,7 @@ export const MCP_TOOLS = [
   {
     name: "inteiro_get_objects",
     description:
-      `Catálogo de ${OBJECT_COUNTS["3d"]} objetos 3D e ${OBJECT_COUNTS["2d"]} elementos 2D animados para vídeo e página: gráficos, transições, cenários, escrita, mercado, hardware, IA, segurança, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia, história e o castor, mascote oficial. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (tag, lista de parâmetros, pacote, vídeo HyperFrames e CLI). options aplica texto, valor, tema, traço e cores ao código.`,
+      `Catálogo de ${OBJECT_COUNTS["3d"]} objetos 3D e ${OBJECT_COUNTS["2d"]} elementos 2D animados para vídeo e página: gráficos, transições, cenários, escrita, mercado, hardware, IA, segurança, matemática, física, química, biologia, corpo humano, astronomia, meio ambiente, geografia, história e o castor, mascote oficial. Sem argumentos devolve o mapa de temas e categorias; query, dimension, theme ou category devolvem ids; id devolve as opções de personalização e o código pronto (roteiro de cena, tag, lista de parâmetros, pacote, vídeo HyperFrames e CLI). options aplica texto, valor, tema, traço e cores ao código. Para um vídeo narrado, comece por inteiro_get_motion: ela devolve a cena e os objetos juntos.`,
     inputSchema: {
       type: "object",
       properties: {
