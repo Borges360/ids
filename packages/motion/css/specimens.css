@@ -35,6 +35,7 @@
 .in-mo-stage[data-in-video-format="square"] .in-mo-frame,
 .in-mo-stage[data-in-video-format="feed"] .in-mo-frame { --u: calc(100cqw / 1080); }
 .in-mo-frame * { box-sizing: border-box; }
+.in-mo-cena { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 
 /* Animação compartilhada: loop infinito, fase pelo atraso (--d). backwards segura o quadro 0 durante o atraso. */
 .in-mo-anim {

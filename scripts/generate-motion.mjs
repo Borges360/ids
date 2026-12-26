@@ -15,6 +15,7 @@
 //   apps/demo/content/objetos-data.js  cópia de packages/motion/src/objetos.js
 //   apps/demo/content/objetos-itens.js cópia de packages/motion/src/objetos-itens.js
 //   apps/demo/kit/                     motores e desenhos dos objetos, mais a cópia fixada do Three.js
+//   apps/demo/kit/cena.html, cena-exemplo.js e apps/demo/content/cena-exemplo.js  prévia e código da cena contínua, tirados das composições de exemplo
 //   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
 // Saída não versionada (binários já versionados em packages/composition/fonts):
 //   packages/motion/hyperframes/assets/fonts/*.woff2
@@ -258,6 +259,23 @@ export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).o
 `;
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
+// 8. Cena contínua no site: a prévia roda o roteiro das próprias composições de exemplo, sem GSAP.
+const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-3d.js"];
+const cenaFontes = await Promise.all(cenaArquivos.map(async (file) => [file, lf(await readFile(join(assetsDir, file), "utf8"))]));
+const cenaPartes = await Promise.all(cenasContinuas.map(async (cena) => {
+  const html = lf(await readFile(join(root, `packages/motion/hyperframes/compositions/${cena.id}.html`), "utf8"));
+  const m = /\n( +const cues = \[[\s\S]*?)\n +const fala = [^\n]*\n[\s\S]*?function \(cena\) \{\n([\s\S]*?)\n {6}\}\);\n/.exec(html);
+  if (!m) throw new Error(`${cena.id}.html mudou de forma: não achei a narração e o roteiro para a prévia do site.`);
+  return { ...cena, narracao: m[1].replace(/^ {6}/gm, ""), roteiro: m[2].replace(/^ {8}/gm, "") };
+}));
+const cenaExemploJs = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/hyperframes/compositions/cena-continua*.html. Não editar.
+window.InteiroExemplos = {
+${cenaPartes.map((c) => `  "${c.dimensao}": { segundos: ${c.segundos}, arquivos: ${JSON.stringify(arquivosDaCena(c))}, narracao() {\n${c.narracao}\nreturn { cues, palavras };\n}, montar(cena) {\n${c.roteiro}\n} },`).join("\n")}
+};
+`;
+const cenaConteudo = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/hyperframes/compositions/cena-continua.html. Não editar.\nexport const roteiro = ${JSON.stringify(cenaPartes[0].roteiro)};\n`;
+const cenaPagina = lf(await readFile(join(root, "packages/motion/css/cena-previa.html"), "utf8"));
+
 const outputs = [
   ["packages/motion/css/video-tokens.css", videoTokensCss()],
   ["apps/demo/content/motion-data.js", siteData],
@@ -268,8 +286,13 @@ const outputs = [
   ["apps/demo/content/objetos-itens.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos-itens.js. Não editar.\n${itensSource}`],
   ...[...kitSource].map(([file, source]) => [`apps/demo/kit/${file}`, source]),
   ["apps/demo/kit/inteiro-elemento.js", elementoKit],
+  ...cenaFontes.map(([file, source]) => [`apps/demo/kit/${file}`, source]),
+  ["apps/demo/kit/inteiro-motion.tokens.js", runtimeJs()],
+  ["apps/demo/kit/cena-exemplo.js", cenaExemploJs],
+  ["apps/demo/kit/cena.html", cenaPagina],
+  ["apps/demo/content/cena-exemplo.js", cenaConteudo],
   ["packages/motion/src/elemento.js", elementoSource],
-  ["apps/demo/kit/inteiro-brand.css", brandCss()],
+  ["apps/demo/kit/inteiro-brand.css", brandCss().replaceAll('url("fonts/', 'url("/packages/composition/fonts/')], // o site já serve a fonte daqui,
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],
   ["packages/motion/kit.catalog.json", await kitCatalogJson()],

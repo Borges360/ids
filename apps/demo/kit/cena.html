@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Prévia da cena contínua na documentação, dentro de um iframe. ?palco=2d ou 3d. Copiada para apps/demo/kit/cena.html por scripts/generate-motion.mjs. -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>INTEIRO Motion: cena contínua</title>
+    <link rel="stylesheet" href="inteiro-brand.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; overflow: hidden; background: var(--in-color-background-canvas); }
+      #palco { width: 1920px; height: 1080px; transform-origin: 0 0; }
+    </style>
+  </head>
+  <body>
+    <div id="palco"></div>
+    <script src="inteiro-motion.tokens.js"></script>
+    <script src="inteiro-motion.js"></script>
+    <script src="inteiro-pecas.js"></script>
+    <script src="cena-exemplo.js"></script>
+    <script>
+      (async function () {
+        const dimensao = new URLSearchParams(location.search).get("palco") === "3d" ? "3d" : "2d", exemplo = InteiroExemplos[dimensao], palco = document.querySelector("#palco");
+        for (const arquivo of exemplo.arquivos) await new Promise((ok, erro) => { const s = document.createElement("script"); s.src = arquivo; s.onload = ok; s.onerror = () => erro(new Error(arquivo)); document.head.append(s); });
+        const cena = InteiroCena.criar(palco, { dimensao, segundos: exemplo.segundos, fala: InteiroFala.criar(exemplo.narracao()), largura: 1920, altura: 1080 });
+        exemplo.montar(cena);
+        cena.legenda({ base: 40 }); // embaixo do terminal; sem som no site, a legenda mostra a que palavra cada gesto está preso
+        const ajusta = () => { palco.style.transform = `scale(${innerWidth / 1920})`; };
+        addEventListener("resize", ajusta); ajusta();
+
+        // Um quadro parado para quem pediu menos movimento; o botão Pausar da figura marca data-paused no palco de fora.
+        const quieto = matchMedia("(prefers-reduced-motion: reduce)"), fora = window.frameElement && window.frameElement.closest(".in-mo-stage");
+        let t = 0, antes = null, naTela = true, parado = false;
+        new IntersectionObserver((e) => { naTela = e[e.length - 1].isIntersecting; }).observe(document.body);
+        cena.pintar(quieto.matches ? 6.4 : 0);
+        document.documentElement.dataset.pronto = dimensao;
+        (function quadro(agora) {
+          requestAnimationFrame(quadro);
+          if (quieto.matches) { if (!parado) { parado = true; cena.pintar(6.4); } return; }
+          parado = false;
+          if (!naTela || (fora && fora.hasAttribute("data-paused"))) { antes = null; return; }
+          if (antes !== null && agora - antes < 30) return; // 30 quadros por segundo, como no vídeo
+          if (antes !== null) t = (t + Math.min(0.1, (agora - antes) / 1000)) % exemplo.segundos;
+          antes = agora; cena.pintar(t);
+        })(performance.now());
+      })();
+    </script>
+  </body>
+</html>

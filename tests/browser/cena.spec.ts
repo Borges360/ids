@@ -54,3 +54,30 @@ test("objetos que animam a própria opacidade não herdam a do quadro anterior",
   for (const t of ts) frio.push(await foto(t));
   for (const [i, t] of ts.entries()) { await foto(7); await foto(0); expect((await foto(t)) === frio[i], `quadro ${t} s`).toBe(true); }
 });
+
+test("a documentação toca o exemplo nos dois palcos, com a fonte do site, e o botão pausa", async ({ page }) => {
+  const falhas: string[] = [], RAIZ = new URL("../../", import.meta.url);
+  page.on("pageerror", (e) => falhas.push(e.message));
+  await page.route("http://site.test/**", (r) => {
+    const nome = new URL(r.request().url()).pathname.slice(1) || "apps/demo/index.html", ext = nome.split(".").pop()!;
+    try { return r.fulfill({ contentType: { html: "text/html", svg: "image/svg+xml", ...TIPOS }[ext] ?? "application/octet-stream", body: readFileSync(new URL(nome, RAIZ)) }); } catch { if (nome.includes("/kit/") || ext === "woff2") falhas.push(`404 ${nome}`); return r.fulfill({ status: 404 }); }
+  });
+  await page.goto("http://site.test/#/motion/graphics");
+  const quadros = page.locator("iframe.in-mo-cena");
+  await expect(quadros).toHaveCount(2);
+  for (const i of [0, 1]) {
+    const quadro = quadros.nth(i), dentro = quadro.contentFrame();
+    await quadro.scrollIntoViewIfNeeded();
+    await expect(dentro.locator("html[data-pronto]")).toBeAttached();
+    await expect(dentro.locator("#palco")).not.toContainText("Error");
+    const foto = () => quadro.screenshot().then((b) => b.toString("base64"));
+    const antes = await foto();
+    await expect.poll(async () => (await foto()) !== antes).toBe(true);
+    await quadro.locator("xpath=ancestor::figure[1]").locator("[data-mo-toggle]").click();
+    await page.waitForTimeout(200);
+    const parado = await foto();
+    await page.waitForTimeout(400);
+    expect(await foto()).toBe(parado);
+  }
+  expect(falhas).toEqual([]);
+});
