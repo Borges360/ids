@@ -1,6 +1,7 @@
 import { catalogErrors, nav, pageById, pages } from "./content/index.js";
 import { englishSections, localizedSections } from "./content/english.js";
 import { IDS_VERSION } from "./version.js";
+import { bindCena } from "./cena.js";
 import { bindObjetos } from "./objetos.js";
 import { buscaObjetos, nomeNoEndereco, temaDaPagina } from "./content/objetos.js";
 import {
@@ -763,6 +764,7 @@ function show(route, { focusTitle = false } = {}) {
   buildToc();
   bindPlaygrounds();
   bindMotion();
+  bindCena(article);
   const openObjeto = bindObjetos(article, activeLocale);
   void bindExamples();
   bindContrast();

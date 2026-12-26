@@ -1,6 +1,7 @@
 // Catálogo da cena contínua: mecanismos, gráficos e modelos. Fonte única do site, do MCP, da linha de comando e dos testes.
 // O desenho mora em hyperframes/assets/inteiro-mecanismos.js, inteiro-cena-graficos.js e inteiro-modelos.js.
 // Os exemplos são funções de verdade: o site roda e mostra o mesmo código. Quadro de 1200 × 675.
+// Copiado para apps/demo/content/cena-catalogo.js por scripts/generate-motion.mjs: não importe nada aqui.
 
 /** Tamanho do quadro em que os exemplos são escritos. Os modelos usam o quadro inteiro de um vídeo. */
 export const quadroDosExemplos = Object.freeze({ largura: 1200, altura: 675 });
@@ -620,3 +621,37 @@ export const modelosDeCena = [
     cena.modelo("numero-em-contexto", { titulo: "Para onde vai a água de casa", dados: "Banho:55; Descarga:18; Cozinha:15; Roupa:12", sufixo: "%", destaque: "Banho", conclusao: "Mais da metade sai no chuveiro" });
   }),
 ];
+
+const comItem = (grupo, prefixo, lista) => lista.map((x) => ({ quadro: quadroDosExemplos, ...x, grupo, item: `${prefixo}-${x.id}` }));
+/** Tudo o que a cena contínua oferece pronto. item é o nome no MCP, no site e em `inteiro motion add`. */
+export const itensDaCena = [...comItem("modelo", "modelo", modelosDeCena), ...comItem("mecanismo", "mecanismo", mecanismos), ...comItem("grafico", "cena-grafico", graficosDaCena)];
+
+/** O código de um exemplo, pronto para copiar para dentro da cena. */
+export function codigoDoExemplo(exemplo) {
+  const f = String(exemplo.montar), linhas = f.slice(f.indexOf("{", f.indexOf("=>")) + 1, f.lastIndexOf("}")).replace(/\r/g, "").split("\n").filter((l) => l.trim()), recuo = Math.min(...linhas.map((l) => /^ */.exec(l)[0].length));
+  return linhas.map((l) => l.slice(recuo).trimEnd()).join("\n");
+}
+
+/** Composição HyperFrames com um exemplo do catálogo, para copiar e reescrever. */
+export function composicaoDoItem(x, { id = x.item, dimensao = "2d", assunto = 0 } = {}) {
+  const e = x.exemplos[assunto], { largura, altura } = x.quadro, camera = largura === 1920 ? "" : `        // O exemplo foi desenhado em ${largura} × ${altura}; a câmera o leva ao quadro do vídeo. Tire esta linha se usar as coordenadas do quadro.\n        cena.camera({ x: ${largura / 2}, y: ${altura / 2}, zoom: cena.largura / ${largura} }, 0, { dur: 0 });\n`;
+  return `<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #${id}-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- ${x.nome.pt}: ${x.descricao.pt} Exemplo "${e.assunto.pt}", ${e.segundos} s. Copiado do catálogo de cena: reescreva à vontade. -->
+  <div id="root" data-composition-id="${id}" data-width="1920" data-height="1080" data-composition-variables='[]'>
+    <div id="${id}-palco"></div>
+  </div>
+  <script>
+    (function () {
+      // Com narração, passe também fala: window.InteiroFala.criar({ cues, palavras }) e troque segundos por "frase:palavra".
+      window.__timelines["${id}"] = window.InteiroCena.compor("#${id}-palco", { dimensao: "${dimensao}" }, function (cena) {
+${camera}${codigoDoExemplo(e).split("\n").map((l) => `        ${l}`).join("\n")}
+      });
+    })();
+  </script>
+</template>
+`;
+}

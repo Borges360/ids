@@ -3,6 +3,7 @@
 // pela cópia gerada motion-data.js: o site publicado só serve apps/demo.
 import { esc } from "./format.js";
 import { roteiro as roteiroDaCena } from "./cena-exemplo.js";
+import { codigoDoExemplo, itensDaCena } from "./cena-catalogo.js";
 import {
   FPS, UI_TO_VIDEO, durations, easings, formats, hold, holdFor, loudness, safety, seconds, stagger, typeScale, voices,
 } from "./motion-data.js";
@@ -36,6 +37,17 @@ function stage(t, { title, note, inner, cls = "", format, cycle }) {
 }
 /** Cena contínua tocando de verdade: o iframe isola as cores do vídeo do tema da página. */
 const cenaAoVivo = (t, palco) => stage(t, { title: t(`Palco ${palco.toUpperCase()}`, `${palco.toUpperCase()} stage`), note: `cena-continua${palco === "3d" ? "-3d" : ""}.html · 14 s`, inner: `<iframe class="in-mo-cena" src="${new URL(`../kit/cena.html?palco=${palco}`, import.meta.url).href}" title="${t("Cena contínua", "Continuous scene")} ${palco.toUpperCase()}" tabindex="-1" loading="lazy"></iframe>` });
+/** Um item do catálogo de cena. A prévia só é montada quando aparece na tela (apps/demo/cena.js). */
+function cartaoDeCena(t, x) {
+  const nome = t(x.nome.pt, x.nome.en), e = x.exemplos[0], assunto = (s) => t(s.assunto.pt, s.assunto.en), modelo = x.grupo === "modelo";
+  const verbos = Object.entries(x.verbos).map(([v, dados]) => `<li><code>${esc(v)}</code>${dados ? `: ${esc(dados)}` : ""}</li>`).join("");
+  return `<article class="cena-cartao" data-cena-item="${x.item}"><h3 id="${x.item}">${nome}</h3><p>${t(x.descricao.pt, x.descricao.en)}</p>
+<figure class="in-mo-figure"><div class="in-mo-stage" data-in-theme="dark" role="img" aria-label="${esc(`${nome}. ${t(x.descricao.pt, x.descricao.en)}`)}"><div class="in-mo-frame" aria-hidden="true" data-cena-palco></div></div><figcaption><span class="in-voice-machine">${x.item}</span><button type="button" class="in-mo-toggle" data-mo-toggle aria-pressed="false" aria-label="${esc(t(`Pausar ou reproduzir: ${nome}`, `Pause or play: ${nome}`))}" data-on="${t("Pausar", "Pause")}" data-off="${t("Reproduzir", "Play")}">${t("Pausar", "Pause")}</button></figcaption></figure>
+<div class="cena-escolhas">${x.exemplos.length > 1 ? `<label class="in-field"><span class="in-field__label">${t("Assunto", "Subject")}</span><select class="in-input" data-cena-assunto>${x.exemplos.map((s, i) => `<option value="${i}">${esc(assunto(s))}</option>`).join("")}</select></label>` : ""}<label class="in-field"><span class="in-field__label">${t("Palco", "Stage")}</span><select class="in-input" data-cena-dimensao><option value="2d">2D</option><option value="3d">3D</option></select></label></div>
+<details><summary>${t("Código e opções", "Code and options")}</summary>${codeBlock(t, "js", codigoDoExemplo(e))}${t(`<p><strong>Quando usar</strong>: ${esc(x.quando)}</p>`, "")}<p><strong>${t("Recebe", "Takes")}</strong>: ${esc(x.opcoes)}</p><p><strong>${modelo ? t("Momentos que aceitam marco", "Moments you can time") : t("Verbos", "Verbs")}</strong></p><ul>${verbos}</ul></details></article>`;
+}
+const gradeDeCena = (t, grupo) => `<div class="cena-grade">${itensDaCena.filter((x) => x.grupo === grupo).map((x) => cartaoDeCena(t, x)).join("")}</div>`;
+const totalDeCena = (grupo) => itensDaCena.filter((x) => x.grupo === grupo).length;
 const trechoDaCena = roteiroDaCena.slice(roteiroDaCena.indexOf("// Frase 3"), roteiroDaCena.indexOf("// Frase 4")).trim();
 const d = (seconds) => `style="--d:${seconds}s"`;
 const words = (text, cls = "in-mo-word in-mo-anim in-mo-assentar", start = 0, step = 0.067) =>
@@ -360,6 +372,38 @@ const definitions = [
         id: "kit",
         title: ["Usar o kit", "Using the kit"],
         html: (t) => `<p>${t("O kit é um projeto HyperFrames completo. O gerador o entrega ao estúdio de vídeo com a Recursive embutida; depois, cada vídeo copia o kit para a pasta de trabalho do projeto.", "The kit is a complete HyperFrames project. The generator delivers it to the video studio with Recursive embedded; then each video copies the kit into the project's working folder.")}</p>${codeBlock(t, "powershell", "node scripts/generate-motion.mjs --to ..\\..\\edicao-videos\\engines\\hyperframes\\inteiro\n# no estúdio\nCopy-Item -Recurse engines\\hyperframes\\inteiro projetos\\<proj>\\06_trabalho\\hyperframes\\<nome>\n.\\vh.ps1 studio projetos\\<proj>\\06_trabalho\\hyperframes\\<nome>\n.\\vh.ps1 hf check --json")}${codeBlock(t, "html", `<div id="lower-third" data-composition-id="lower-third"\n  data-composition-src="compositions/lower-third.html"\n  data-start="8.4" data-duration="6" data-track-index="2"\n  data-variable-values='{"nome":"Nome da Pessoa","papel":"O que ela faz"}'></div>`)}${codeBlock(t, "js", `const M = window.InteiroMotion;\nconst tl = gsap.timeline({ paused: true });\nlet at = M.costurar(tl, "#costura", 0.2);\nat = M.assentar(tl, M.palavras("#titulo"), at);\nM.trocarVoz(tl, "#sub", at, { to: "human" });\nM.sair(tl, ["#titulo", "#sub"], 4.5);\nwindow.__timelines["minha-cena"] = tl;`)}<p>${t("O kit passa em <code>hf lint</code> e <code>hf check</code> sem erros; o único aviso esperado é a ausência de som. A tabela completa de cenas e variáveis está em <code>packages/motion/hyperframes/LEIAME.md</code>.", "The kit passes <code>hf lint</code> and <code>hf check</code> without errors; the only expected warning is the absence of sound. The full table of scenes and variables is in <code>packages/motion/hyperframes/LEIAME.md</code>.")}</p>`,
+      },
+    ],
+  },
+  {
+    id: "motion/scene",
+    title: ["Catálogo de cena", "Scene catalog"],
+    lede: [
+      "Cenas prontas, mecanismos e gráficos que se combinam numa cena contínua. Tudo roda em 2D e em 3D, com os seus dados.",
+      "Ready-made scenes, mechanisms and charts that combine in one continuous scene. Everything runs in 2D and 3D, with your data.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["cena", "mecanismo", "modelo", "explicação", "2d", "3d", "InteiroCena", ...itensDaCena.flatMap((x) => [x.nome.pt, x.nome.en])],
+    sections: [
+      {
+        id: "modelos",
+        title: ["Modelos", "Models"],
+        html: (t) => `<p>${t(`${totalDeCena("modelo")} histórias que se repetem em qualquer assunto. O modelo recebe os textos e os números, monta a cena e a encaixa no quadro, na horizontal ou na vertical. Cada momento pode ser preso a uma palavra da narração.`, `${totalDeCena("modelo")} stories that recur in any subject. A model takes the text and numbers, builds the scene and fits it to the frame, horizontal or vertical. Each moment can be tied to a spoken word.`)}</p>${gradeDeCena(t, "modelo")}`,
+      },
+      {
+        id: "mecanismos",
+        title: ["Mecanismos", "Mechanisms"],
+        html: (t) => `<p>${t(`${totalDeCena("mecanismo")} peças com partes e verbos próprios. Troque o assunto e veja a mesma peça contar outra coisa. As partes aceitam seta, câmera e realce, e dois ou mais mecanismos convivem na mesma cena.`, `${totalDeCena("mecanismo")} pieces with their own parts and verbs. Change the subject and watch the same piece tell something else. Parts accept arrows, camera and highlights, and several mechanisms can share a scene. Example text and option names are in Portuguese.`)}</p>${gradeDeCena(t, "mecanismo")}`,
+      },
+      {
+        id: "graficos",
+        title: ["Gráficos na cena", "Charts in the scene"],
+        html: (t) => `<p>${t(`${totalDeCena("grafico")} gráficos que entram como mais uma peça: mudam de dados, destacam um item e recebem setas. Para um gráfico sozinho no quadro, continue usando as composições prontas do kit.`, `${totalDeCena("grafico")} charts that enter as one more piece: they change data, highlight an item and take arrows. For a chart alone in the frame, keep using the ready-made kit compositions.`)}</p>${gradeDeCena(t, "grafico")}`,
+      },
+      {
+        id: "usar",
+        title: ["Usar no vídeo", "Using it in a video"],
+        html: (t) => `<p>${t("O nome embaixo de cada prévia é o mesmo na linha de comando e no MCP.", "The name under each preview is the same on the command line and in MCP.")}</p>${codeBlock(t, "bash", "npx inteiro motion show mecanismo-porta\nnpx inteiro motion add modelo-ataque-e-defesa --id minha-cena --out . --inserir\nnpx inteiro motion add mecanismo-fila --id fila --palco 3d --assunto 2 --out . --inserir")}`,
       },
     ],
   },

@@ -206,7 +206,7 @@ const doTema = (id) => { const [d, tema] = String(id).split("-"); return arquivo
 /** Arquivos que uma cena contínua carrega além dos de `arquivos`, na ordem. O palco 3D pede o motor 3D mesmo sem objetos. */
 export function arquivosDaCena({ dimensao = "2d", objetos = [] } = {}) {
   const motor = dimensao === "3d" ? arquivosDeObjeto["3d"].filter((a) => !/objetos\/(3d-|castor)/.test(a)) : [];
-  return ["inteiro-fala.js", "inteiro-cena.js", ...new Set([...motor, ...objetos.flatMap(doTema)]), ...(dimensao === "3d" ? ["inteiro-cena-3d.js"] : [])];
+  return ["inteiro-fala.js", "inteiro-cena.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", ...new Set([...motor, ...objetos.flatMap(doTema)]), ...(dimensao === "3d" ? ["inteiro-cena-3d.js"] : [])];
 }
 
 const attr = (valor) => JSON.stringify(valor).replaceAll("&", "&amp;").replaceAll("'", "&#39;");

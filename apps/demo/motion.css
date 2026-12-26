@@ -103,6 +103,13 @@
 .in-mo-stage[data-in-video-format="feed"] .in-mo-frame { --u: calc(100cqw / 1080); }
 .in-mo-frame * { box-sizing: border-box; }
 .in-mo-cena { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+/* Catálogo de cena: duas colunas largas, para o texto de 28 px do vídeo continuar legível na prévia. */
+.cena-grade { display: grid; gap: var(--in-space-800) var(--in-space-600); grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
+.cena-cartao { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--in-space-300); min-width: 0; }
+.cena-cartao h3, .cena-cartao p { margin: 0; }
+.cena-cartao details > * + * { margin-top: var(--in-space-300); }
+.cena-escolhas { display: flex; flex-wrap: wrap; gap: var(--in-space-300); }
+.cena-escolhas .in-field { flex: 1 1 8rem; }
 
 /* Animação compartilhada: loop infinito, fase pelo atraso (--d). backwards segura o quadro 0 durante o atraso. */
 .in-mo-anim {

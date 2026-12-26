@@ -136,6 +136,7 @@ const itemLabels = Object.freeze({
     "motion/typography": "Kinetic typography",
     "motion/transitions": "Transitions",
     "motion/graphics": "Graphic elements",
+    "motion/scene": "Scene catalog",
     "motion/production": "Production and delivery",
     "practice/identity": "In practice",
     "a11y/guide": "Requirements",
@@ -166,6 +167,10 @@ const englishPages = Object.freeze({
   "motion/graphics": [
     "Graphic elements",
     "Opening, chapter, identification, interface callout, metric, two truths, reflection, caption and closing. Each one exists in the HyperFrames kit.",
+  ],
+  "motion/scene": [
+    "Scene catalog",
+    "Ready-made scenes, mechanisms and charts that combine in one continuous scene. Everything runs in 2D and 3D, with your data.",
   ],
   "motion/production": [
     "Production and delivery",

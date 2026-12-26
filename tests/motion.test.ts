@@ -90,13 +90,14 @@ describe("INTEIRO Motion", () => {
     }
   });
 
-  it("a documentação tem seis páginas e o inglês mantém as âncoras", () => {
+  it("a documentação tem sete páginas e o inglês mantém as âncoras", () => {
     expect(motionPages.map((page: { id: string }) => page.id)).toEqual([
       "motion/overview",
       "motion/language",
       "motion/typography",
       "motion/transitions",
       "motion/graphics",
+      "motion/scene",
       "motion/production",
     ]);
     for (const page of motionPages as { id: string; sections: { id: string; html: string }[] }[]) {

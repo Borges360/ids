@@ -9,7 +9,7 @@
   const Cena = g.InteiroCena, P = g.InteiroPecas, m3 = g.InteiroObjetos3D, T = g.THREE;
   if (!Cena) throw new Error("INTEIRO Cena 3D: carregue assets/inteiro-cena.js antes de assets/inteiro-cena-3d.js");
   if (!T || !m3) throw new Error("INTEIRO Cena 3D: faltam assets/vendor/three.min.js e o motor de assets/objetos.");
-  const { cor, tom, caminho, moldura, SINAIS, CORES_DO_TERMINAL, ladoDoTexto, zoomDe } = Cena.util, { limitar, largura } = P;
+  const { cor, tom, caminho, moldura, SINAIS, CORES_DO_TERMINAL, ladoDoTexto, zoomDe, ordenados, sobre } = Cena.util, { limitar, largura } = P;
   const U = 100, ABERTURA = 30, tg = Math.tan((ABERTURA / 2) * (Math.PI / 180)), rad = (v) => (v * Math.PI) / 180, FONTE = "Recursive, 'INTEIRO Sans', system-ui, sans-serif", PROF = 36;
 
   /** Superfície com texto e formas em px. desenha(ctx, dado) recebe o centro em 0, 0. nitidez: pixels por px da cena. */
@@ -54,6 +54,13 @@
     return new T.Mesh(new T.TubeGeometry(q, Math.max(1, Math.min(64, ps.length * 2 - 2)), raio / U, 10, false), mat);
   }
 
+  /** Tubo por muitos pontos com quinas: um cilindro por trecho e uma esfera em cada junta, sem a curva cortar os cantos. */
+  function fio(ps, raio, mat) {
+    const q = new T.Vector3(), c = caminho(ps); if (ps.length > 24) { const t = new T.Curve(); t.getPoint = (u, alvo) => { const p = c.em(c.total * u).p; return (alvo || new T.Vector3()).set(p[0] / U, -p[1] / U, (p[2] || 0) / U); }; return new T.Mesh(new T.TubeGeometry(t, Math.min(240, ps.length * 2), raio / U, 8, false), mat); }
+    const partes = []; for (let i = 0; i < ps.length; i++) { const a = new T.Vector3(ps[i][0] / U, -ps[i][1] / U, (ps[i][2] || 0) / U), E = new T.SphereGeometry(raio / U, 8, 6); E.translate(a.x, a.y, a.z); partes.push(E); if (!i) { q.copy(a); continue; } const L = a.distanceTo(q); if (L > 1e-4) { const g2 = new T.CylinderGeometry(raio / U, raio / U, L, 8, 1, true), M = new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), a.clone().sub(q).normalize())); g2.applyMatrix4(M); g2.translate((a.x + q.x) / 2, (a.y + q.y) / 2, (a.z + q.z) / 2); partes.push(g2); } q.copy(a); }
+    const pos = [], ind = []; let base = 0; partes.forEach((G) => { pos.push(...G.attributes.position.array); G.index.array.forEach((i) => ind.push(i + base)); base += G.attributes.position.count; G.dispose(); }); const J = new T.BufferGeometry(); J.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); J.setIndex(ind); return new T.Mesh(J, mat);
+  }
+
   // Cada peça monta em k.raiz, com o centro na origem e y para cima, e devolve pinta(estado).
   const PECAS = {
     caixa(e, m, k, C, n) {
@@ -65,7 +72,41 @@
       const d = e.o.prof || PROF * 0.7, b = { f: m.f, y: -m.f * 0.625, alto: m.f * 1.25, vs: e.campos.texto.vs.map((s) => [s]) }; const moldar = placa(k, m.w, m.h, m.r, d, C.elevado);
       const f = folha(k, m.w, m.h, d / 2 + 2, k.raiz, n, (q, v) => bloco(q, b, v[0], v[1], { p: 600, cor: C.texto, mono: e.o.mono })); return (s) => { moldar(s); f.desenha([s.campos.texto.i, passo(s.campos.texto.a)]); };
     },
-    rotulo(e, m, k, C, n) { const b = { f: m.f, y: -m.h / 2, alto: m.h, vs: m.vs }, f = folha(k, m.w * 1.1 + 8, m.h * 1.1, 0, k.raiz, n, (q, v) => bloco(q, b, v[0], v[1], { p: e.o.peso || 500, cor: v[2], mono: e.o.voz === "machine" })); return (s) => f.desenha([s.campos.texto.i, passo(s.campos.texto.a), tom(s.cor, s.corRealce, s.realce)]); },
+    rotulo(e, m, k, C, n) { const al = { esquerda: ["left", -1], direita: ["right", 1] }[e.o.alinha], b = { f: m.f, y: -m.h / 2, alto: m.h, vs: m.vs }, f = folha(k, m.w * 1.1 + 8, m.h * 1.1, 0, k.raiz, n, (q, v) => bloco(q, b, v[0], v[1], { p: e.o.peso || 500, cor: v[2], mono: e.o.voz === "machine", ...(al ? { lado: al[0], x: (al[1] * m.w) / 2 } : {}) })); return (s) => f.desenha([s.campos.texto.i, passo(s.campos.texto.a), tom(s.cor, s.corRealce, s.realce)]); },
+    vazio(e, m, k) { const mat = new T.MeshBasicMaterial({ transparent: true }), w = (m.w + 8) / U, h = (m.h + 8) / U, l = 5 / U, F = k.ret(w + 2 * l, h + 2 * l, (m.r + 6) / U); F.holes.push(k.ret(w, h, (m.r + 2) / U)); const G = new T.ShapeGeometry(F, 12), M = new T.Mesh(G, mat); M.position.z = 0.04; M.renderOrder = 3; k.lixo.push(mat, G); k.raiz.add(M); return (s) => { tinge(mat, s.corRealce); mat.transparent = true; mat.opacity = s.realce; M.visible = s.realce > 0.01; }; },
+    /** Bloco: placa quando tem tamanho fixo; caixa esticada quando cresce. A face é uma cor chapada, para bater com a do 2D. */
+    bloco(e, m, k, C, n) {
+      const d = e.o.prof || PROF, cresce = e.w.segs.length || e.h.segs.length, mat = new T.MeshBasicMaterial(); k.lixo.push(mat); let moldar = null, corpo = null, face;
+      if (cresce) { const G = new T.BoxGeometry(1, 1, d / U), lado = new T.MeshToonMaterial({ gradientMap: k.mat(C.elevado).gradientMap }); corpo = new T.Mesh(G, lado); face = new T.Mesh(new T.PlaneGeometry(1, 1), mat); k.lixo.push(G, lado, face.geometry); k.raiz.add(corpo); }
+      else { if (e.o.borda !== false) moldar = placa(k, m.w, m.h, m.r, d, C.painel); else k.placa(m.w / U, m.h / U, d / U, C.painel, 0, 0, 0, k.raiz, Math.min(m.r, m.h / 2 - 0.5) / U, 0); face = new T.Mesh(new T.ShapeGeometry(k.ret(m.w / U, m.h / U, Math.min(m.r, m.w / 2, m.h / 2) / U), 12), mat); k.lixo.push(face.geometry); }
+      face.position.z = (d / 2 + 1) / U; k.raiz.add(face); const f = m.texto ? folha(k, Math.max(m.w, e.o.larguraDoTexto || 0), Math.max(m.h, m.texto.alto + 8), d / 2 + 3, k.raiz, n, (q, v) => bloco(q, m.texto, v[0], v[1], { p: e.o.peso || 600, cor: v[2], mono: e.o.mono })) : null;
+      return (s) => { const c = tom(C.painel, s.cor, s.nivel); tinge(mat, e.o.borda === false || cresce ? tom(c, s.corRealce, s.realce) : c); if (moldar) moldar(s); if (corpo) { const w = Math.max(0.001, s.w / U), h = Math.max(0.001, s.h / U), v = s.w > 0.5 && s.h > 0.5; corpo.visible = face.visible = v; corpo.scale.set(w, h, 1); face.scale.set(w, h, 1); tinge(corpo.material, c); } if (f) f.desenha([s.campos.texto.i, passo(s.campos.texto.a), sobre(c)]); };
+    },
+    /** Linha em tubo; a área, quando existe, fica logo atrás. Refeita só quando os pontos ou o progresso mudam. */
+    tracado(e, m, k, C) {
+      const mat = new T.MeshBasicMaterial(), cheio = new T.MeshBasicMaterial({ side: T.DoubleSide }), q = k.g(0, 0, 0); k.lixo.push(mat, cheio); let chave = "";
+      return (s) => {
+        const cor = tom(s.cor, s.corRealce, s.realce), c = caminho(s.pontos.map((p) => [p[0], p[1], p[2] || 0])), nova = dado(s.pontos.map((p) => p.map((v) => Math.round(v * 10))), Math.round(s.traco * 2000)); tinge(mat, cor); tinge(cheio, tom(C.fundo, cor, 0.28 * s.nivel));
+        if (nova === chave) return; chave = nova; q.children.slice().forEach((M) => { q.remove(M); M.geometry.dispose(); }); const d = c.total * s.traco; if (d < 1) return;
+        const ps = c.entre(0, d), larg = e.o.largura === undefined ? 5 : e.o.largura, [on, off] = e.o.tracejado || [Infinity, 0];
+        if (larg) { for (let a = 0; a < d - 0.5; a += on + off) q.add(fio(c.entre(a, Math.min(d, a + on)), larg * 0.8, mat)); if (e.o.fecha && s.traco >= 1) q.add(fio([ps[ps.length - 1], ps[0]], larg * 0.8, mat)); }
+        if (e.o.base !== undefined || e.o.fecha) { const v = e.o.fecha ? ps : [...ps, [ps[ps.length - 1][0], e.o.base], [ps[0][0], e.o.base]], F = new T.Shape(v.map((p) => new T.Vector2(p[0] / U, -p[1] / U))), M = new T.Mesh(new T.ShapeGeometry(F), cheio); M.position.z = -0.03; q.add(M); }
+      };
+    },
+    setor(e, m, k, C) {
+      const d = e.o.prof || PROF, mat = new T.MeshBasicMaterial(), lado = new T.MeshToonMaterial({ gradientMap: k.mat(C.elevado).gradientMap }), M = new T.Mesh(new T.BufferGeometry(), [mat, lado]); k.lixo.push(mat, lado); k.raiz.add(M); let chave = "";
+      return (s) => {
+        const c = tom(C.painel, tom(s.cor, s.corRealce, s.realce), s.nivel); tinge(mat, c); tinge(lado, c); const nova = dado(Math.round(s.de * 20), Math.round(s.ate * 20)); if (nova === chave) return; chave = nova; M.geometry.dispose(); const vao = s.ate - s.de; M.visible = vao > 0.2; if (!M.visible) return;
+        const F = new T.Shape(), r = e.o.r / U, r0 = (e.o.r0 || 0) / U, corte = vao > 359.9 ? 0 : Math.min(0.6, vao / 4), a = rad(90 - s.de - corte), b = rad(90 - s.ate + corte); F.absarc(0, 0, r, a, b, true); if (r0) F.absarc(0, 0, r0, b, a, false); else F.lineTo(0, 0); F.closePath();
+        M.geometry = new T.ExtrudeGeometry(F, { depth: d / U, bevelEnabled: false, curveSegments: 48 }); M.geometry.translate(0, 0, -d / 2 / U);
+      };
+    },
+    /** Células em blocos que sobem quando acendem: a altura repete o que a cor diz. */
+    malha(e, m, k, C, n) {
+      const N = e.celulas.length, d = 14, sobe = 16, G = new T.BoxGeometry(m.cw / U, m.ch / U, d / U), nos = e.celulas.map((_, i) => { const lado = new T.MeshToonMaterial({ gradientMap: k.mat(C.elevado).gradientMap }), face = new T.MeshBasicMaterial(), M = new T.Mesh(G, [lado, lado, lado, lado, face, lado]); M.position.set(((i % e.o.cols) * (m.cw + m.g) - m.w / 2 + m.cw / 2) / U, -(Math.floor(i / e.o.cols) * (m.ch + m.g) - m.h / 2 + m.ch / 2) / U, 0); k.lixo.push(lado, face); k.raiz.add(M); return { M, lado, face }; }); k.lixo.push(G);
+      const tem = e.celulas.some((c) => c.texto.vs.some(Boolean)), f = tem ? folha(k, m.w, m.h, d / 2 + sobe + 2, k.raiz, n, (q, v) => { for (let i = 0; i < N; i++) { const [j, a, c] = v[i], t = e.celulas[i].texto.vs[j]; if (t && a) escreve(q, t, (i % e.o.cols) * (m.cw + m.g) - m.w / 2 + m.cw / 2, Math.floor(i / e.o.cols) * (m.ch + m.g) - m.h / 2 + m.ch / 2 + m.f * 0.35, { f: m.f, p: 600, a, cor: c, mono: e.o.mono }); } }) : null;
+      return (s) => { const v = nos.map((x, i) => { const c = s.celulas[i], h = tom(C.elevado, c.cor, c.nivel); tinge(x.face, h); tinge(x.lado, h); x.M.visible = c.opacidade > 0.01; [x.face, x.lado].forEach((q) => { q.transparent = c.opacidade < 0.999; q.opacity = c.opacidade; }); x.M.position.z = (sobe * c.nivel) / U; return [c.texto.i, passo(c.texto.a * c.opacidade), sobre(h)]; }); if (f) f.desenha(v); };
+    },
     ponto(e, m, k) { const mat = new T.MeshBasicMaterial(), M = new T.Mesh(new T.SphereGeometry(m.r / U, 24, 16), mat), luz = new T.MeshBasicMaterial({ transparent: true, opacity: 0.22, depthWrite: false }), H = new T.Mesh(new T.SphereGeometry((m.r * 1.9) / U, 24, 16), luz); H.renderOrder = 1; k.raiz.add(M, H); k.lixo.push(mat, M.geometry, luz, H.geometry); return (s) => { const c = tom(s.cor, s.corRealce, s.realce); tinge(mat, c); tinge(luz, c); }; },
     sinal(e, m, k, C) {
       const R = m.w / 2 / U, faz = Object.keys(SINAIS).map((n) => { const q = k.g(0, 0, 0), c = cor(SINAIS[n]), aro = k.t(R * 0.93, R * 0.08, c, 0, 0, 0, q, undefined, 0); k.d(R * 0.9, 0.08, C.painel, 0, 0, -0.06, q, 0); const M = n === "certo" ? k.certo(c, 0, 0, 0.12, q, R * 0.52) : k.errado(c, 0, 0, 0.12, q, R * 0.5); semCasca(M); return { n, q, M, aro }; });
@@ -119,7 +160,7 @@
     const W = r.largura, H = r.altura, C = P.cores(), tela = document.createElement("canvas"), cena = new T.Scene(), cam = new T.PerspectiveCamera(ABERTURA, W / H, 0.1, 2000); tela.width = W; tela.height = H; tela.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; raiz.appendChild(tela);
     const sol = new T.DirectionalLight(0xffffff, 0.65); sol.position.set(-3, 6, 9); cena.add(new T.AmbientLight(0xffffff, 0.45), sol);
     const nitido = Math.min(3, r.zoomMaximo() * 1.25), centrado = (p) => [p[0] - W / 2, p[1] - H / 2, p[2]];
-    const nos = [...r.elementos.values()].filter((e) => !e.fixo).map((e) => {
+    const nos = ordenados(r, false).map((e) => {
       const k = m3.oficina({ tema: "noite" }), m = r.medida(e), fora = new T.Group(); fora.add(k.raiz); cena.add(fora);
       return { e, k, fora, luz: veu(fora), pinta: PECAS[e.tipo](e, m, k, C, Math.min(4, nitido * zoomDe(e)), e.tipo === "contador" || e.tipo === "barra" ? r.formato(e) : null) };
     });

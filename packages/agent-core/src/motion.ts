@@ -21,6 +21,7 @@ import {
   voices,
 } from "@inteiro/motion";
 import { OBJECT_COUNTS } from "./objects.ts";
+import { codigoDoExemplo, itensDaCena } from "@inteiro/motion/cena";
 import kit from "@inteiro/motion/kit.catalog.json" with { type: "json" };
 
 export interface MotionComposition {
@@ -85,14 +86,18 @@ export const MOTION_RUNTIME = {
 
 /** Cena contínua: mesma API para o palco 2D (SVG) e o 3D (Three.js). Teste em tests/cena.test.ts confere com o runtime. */
 export const MOTION_SCENE = {
-  load: "Depois das peças: inteiro-fala.js, inteiro-cena.js e, no 3D, os arquivos do catálogo 3D e inteiro-cena-3d.js. arquivosDaCena({ dimensao, objetos }) de @inteiro/motion/pecas devolve a lista na ordem.",
+  load: "Depois das peças: inteiro-fala.js, inteiro-cena.js, inteiro-mecanismos.js, inteiro-cena-graficos.js, inteiro-modelos.js e, no 3D, os arquivos do catálogo 3D e inteiro-cena-3d.js. arquivosDaCena({ dimensao, objetos }) de @inteiro/motion/pecas devolve a lista na ordem.",
   global: "window.InteiroCena, window.InteiroFala",
   create: 'window.__timelines["<id>"] = InteiroCena.compor("#<id>-palco", { dimensao: "2d" | "3d", fala }, (cena) => { … })',
   speech: 'InteiroFala.criar({ cues, palavras, desde? }) lê os .cues.json e .words.json da narração. "quando" é um número em segundos ou "frase:palavra", com "#2" para a segunda vez e "+0,3" para deslocar. Palavra que não foi dita é erro.',
   contract:
     "Cada elemento guarda o próprio estado e cada gesto parte dele; a ordem das linhas não importa e qualquer quadro pode ser pedido em qualquer ordem. Coordenadas em px do quadro, com x e y no centro do elemento. fixo: true prende à frente da câmera. No 3D, z em px traz para perto. A câmera é exceção ao limite de zoom de interface (safety.maxZoom): enquadra até 2× por padrão e gira de -40 a 40 graus, um movimento por vez.",
   start: "npx inteiro motion add cena-continua --id <nome> --out <pasta> --inserir (ou cena-continua-3d)",
+  choose: "Comece por um modelo se a história for conhecida; senão, combine mecanismos. Peças simples só para o que faltar. Tudo vale em 2D e 3D. As partes de um mecanismo têm nome próprio (\"porta.batente\") e aceitam seta, câmera, mover e realcar.",
   functions: [
+    { name: "modelo", signature: "modelo(nome, dados, { momento: quando })", does: "Monta uma cena pronta com os seus dados, na horizontal ou na vertical. O momento sem marco se distribui pela cena." },
+    { name: "fazer", signature: "fazer(id, verbo, quando, dados?)", does: "Pede a um mecanismo ou gráfico um dos verbos dele." },
+    { name: "grafico", signature: "grafico(id, { x, y, w, h, tipo, dados, titulo?, limite?, prefixo?, sufixo? })", does: "Gráfico como peça da cena: aceita seta, câmera e verbos." },
     { name: "caixa", signature: "caixa(id, { x, y, w?, h?, titulo?, texto?, cor? })", does: "Caixa com moldura, título e texto." },
     { name: "ficha", signature: "ficha(id, { x, y, texto, mono? })", does: "Texto curto numa pílula que se mede sozinha." },
     { name: "rotulo", signature: "rotulo(id, { x, y, texto, f?, cor?, voz?, w? })", does: "Texto solto." },
@@ -102,6 +107,13 @@ export const MOTION_SCENE = {
     { name: "contador", signature: "contador(id, { x, y, valor, rotulo?, prefixo?, sufixo?, casas? })", does: "Número que conta." },
     { name: "barra", signature: "barra(id, { x, y, w?, valor, max?, rotulo?, sufixo? })", does: "Barra de proporção." },
     { name: "terminal", signature: "terminal(id, { x, y, linhas, nome?, w?, h? })", does: "Terminal como painel. Linha com $ é comando, + certo, ! erro." },
+    { name: "bloco", signature: "bloco(id, { x, y, w, h, r?, cor?, nivel?, texto?, origem? })", does: "Retângulo que muda de tamanho e se enche." },
+    { name: "tracado", signature: "tracado(id, { x, y, pontos, cor?, largura?, tracejado?, base?, fecha? })", does: "Linha por pontos que se desenha; base pinta a área abaixo e fecha preenche a forma." },
+    { name: "setor", signature: "setor(id, { x, y, r, r0?, de?, ate?, cor? })", does: "Fatia de círculo ou anel, em graus, com 0 em cima." },
+    { name: "malha", signature: "malha(id, { x, y, cols, lins, lado?, folga?, nivel?, textos?, cor? })", does: "Muitas células num desenho só." },
+    { name: "celula", signature: "celula(id, índice | [linha, coluna] | lista | \"todas\", { nivel?, cor?, opacidade?, texto? }, quando)", does: "Muda células de uma malha." },
+    { name: "vazio", signature: "vazio(id, { x, y, w?, h? })", does: "Lugar sem desenho: serve de ponta de seta e acende um contorno quando realçado." },
+    { name: "prender", signature: "prender(id, alvo, quando, { dx?, dy?, dur?, escala? })", does: "Leva um elemento até outro e o faz acompanhá-lo; um mover posterior o solta." },
     { name: "objeto", signature: "objeto(id, { x, y, w?, h?, objeto: \"3d-…\" | \"2d-…\", t0?, parado? })", does: "Objeto do catálogo dentro da cena, com tempo próprio." },
     { name: "mostrar", signature: "mostrar(ids, quando, { dur?, distancia?, intervalo? })", does: "Traz para a tela; seta e sinal se desenham." },
     { name: "esconder", signature: "esconder(ids, quando, { dur? })", does: "Tira da tela e guarda a posição." },
@@ -116,6 +128,8 @@ export const MOTION_SCENE = {
     { name: "camera", signature: "camera(ids | \"tudo\" | { x, y, zoom } | { por }, quando, { dur?, zoom?, margem?, giro?, inclinacao? })", does: "Câmera: enquadra elementos ou percorre o desenho. Giro e inclinação só no 3D." },
     { name: "legenda", signature: "legenda({ f?, base?, largura? })", does: "Legenda falada: cada palavra acende quando é dita. Fica fora da câmera." },
   ],
+  catalog: itensDaCena.map((x) => ({ id: x.item, name: x.nome.pt, does: x.descricao.pt, when: x.quando })),
+  catalogNote: "Busque pelo id ou pelo nome para receber opções, verbos (ou momentos, nos modelos) e código. npx inteiro motion add <id> --id <nome> --out <pasta> --inserir cria a composição; --palco 3d e --assunto 2 escolhem o palco e o exemplo.",
 } as const;
 
 export const MOTION_DELIVERY = {
@@ -167,7 +181,7 @@ const SECTION_ALIASES: Record<string, SectionName> = {
   safety: "safety", acessibilidade: "safety", a11y: "safety", legendas: "safety",
   loudness: "loudness", audio: "loudness", lufs: "loudness",
   compositions: "compositions", kit: "compositions", cenas: "compositions", scenes: "compositions", hyperframes: "compositions",
-  scene: "scene", cena: "scene", "cena continua": "scene", fala: "scene", narracao: "scene",
+  scene: "scene", cena: "scene", "cena continua": "scene", mecanismos: "scene", modelos: "scene", "catalogo de cena": "scene", fala: "scene", narracao: "scene",
   runtime: "runtime", api: "runtime", gsap: "runtime",
   delivery: "delivery", entrega: "delivery", producao: "delivery",
 };
@@ -179,8 +193,14 @@ const fold = (value: string) =>
 function matches(query: string) {
   const q = fold(query);
   const hit = (...values: unknown[]) => values.some((value) => fold(String(value ?? "")).includes(q));
-  const all = sections();
+  const all = sections(), exatos = itensDaCena.filter((x) => [x.item, x.id, x.nome.pt, x.nome.en].some((v) => fold(v) === q));
+  const itens = exatos.length ? exatos : itensDaCena.filter((x) => hit(x.item, x.nome.pt, x.nome.en, x.descricao.pt, x.quando));
   return {
+    // Poucos resultados vêm com o código; muitos, só com o bastante para escolher.
+    sceneItems: itens.map((x) => itens.length > 3 ? { id: x.item, name: x.nome.pt, does: x.descricao.pt, when: x.quando } : {
+      id: x.item, kind: x.grupo, name: x.nome.pt, does: x.descricao.pt, when: x.quando, options: x.opcoes, [x.grupo === "modelo" ? "moments" : "verbs"]: x.verbos,
+      examples: x.exemplos.map((e) => ({ subject: e.assunto.pt, seconds: e.segundos, code: codigoDoExemplo(e) })), frame: x.quadro,
+    }),
     compositions: all.compositions.filter((item) =>
       hit(item.id, item.description, ...item.variables.flatMap((variable) => [variable.id, variable.label])),
     ),

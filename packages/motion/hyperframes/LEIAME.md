@@ -66,6 +66,31 @@ window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dim
 - **Câmera**: um nome ou uma lista enquadra; `{ por: "seta" }` ou `{ por: ["a", "b"] }` percorre; `"tudo"` volta. No vertical, o alvo fica acima da legenda. O enquadramento automático vai até 2×; `zoomMaximo` muda.
 - **3D**: a mesma cena com `dimensao: "3d"`. `z` (px) traz para perto; `giro` vai de -40 a 40 graus. Itens `2d-` só entram com `fixo: true`. O castor e os traços de gravura entram num cartão virado para a câmera.
 
+### Catálogo de cena
+
+Antes de desenhar com peças simples, procure pronto. Tudo vale em 2D e 3D e convive na mesma cena.
+
+```js
+// Modelo: a cena inteira a partir dos dados. Cada momento aceita segundos ou uma palavra; o que faltar se distribui pela duração.
+cena.modelo("ataque-e-defesa", { titulo: "Só a senha não basta", alvo: "Conta", ataque: "senha roubada", defesa: "código" }, { defesa: "f2:código" });
+
+// Mecanismo: uma peça com partes e verbos. As partes ("porta.batente") aceitam seta, câmera, mover e realcar.
+cena.porta("porta", { x: 1200, y: 540, nome: "Cofre", exige: ["senha", "código"] });
+cena.mostrar("porta", 0.2);
+cena.fazer("porta", "conferir", "f1:senha", { item: "senha", ok: true });
+
+// Gráfico como peça da cena.
+cena.grafico("vendas", { x: 960, y: 540, w: 1100, h: 560, tipo: "barras", dados: "Jan:32; Fev:38; Mar:71" });
+cena.mostrar("vendas", 1);
+cena.fazer("vendas", "destacar", "f3:março", { item: "Mar" });
+```
+
+- **Modelos**: `ataque-e-defesa`, `falha-e-recuperacao`, `antes-e-depois`, `causa-e-efeito`, `passo-a-passo`, `pergunta-e-resposta`, `conta-montada`, `ciclo`, `mito-e-fato`, `numero-em-contexto`. Encaixam no quadro na horizontal e na vertical; se os textos não couberem, o erro diz o que encurtar.
+- **Mecanismos**: `registro`, `fita`, `cadeia`, `conversa`, `grade`, `maquina`, `prazo`, `porta`, `cofre`, `equacao`, `anel`, `curva`, `area`, `copias`, `comparacao`, `fila`, `grafo`, `estados`, `camadas`, `arvore`.
+- **Gráficos**: `barras`, `ranking`, `barras-agrupadas`, `linha`, `composicao`, `rosca`, `dispersao`, `velas`, `calor`, `cascata`, `meta`, `antes-depois`, `funcao`.
+
+`npx inteiro motion show mecanismo-porta` lista opções, verbos e exemplos; `npx inteiro motion add modelo-ciclo --id agua --out . --inserir` cria a composição (`--palco 3d`, `--assunto 2`). Para criar um mecanismo seu, `InteiroCena.mecanismo(nome, { montar, verbos })`.
+
 Scripts, depois dos do kit: `arquivosDaCena({ dimensao, objetos })`, de `@inteiro/motion/pecas`, dá a lista na ordem.
 
 ## Objetos 3D e 2D

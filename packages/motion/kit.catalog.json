@@ -499,6 +499,9 @@
       "scripts": [
         "inteiro-fala.js",
         "inteiro-cena.js",
+        "inteiro-mecanismos.js",
+        "inteiro-cena-graficos.js",
+        "inteiro-modelos.js",
         "vendor/three.min.js",
         "objetos/paleta.js",
         "objetos/mapas.js",
@@ -527,6 +530,9 @@
       "scripts": [
         "inteiro-fala.js",
         "inteiro-cena.js",
+        "inteiro-mecanismos.js",
+        "inteiro-cena-graficos.js",
+        "inteiro-modelos.js",
         "objetos/paleta.js",
         "objetos/mapas.js",
         "objetos/traco-2d.js",

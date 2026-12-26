@@ -42,6 +42,22 @@ describe("inteiro motion add --inserir", () => {
     expect(ordem.at(-1)).toBe("inteiro-cena-3d.js");
   });
 
+  it("cria a composição de um item do catálogo de cena, no palco e no assunto pedidos", async () => {
+    pasta = await mkdtemp(join(tmpdir(), "inteiro-motion-"));
+    const cli = (...a: string[]) => main([...a, "--cwd", pasta, "--quiet"]);
+    expect(await cli("motion", "init", "--out", "v")).toBe(0);
+    expect(await cli("motion", "add", "mecanismo-fila", "--id", "fila", "--palco", "3d", "--assunto", "2", "--out", "v", "--inserir")).toBe(0);
+    expect(await cli("motion", "add", "modelo-ciclo", "--id", "agua", "--out", "v", "--inserir", "--inicio", "8")).toBe(0);
+    const fila = await readFile(join(pasta, "v/compositions/fila.html"), "utf8"), html = await readFile(join(pasta, "v/index.html"), "utf8");
+    for (const trecho of ['data-composition-id="fila"', 'dimensao: "3d"', 'cena.fila("', "cena.camera("]) expect(fila).toContain(trecho);
+    expect(await readFile(join(pasta, "v/compositions/agua.html"), "utf8")).toContain('cena.modelo("ciclo"');
+    const ordem = [...html.matchAll(/<script src="assets\/([^"]+)"/g)].map((m) => m[1]!);
+    expect(new Set(ordem).size).toBe(ordem.length);
+    for (const [antes, depois] of [["inteiro-cena.js", "inteiro-mecanismos.js"], ["inteiro-mecanismos.js", "inteiro-cena-graficos.js"], ["inteiro-cena-graficos.js", "inteiro-modelos.js"], ["inteiro-modelos.js", "inteiro-cena-3d.js"]] as const) expect(ordem.indexOf(antes), `${antes} antes de ${depois}`).toBeLessThan(ordem.indexOf(depois));
+    expect(await cli("motion", "add", "mecanismo-fila", "--id", "x", "--assunto", "9", "--out", "v")).not.toBe(0);
+    expect(await cli("motion", "add", "mecanismo-fila", "--id", "x", "--palco", "4d", "--out", "v")).not.toBe(0);
+  });
+
   it("não mexe num index que não reconhece", async () => {
     expect(inserirNoIndex("<p>outro</p>", "a", [], "<div></div>")).toBeNull();
     pasta = await mkdtemp(join(tmpdir(), "inteiro-motion-"));

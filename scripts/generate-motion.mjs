@@ -260,7 +260,7 @@ export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).o
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 // 8. Cena contínua no site: a prévia roda o roteiro das próprias composições de exemplo, sem GSAP.
-const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-3d.js"];
+const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", "inteiro-cena-3d.js"];
 const cenaFontes = await Promise.all(cenaArquivos.map(async (file) => [file, lf(await readFile(join(assetsDir, file), "utf8"))]));
 const cenaPartes = await Promise.all(cenasContinuas.map(async (cena) => {
   const html = lf(await readFile(join(root, `packages/motion/hyperframes/compositions/${cena.id}.html`), "utf8"));
@@ -291,6 +291,7 @@ const outputs = [
   ["apps/demo/kit/cena-exemplo.js", cenaExemploJs],
   ["apps/demo/kit/cena.html", cenaPagina],
   ["apps/demo/content/cena-exemplo.js", cenaConteudo],
+  ["apps/demo/content/cena-catalogo.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/mecanismos.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/mecanismos.js"), "utf8"))}`],
   ["packages/motion/src/elemento.js", elementoSource],
   ["apps/demo/kit/inteiro-brand.css", brandCss().replaceAll('url("fonts/', 'url("/packages/composition/fonts/')], // o site já serve a fonte daqui,
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
