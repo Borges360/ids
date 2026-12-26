@@ -58,7 +58,7 @@ Comandos:
   agents uninstall <harness>   Remove arquivos gerenciados
   agents doctor                Diagnóstico de instalação
 
-  motion list                  Lista peças de vídeo, objetos 3D e elementos 2D
+  motion list                  Lista peças de vídeo, cenas, objetos 3D e elementos 2D
     --query <texto> --dim 3d|2d|pecas --tema <tema>
                                Temas: ${Object.keys(temasDeObjeto).slice(0, 7).join(", ")},
                                ${Object.keys(temasDeObjeto).slice(7).join(", ")}
@@ -67,6 +67,7 @@ Comandos:
     --so-objetos               Só o necessário para usar os objetos numa página
   motion add <id> --out <pasta> [--id <nome>] [--tema noite --texto "..."]
                                Cria a composição do item no kit e mostra como chamá-la
+    --palco 3d --assunto 2     Nos modelos, mecanismos e gráficos de cena: palco e exemplo
     --inserir [--inicio 5]     Já põe a cena e os scripts no index.html do vídeo
 
   vendor --out <pasta>         Copia CSS, fontes e JS para sistemas sem npm (nomes estáveis)

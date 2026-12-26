@@ -108,5 +108,8 @@
   const fontes = semTela || !document.fonts ? Promise.resolve() : Promise.all([500, 600, 700, 800].map((p) => document.fonts.load(`${p} 40px Recursive`))).catch(() => {}).then(() => vivos.forEach((o) => o.k.textos.forEach((f) => f())));
 
   const definir = (tema, mapa) => Object.entries(mapa).forEach(([n, f]) => { registro[`3d-${tema}-${n}`] = f; });
-  g.InteiroObjetos3D = Object.freeze({ criar, pintar, definir, fontes, ids: () => Object.keys(registro), registro });
+  /** Para quem monta um mundo com várias peças (inteiro-cena-3d.js): as formas com material e contorno, e o renderizador da página. */
+  const oficina = (opcoes) => { const k = contexto({ ...(opcoes || {}) }); return Object.assign(k, g.InteiroModelos3D ? g.InteiroModelos3D(k) : {}); };
+  const renderizador = () => { if (!R) preparar(); return R; };
+  g.InteiroObjetos3D = Object.freeze({ criar, pintar, definir, fontes, oficina, renderizador, ids: () => Object.keys(registro), registro });
 })(typeof window === "undefined" ? globalThis : window);

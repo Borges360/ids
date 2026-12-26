@@ -13,6 +13,10 @@
       "types": "./src/pecas.d.ts",
       "default": "./src/pecas.js"
     },
+    "./cena": {
+      "types": "./src/mecanismos.d.ts",
+      "default": "./src/mecanismos.js"
+    },
     "./objetos": {
       "types": "./src/objetos.d.ts",
       "default": "./src/objetos.js"

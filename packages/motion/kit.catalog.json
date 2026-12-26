@@ -485,6 +485,65 @@
       ]
     },
     {
+      "id": "cena-continua-3d",
+      "kind": "scene",
+      "category": "cena",
+      "file": "hyperframes/compositions/cena-continua-3d.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 14,
+      "dimension": "3d",
+      "objects": [
+        "3d-geral-cadeado"
+      ],
+      "scripts": [
+        "inteiro-fala.js",
+        "inteiro-cena.js",
+        "inteiro-mecanismos.js",
+        "inteiro-cena-graficos.js",
+        "inteiro-modelos.js",
+        "vendor/three.min.js",
+        "objetos/paleta.js",
+        "objetos/mapas.js",
+        "objetos/traco-3d.js",
+        "objetos/motor-3d.js",
+        "objetos/modelos-3d.js",
+        "objetos/modelos-tema-3d.js",
+        "objetos/3d-geral.js",
+        "inteiro-cena-3d.js"
+      ],
+      "description": "Exemplo de cena contínua no palco 3D: caixas, setas de pedido, resposta e recusa, viajante, terminal, barra, contador, sinal, objeto do catálogo e câmera, tudo preso às palavras da narração. 14 s. Ponto de partida, não peça pronta: copie com outro id e reescreva a cena. O roteiro é o mesmo nos dois palcos; só dimensao e o objeto mudam.",
+      "variables": []
+    },
+    {
+      "id": "cena-continua",
+      "kind": "scene",
+      "category": "cena",
+      "file": "hyperframes/compositions/cena-continua.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 14,
+      "dimension": "2d",
+      "objects": [
+        "2d-geral-cadeado"
+      ],
+      "scripts": [
+        "inteiro-fala.js",
+        "inteiro-cena.js",
+        "inteiro-mecanismos.js",
+        "inteiro-cena-graficos.js",
+        "inteiro-modelos.js",
+        "objetos/paleta.js",
+        "objetos/mapas.js",
+        "objetos/traco-2d.js",
+        "objetos/motor-2d.js",
+        "objetos/modelos-2d.js",
+        "objetos/2d-geral.js"
+      ],
+      "description": "Exemplo de cena contínua no palco 2D: caixas, setas de pedido, resposta e recusa, viajante, terminal, barra, contador, sinal, objeto do catálogo e câmera, tudo preso às palavras da narração. 14 s. Ponto de partida, não peça pronta: copie com outro id e reescreva a cena. O roteiro é o mesmo nos dois palcos; só dimensao e o objeto mudam.",
+      "variables": []
+    },
+    {
       "id": "conteudo-codigo",
       "kind": "scene",
       "category": "conteudo",
@@ -2538,7 +2597,7 @@
       "width": 1920,
       "height": 1080,
       "seconds": null,
-      "description": "Legenda com a palavra falada em destaque. Texto até 42 caracteres por linha, 2 linhas. A palavra atual ganha texto primário; nunca escala nem pula. Tempos: a variável \"ritmo\" (s por palavra) ou, num projeto real, os tempos de words.json do transcrever.",
+      "description": "Legenda com a palavra falada em destaque, em 16:9 e em 9:16. Texto até 42 caracteres por linha, 2 linhas. A palavra atual ganha texto primário; nunca escala nem pula. Tempos: a variável \"tempos\", com o instante de cada palavra (InteiroFala.tempos(frase) devolve pronto, a partir da narração). Vazia, vale o ritmo fixo da variável \"ritmo\".",
       "variables": [
         {
           "id": "texto",
@@ -2554,6 +2613,12 @@
           "min": 0.15,
           "max": 1,
           "step": 0.01
+        },
+        {
+          "id": "tempos",
+          "type": "string",
+          "label": "Instante de cada palavra, em s: 0; 0,31; 0,62 (vazio = ritmo)",
+          "default": ""
         }
       ]
     },

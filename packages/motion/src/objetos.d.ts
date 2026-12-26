@@ -30,6 +30,8 @@ export interface OpcoesDeObjeto {
   imagemB?: string;
 }
 export interface CodigoDeObjeto {
+  /** Linhas para o roteiro de uma cena contínua: o objeto aparece e age na hora marcada. */
+  cena: string;
   /** Uma linha: o único arquivo que a página carrega. */
   importar: string;
   /** A tag <inteiro-objeto>. */

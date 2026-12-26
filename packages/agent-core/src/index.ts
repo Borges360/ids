@@ -22,8 +22,9 @@ export {
 } from "./visual-review.ts";
 export type { VisualReviewRoute } from "./visual-review.ts";
 export { COMPONENTS, getComponentContract } from "./library.ts";
-export { getMotion, MOTION_DELIVERY, MOTION_PRINCIPLES, MOTION_RUNTIME } from "./motion.ts";
+export { getMotion, MOTION_DELIVERY, MOTION_PRINCIPLES, MOTION_RUNTIME, MOTION_SCENE } from "./motion.ts";
 export type { MotionComposition, MotionRequest } from "./motion.ts";
+export { matchesAll } from "./search.ts";
 export { getObjects, OBJECT_COUNTS, OBJECT_THEMES } from "./objects.ts";
 export type { CatalogObject, ObjectsRequest } from "./objects.ts";
 export { getPiTheme, PI_THEME_NAMES, resolvePiThemeName } from "./pi-theme.ts";

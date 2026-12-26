@@ -70,3 +70,5 @@ ul.castor-tracos.castor-tracos { list-style: none; margin: 0 0 var(--in-space-50
 ul.castor-tracos.castor-tracos > li { margin: 0; max-inline-size: none; }
 .castor-tracos inteiro-objeto { margin-block-end: var(--in-space-200); }
 .castor-tracos span:last-child { display: block; color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
+.obj-na-cena { display: grid; gap: var(--in-space-300); max-inline-size: 44rem; }
+.obj-na-cena p { margin: 0; }
