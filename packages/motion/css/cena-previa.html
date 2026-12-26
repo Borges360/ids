@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-  <!-- Prévia da cena contínua na documentação, dentro de um iframe. ?palco=2d ou 3d; com item e assunto, um exemplo do catálogo de cena. Copiada para apps/demo/kit/cena.html por scripts/generate-motion.mjs. -->
+  <!-- Prévia da cena contínua na documentação, dentro de um iframe. ?palco=2d ou 3d; com item e assunto, um exemplo do catálogo de cena; com objeto, o roteiro que o põe numa cena. Copiada para apps/demo/kit/cena.html por scripts/generate-motion.mjs. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,13 +20,14 @@
     <script src="cena-exemplo.js"></script>
     <script>
       (async function () {
-        const p = new URLSearchParams(location.search), dimensao = p.get("palco") === "3d" ? "3d" : "2d", { itensDaCena, codigoDoExemplo, objetosDoCodigo } = await import("../content/cena-catalogo.js"), { arquivosDoObjeto } = await import("../content/objetos-data.js"), catalogo = p.has("item") && itensDaCena.find((x) => x.item === p.get("item"));
-        const escolhido = catalogo && catalogo.exemplos[Number(p.get("assunto")) || 0], doExemplo = catalogo ? objetosDoCodigo(codigoDoExemplo(escolhido), dimensao).flatMap((id) => arquivosDoObjeto({ id, dimensao: id.slice(0, 2), tema: id.split("-")[1] })) : [], base = InteiroExemplos[dimensao].arquivos.filter((a) => !/objetos\//.test(a) || dimensao === "3d").filter((a) => !/objetos\/[23]d-/.test(a));
+        const p = new URLSearchParams(location.search), dimensao = p.get("palco") === "3d" ? "3d" : "2d", { itensDaCena, codigoDoExemplo, objetosDoCodigo } = await import("../content/cena-catalogo.js"), { arquivosDoObjeto, codigoDeObjeto, objetos } = await import("../content/objetos-data.js"), solto = objetos.find((o) => o.id === p.get("objeto")), catalogo = solto ? { quadro: { largura: 1920, altura: 1080 }, exemplos: [{ segundos: 6, roteiro: codigoDeObjeto(solto.id).cena }] } : p.has("item") && itensDaCena.find((x) => x.item === p.get("item"));
+        const escolhido = catalogo && catalogo.exemplos[Number(p.get("assunto")) || 0], doExemplo = catalogo ? objetosDoCodigo(escolhido.roteiro || codigoDoExemplo(escolhido), dimensao).flatMap((id) => arquivosDoObjeto({ id, dimensao: id.slice(0, 2), tema: id.split("-")[1] })) : [], base = InteiroExemplos[dimensao].arquivos.filter((a) => !/objetos\//.test(a) || dimensao === "3d").filter((a) => !/objetos\/[23]d-/.test(a));
         const exemplo = catalogo ? { ...escolhido, arquivos: [...new Set([...base.filter((a) => a !== "inteiro-cena-3d.js"), ...doExemplo, ...base.filter((a) => a === "inteiro-cena-3d.js")])] } : InteiroExemplos[dimensao], { largura, altura } = catalogo ? catalogo.quadro : { largura: 1920, altura: 1080 }, repouso = catalogo ? exemplo.segundos - 0.6 : 6.4, palco = document.querySelector("#palco");
         for (const arquivo of exemplo.arquivos) await new Promise((ok, erro) => { const s = document.createElement("script"); s.src = arquivo; s.onload = ok; s.onerror = () => erro(new Error(arquivo)); document.head.append(s); });
         const cena = InteiroCena.criar(palco, { dimensao, segundos: exemplo.segundos, fala: catalogo ? undefined : InteiroFala.criar(exemplo.narracao()), largura, altura });
         Object.assign(palco.style, { width: `${largura}px`, height: `${altura}px` });
-        exemplo.montar(cena);
+        // O roteiro vem do catálogo, nunca do endereço: roda o mesmo texto que o painel mostra.
+        if (exemplo.roteiro) new Function("cena", exemplo.roteiro)(cena); else exemplo.montar(cena);
         if (!catalogo) cena.legenda({ base: 40 }); // embaixo do terminal; sem som no site, a legenda mostra a que palavra cada gesto está preso
         const ajusta = () => { palco.style.transform = `scale(${innerWidth / largura})`; };
         addEventListener("resize", ajusta); ajusta();

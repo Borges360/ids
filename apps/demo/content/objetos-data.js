@@ -138,7 +138,7 @@ ${["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", ...arqui
   data-variable-values='${valores}'></div>`;
   const curto = nome.split("-").slice(1).join("-") || nome, naCena = Object.entries({ tema: opcoes?.tema, traco: opcoes?.traco, texto: opcoes?.texto, valor: opcoes?.valor, cores: opcoes?.cores, giro: opcoes?.giro, inclinacao: opcoes?.inclinacao, aproximar: opcoes?.aproximar, imagemA: opcoes?.imagemA, imagemB: opcoes?.imagemB }).filter(([, v]) => v !== undefined && v !== "" && v !== null).map(([k, v]) => `, ${k}: ${seguro(v)}`).join("");
   const cena = `// No roteiro de uma cena contínua (InteiroCena). ${tresD ? "Vale nos palcos 2D e 3D." : "Vale no palco 2D; no 3D, acrescente fixo: true."}
-cena.objeto("${curto}", { x: cena.largura / 2, y: cena.altura * 0.45, w: 420, h: 420, objeto: "${id}", nome: ${seguro(o.nome)}, parado: true${naCena} });
+cena.objeto("${curto}", { x: cena.largura / 2, y: cena.altura * 0.46, w: 640, h: 640, objeto: "${id}", nome: ${seguro(o.nome)}, parado: true${naCena} });
 cena.mostrar("${curto}", 0.3);
 cena.tocar("${curto}", 1.2); // age na palavra: troque 1.2 por "f1:palavra"
 

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { itensDaCena } from "../../packages/motion/src/mecanismos.js";
+import { codigoDoExemplo, itensDaCena, objetosDoCodigo } from "../../packages/motion/src/mecanismos.js";
 import { arquivos, arquivosDaCena } from "../../packages/motion/src/pecas.js";
 
 const RAIZ = new URL("../../", import.meta.url), ASSETS = new URL("packages/motion/hyperframes/assets/", RAIZ);
@@ -20,7 +20,7 @@ for (const dimensao of ["2d", "3d"] as const) for (let parte = 0; parte < PARTES
       try { return r.fulfill({ contentType: tipo(nome), body: readFileSync(nome === "catalogo.js" ? new URL("packages/motion/src/mecanismos.js", RAIZ) : new URL(nome, ASSETS)) }); } catch { return r.fulfill({ status: 404 }); }
     });
     await page.goto("http://cena.test/");
-    for (const f of new Set(["inteiro-motion.tokens.js", ...arquivos, ...arquivosDaCena({ dimensao })])) await page.addScriptTag({ url: `http://cena.test/${f}` });
+    for (const f of new Set(["inteiro-motion.tokens.js", ...arquivos, ...arquivosDaCena({ dimensao, objetos: itens.flatMap((x) => x.exemplos.flatMap((e) => [...objetosDoCodigo(codigoDoExemplo(e), "2d"), ...objetosDoCodigo(codigoDoExemplo(e), dimensao)])) })])) await page.addScriptTag({ url: `http://cena.test/${f}` });
     for (const x of itens) {
       const montado = await page.evaluate(async ({ item, dimensao }) => {
         const { itensDaCena } = await import("http://cena.test/catalogo.js" as string), x = itensDaCena.find((q: any) => q.item === item), palco = document.querySelector<HTMLElement>("#palco")!;
@@ -71,6 +71,7 @@ test("a página do catálogo monta só o que aparece, e troca de assunto e de pa
   await expect(dentro.locator('html[data-pronto="2d"]')).toBeAttached();
   const antes = await cartao.locator("details pre code").textContent();
   await cartao.locator("[data-cena-assunto]").selectOption("1");
+  await expect(dentro.locator('html[data-pronto="2d"]')).toBeAttached();
   expect(await cartao.locator("details pre code").textContent()).not.toBe(antes);
   await cartao.locator("[data-cena-dimensao]").selectOption("3d");
   await expect(dentro.locator('html[data-pronto="3d"]')).toBeAttached();
@@ -83,5 +84,51 @@ test("a página do catálogo monta só o que aparece, e troca de assunto e de pa
   const idioma = page.locator("select").filter({ has: page.locator('option[value="pt-BR"]') }).first();
   await idioma.selectOption((await idioma.inputValue()) === "en" ? "pt-BR" : "en");
   await expect.poll(() => quadros.count()).toBeGreaterThan(0);
+  expect(falhas).toEqual([]);
+});
+
+/** Os exemplos com objetos, desenhados de verdade: horizontal nos dois palcos e vertical nos modelos. */
+for (const dimensao of ["2d", "3d"] as const) for (let parte = 0; parte < PARTES; parte++) {
+  test(`os objetos agem dentro das cenas no palco ${dimensao} (${parte + 1} de ${PARTES})`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const erros: string[] = [], itens = itensDaCena.filter((x) => x.recebeObjetos).filter((_, i) => i % PARTES === parte), codigos = itens.map((x) => codigoDoExemplo(x.exemplos.at(-1)!));
+    page.on("pageerror", (e) => erros.push(e.message));
+    await page.route("http://cena.test/**", (r) => {
+      const nome = new URL(r.request().url()).pathname.slice(1);
+      if (nome === "") return r.fulfill({ contentType: "text/html", body: '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="inteiro-brand.css"><div id="palco" style="transform-origin:0 0"></div>' });
+      try { return r.fulfill({ contentType: tipo(nome), body: readFileSync(new URL(nome, ASSETS)) }); } catch { return r.fulfill({ status: 404 }); }
+    });
+    await page.goto("http://cena.test/");
+    for (const f of new Set([...arquivos, ...arquivosDaCena({ dimensao, objetos: codigos.flatMap((c) => objetosDoCodigo(c, dimensao)) })])) await page.addScriptTag({ url: `http://cena.test/${f}` });
+    for (const [i, x] of itens.entries()) for (const [largura, altura] of x.grupo === "modelo" ? [[1920, 1080], [1080, 1920]] as const : [[x.quadro.largura, x.quadro.altura]] as const) {
+      const s = x.exemplos.at(-1)!.segundos, nome = `${x.item} ${largura} × ${altura}`;
+      const partes = await page.evaluate(async ({ codigo, dimensao, s, largura, altura }) => {
+        const palco = document.querySelector<HTMLElement>("#palco")!; palco.querySelectorAll("canvas").forEach((c) => (c.getContext("webgl2") as any)?.getExtension("WEBGL_lose_context")?.loseContext()); palco.replaceChildren();
+        Object.assign(palco.style, { width: `${largura}px`, height: `${altura}px`, transform: `scale(${360 / altura})` });
+        const c = ((window as any).cena = (window as any).InteiroCena.criar(palco, { dimensao, segundos: s, largura, altura })); new Function("cena", codigo)(c); c.pintar(0); await document.fonts.ready; await new Promise((ok) => setTimeout(ok, 120)); c.pintar(s - 0.3);
+        return (window as any).InteiroCena.util.ordenados(c, false).concat((window as any).InteiroCena.util.ordenados(c, true)).filter((q: any) => q.tipo === "objeto").map((q: any) => ({ id: q.id, antes: c.estado(q.id, s * 0.5).tempo, fim: c.estado(q.id, s - 0.3).tempo }));
+      }, { codigo: codigos[i]!, dimensao, s, largura: largura!, altura: altura! });
+      expect(partes.length, nome).toBeGreaterThan(0);
+      expect(partes.some((q: any) => q.fim > 0 && Number.isFinite(q.antes)), nome).toBe(true);
+    }
+    expect(erros).toEqual([]);
+  });
+}
+
+for (const id of ["3d-geral-cadeado", "2d-geral-cadeado"]) test(`o painel de ${id} mostra o objeto numa cena e o roteiro dela`, async ({ page }) => {
+  const falhas: string[] = [];
+  page.on("pageerror", (e) => falhas.push(e.message));
+  await page.route("http://site.test/**", (r) => {
+    const nome = new URL(r.request().url()).pathname.slice(1) || "apps/demo/index.html";
+    try { return r.fulfill({ contentType: tipo(nome), body: readFileSync(new URL(nome, RAIZ)) }); } catch { return r.fulfill({ status: 404 }); }
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`http://site.test/#/${id.slice(0, 2)}/geral/cadeado`);
+  const painel = page.locator("dialog.obj-painel"), quadro = painel.locator(".obj-na-cena iframe");
+  await expect(painel).toBeVisible();
+  await expect(painel.locator('[data-obj-codigo="cena"]')).toContainText(`objeto: "${id}"`);
+  await quadro.scrollIntoViewIfNeeded();
+  await expect(quadro.contentFrame().locator(`html[data-pronto="${id.slice(0, 2)}"]`)).toBeAttached();
+  const pausa = painel.locator(".obj-na-cena [data-mo-toggle]"); await pausa.click(); await expect(pausa).toHaveAttribute("aria-pressed", "true");
   expect(falhas).toEqual([]);
 });
