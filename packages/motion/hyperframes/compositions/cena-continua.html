@@ -28,8 +28,8 @@
       window.__timelines["cena-continua"] = window.InteiroCena.compor("#cena-continua-palco", { dimensao: "2d", fala }, function (cena) {
         const em = (x, y, vx, vy) => (cena.vertical ? { x: vx, y: vy } : { x, y });
 
-        // O que existe na cena. Nada aparece até ser mostrado.
-        cena.caixa("app", { ...em(420, 400, 380, 400), titulo: "Aplicativo", texto: "precisa do dado" });
+        // O que existe na cena. Nada aparece até ser mostrado; visivel: true já está no quadro 0, que é a miniatura.
+        cena.caixa("app", { ...em(420, 400, 380, 400), titulo: "Aplicativo", texto: "precisa do dado", visivel: true });
         cena.caixa("banco", { ...em(1500, 400, 380, 800), titulo: "Banco", texto: "guarda o dado" });
         cena.seta("pede", { de: "app", ate: "banco", tipo: "pedido", texto: "pedido" });
         cena.seta("responde", { de: "banco", ate: "app", tipo: "poder", cor: "ok", curva: 110 });
@@ -42,7 +42,7 @@
         if (!cena.vertical) cena.barra("aceitos", { x: 1540, y: 800, w: 420, rotulo: "Aceitos", valor: 0, sufixo: "%" });
 
         // Frase 1: o pedido vai.
-        cena.mostrar("app", "f1:aplicativo");
+        cena.realcar("app", "f1:aplicativo", { por: 0.8 });
         cena.mostrar(["banco", "cadeado"], "f1:pede");
         cena.mostrar("pede", "f1:pede+0,2");
         cena.viajar("dado", "pede", "f1:dado", { some: true });

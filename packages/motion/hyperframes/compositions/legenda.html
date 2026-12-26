@@ -17,7 +17,7 @@
        palavra (InteiroFala.tempos(frase) devolve pronto, a partir da narração). Vazia, vale o ritmo fixo da variável "ritmo". -->
   <div id="root" data-composition-id="legenda" data-width="1920" data-height="1080"
     data-composition-variables='[{"id":"texto","type":"string","label":"Texto (até 84 caracteres)","default":"A estrutura pesa mais que a expressão."},{"id":"ritmo","type":"number","label":"Segundos por palavra","default":0.32,"min":0.15,"max":1,"step":0.01},{"id":"tempos","type":"string","label":"Instante de cada palavra, em s: 0; 0,31; 0,62 (vazio = ritmo)","default":""}]'>
-    <div id="lg-faixa" data-var-text="texto" data-layout-allow-caption-zone>A estrutura pesa mais que a expressão.</div>
+    <div id="lg-faixa" data-var-text="texto" data-layout-allow-caption-zone data-layout-allow-safe-zone>A estrutura pesa mais que a expressão.</div>
   </div>
   <script>
     (function () {

@@ -85,7 +85,7 @@
     ponto(e, o) { const r = o.r || 14; return { w: 2 * r, h: 2 * r, r }; },
     sinal(e, o) { const w = o.tam || 96; return { w, h: w }; },
     objeto(e, o) { return { w: o.w || 320, h: o.h || o.w || 320 }; },
-    contador(e, o, t) { const f = o.f || t.title, s = formato(e), w = Math.ceil(Math.max(...alvos(e).map((v) => s(v).length)) * f * 0.62), fr = t.caption; return { f, fr, w: o.w || Math.ceil(Math.max(w, o.rotulo ? largura(o.rotulo, fr) : 0)), h: Math.ceil(f * 1.2 + (o.rotulo ? fr * 1.4 : 0)) }; },
+    contador(e, o, t) { const f = o.f || t.title, s = formato(e), w = Math.ceil(Math.max(...alvos(e).map((v) => s(v).length)) * f * 0.62), fr = t.caption; return { f, fr, w: o.w || Math.ceil(Math.max(w, o.rotulo ? largura(o.rotulo, fr) * 1.1 + 8 : 0)), h: Math.ceil(f * 1.2 + (o.rotulo ? fr * 1.4 : 0)) }; },
     barra(e, o, t) { const f = t.caption; return { w: o.w || 640, h: o.h || 32, f, topo: o.rotulo || o.numero !== false ? f * 1.45 : 0 }; },
     terminal(e, o) {
       const f = o.f || T0.type.floor + 2, cols = Math.max(12, ...e.linhas.map((l) => l.texto.length + 1)), barra = Math.round(f * 1.9), passo = f * 1.5, w = o.w || Math.ceil(cols * f * 0.6 + 72), h = o.h || Math.ceil(barra + 36 + e.linhas.length * passo);
@@ -406,7 +406,7 @@
   function frente(r, raiz) {
     const camada = camadaDe(raiz, 10), nos = ordenados(r, true).map((e) => [e, criarNo(e, r, camada)]), L = r.legendas, C = P.cores();
     const faixas = !L ? [] : L.blocos.map((b) => {
-      const no = P.caixa({ position: "absolute", left: "50%", bottom: `${L.base}px`, transform: "translateX(-50%)", width: "max-content", maxWidth: `${L.w}px`, padding: "12px 28px 14px", borderRadius: "8px", boxSizing: "border-box", textAlign: "center", background: "color-mix(in srgb, var(--in-color-background-canvas) 84%, transparent)", fontFamily: "var(--in-font-family-sans)", fontSize: `${L.f}px`, lineHeight: "1.3", fontWeight: "500", whiteSpace: "nowrap", visibility: "hidden" }, camada); no.setAttribute("data-layout-allow-caption-zone", "");
+      const no = P.caixa({ position: "absolute", left: "50%", bottom: `${L.base}px`, transform: "translateX(-50%)", width: "max-content", maxWidth: `${L.w}px`, padding: "12px 28px 14px", borderRadius: "8px", boxSizing: "border-box", textAlign: "center", background: "color-mix(in srgb, var(--in-color-background-canvas) 84%, transparent)", fontFamily: "var(--in-font-family-sans)", fontSize: `${L.f}px`, lineHeight: "1.3", fontWeight: "500", whiteSpace: "nowrap", visibility: "hidden" }, camada); ["caption", "safe"].forEach((z) => no.setAttribute(`data-layout-allow-${z}-zone`, "")); // no vertical, a faixa da legenda fica abaixo da área das peças de propósito
       const ps = []; b.linhas.forEach((l) => { const d = P.caixa({}, no); l.forEach((p, i) => { if (i) d.appendChild(document.createTextNode(" ")); const s = document.createElement("span"); s.textContent = p.texto; d.appendChild(s); ps.push([s, p.ini]); }); }); return { no, b, ps };
     });
     return (t) => { nos.forEach(([e, x]) => pintarNo(x, e, r.estado(e, t))); faixas.forEach(({ no, b, ps }) => { const on = t >= b.ini && t < b.fim; estilo(no, "visibility", on ? "visible" : "hidden"); if (on) ps.forEach(([s, ini]) => estilo(s, "color", tom(C.texto2, C.texto, E.standard(limitar((t - ini) / D.snap, 0, 1))))); }); };
