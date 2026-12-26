@@ -58,6 +58,11 @@ describe("busca por assunto", () => {
     ["golpista liga dizendo ser do banco, mas a aprovação no celular barra o acesso à conta", "modelo-ataque-e-defesa", "3d-seguranca-capuz-anonimo"],
     ["login", "mecanismo-porta", "3d-seguranca-cracha"], ["cadeado", "mecanismo-porta", "3d-geral-cadeado"], ["segurança", "modelo-ataque-e-defesa", "3d-seguranca-escudo-digital"], ["castor", "modelo-passo-a-passo", "3d-castor-apontar"],
   ])("%s traz a cena e os objetos juntos", (fala, item, objeto) => { expect(ids(fala)).toContain(item); expect(desenhos(fala)).toContain(objeto); });
+  it("as cores listadas são exatamente as que a cena aceita", () => {
+    const c = nova(1200, 675), opcoes = /Opções: (.*) e serie-1/.exec(erro(() => c.caixa("x", { x: 1, y: 1, cor: "nada" })))![1]!.split(", ");
+    expect(MOTION_SCENE.colors).toEqual([...opcoes, "serie-1", "serie-2", "serie-3", "serie-4", "serie-5"]);
+    const todos = new Set(Object.values(motoresDeObjeto()).flatMap((m) => Object.keys(m.registro))); for (const palavra of ["encomenda", "veículo", "hacker", "dinheiro", "prazo", "dúvida", "energia"]) { expect(desenhos(palavra).length, palavra).toBeGreaterThan(0); for (const id of desenhos(palavra)) expect(todos.has(id), id).toBe(true); }
+  });
   it("compara palavras, não pedaços delas", () => {
     expect(ids("senhas")).toEqual(ids("senha")); expect(ids("senha")).not.toContain("grafico-funcao"); // "desenha"
     expect(desenhos("celular")).not.toContain("3d-biologia-celula-animal"); expect(desenhos("o caminhão quebra na estrada e atrasa").join()).not.toContain("caminho");

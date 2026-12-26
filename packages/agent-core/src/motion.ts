@@ -93,7 +93,8 @@ export const MOTION_SCENE = {
   create: 'window.__timelines["<id>"] = InteiroCena.compor("#<id>-palco", { dimensao: "2d" | "3d", fala }, (cena) => { … })',
   speech: 'InteiroFala.criar({ cues, palavras, desde? }) lê os .cues.json e .words.json da narração. "quando" é um número em segundos ou "frase:palavra", com "#2" para a segunda vez e "+0,3" para deslocar. Palavra que não foi dita é erro.',
   contract:
-    "Cada elemento guarda o próprio estado e cada gesto parte dele; a ordem das linhas não importa e qualquer quadro pode ser pedido em qualquer ordem. Coordenadas em px do quadro, com x e y no centro do elemento. fixo: true prende à frente da câmera. No 3D, z em px traz para perto. A câmera é exceção ao limite de zoom de interface (safety.maxZoom): enquadra até 2× por padrão e gira de -40 a 40 graus, um movimento por vez.",
+    "Cada elemento guarda o próprio estado e cada gesto parte dele; a ordem das linhas não importa e qualquer quadro pode ser pedido em qualquer ordem. Coordenadas em px do quadro, com x e y no centro do elemento. fixo: true prende à frente da câmera. No 3D, z em px traz para perto: o que fica sobre um bloco ou uma caixa precisa de z maior que o dele, senão some atrás. A câmera é exceção ao limite de zoom de interface (safety.maxZoom): enquadra até 2× por padrão e gira de -40 a 40 graus, um movimento por vez.",
+  colors: ["fundo", "painel", "elevado", "rebaixado", "texto", "texto2", "texto3", "inverso", "borda", "neutro", "forte", "escolha", "escolhaSutil", "real", "ok", "alerta", "perigo", "info", "serie-1", "serie-2", "serie-3", "serie-4", "serie-5"],
   start: "npx inteiro motion add cena-continua --id <nome> --out <pasta> --inserir (ou cena-continua-3d)",
   choose: "Comece por um modelo se a história for conhecida; senão, combine mecanismos. Peças simples só para o que faltar. Tudo vale em 2D e 3D. As partes de um mecanismo têm nome próprio (\"porta.batente\") e aceitam seta, câmera, mover e realcar.",
   functions: [
@@ -134,6 +135,7 @@ export const MOTION_SCENE = {
     "Objeto e cena são uma coisa só. Mecanismos e modelos aceitam objetos: { \"nome do item\": \"3d-geral-celular\" }; o nome é o mesmo escrito na cena. Nome que não existe vira erro com a lista dos aceitos.",
     "Todo modelo aceita quem: \"castor-apontar\", um personagem ao lado. caixa e bloco aceitam objeto.",
     "Os 3d- servem aos dois palcos; os 2d- só ao palco 2D, ou com fixo: true no 3D. Sem prefixo, o id segue o palco.",
+    "cor, em qualquer peça, é um dos nomes de colors na seção scene (escolha, ok, perigo, alerta, info, neutro…), nunca hexadecimal.",
     "O objeto colocado num item é a parte \"<cena>.<item>.objeto\": use tocar(parte, \"f1:palavra\") para ele agir na palavra falada.",
     "Carregue os scripts dos objetos usados antes de inteiro-cena-3d.js: sceneStart.scripts traz a lista na ordem, e inteiro_get_objects com o id traz os arquivos de outro objeto.",
   ],

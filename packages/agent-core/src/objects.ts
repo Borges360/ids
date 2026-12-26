@@ -84,6 +84,8 @@ const REPRESENTA = new Map(Object.entries({
   "protecao proteger seguranca": "seguranca-escudo-digital geral-cadeado",
   "defesa": "seguranca-muralha-de-fogo seguranca-escudo-digital",
   "chuva chover chove": "ambiente-chuva",
+  "pacote encomenda produto compra estoque deposito": "geral-caixa",
+  "veiculo transporte rota viagem": "geografia-aviao ambiente-carro-eletrico geografia-navio-cargueiro geografia-trem",
   "calor": "fisica-termometro",
   "energia": "ambiente-painel-solar fisica-turbina",
   "saude": "corpo-coracao",
