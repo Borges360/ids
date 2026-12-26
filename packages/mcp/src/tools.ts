@@ -153,7 +153,7 @@ export const MCP_TOOLS = [
   {
     name: "inteiro_get_motion",
     description:
-      "INTEIRO Motion para vídeo e motion graphics: durações em quadros, easings, intervalos, tempo de leitura, formatos e áreas seguras, escala tipográfica, vozes da Recursive, gestos, transições, limites de acessibilidade, loudness, o kit HyperFrames (cenas, transições e variáveis) o runtime InteiroMotion e a cena contínua InteiroCena, 2D e 3D, presa à narração. Sem argumentos devolve tudo; query filtra por seção (durations, formats, transitions, compositions, runtime, scene, safety, loudness...) ou busca cena/gesto/variável; text mede quanto tempo a frase precisa ficar parada.",
+      "INTEIRO Motion para vídeo e motion graphics: durações em quadros, easings, intervalos, tempo de leitura, formatos e áreas seguras, escala tipográfica, vozes da Recursive, gestos, transições, limites de acessibilidade, loudness, o kit HyperFrames (cenas, transições e variáveis) o runtime InteiroMotion e a cena contínua InteiroCena, 2D e 3D, presa à narração, com catálogo de modelos de cena, mecanismos (porta, fila, cadeia, grafo, equação...) e gráficos combináveis: a seção scene lista os nomes, e buscar por um deles (ex.: modelo-ataque-e-defesa, mecanismo-porta) traz opções, verbos e código. Sem argumentos devolve tudo; query filtra por seção (durations, formats, transitions, compositions, runtime, scene, safety, loudness...) ou busca cena/gesto/variável; text mede quanto tempo a frase precisa ficar parada.",
     inputSchema: {
       type: "object",
       properties: {

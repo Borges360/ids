@@ -34,7 +34,7 @@
         const quieto = matchMedia("(prefers-reduced-motion: reduce)"), fora = window.frameElement && window.frameElement.closest(".in-mo-stage");
         let t = 0, antes = null, naTela = true, parado = false;
         new IntersectionObserver((e) => { naTela = e[e.length - 1].isIntersecting; }).observe(document.body);
-        cena.pintar(quieto.matches ? repouso : 0);
+        cena.pintar(quieto.matches || (fora && fora.hasAttribute("data-paused")) ? repouso : 0);
         document.documentElement.dataset.pronto = dimensao;
         (function quadro(agora) {
           requestAnimationFrame(quadro);
