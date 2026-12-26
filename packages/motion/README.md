@@ -11,7 +11,7 @@ A identidade INTEIRO em movimento: vídeo, motion graphics e transições. Viole
 | Catálogo de cena | `src/mecanismos.js`, `hyperframes/assets/inteiro-mecanismos.js`, `inteiro-cena-graficos.js`, `inteiro-modelos.js` | 10 modelos de cena que recebem dados, 20 mecanismos com verbos e 13 gráficos como peças, em 2D e 3D. `src/mecanismos.js` é a fonte do site, do MCP, da linha de comando e dos testes (`@inteiro/motion/cena`). |
 | Objetos | `src/objetos-itens.js`, `src/objetos.js`, `hyperframes/assets/objetos/` | 604 objetos 3D (Three.js fixado em `assets/vendor/`) e 604 elementos 2D (SVG) em 15 temas, todos animados por instante. `src/objetos-itens.js` é o manifesto (grupos, temas e itens) e `src/objetos.js` monta ids, arquivos e código; o desenho de cada item fica no arquivo do tema. |
 | Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 1.208 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
-| Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`. |
+| Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`, que também aceita a frase da narração e devolve cena, objetos e roteiro. |
 
 ```bash
 node scripts/generate-motion.mjs            # gera a partir dos tokens

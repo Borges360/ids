@@ -55,11 +55,12 @@ describe("busca por assunto", () => {
     ["o pedido vai do navegador ao servidor e volta com a resposta", "mecanismo-conversa", "3d-tecnologia-rack-de-servidor"],
     ["a água evapora, vira nuvem, chove e volta para o rio", "modelo-ciclo", "3d-ambiente-rio"],
     ["fila de espera no banco", "mecanismo-fila", "3d-geral-ampulheta"],
+    ["golpista liga dizendo ser do banco, mas a aprovação no celular barra o acesso à conta", "modelo-ataque-e-defesa", "3d-seguranca-capuz-anonimo"],
     ["login", "mecanismo-porta", "3d-seguranca-cracha"], ["cadeado", "mecanismo-porta", "3d-geral-cadeado"], ["segurança", "modelo-ataque-e-defesa", "3d-seguranca-escudo-digital"], ["castor", "modelo-passo-a-passo", "3d-castor-apontar"],
   ])("%s traz a cena e os objetos juntos", (fala, item, objeto) => { expect(ids(fala)).toContain(item); expect(desenhos(fala)).toContain(objeto); });
   it("compara palavras, não pedaços delas", () => {
     expect(ids("senhas")).toEqual(ids("senha")); expect(ids("senha")).not.toContain("grafico-funcao"); // "desenha"
-    expect(desenhos("celular")).not.toContain("3d-biologia-celula-animal");
+    expect(desenhos("celular")).not.toContain("3d-biologia-celula-animal"); expect(desenhos("o caminhão quebra na estrada e atrasa").join()).not.toContain("caminho");
   });
   it("o roteiro devolvido roda nos dois palcos, com os scripts dos objetos que usa", () => {
     for (const fala of ["roubam a senha", "servidor fora do ar", "fila de espera", "passo a passo", "mito", "conta e fórmula", "camadas do solo", "decisão", "quanto custa", "coração", "3d-geral-cadeado", "mecanismo-grafo"]) {

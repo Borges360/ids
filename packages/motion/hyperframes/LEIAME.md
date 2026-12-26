@@ -89,13 +89,35 @@ cena.fazer("vendas", "destacar", "f3:março", { item: "Mar" });
 - **Mecanismos**: `registro`, `fita`, `cadeia`, `conversa`, `grade`, `maquina`, `prazo`, `porta`, `cofre`, `equacao`, `anel`, `curva`, `area`, `copias`, `comparacao`, `fila`, `grafo`, `estados`, `camadas`, `arvore`.
 - **Gráficos**: `barras`, `ranking`, `barras-agrupadas`, `linha`, `composicao`, `rosca`, `dispersao`, `velas`, `calor`, `cascata`, `meta`, `antes-depois`, `funcao`.
 
+### Objetos dentro da cena
+
+O catálogo de objetos foi feito para entrar nas cenas. Os itens `3d-` servem aos dois palcos; os `2d-`, ao palco 2D ou com `fixo: true`. Sem prefixo (`geral-celular`), o id segue o palco.
+
+```js
+// Num modelo ou mecanismo: o nome do item, como está escrito na cena, e o id do objeto. quem põe um personagem ao lado.
+cena.modelo("ataque-e-defesa", {
+  alvo: "Conta", ataque: "senha roubada", defesa: "código", quem: "castor-apontar",
+  objetos: { Conta: "3d-seguranca-cofre-de-banco", "senha roubada": "3d-seguranca-anzol-com-envelope" },
+}, { defesa: "f2:código" });
+
+// Numa caixa, ou solto. Solto, também recebe seta, câmera, mover, viajar e realcar.
+cena.caixa("app", { x: 500, y: 540, w: 320, h: 300, titulo: "Aplicativo", objeto: "geral-celular" });
+cena.objeto("cofre", { x: 1400, y: 540, w: 420, h: 420, objeto: "3d-seguranca-cofre-de-banco", nome: "Cofre", parado: true });
+cena.tocar("cofre", "f2:abre");        // parado até aqui; age na palavra
+cena.tocar("app.objeto", "f1:toca");   // o objeto de um item é a parte "<item>.objeto"
+```
+
+- `objetos` vale em `cadeia`, `conversa`, `maquina`, `porta`, `copias`, `comparacao`, `fila`, `grafo`, `estados`, `camadas`, `arvore` e em sete modelos; `quem`, em todos os modelos. Nome que não existe na cena vira erro com os nomes aceitos.
+- Cada valor pode ser o id ou `{ objeto, tema, cores, texto, valor, parado }`.
+- Pelo MCP, `inteiro_get_motion` recebe a frase da narração em `query` e devolve as cenas que a contam, os objetos que a mostram e um roteiro combinado, com os scripts.
+
 `npx inteiro motion show mecanismo-porta` lista opções, verbos e exemplos; `npx inteiro motion add modelo-ciclo --id agua --out . --inserir` cria a composição (`--palco 3d`, `--assunto 2`). Para criar um mecanismo seu, `InteiroCena.mecanismo(nome, { montar, verbos })`.
 
-Scripts, depois dos do kit: `arquivosDaCena({ dimensao, objetos })`, de `@inteiro/motion/pecas`, dá a lista na ordem.
+Scripts, depois dos do kit: `arquivosDaCena({ dimensao, objetos })`, de `@inteiro/motion/pecas`, dá a lista na ordem. `objetosDoCodigo(roteiro, dimensao)`, de `@inteiro/motion/cena`, tira os ids de um roteiro.
 
 ## Objetos 3D e 2D
 
-`objeto-3d.html` e `elemento-2d.html` mostram qualquer item do catálogo; a variável `objeto` recebe o id. Para usar mais de um no mesmo vídeo, gere uma composição com nome próprio para cada um:
+Para uma explicação narrada, ponha o objeto [dentro da cena](#objetos-dentro-da-cena). Para um objeto sozinho no quadro, `objeto-3d.html` e `elemento-2d.html` mostram qualquer item do catálogo; a variável `objeto` recebe o id. Para usar mais de um no mesmo vídeo, gere uma composição com nome próprio para cada um:
 
 ```bash
 npx inteiro motion add 2d-mercado-candle --id candle --out . --fundo false --repetir true

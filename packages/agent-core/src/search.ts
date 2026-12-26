@@ -4,11 +4,11 @@
 /** Sem acento, minúsculo, hífen e sublinhado como espaço. */
 export const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-_\s]+/g, " ").trim();
 
-const STOP = new Set("a o e as os um uma uns umas de do da dos das em no na nos nas ao aos por pelo pela para pra com sem que se ou mas mais menos muito ja nao sim eu ele ela eles elas voce seu sua seus suas meu minha isso isto este esta esse essa aquele aquela quando como onde porque qual quais quem ser e foi era sao esta estao tem ter ha vai vao pode podem so ate entre sobre depois antes entao agora ainda tambem cada todo toda todos todas outro outra mesmo mesma alguem algo the of and to in".split(" "));
+const STOP = new Set("a o e as os um uma uns umas de do da dos das em no na nos nas ao aos por pelo pela para pra com sem que se ou mas mais menos muito ja nao sim eu ele ela eles elas voce seu sua seus suas meu minha isso isto este esta esse essa aquele aquela quando como onde porque qual quais quem ser e foi era sao esta estao tem ter ha vai vao pode podem so ate entre sobre depois antes entao agora ainda tambem cada todo toda todos todas outro outra mesmo mesma alguem algo liga diz dizendo disse fala chama pede faz fazer fica ficar the of and to in".split(" "));
 
 const root = (word: string) => {
   const single = word.length > 4 ? word.replace(/s$/, "") : word;
-  const cut = single.length < 5 ? single : single.replace(/(acoes|acoe|acao|oes|oe|ao|ando|endo|indo|ada|ida|ado|ido|mente|ar|er|ir|ou|am|em|[aeo])$/, "");
+  const cut = single.length < 5 ? single : single.replace(/(acoe|acao|(?<=[csx])(?:oe|ao)|ando|endo|indo|ada|ida|ado|ido|mente|ar|er|ir|ou|am|em|[aeo])$/, "");
   return cut.length < 4 ? single : cut;
 };
 const split = (value: string) => fold(value).split(/[^\p{L}\p{N}:]+/u).filter(Boolean);

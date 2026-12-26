@@ -97,9 +97,11 @@ export function objectsFor(query: string, limit = 12) {
   for (const word of words) {
     // A palavra inteira vence a raiz: "celular" não traz "célula". Entre os nomes, vem antes o que cobre mais da frase.
     const alike = pool.filter(({ fields }) => matchesWord(fields[0]![1], word)), same = alike.filter(({ fields }) => fields[0]![1].words.includes(word));
-    const named = (same.length ? same : alike).sort((a, b) => common(b.fields[0]![1]) - common(a.fields[0]![1]));
+    const named = (same.length ? same : alike).sort((a, b) => common(b.fields[0]![1]) - common(a.fields[0]![1]) || b.item.dimensao.localeCompare(a.item.dimensao) || a.item.nome.length - b.item.nome.length);
+    // Numa frase, um desenho por palavra basta; o segundo só entra se cobrir mais de uma palavra dela.
+    const byName = words.length > 3 ? named.filter(({ fields }, i) => i === 0 || common(fields[0]![1]) > 1) : named;
     const drawn = [...REPRESENTA].find(([key]) => matchesWord(key, word))?.[1] ?? [], byDrawing = pool.filter(({ item }) => drawn.includes(item.id));
-    const chosen = named.length ? [...named.slice(0, 2), ...byDrawing.slice(0, 1)] : byDrawing.length || words.length > 2 ? byDrawing : pool.filter(({ fields }) => matchesWord(fields[1]![1], word) || matchesWord(fields[2]![1], word)).slice(0, words.length > 1 ? 2 : 6);
+    const chosen = byName.length ? [...byName.slice(0, 2), ...byDrawing.slice(0, 1)] : byDrawing.length || words.length > 2 ? byDrawing : pool.filter(({ fields }) => matchesWord(fields[1]![1], word) || matchesWord(fields[2]![1], word)).slice(0, words.length > 1 ? 2 : 6);
     for (const { item } of chosen) if (out.size < limit && !out.has(item.id)) out.set(item.id, { id: item.id, nome: item.nome, movimento: item.movimento, segundos: item.segundos, para: word });
   }
   return [...out.values()];
@@ -154,7 +156,7 @@ function detail(id: string, options?: OpcoesDeObjeto) {
       "Em explicação narrada, use codigo.cena: o objeto entra na cena contínua, age na palavra falada e pode ir dentro de um mecanismo ou modelo. inteiro_get_motion, com o assunto em query, diz qual.",
       "Na página, use a tag (componente) ou a lista de parâmetros (pagina): um arquivo só, que carrega o resto. O código manual é para quem controla o tempo quadro a quadro.",
       `No vídeo, a composição ${pecaDeObjeto[item.dimensao]} aparece uma vez por projeto. Para outro objeto, use inteiro motion add com outro --id.`,
-      ...(item.texto === undefined ? [] : ["Mantenha em texto o mesmo separador do valor padrão."]),
+      ...(item.texto === undefined ? ["Este item não tem opção de texto: o que estiver escrito no desenho não muda. Para outro texto, use nome, uma ficha ou outro item."] : ["Mantenha em texto o mesmo separador do valor padrão."]),
     ],
   };
 }

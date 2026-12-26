@@ -182,7 +182,7 @@ export const mecanismos = [
       }],
     ]),
   m("porta", ["Porta que confere", "Checkpoint door"], ["Confere o que exige e abre ou recusa quem chega.", "Checks what it requires, then opens or refuses."], "Acesso, triagem, controle de qualidade, requisito para seguir.",
-    "nome, exige (lista do que confere), vw, vh, cor", { conferir: "item, ok?", abrir: "", fechar: "", recusar: "quem?", passar: "quem, ate?" }, [
+    "nome, exige (lista do que confere), vw, vh, cor", { conferir: "item, ok?", abrir: "", fechar: "", recusar: "quem? (anda até a porta, é barrado e recua um passo; termina ao lado dela)", passar: "quem, ate?" }, [
       ["Entrar numa API", "Getting into an API", 9, (cena) => {
         cena.porta("api", { x: 700, y: 337, nome: "API", exige: ["assinatura", "prazo"] });
         cena.ficha("token", { x: 180, y: 282, texto: "token" });
@@ -755,10 +755,10 @@ const termos = {
   estados: "estado situação status transição conexão pedido semáforo ciclo de vida",
   camadas: "camadas pilha arquitetura solo pele rede defesa sistema infraestrutura",
   arvore: "decisão hierarquia organograma pastas busca categorias família opções",
-  "ataque-e-defesa": "ataque golpe invasor invasão hacker roubo senha segurança proteção proteger defesa phishing vírus ameaça login cadeado escudo dois fatores",
-  "falha-e-recuperacao": "falha queda caiu fora do ar servidor banco sistema serviço reserva backup recuperar consertar incidente",
+  "ataque-e-defesa": "ataque golpe invasor invasão hacker roubo senha segurança proteção proteger defesa phishing vírus ameaça golpista banco conta barrar impedir aprovação login cadeado escudo dois fatores",
+  "falha-e-recuperacao": "falha queda caiu quebra quebrou parou parado atraso voltar fora do ar servidor banco sistema serviço reserva backup recuperar consertar incidente",
   "antes-e-depois": "mudança melhoria evolução transformação comparar antes depois automação",
-  "causa-e-efeito": "causa efeito consequência motivo por que evitar prevenção problema origem",
+  "causa-e-efeito": "causa efeito consequência motivo atraso atrasa elo por que evitar prevenção problema origem",
   "passo-a-passo": "tutorial como fazer instruções receita sequência etapas ensinar configurar instalar",
   "pergunta-e-resposta": "pergunta quiz dúvida desafio resposta teste curiosidade",
   "conta-montada": "conta cálculo fórmula preço custo matemática juros",
@@ -766,10 +766,12 @@ const termos = {
   "mito-e-fato": "mito verdade mentira crença engano errado certo boato",
   "numero-em-contexto": "número dado estatística porcentagem ranking gráfico pesquisa resultado barras",
 };
+/** Onde o objeto aparece, quando não é ao lado do nome. */
+const ONDE = { porta: "; o de nome da porta fica atrás da folha e só aparece ao abrir", "ataque-e-defesa": "; o do alvo fica atrás da porta e só aparece quando ela abre", maquina: "; age enquanto ela processa" };
 const SEM_ITENS = ["conta-montada", "ciclo", "numero-em-contexto"];
 /** Junta a um item o exemplo com objetos, a opção que os recebe e as palavras de busca. */
 const enriquecer = (x, modelo) => {
-  const e = comObjetos[x.id], opcoes = [x.opcoes, ...(e && !SEM_ITENS.includes(x.id) ? ["objetos ({ nome do item: id do catálogo })"] : []), ...(modelo ? ["quem (personagem ao lado: \"castor-apontar\" ou { objeto, nome })"] : [])].join(", ");
+  const e = comObjetos[x.id], opcoes = [x.opcoes, ...(e && !SEM_ITENS.includes(x.id) ? [`objetos ({ nome do item: id do catálogo }${ONDE[x.id] || ""})`] : []), ...(modelo ? ["quem (personagem ao lado: \"castor-apontar\" ou { objeto, nome })"] : [])].join(", ");
   return { ...x, opcoes, termos: termos[x.id] || "", recebeObjetos: Boolean(e), exemplos: e ? [...x.exemplos, { assunto: { pt: e[0], en: e[1] }, segundos: e[2], montar: e[3], comObjetos: true }] : x.exemplos };
 };
 

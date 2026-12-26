@@ -18,7 +18,8 @@ export const sceneByName = (query: string) => itensDaCena.filter((x) => [x.item,
 
 /** Itens que contam o assunto, do mais ao menos indicado. */
 export function findScenes(query: string, limit = 8): Ranked<ItemDoCatalogoDeCena>[] {
-  const found = rank(DOCS, subjectWords(query)), best = found[0]?.score ?? 0;
+  // Entre histórias parecidas, o modelo vem antes: ele já monta a cena inteira.
+  const found = rank(DOCS, subjectWords(query)).map((row) => ({ ...row, score: row.score * (row.item.grupo === "modelo" ? 1.25 : 1) })).sort((a, b) => b.score - a.score), best = found[0]?.score ?? 0;
   return found.filter(({ score }) => score >= best * 0.35).slice(0, limit);
 }
 
