@@ -2,8 +2,9 @@
 // O desenho mora em hyperframes/assets/inteiro-mecanismos.js, inteiro-cena-graficos.js e inteiro-modelos.js.
 // Os exemplos são funções de verdade: o site roda e mostra o mesmo código. Quadro de 1200 × 675.
 
-/** Tamanho do quadro em que os exemplos são escritos. */
+/** Tamanho do quadro em que os exemplos são escritos. Os modelos usam o quadro inteiro de um vídeo. */
 export const quadroDosExemplos = Object.freeze({ largura: 1200, altura: 675 });
+export const quadroDosModelos = Object.freeze({ largura: 1920, altura: 1080 });
 
 const m = (id, nome, descricao, quando, opcoes, verbos, exemplos) => ({ id, nome: { pt: nome[0], en: nome[1] }, descricao: { pt: descricao[0], en: descricao[1] }, quando, opcoes, verbos, exemplos: exemplos.map(([pt, en, segundos, montar]) => ({ assunto: { pt, en }, segundos, montar })) });
 
@@ -262,7 +263,7 @@ export const mecanismos = [
       }],
     ]),
   m("anel", ["Anel", "Ring"], ["Casas em círculo e um ponteiro que anda, dá a volta e para.", "Cells in a circle and a pointer that moves, wraps around and stops."], "Aritmética do relógio, rodízio, ciclo, calendário.",
-    "casas (quantidade ou lista), r, inicio, centro, cor", { andar: "passos, dur?, cor?", marcar: "casa, cor?", apagar: "" }, [
+    "casas (quantidade ou lista), r, f, inicio, centro, cor", { andar: "passos, dur?, cor?", marcar: "casa, cor?", apagar: "" }, [
       ["Contas módulo 12", "Arithmetic modulo 12", 9, (cena) => {
         cena.anel("doze", { x: 600, y: 337, r: 270, casas: 12, inicio: 9, centro: true });
         cena.mostrar("doze", 0.2);
@@ -279,7 +280,7 @@ export const mecanismos = [
         cena.fazer("louca", "andar", 4.8, { passos: 1 });
       }],
       ["As estações do ano", "The seasons", 9, (cena) => {
-        cena.anel("ano", { x: 600, y: 337, r: 280, casas: ["verão", "outono", "inverno", "primavera"], cor: "alerta" });
+        cena.anel("ano", { x: 600, y: 337, r: 290, casas: ["verão", "outono", "inverno", "primavera"], cor: "alerta" });
         cena.mostrar("ano", 0.2);
         cena.fazer("ano", "andar", 1.4, { passos: 2, dur: 1.6, cor: "info" });
         cena.fazer("ano", "andar", 4.6, { passos: 2, dur: 1.6 });
@@ -504,7 +505,7 @@ const g = (id, nome, descricao, quando, opcoes, exemplo) => m(id, nome, descrica
 export const verbosDosGraficos = Object.freeze({ destacar: "item?, serie?, coluna?, cor?", soltar: "", atualizar: "item, valor, serie? | dados | nada (usa o próximo de depois)", limite: "valor, texto?, cor?" });
 export const graficosDaCena = [
   g("barras", ["Barras", "Bars"], ["Barras verticais com o valor em cima.", "Vertical bars with the value on top."], "Comparar até 12 itens de nome curto.", "dados, depois, min, max, prefixo, sufixo, cor", ["Vendas por mês", "Sales by month", 9, (cena) => {
-    cena.grafico("vendas", { x: 600, y: 337, w: 900, h: 480, tipo: "barras", titulo: "Vendas por mês", limite: "meta", dados: "Jan:42; Fev:38; Mar:71; Abr:55; Mai:60; Jun:58", sufixo: " mil" });
+    cena.grafico("vendas", { x: 600, y: 337, w: 900, h: 480, tipo: "barras", titulo: "Vendas por mês", limite: "meta", dados: "Jan:32; Fev:38; Mar:71; Abr:55; Mai:60; Jun:58", sufixo: " mil" });
     cena.mostrar("vendas", 0.2);
     cena.fazer("vendas", "destacar", 2.4, { item: "Mar" });
     cena.fazer("vendas", "limite", 4, { valor: 50, texto: "meta" });
@@ -582,4 +583,40 @@ export const graficosDaCena = [
     cena.mostrar("curvas", 0.2);
     cena.fazer("curvas", "limite", 3.4, { valor: 1, texto: "teto" });
   }]),
+];
+
+const mod = (id, nome, descricao, quando, dados, marcos, assunto, segundos, montar) => ({ ...m(id, nome, descricao, quando, dados, marcos, [[...assunto, segundos, montar]]), quadro: quadroDosModelos });
+
+/** Cenas prontas: cena.modelo(nome, dados, marcos). verbos, aqui, são os momentos que aceitam marco. */
+export const modelosDeCena = [
+  mod("ataque-e-defesa", ["Ataque e defesa", "Attack and defence"], ["O ataque entra, a defesa chega e o mesmo ataque é barrado.", "The attack gets in, a defence arrives, and the same attack is stopped."], "Mostrar por que uma proteção existe.", "alvo, ataque, defesa, titulo, conclusao", { chega: "", entra: "", defesa: "", barra: "", conclusao: "" }, ["Senha roubada", "Stolen password"], 12, (cena) => {
+    cena.modelo("ataque-e-defesa", { titulo: "Só a senha não basta", alvo: "Conta", ataque: "senha roubada", defesa: "código", conclusao: "Sem o código, a senha não abre a porta" });
+  }),
+  mod("falha-e-recuperacao", ["Falha e recuperação", "Failure and recovery"], ["Um sistema liga, uma parte cai, leva as outras e volta depois do conserto.", "A system starts, one part falls and takes others down, then recovers."], "Explicar dependência, impacto e conserto.", "nos ({ nome: [de quem depende] }), falha, conserto, titulo, conclusao", { aparece: "", funciona: "", falha: "", conserto: "", volta: "", conclusao: "" }, ["Loja fora do ar", "Store outage"], 14, (cena) => {
+    cena.modelo("falha-e-recuperacao", { titulo: "O que cai junto", nos: { Banco: [], Pedidos: ["Banco"], Estoque: ["Banco"], Site: ["Pedidos", "Estoque"] }, falha: "Banco", conserto: "banco reserva", conclusao: "Tudo volta quando a base volta" });
+  }),
+  mod("antes-e-depois", ["Antes e depois", "Before and after"], ["Dois momentos lado a lado, item por item.", "Two moments side by side, item by item."], "Mostrar o que mudou.", "antes e depois ({ titulo, itens }), titulo, conclusao", { antes: "", depois: "", conclusao: "" }, ["Uma rotina de trabalho", "A work routine"], 9, (cena) => {
+    cena.modelo("antes-e-depois", { titulo: "A mesma tarefa, outro caminho", antes: { titulo: "Antes", itens: ["copiar à mão", "conferir duas vezes", "enviar no fim do dia"] }, depois: { titulo: "Depois", itens: ["importar o arquivo", "conferir os avisos", "enviar na hora"] }, conclusao: "De um dia para dez minutos" });
+  }),
+  mod("causa-e-efeito", ["Causa e efeito", "Cause and effect"], ["Uma causa puxa a outra; cortar uma ligação evita o resto.", "One cause leads to the next; cutting a link prevents the rest."], "Encontrar onde agir.", "elos (3 a 6), corte (depois de qual elo), titulo, conclusao", { comeca: "", corta: "", conclusao: "" }, ["Da chuva ao trânsito", "From rain to traffic"], 10, (cena) => {
+    cena.modelo("causa-e-efeito", { titulo: "Onde vale a pena agir", elos: ["Chove", "Bueiro entope", "Rua alaga", "Trânsito para"], corte: 1, conclusao: "Bueiro limpo evita o resto" });
+  }),
+  mod("passo-a-passo", ["Passo a passo", "Step by step"], ["Passos numerados que entram um a um.", "Numbered steps that come in one by one."], "Ensinar uma sequência curta.", "passos (2 a 6), titulo, conclusao", { "passo-1": "", "passo-2": "", "…": "", conclusao: "" }, ["Trocar uma lâmpada", "Changing a bulb"], 10, (cena) => {
+    cena.modelo("passo-a-passo", { titulo: "Trocar uma lâmpada", passos: [{ titulo: "Desligue", texto: "no interruptor" }, { titulo: "Espere esfriar", texto: "uns cinco minutos" }, { titulo: "Troque", texto: "sem forçar a rosca" }], conclusao: "Religue e confira" });
+  }),
+  mod("pergunta-e-resposta", ["Pergunta e resposta", "Question and answer"], ["Uma pergunta, as opções e a certa que se acende.", "A question, its options, and the right one lighting up."], "Fazer quem assiste pensar antes.", "pergunta, opcoes (2 a 4), certa, conclusao", { pergunta: "", opcoes: "", resposta: "", conclusao: "" }, ["Qual pesa mais?", "Which is heavier?"], 10, (cena) => {
+    cena.modelo("pergunta-e-resposta", { pergunta: "O que pesa mais?", opcoes: ["1 kg de ferro", "1 kg de algodão", "os dois iguais", "depende do lugar"], certa: 3, conclusao: "Um quilo é um quilo" });
+  }),
+  mod("conta-montada", ["Conta montada", "Worked formula"], ["Uma fórmula que se monta, se explica e recebe os números.", "A formula that is built, explained and filled with numbers."], "Tornar uma conta compreensível.", "termos, notas ([{ termo, texto }]), trocas ([{ termo, texto }]), titulo, conclusao", { monta: "", explica: "", troca: "", conclusao: "" }, ["Consumo do carro", "Fuel use"], 12, (cena) => {
+    cena.modelo("conta-montada", { titulo: "Quanto o carro gasta", termos: ["consumo", "=", "distância", "÷", "litros"], notas: [{ termo: "distância", texto: "no painel" }, { termo: "litros", texto: "na bomba" }], trocas: [{ termo: "distância", texto: "480 km" }, { termo: "litros", texto: "40 L" }], conclusao: "12 km com um litro" });
+  }),
+  mod("ciclo", ["Ciclo", "Cycle"], ["Etapas em círculo, que recomeçam.", "Steps in a circle that start again."], "Processo sem fim: estações, rotina, melhoria.", "etapas (3 a 8), titulo, conclusao", { "etapa-1": "", "etapa-2": "", "…": "", recomeca: "", conclusao: "" }, ["O caminho da água", "The path of water"], 11, (cena) => {
+    cena.modelo("ciclo", { titulo: "O caminho da água", etapas: ["evapora", "vira nuvem", "chove", "corre"], conclusao: "E começa de novo" });
+  }),
+  mod("mito-e-fato", ["Mito e fato", "Myth and fact"], ["Uma crença é negada e dá lugar ao que é verdade.", "A belief is denied and replaced by what is true."], "Corrigir uma ideia comum.", "mito, fato, titulo, conclusao", { mito: "", nega: "", fato: "", conclusao: "" }, ["Celular carregando", "Charging a phone"], 10, (cena) => {
+    cena.modelo("mito-e-fato", { mito: "Carregar à noite estraga a bateria", fato: "O aparelho para de puxar carga sozinho", conclusao: "O que desgasta é o calor" });
+  }),
+  mod("numero-em-contexto", ["Número em contexto", "Number in context"], ["Um gráfico, o dado que importa e o que ele quer dizer.", "A chart, the figure that matters and what it means."], "Dar sentido a um número.", "dados, destaque, tipo (de gráfico), prefixo, sufixo, titulo, conclusao", { dados: "", destaque: "", conclusao: "" }, ["Gasto de água em casa", "Water use at home"], 9, (cena) => {
+    cena.modelo("numero-em-contexto", { titulo: "Para onde vai a água de casa", dados: "Banho:55; Descarga:18; Cozinha:15; Roupa:12", sufixo: "%", destaque: "Banho", conclusao: "Mais da metade sai no chuveiro" });
+  }),
 ];

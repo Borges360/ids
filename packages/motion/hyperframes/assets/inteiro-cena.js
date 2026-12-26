@@ -109,7 +109,7 @@
   /** Número em pt-BR com as casas que os próprios valores usam. */
   const formato = (e) => P.formatador(alvos(e), { casas: e.o.casas, prefixo: e.o.prefixo, sufixo: e.o.sufixo });
 
-  const MECANISMOS = {};
+  const MECANISMOS = {}, MODELOS = {};
 
   // ---------- Roteiro: elementos, gestos e o estado em qualquer instante. Não usa DOM nem GSAP. ----------
   function roteiro(o) {
@@ -224,7 +224,7 @@
     const camera = (t) => Object.fromEntries(Object.entries(cam).map(([n, f]) => [n, valor(f, t)]));
 
     const api = {
-      largura: W, altura: H, vertical, dimensao: dim, tipo, fala, segundos: o.segundos, elementos: els, quando, estado, limites, medida, formato, achar,
+      largura: W, altura: H, vertical, /** Área segura: { x, y, w, h }, com x e y no centro. */ areaSegura: area, dimensao: dim, tipo, fala, segundos: o.segundos, elementos: els, quando, estado, limites, medida, formato, achar,
       /** Último instante em que algo muda. */ get fim() { return fim; },
       estadoDaCamera: camera,
       /** Maior aproximação que a câmera alcança, para o desenho em canvas nascer com resolução de sobra. */
@@ -325,6 +325,8 @@
       },
       /** Pede a um mecanismo um dos verbos dele: fazer("token", "lacrar", "f2:assina"). dados: o que o verbo recebe. */
       fazer(id, verbo, ref, dados) { const e = achar(id); if (!e.mec) throw erro(`"${id}" não é um mecanismo. Peças simples usam mostrar, mover, escrever…`); const v = e.mec.def.verbos && e.mec.def.verbos[verbo]; if (!v) throw erro(`${e.mec.nome} "${id}" não sabe "${verbo}". Verbos: ${Object.keys(e.mec.def.verbos || {}).join(", ") || "nenhum"}.`); const at = quando(ref), f = v(e.mec.c, at, dados || {}); e.usado = verbo; return marca(num(f) ? f : at + D.normal); },
+      /** Monta uma cena pronta com os seus dados. marcos: { momento: segundos ou "frase:palavra" }; o que faltar se distribui pela cena. */
+      modelo(nome, dados, marcos) { const m = MODELOS[nome]; if (!m) throw erro(`o modelo "${nome}" não existe. ${Object.keys(MODELOS).length ? `Modelos: ${Object.keys(MODELOS).join(", ")}.` : "Carregue assets/inteiro-modelos.js."}`); m.montar(api, dados || {}, marcos); return fim; },
       /** Troca o texto no lugar. texto: um valor, ou { titulo, texto } na caixa. No sinal, "certo" ou "errado". */
       escrever(id, texto, ref) {
         const e = achar(id), at = quando(ref); if (e.mec) { const n = e.mec.def.texto, ps = texto !== null && typeof texto === "object" ? texto : n ? { [n]: texto } : null; if (!ps) throw erro(`diga que parte de "${id}" muda: escrever("${id}", { parte: "texto" }, …).`); return Math.max(...Object.entries(ps).map(([q, v]) => api.escrever(`${id}.${q}`, v, ref))); }
@@ -554,6 +556,8 @@
     criar, compor, roteiro,
     /** Registra um mecanismo: { montar(c, o) → { w, h }, verbos: { nome(c, at, dados) → fim }, entrar?(c, at), parte?(c, nome), principal?, texto? }. Vale para as cenas criadas depois. */
     mecanismo: (nome, def) => { if (MECANISMOS[nome]) throw erro(`o mecanismo "${nome}" já existe.`); MECANISMOS[nome] = def; }, mecanismos: MECANISMOS,
+    /** Registra um modelo de cena: { dados, marcos, montar(cena, dados, marcos) }. Use com cena.modelo(nome, dados, marcos). */
+    modelo: (nome, def) => { if (MODELOS[nome]) throw erro(`o modelo "${nome}" já existe.`); MODELOS[nome] = def; }, modelos: MODELOS,
     /** Funções que os arquivos de mecanismos, gráficos e modelos dividem entre si. */ ajudantes: {},
     /** Usado por inteiro-cena-3d.js: acrescenta um palco e reaproveita o que é igual nos dois. */
     palco: (nome, fabrica) => { palcos[nome] = fabrica; }, util: Object.freeze({ erro, cor, tom, rgb, caminho, pontaDaSeta, ladoDoTexto, moldura, SINAIS, CORES_DO_TERMINAL, valor, zoomDe, ordenados, sobre }),
