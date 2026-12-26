@@ -2,13 +2,17 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { getMotion, MOTION_SCENE } from "../packages/agent-core/src/motion.ts";
-import { codigoDoExemplo, composicaoDoItem, itensDaCena, graficosDaCena, mecanismos, modelosDeCena, verbosDosGraficos } from "../packages/motion/src/mecanismos.js";
+import { getObjects } from "../packages/agent-core/src/objects.ts";
+import { arquivosDaCena } from "../packages/motion/src/pecas.js";
+import { motoresDeObjeto } from "./fixtures/objetos-de-cena.ts";
+import { codigoDoExemplo, objetosDoCodigo, composicaoDoItem, itensDaCena, graficosDaCena, mecanismos, modelosDeCena, verbosDosGraficos } from "../packages/motion/src/mecanismos.js";
 
 const root = new URL("../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const cores = (JSON.parse(read("packages/tokens/dist/json/tokens.json")) as { dark: Record<string, string> }).dark;
 const w: Record<string, any> = { console, document: { documentElement: {} }, getComputedStyle: () => ({ getPropertyValue: (n: string) => cores[n.replace("--in-", "").replace(/^color-(\w+)-/, "color.$1.")] ?? "#808080" }) };
 w.window = w;
+Object.assign(w, motoresDeObjeto());
 for (const f of ["motion.tokens", "motion", "pecas", "graficos", "fala", "cena", "mecanismos", "cena-graficos", "modelos"]) runInNewContext(read(`packages/motion/hyperframes/assets/inteiro-${f}.js`), w);
 const { InteiroCena } = w;
 const elementos = (c: any): any[] => [...InteiroCena.util.ordenados(c, false), ...InteiroCena.util.ordenados(c, true)];
@@ -30,15 +34,71 @@ describe("catálogo de cena: fonte única", () => {
     for (const x of modelosDeCena) { const { marcos } = InteiroCena.modelos[x.id]; if (Array.isArray(marcos)) expect(Object.keys(x.verbos), x.id).toEqual([...marcos]); }
   });
   it("cada mecanismo serve a três assuntos, e os nomes não se repetem", () => {
-    for (const x of mecanismos) expect(new Set(x.exemplos.map((e) => e.assunto.pt)).size, x.id).toBe(3);
+    for (const x of mecanismos) expect(new Set(x.exemplos.filter((e) => !e.comObjetos).map((e) => e.assunto.pt)).size, x.id).toBe(3);
     expect(new Set(itensDaCena.map((x) => x.item)).size).toBe(43);
     for (const x of itensDaCena) for (const s of [x.nome.pt, x.nome.en, x.descricao.pt, x.descricao.en, x.quando, x.opcoes]) expect(s, x.item).toBeTruthy();
   });
   it("o MCP lista tudo e entrega opções, verbos e código por nome", () => {
     expect(MOTION_SCENE.catalog.map((x) => x.id)).toEqual(itensDaCena.map((x) => x.item));
     const porta = (getMotion({ query: "mecanismo-porta" }) as any).sceneItems;
-    expect(porta).toHaveLength(1); expect(porta[0].examples).toHaveLength(3); expect(porta[0].verbs).toHaveProperty("abrir"); expect(porta[0].examples[0].code).toContain("cena.porta(");
+    expect(porta).toHaveLength(1); expect(porta[0].examples).toHaveLength(4); expect(porta[0].takesObjects).toBe(true); expect(porta[0].verbs).toHaveProperty("abrir"); expect(porta[0].examples[0].code).toContain("cena.porta(");
     expect((getMotion({ query: "ataque e defesa" }) as any).sceneItems[0]).toMatchObject({ id: "modelo-ataque-e-defesa", moments: { defesa: "" } });
+  });
+});
+
+describe("busca por assunto", () => {
+  const busca = (query: string) => getMotion({ query }) as any;
+  const ids = (query: string) => busca(query).sceneItems.map((x: any) => x.id), desenhos = (query: string) => busca(query).objects.map((x: any) => x.id);
+  it.each([
+    ["roubam a senha, mas o código no celular barra o invasor", "modelo-ataque-e-defesa", "3d-seguranca-celular-com-codigo"],
+    ["O servidor caiu e levou o site junto, até a reserva assumir", "modelo-falha-e-recuperacao", "3d-tecnologia-rack-de-servidor"],
+    ["o pedido vai do navegador ao servidor e volta com a resposta", "mecanismo-conversa", "3d-tecnologia-rack-de-servidor"],
+    ["a água evapora, vira nuvem, chove e volta para o rio", "modelo-ciclo", "3d-ambiente-rio"],
+    ["fila de espera no banco", "mecanismo-fila", "3d-geral-ampulheta"],
+    ["login", "mecanismo-porta", "3d-seguranca-cracha"], ["cadeado", "mecanismo-porta", "3d-geral-cadeado"], ["segurança", "modelo-ataque-e-defesa", "3d-seguranca-escudo-digital"], ["castor", "modelo-passo-a-passo", "3d-castor-apontar"],
+  ])("%s traz a cena e os objetos juntos", (fala, item, objeto) => { expect(ids(fala)).toContain(item); expect(desenhos(fala)).toContain(objeto); });
+  it("compara palavras, não pedaços delas", () => {
+    expect(ids("senhas")).toEqual(ids("senha")); expect(ids("senha")).not.toContain("grafico-funcao"); // "desenha"
+    expect(desenhos("celular")).not.toContain("3d-biologia-celula-animal");
+  });
+  it("o roteiro devolvido roda nos dois palcos, com os scripts dos objetos que usa", () => {
+    for (const fala of ["roubam a senha", "servidor fora do ar", "fila de espera", "passo a passo", "mito", "conta e fórmula", "camadas do solo", "decisão", "quanto custa", "coração", "3d-geral-cadeado", "mecanismo-grafo"]) {
+      const { code, scripts, seconds = 8 } = busca(fala).sceneStart;
+      for (const dimensao of ["2d", "3d"]) {
+        const c = nova(1920, 1080, seconds, dimensao); new Function("cena", code)(c); mede(c); expect(elementos(c).length, fala).toBeGreaterThan(0);
+        for (const id of objetosDoCodigo(code, dimensao as "2d")) expect(scripts[dimensao], fala).toContain(`objetos/${id.split("-").slice(0, 2).join("-")}.js`);
+        if (dimensao === "3d") expect(scripts[dimensao].at(-1)).toBe("inteiro-cena-3d.js");
+      }
+    }
+  });
+  it("sem cena para o assunto, entrega o menu; nunca volta vazia", () => {
+    const nada = busca("xyzabc"), coracao = busca("coração");
+    expect(nada.menu).toHaveLength(30); expect(nada.menu[0]).toHaveProperty("when"); expect(nada.hint).toContain("menu");
+    expect(coracao.objects[0].id).toBe("3d-corpo-coracao"); expect(coracao.menu).toHaveLength(30); expect(coracao.sceneStart.code).toContain("cena.objeto(");
+  });
+  it("o caminho inverso: o objeto diz em que cena entra e traz as linhas do roteiro", () => {
+    const lista = getObjects({ query: "phishing" }) as any; expect(lista.cenas[0].id).toBe("modelo-ataque-e-defesa"); expect(lista.naCena).toContain("inteiro_get_motion");
+    for (const id of ["3d-geral-cadeado", "2d-seguranca-campo-de-senha", "3d-castor-apontar"]) { const c = nova(1920, 1080, 6); new Function("cena", (getObjects({ id, options: { tema: "papel" } }) as any).codigo.cena)(c); mede(c); expect(elementos(c).some((q) => q.o.objeto === id && q.o.tema === "papel")).toBe(true); }
+  });
+});
+
+describe("objetos nos exemplos", () => {
+  const com = itensDaCena.flatMap((x) => x.exemplos.filter((e) => e.comObjetos).map((e) => [x.item, x, e] as const));
+  it("todo item que aceita objetos tem um exemplo com eles, e os ids existem nos dois palcos", () => {
+    expect(com).toHaveLength(21); expect(com.map(([, x]) => x.recebeObjetos)).not.toContain(false);
+    const { InteiroObjetos2D, InteiroObjetos3D } = motoresDeObjeto(), existe = { ...InteiroObjetos2D.registro, ...InteiroObjetos3D.registro };
+    for (const [nome, , e] of com) for (const palco of ["2d", "3d"] as const) { const usados = objetosDoCodigo(codigoDoExemplo(e), palco); expect(usados.length, nome).toBeGreaterThan(0); for (const id of usados) expect(existe, `${nome}: ${id}`).toHaveProperty(id); }
+  });
+  it("o id sem prefixo carrega o desenho do palco", () => {
+    expect(arquivosDaCena({ dimensao: "2d", objetos: ["geral-celular"] })).toContain("objetos/2d-geral.js"); expect(arquivosDaCena({ dimensao: "3d", objetos: ["geral-celular"] })).toContain("objetos/3d-geral.js");
+  });
+  it("nome que não existe na cena vira erro com os nomes aceitos", () => {
+    const c = nova(1200, 675); expect(erro(() => { c.cadeia("a", { x: 600, y: 337, elos: ["Um", "Dois"], objetos: { Tres: "3d-geral-cadeado" } }); mede(c); })).toMatch(/Tres.*(Um|um).*(Dois|dois)/s);
+    expect(erro(() => { const d = nova(1200, 675); d.anel("b", { x: 600, y: 337, casas: 4, objetos: { a: "3d-geral-cadeado" } }); mede(d); })).toContain("objetos");
+  });
+  it("o objeto que surge depois começa do início e age na hora marcada", () => {
+    const c = nova(1200, 675, 10); c.caixa("a", { x: 600, y: 337, w: 300, h: 260, titulo: "Conta", objeto: "3d-geral-cadeado" }); c.mostrar("a", 4);
+    expect(c.estado("a.objeto", 4).tempo).toBeCloseTo(0, 1); expect(c.estado("a.objeto", 5.5).tempo).toBeCloseTo(1.5, 1);
   });
 });
 

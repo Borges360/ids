@@ -10,6 +10,8 @@ import {
   type TemaDeObjeto,
   type TracoDeObjeto,
 } from "@inteiro/motion/objetos";
+import { findScenes } from "./scene.ts";
+import { fold, haystack, matchesWord, rank, subjectWords, type Haystack } from "./search.ts";
 import catalogo from "@inteiro/motion/objetos.catalog.json" with { type: "json" };
 
 export interface CatalogObject extends Objeto {
@@ -46,9 +48,62 @@ export const OBJECT_COUNTS = {
   total: OBJECTS.length,
 };
 const BY_ID = new Map(OBJECTS.map((item) => [item.id, item]));
-const fold = (value: string) =>
-  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-_\s]+/g, " ").trim();
-const HAY = new Map(OBJECTS.map((item) => [item.id, fold([item.nome, item.uso, item.movimento, item.categoria, temasDeObjeto[item.tema]].join(" "))]));
+const DOCS = OBJECTS.map((item) => ({
+  item,
+  fields: [[3, haystack(item.nome)], [1.5, haystack(item.uso)], [1, haystack(item.movimento, item.categoria, temasDeObjeto[item.tema], item.tema)]] as ReadonlyArray<readonly [number, Haystack]>,
+}));
+/** Palavras comuns numa narração e os desenhos que as mostram. */
+const REPRESENTA = new Map(Object.entries({
+  "login entrar acesso": "seguranca-cracha seguranca-catraca",
+  "conta": "seguranca-cofre-de-banco",
+  "hacker invasor ladrao ladroes criminoso golpista": "seguranca-capuz-anonimo",
+  "roubo roubar golpe": "seguranca-capuz-anonimo seguranca-anzol-com-envelope",
+  "phishing email": "seguranca-anzol-com-envelope",
+  "mensagem aviso": "geral-notificacao seguranca-envelope-lacrado",
+  "site navegador pagina": "geral-janela-de-app",
+  "internet": "tecnologia-nuvem",
+  "computador": "geral-notebook tecnologia-desktop-aberto",
+  "telefone aparelho": "geral-celular",
+  "usuario cliente alguem": "geral-pessoa-generica",
+  "gente equipe empresa": "geral-grupo-de-pessoas",
+  "dinheiro pagar pagamento": "geral-moeda geral-maco-de-notas",
+  "economia economizar": "geral-cofrinho",
+  "tempo hora": "geral-relogio",
+  "prazo validade vencer": "geral-calendario geral-ampulheta",
+  "espera esperar": "geral-ampulheta",
+  "ideia": "geral-lampada",
+  "duvida pergunta": "geral-interrogacao castor-pensar",
+  "erro errado falha": "geral-sinal-de-errado",
+  "acerto certo correto": "geral-sinal-de-certo",
+  "perigo risco cuidado alerta": "geral-triangulo-de-alerta",
+  "meta objetivo": "geral-alvo",
+  "vitoria premio": "geral-trofeu",
+  "ia agente inteligencia": "geral-robo tecnologia-robo-agente",
+  "documento arquivo": "geral-pasta-com-arquivos",
+  "programa": "tecnologia-terminal",
+  "protecao proteger seguranca": "seguranca-escudo-digital geral-cadeado",
+  "defesa": "seguranca-muralha-de-fogo seguranca-escudo-digital",
+  "chuva chover chove": "ambiente-chuva",
+  "calor": "fisica-termometro",
+  "energia": "ambiente-painel-solar fisica-turbina",
+  "saude": "corpo-coracao",
+}).map(([words, ids]) => [haystack(words), ids.split(" ").map((id) => `3d-${id}`)] as const));
+/** Para cada palavra do assunto, os desenhos que a mostram. Os 3D vêm antes porque servem aos dois palcos. */
+export function objectsFor(query: string, limit = 12) {
+  const out = new Map<string, { id: string; nome: string; movimento: string; segundos: number; para: string }>();
+  const flat = new Set(OBJECTS.filter((item) => item.dimensao === "3d").map((item) => item.id.slice(3)));
+  const pool = DOCS.filter(({ item }) => item.dimensao === "3d" || !flat.has(item.id.slice(3)));
+  const words = subjectWords(query), common = (name: Haystack) => words.filter((word) => matchesWord(name, word)).length;
+  for (const word of words) {
+    // A palavra inteira vence a raiz: "celular" não traz "célula". Entre os nomes, vem antes o que cobre mais da frase.
+    const alike = pool.filter(({ fields }) => matchesWord(fields[0]![1], word)), same = alike.filter(({ fields }) => fields[0]![1].words.includes(word));
+    const named = (same.length ? same : alike).sort((a, b) => common(b.fields[0]![1]) - common(a.fields[0]![1]));
+    const drawn = [...REPRESENTA].find(([key]) => matchesWord(key, word))?.[1] ?? [], byDrawing = pool.filter(({ item }) => drawn.includes(item.id));
+    const chosen = named.length ? [...named.slice(0, 2), ...byDrawing.slice(0, 1)] : byDrawing.length || words.length > 2 ? byDrawing : pool.filter(({ fields }) => matchesWord(fields[1]![1], word) || matchesWord(fields[2]![1], word)).slice(0, words.length > 1 ? 2 : 6);
+    for (const { item } of chosen) if (out.size < limit && !out.has(item.id)) out.set(item.id, { id: item.id, nome: item.nome, movimento: item.movimento, segundos: item.segundos, para: word });
+  }
+  return [...out.values()];
+}
 const short = (item: CatalogObject) => ({ id: item.id, nome: item.nome, movimento: item.movimento });
 
 /** Contagem por dimensão, tema e categoria: o mapa que cabe numa resposta curta. */
@@ -61,11 +116,13 @@ function summary(items: CatalogObject[]) {
   return map;
 }
 
+/** Linhas de roteiro que põem um objeto na cena. */
+export const objectSceneCode = (id: string) => codigoDeObjeto(id, undefined, BY_ID.get(id)).cena;
+
 function detail(id: string, options?: OpcoesDeObjeto) {
   const item = BY_ID.get(id);
   if (!item) {
-    const words = fold(id.replace(/^[23]d-/, "")).split(" ");
-    const near = OBJECTS.filter((candidate) => words.some((word) => word.length > 3 && HAY.get(candidate.id)!.includes(word))).slice(0, 8);
+    const near = rank(DOCS, subjectWords(id.replace(/^[23]d-/, "")).filter((word) => word.length > 3)).slice(0, 8).map((found) => found.item);
     return { error: `O objeto "${id}" não existe.`, near: near.map(short), hint: "Busque com query; o id tem o formato 3d-<tema>-<nome> ou 2d-<tema>-<nome>." };
   }
   const usable = opcoesDeObjeto.filter(
@@ -92,8 +149,9 @@ function detail(id: string, options?: OpcoesDeObjeto) {
       lista: code.arquivos,
       obter: "npx inteiro motion init --out <pasta> (pacote @inteiro/cli). Sem npm: os arquivos de vendor/ e objetos/ estão em /apps/demo/kit/ no site da documentação.",
     },
-    codigo: { importar: code.importar, componente: code.componente, pagina: code.pagina, pacote: code.pacote, video: code.video, cli: code.cli, manual: code.manual },
+    codigo: { cena: code.cena, importar: code.importar, componente: code.componente, pagina: code.pagina, pacote: code.pacote, video: code.video, cli: code.cli, manual: code.manual },
     regras: [
+      "Em explicação narrada, use codigo.cena: o objeto entra na cena contínua, age na palavra falada e pode ir dentro de um mecanismo ou modelo. inteiro_get_motion, com o assunto em query, diz qual.",
       "Na página, use a tag (componente) ou a lista de parâmetros (pagina): um arquivo só, que carrega o resto. O código manual é para quem controla o tempo quadro a quadro.",
       `No vídeo, a composição ${pecaDeObjeto[item.dimensao]} aparece uma vez por projeto. Para outro objeto, use inteiro motion add com outro --id.`,
       ...(item.texto === undefined ? [] : ["Mantenha em texto o mesmo separador do valor padrão."]),
@@ -121,14 +179,11 @@ export function getObjects(request: ObjectsRequest = {}) {
   }
   let found = scope;
   if (query) {
-    // Primeiro quem tem todas as palavras; sem nenhum, quem tem mais delas.
-    const words = fold(query).split(" ").filter((word) => word.length > 1 && !["de", "da", "do", "em", "um", "uma", "com", "para"].includes(word));
-    const scored = scope
-      .map((item) => ({ item, hits: words.filter((word) => HAY.get(item.id)!.includes(word)).length, name: words.filter((word) => fold(item.nome).includes(word)).length }))
-      .filter(({ hits }) => hits > 0)
-      .sort((a, b) => b.hits - a.hits || b.name - a.name);
-    const best = scored[0]?.hits ?? 0;
-    found = scored.filter(({ hits }) => hits === best).map(({ item }) => item);
+    // Primeiro quem tem todas as palavras; sem nenhum, quem tem mais delas; por fim, o desenho que representa a palavra.
+    const inScope = new Set(scope), scored = rank(DOCS.filter(({ item }) => inScope.has(item)), subjectWords(query));
+    const best = Math.max(0, ...scored.map(({ hits }) => hits.length));
+    found = scored.filter(({ hits }) => hits.length === best).map(({ item }) => item);
+    if (!found.length) found = objectsFor(query).map(({ id }) => BY_ID.get(id)!).filter((item) => inScope.has(item));
   }
   const offset = Math.max(0, Math.trunc(request.offset ?? 0));
   const limit = Math.min(100, Math.max(1, Math.trunc(request.limit ?? 40)));
@@ -138,6 +193,7 @@ export function getObjects(request: ObjectsRequest = {}) {
     offset,
     objetos: page.map(short),
     ...(offset + page.length < found.length ? { proximo: offset + page.length } : {}),
+    ...(query && offset === 0 ? { cenas: findScenes(query, 3).map(({ item }) => ({ id: item.item, quando: item.quando })), naCena: "Numa explicação narrada, os objetos entram em cenas, mecanismos e modelos. Chame inteiro_get_motion com a mesma query para receber o roteiro combinado." } : {}),
     hint: found.length ? "Chame de novo com id para receber opções e código." : "Nada encontrado. Sem filtros, a ferramenta devolve o mapa de temas e categorias.",
   };
 }

@@ -20,8 +20,9 @@
     <script src="cena-exemplo.js"></script>
     <script>
       (async function () {
-        const p = new URLSearchParams(location.search), dimensao = p.get("palco") === "3d" ? "3d" : "2d", catalogo = p.has("item") && (await import("../content/cena-catalogo.js")).itensDaCena.find((x) => x.item === p.get("item"));
-        const exemplo = catalogo ? { ...catalogo.exemplos[Number(p.get("assunto")) || 0], arquivos: InteiroExemplos[dimensao].arquivos.filter((a) => !/objetos\/[23]d-/.test(a)) } : InteiroExemplos[dimensao], { largura, altura } = catalogo ? catalogo.quadro : { largura: 1920, altura: 1080 }, repouso = catalogo ? exemplo.segundos - 0.6 : 6.4, palco = document.querySelector("#palco");
+        const p = new URLSearchParams(location.search), dimensao = p.get("palco") === "3d" ? "3d" : "2d", { itensDaCena, codigoDoExemplo, objetosDoCodigo } = await import("../content/cena-catalogo.js"), { arquivosDoObjeto } = await import("../content/objetos-data.js"), catalogo = p.has("item") && itensDaCena.find((x) => x.item === p.get("item"));
+        const escolhido = catalogo && catalogo.exemplos[Number(p.get("assunto")) || 0], doExemplo = catalogo ? objetosDoCodigo(codigoDoExemplo(escolhido), dimensao).flatMap((id) => arquivosDoObjeto({ id, dimensao: id.slice(0, 2), tema: id.split("-")[1] })) : [], base = InteiroExemplos[dimensao].arquivos.filter((a) => !/objetos\//.test(a) || dimensao === "3d").filter((a) => !/objetos\/[23]d-/.test(a));
+        const exemplo = catalogo ? { ...escolhido, arquivos: [...new Set([...base.filter((a) => a !== "inteiro-cena-3d.js"), ...doExemplo, ...base.filter((a) => a === "inteiro-cena-3d.js")])] } : InteiroExemplos[dimensao], { largura, altura } = catalogo ? catalogo.quadro : { largura: 1920, altura: 1080 }, repouso = catalogo ? exemplo.segundos - 0.6 : 6.4, palco = document.querySelector("#palco");
         for (const arquivo of exemplo.arquivos) await new Promise((ok, erro) => { const s = document.createElement("script"); s.src = arquivo; s.onload = ok; s.onerror = () => erro(new Error(arquivo)); document.head.append(s); });
         const cena = InteiroCena.criar(palco, { dimensao, segundos: exemplo.segundos, fala: catalogo ? undefined : InteiroFala.criar(exemplo.narracao()), largura, altura });
         Object.assign(palco.style, { width: `${largura}px`, height: `${altura}px` });

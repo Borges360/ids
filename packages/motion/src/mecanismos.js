@@ -622,7 +622,162 @@ export const modelosDeCena = [
   }),
 ];
 
-const comItem = (grupo, prefixo, lista) => lista.map((x) => ({ quadro: quadroDosExemplos, ...x, grupo, item: `${prefixo}-${x.id}` }));
+/** Um exemplo por item que recebe objetos do catálogo 3D e 2D. "geral-celular", sem prefixo, usa o desenho do palco; "3d-…" serve aos dois. */
+const comObjetos = {
+  cadeia: ["Do clique ao prejuízo, com objetos", "From click to loss, with objects", 8, (cena) => {
+    cena.cadeia("golpe", { x: 600, y: 337, visiveis: 1, lw: 280, elos: ["E-mail falso", "Senha digitada", "Conta invadida"], objetos: { "E-mail falso": "3d-seguranca-anzol-com-envelope", "Senha digitada": "3d-geral-notebook", "Conta invadida": "3d-seguranca-cofre-de-banco" } });
+    cena.mostrar("golpe", 0.2);
+    cena.fazer("golpe", "ligar", 1.4);
+    cena.fazer("golpe", "ligar", 2.8);
+    cena.fazer("golpe", "quebrar", 5, { n: 1 });
+  }],
+  conversa: ["Pessoa e robô, com objetos", "Person and robot, with objects", 9, (cena) => {
+    cena.conversa("ajuda", { x: 600, y: 337, w: 1000, passos: 3, lados: ["Pessoa", "Robô"], objetos: { Pessoa: "3d-geral-pessoa-generica", Robô: "3d-geral-robo" } });
+    cena.mostrar("ajuda", 0.2);
+    cena.fazer("ajuda", "enviar", 1.2, { de: "Pessoa", ate: "Robô", texto: "resume este texto?", tipo: "pedido" });
+    cena.tocar("ajuda.robo.objeto", 2, { de: 0 });
+    cena.fazer("ajuda", "enviar", 3.6, { de: "Robô", ate: "Pessoa", texto: "três pontos" });
+    cena.fazer("ajuda", "enviar", 5.6, { de: "Pessoa", ate: "Robô", texto: "agora em inglês", tipo: "pedido" });
+  }],
+  maquina: ["Do sol à tomada, com objetos", "From sun to socket, with objects", 7, (cena) => {
+    cena.maquina("painel", { x: 600, y: 337, nome: "painel solar", h: 320, objetos: { "painel solar": "3d-ambiente-painel-solar" } });
+    cena.mostrar("painel", 0.2);
+    cena.fazer("painel", "processar", 1.2, { entra: "luz do sol", sai: "energia", dur: 2 });
+  }],
+  porta: ["Entrar com código, com objetos", "Signing in with a code, with objects", 9, (cena) => {
+    cena.porta("conta", { x: 800, y: 337, nome: "Conta", exige: ["senha", "código"], objetos: { Conta: "3d-seguranca-cofre-de-banco" } });
+    cena.objeto("celular", { x: 300, y: 320, w: 260, h: 300, objeto: "3d-seguranca-celular-com-codigo", nome: "seu celular", parado: true });
+    cena.seta("prova", { de: "celular", ate: "conta.vao", tipo: "pedido", texto: "481 902" });
+    cena.mostrar(["conta", "celular"], 0.2);
+    cena.fazer("conta", "conferir", 1.4, { item: "senha" });
+    cena.tocar("celular", 2.4);
+    cena.mostrar("prova", 3.6);
+    cena.fazer("conta", "conferir", 4.4, { item: "código" });
+    cena.fazer("conta", "abrir", 5.4);
+  }],
+  copias: ["A mesma foto em três lugares, com objetos", "One photo in three places, with objects", 8, (cena) => {
+    cena.copias("foto", { x: 600, y: 337, original: "foto", lugares: ["celular", "notebook", "nuvem"], objetos: { celular: "geral-celular", notebook: "3d-geral-notebook", nuvem: "3d-tecnologia-nuvem" } });
+    cena.mostrar("foto", 0.2);
+    cena.fazer("foto", "copiar", 1.2);
+    cena.fazer("foto", "anular", 4.6, { n: "celular" });
+  }],
+  comparacao: ["Celular ou notebook, com objetos", "Phone or laptop, with objects", 8, (cena) => {
+    cena.comparacao("aparelhos", { x: 600, y: 337, a: { titulo: "Celular", itens: ["cabe no bolso", "tela pequena", "faz chamada"] }, b: { titulo: "Notebook", itens: ["vai na mochila", "tela grande", "faz chamada"] }, objetos: { Celular: "geral-celular", Notebook: "3d-geral-notebook" } });
+    cena.mostrar("aparelhos", 0.2);
+    cena.fazer("aparelhos", "conferir", 2, { intervalo: 1 });
+  }],
+  fila: ["Quem chega primeiro, com objetos", "First come, first served, with objects", 9, (cena) => {
+    cena.fila("balcao", { x: 600, y: 337, lugares: 4, nome: "espera", nomeDaVaga: "balcão", objetos: { castor: "castor-acenar", robô: "3d-geral-robo", Ana: "3d-geral-pessoa-generica" } });
+    cena.mostrar("balcao", 0.2);
+    ["castor", "robô", "Ana"].forEach((quem, i) => cena.fazer("balcao", "chegar", 1 + i * 0.7, { quem }));
+    cena.fazer("balcao", "atender", 3.6);
+    cena.fazer("balcao", "sair", 5.4);
+    cena.fazer("balcao", "atender", 6);
+  }],
+  grafo: ["O aplicativo e a base, com objetos", "The app and its base, with objects", 9, (cena) => {
+    cena.grafo("servico", { x: 600, y: 337, nos: { Banco: [], Servidor: ["Banco"], Aplicativo: ["Servidor"] }, objetos: { Banco: "tecnologia-banco-de-dados", Servidor: "3d-tecnologia-rack-de-servidor", Aplicativo: "geral-celular" } });
+    cena.mostrar("servico", 0.2);
+    cena.fazer("servico", "acender", 1);
+    cena.fazer("servico", "falhar", 4.4, { no: "Banco" });
+  }],
+  estados: ["Os estados da água, com objetos", "States of water, with objects", 9, (cena) => {
+    cena.estados("agua", { x: 600, y: 337, estados: ["gelo", "água", "vapor"], passagens: [["gelo", "água", "derrete"], ["água", "vapor", "ferve"], ["vapor", "água", "esfria"], ["água", "gelo", "congela"]], objetos: { gelo: "3d-fisica-cubo-de-gelo", água: "3d-ambiente-gota-de-agua", vapor: "3d-ambiente-nuvem" } });
+    cena.mostrar("agua", 0.2);
+    cena.fazer("agua", "ir", 2, { para: "água" });
+    cena.fazer("agua", "ir", 4.4, { para: "vapor" });
+    cena.fazer("agua", "ir", 6.8, { para: "água" });
+  }],
+  camadas: ["Um computador por dentro, com objetos", "Inside a computer, with objects", 8, (cena) => {
+    cena.camadas("computador", { x: 600, y: 337, visiveis: 1, itens: ["Peças", "Sistema", "Aplicativo"], objetos: { Peças: "3d-tecnologia-placa-mae", Sistema: "geral-engrenagem", Aplicativo: "geral-janela-de-app" } });
+    cena.mostrar("computador", 0.2);
+    cena.fazer("computador", "empilhar", 1.4);
+    cena.fazer("computador", "empilhar", 2.6);
+    cena.fazer("computador", "abrir", 4.6);
+  }],
+  arvore: ["Para onde vai o lixo, com objetos", "Where waste goes, with objects", 8, (cena) => {
+    cena.arvore("lixo", { x: 600, y: 337, raiz: "Lixo", niveis: 1, ramos: [{ texto: "Reciclável", ramos: ["Garrafa"] }, { texto: "Orgânico", ramos: ["Adubo"] }], objetos: { Lixo: "3d-ambiente-lixeiras-coloridas", Reciclável: "3d-ambiente-simbolo-de-reciclagem", Garrafa: "3d-ambiente-garrafa-plastica", Orgânico: "3d-ambiente-composteira", Adubo: "3d-ambiente-muda-no-vaso" } });
+    cena.mostrar("lixo", 0.2);
+    cena.fazer("lixo", "abrir", 1.4);
+    cena.fazer("lixo", "abrir", 2.8);
+    cena.fazer("lixo", "caminho", 5, { ate: "Adubo" });
+  }],
+  "ataque-e-defesa": ["Golpe por e-mail, com objetos", "E-mail scam, with objects", 12, (cena) => {
+    cena.modelo("ataque-e-defesa", { titulo: "Só a senha não basta", alvo: "Conta", ataque: "senha roubada", defesa: "código", conclusao: "Sem o código, a senha não abre a porta", objetos: { Conta: "3d-seguranca-cofre-de-banco", "senha roubada": "3d-seguranca-anzol-com-envelope" } });
+  }],
+  "falha-e-recuperacao": ["Loja fora do ar, com objetos", "Store outage, with objects", 14, (cena) => {
+    cena.modelo("falha-e-recuperacao", { titulo: "O que cai junto", nos: { Banco: [], Pedidos: ["Banco"], Estoque: ["Banco"], Site: ["Pedidos", "Estoque"] }, falha: "Banco", conserto: "banco reserva", conclusao: "Tudo volta quando a base volta", objetos: { Banco: "tecnologia-banco-de-dados", Pedidos: "3d-tecnologia-rack-de-servidor", Estoque: "3d-tecnologia-rack-de-servidor", Site: "3d-geral-notebook" } });
+  }],
+  "antes-e-depois": ["Da pessoa ao robô, com objetos", "From person to robot, with objects", 9, (cena) => {
+    cena.modelo("antes-e-depois", { titulo: "A mesma tarefa, outro caminho", antes: { titulo: "À mão", itens: ["copiar um a um", "conferir duas vezes"] }, depois: { titulo: "Automático", itens: ["importar o arquivo", "conferir os avisos"] }, conclusao: "De um dia para dez minutos", objetos: { "À mão": "3d-geral-pessoa-generica", Automático: "3d-geral-robo" } });
+  }],
+  "causa-e-efeito": ["Um golpe em três passos, com objetos", "A scam in three steps, with objects", 10, (cena) => {
+    cena.modelo("causa-e-efeito", { titulo: "Onde vale a pena agir", elos: ["E-mail falso", "Senha digitada", "Conta invadida"], corte: 1, conclusao: "Desconfiar evita o resto", objetos: { "E-mail falso": "3d-seguranca-anzol-com-envelope", "Senha digitada": "3d-geral-notebook", "Conta invadida": "3d-seguranca-cofre-de-banco" } });
+  }],
+  "passo-a-passo": ["Entrar com segurança, com o castor", "Signing in safely, with the beaver", 10, (cena) => {
+    cena.modelo("passo-a-passo", { titulo: "Entrar com segurança", passos: [{ titulo: "Senha", texto: "que só você sabe" }, { titulo: "Código", texto: "no seu celular" }, { titulo: "Conta", texto: "aberta" }], conclusao: "Dois passos, uma conta protegida", quem: "castor-apontar", objetos: { Senha: "3d-geral-chave", Código: "3d-seguranca-celular-com-codigo", Conta: "3d-seguranca-cofre-de-banco" } });
+  }],
+  "pergunta-e-resposta": ["O castor pergunta", "The beaver asks", 10, (cena) => {
+    cena.modelo("pergunta-e-resposta", { pergunta: "O que protege mais?", opcoes: ["Senha longa", "Senha e código"], certa: 2, conclusao: "Dois fatores valem mais que um", quem: "castor-pensar", objetos: { "Senha longa": "3d-geral-chave", "Senha e código": "3d-seguranca-celular-com-codigo" } });
+  }],
+  "conta-montada": ["O castor faz a conta", "The beaver does the maths", 12, (cena) => {
+    cena.modelo("conta-montada", { titulo: "Quanto o carro gasta", termos: ["consumo", "=", "distância", "÷", "litros"], trocas: [{ termo: "distância", texto: "480 km" }, { termo: "litros", texto: "40 L" }], conclusao: "12 km com um litro", quem: "castor-pensar" });
+  }],
+  ciclo: ["O castor mostra o ciclo", "The beaver shows the cycle", 11, (cena) => {
+    cena.modelo("ciclo", { titulo: "O caminho da água", etapas: ["evapora", "vira nuvem", "chove", "corre"], conclusao: "E começa de novo", quem: "castor-apontar" });
+  }],
+  "mito-e-fato": ["Celular carregando, com o castor", "Charging a phone, with the beaver", 10, (cena) => {
+    cena.modelo("mito-e-fato", { mito: "Carregar à noite estraga a bateria", fato: "O aparelho para de puxar carga sozinho", conclusao: "O que desgasta é o calor", quem: "castor-discordar", objetos: { Fato: "geral-celular" } });
+  }],
+  "numero-em-contexto": ["O castor aponta o número", "The beaver points at the number", 9, (cena) => {
+    cena.modelo("numero-em-contexto", { titulo: "Para onde vai a água de casa", dados: "Banho:55; Descarga:18; Cozinha:15; Roupa:12", sufixo: "%", destaque: "Banho", conclusao: "Mais da metade sai no chuveiro", quem: "castor-apontar" });
+  }],
+};
+
+/** Palavras do assunto que levam a cada item na busca, além do nome, da descrição e dos exemplos. */
+const termos = {
+  registro: "token jwt certificado credencial identidade documento contrato assinatura cadastro ficha dados pessoais cookie",
+  fita: "bytes bits hash letras palavras tokens texto sequência dias calendário memória",
+  cadeia: "certificado confiança cadeia corrente aprovação etapas causa histórico blockchain blocos dependência",
+  conversa: "protocolo mensagem pedido resposta navegador servidor cliente api requisição oauth login tls rede chat negociação",
+  grade: "permissão permissões papéis rbac matriz tabela tabuleiro agenda horários memória",
+  maquina: "função hash cifra criptografia transformar converter tradutor processo fábrica compilador modelo ia algoritmo entrada saída",
+  prazo: "validade expirar expira vencer vencimento prazo sessão renovar garantia tempo duração janela risco",
+  porta: "login entrar acesso senha autenticação autorização permissão bloquear liberar barrar segurança verificação portão fronteira firewall cadeado tranca",
+  cofre: "segredo segredos chave chaves guardar armazenar senha proteger banco reserva gaveta cadeado",
+  equacao: "fórmula conta cálculo matemática equação soma multiplicação porcentagem",
+  anel: "relógio módulo ciclo volta rodízio calendário resto divisão",
+  curva: "crescimento função gráfico exponencial queda aprendizado temperatura",
+  area: "multiplicação custo quantidade total escala combinações superfície",
+  copias: "cópia backup réplica replicação cache sincronizar nuvem espalhar vazamento",
+  comparacao: "comparar diferença igual versus versão conferir alternativa plano",
+  fila: "fila espera atendimento tarefas builds pedidos processador gargalo capacidade usuários",
+  grafo: "dependência serviços sistema servidor arquitetura rede queda falha impacto",
+  estados: "estado situação status transição conexão pedido semáforo ciclo de vida",
+  camadas: "camadas pilha arquitetura solo pele rede defesa sistema infraestrutura",
+  arvore: "decisão hierarquia organograma pastas busca categorias família opções",
+  "ataque-e-defesa": "ataque golpe invasor invasão hacker roubo senha segurança proteção proteger defesa phishing vírus ameaça login cadeado escudo dois fatores",
+  "falha-e-recuperacao": "falha queda caiu fora do ar servidor banco sistema serviço reserva backup recuperar consertar incidente",
+  "antes-e-depois": "mudança melhoria evolução transformação comparar antes depois automação",
+  "causa-e-efeito": "causa efeito consequência motivo por que evitar prevenção problema origem",
+  "passo-a-passo": "tutorial como fazer instruções receita sequência etapas ensinar configurar instalar",
+  "pergunta-e-resposta": "pergunta quiz dúvida desafio resposta teste curiosidade",
+  "conta-montada": "conta cálculo fórmula preço custo matemática juros",
+  ciclo: "ciclo repetição rotina estações reciclagem água processo contínuo",
+  "mito-e-fato": "mito verdade mentira crença engano errado certo boato",
+  "numero-em-contexto": "número dado estatística porcentagem ranking gráfico pesquisa resultado barras",
+};
+const SEM_ITENS = ["conta-montada", "ciclo", "numero-em-contexto"];
+/** Junta a um item o exemplo com objetos, a opção que os recebe e as palavras de busca. */
+const enriquecer = (x, modelo) => {
+  const e = comObjetos[x.id], opcoes = [x.opcoes, ...(e && !SEM_ITENS.includes(x.id) ? ["objetos ({ nome do item: id do catálogo })"] : []), ...(modelo ? ["quem (personagem ao lado: \"castor-apontar\" ou { objeto, nome })"] : [])].join(", ");
+  return { ...x, opcoes, termos: termos[x.id] || "", recebeObjetos: Boolean(e), exemplos: e ? [...x.exemplos, { assunto: { pt: e[0], en: e[1] }, segundos: e[2], montar: e[3], comObjetos: true }] : x.exemplos };
+};
+
+const TEMAS = "geral|escrita|mercado|tecnologia|matematica|fisica|quimica|biologia|corpo|astronomia|ambiente|geografia|historia|seguranca|castor";
+/** Ids do catálogo citados num código, como o palco os lê: "geral-celular" vira "2d-geral-celular" ou "3d-geral-celular". Serve para saber que arquivos carregar. */
+export const objetosDoCodigo = (codigo, dimensao = "2d") => [...new Set([...String(codigo).matchAll(new RegExp(`"((?:[23]d-)?(?:${TEMAS})-[a-z0-9-]+)"`, "g"))].map(([, id]) => (/^[23]d-/.test(id) ? id : `${dimensao}-${id}`)))];
+
+const comItem = (grupo, prefixo, lista) => lista.map((x) => ({ quadro: quadroDosExemplos, ...enriquecer(x, grupo === "modelo"), grupo, item: `${prefixo}-${x.id}` }));
 /** Tudo o que a cena contínua oferece pronto. item é o nome no MCP, no site e em `inteiro motion add`. */
 export const itensDaCena = [...comItem("modelo", "modelo", modelosDeCena), ...comItem("mecanismo", "mecanismo", mecanismos), ...comItem("grafico", "cena-grafico", graficosDaCena)];
 

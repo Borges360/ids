@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getObjects } from "@inteiro/agent-core";
 import { arquivos, arquivosDaCena, cenasContinuas, composicaoHtml, pecas, type CenaContinua, type Peca } from "@inteiro/motion/pecas";
-import { codigoDoExemplo, composicaoDoItem, itensDaCena, type ItemDoCatalogoDeCena } from "@inteiro/motion/cena";
+import { codigoDoExemplo, composicaoDoItem, itensDaCena, objetosDoCodigo, type ItemDoCatalogoDeCena } from "@inteiro/motion/cena";
 import { arquivosDeObjeto, arquivosDoObjeto, objetos, pecaDeObjeto, temasDeObjeto, variaveisDeObjeto, type Objeto, type OpcoesDeObjeto } from "@inteiro/motion/objetos";
 import { bool, EXIT, flag } from "./args.ts";
 
@@ -163,7 +163,7 @@ async function add(cwd: string, id: string, flags: Flags): Promise<Result> {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, html);
   }
-  const scripts = [...arquivos, ...(item.cena ? arquivosDaCena(item.cena) : item.pronto ? arquivosDaCena({ dimensao: palco }) : []), ...(item.objeto ? arquivosDoObjeto(item.objeto) : [])].map((a) => `<script src="assets/${a}"></script>`);
+  const scripts = [...arquivos, ...(item.cena ? arquivosDaCena(item.cena) : item.pronto ? arquivosDaCena({ dimensao: palco, objetos: objetosDoCodigo(codigoDoExemplo(item.pronto.exemplos[assunto - 1]!), palco) }) : []), ...(item.objeto ? arquivosDoObjeto(item.objeto) : [])].map((a) => `<script src="assets/${a}"></script>`);
   const host = `<div id="${name}" data-composition-id="${name}" data-composition-src="${file}"\n  data-start="${inicio}" data-duration="${duracao}" data-track-index="${faixa}" data-track-kind="graphics" data-width="1920" data-height="1080"></div>`;
   if (bool(flags, "inserir")) {
     const index = join(out, "index.html"), antes = await readFile(index, "utf8").catch(() => null);

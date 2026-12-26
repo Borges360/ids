@@ -394,7 +394,7 @@
     /** Põe o objeto de uma caixa ou de um bloco no lugar dele, como parte "<id>.objeto". No 3D, à frente da face. */
     function porFigura(id) {
       const e = els.get(id); if (!e.o.objeto) return id; medida(e); const q = e.figura, o2 = typeof e.o.objeto === "string" ? { objeto: e.o.objeto } : e.o.objeto, n = `${id}.objeto`; api.objeto(n, { aproximar: tresD ? 0.86 : 1.2, ...o2, x: q.x, y: q.y, w: q.w, h: q.h, z: 0, pai: e, visivel: true, camada: 1 });
-      if (tresD) { const x = els.get(n).x3, a = ((x.giro || 0) * Math.PI) / 180, s = Math.min(q.w / (Math.abs(x.tamanho.x * Math.cos(a)) + Math.abs(x.tamanho.z * Math.sin(a))), q.h / x.tamanho.y) / 1.14; els.get(n).z.v0 = (e.o.prof || 36) / 2 + 6 + Math.min(Math.min(q.w, q.h) * 0.3, x.pintar || x.traco !== "liso" ? q.w * 0.3 : ((Math.abs(x.tamanho.x * Math.sin(a)) + Math.abs(x.tamanho.z * Math.cos(a))) * s) / 2); } // muito à frente, o giro da câmera o tiraria do meio da caixa
+      if (tresD) { const x = els.get(n).x3, cartao = x.pintar || x.traco !== "liso" || !x.tamanho, a = ((x.giro || 0) * Math.PI) / 180, s = cartao ? 0 : Math.min(q.w / (Math.abs(x.tamanho.x * Math.cos(a)) + Math.abs(x.tamanho.z * Math.sin(a))), q.h / x.tamanho.y) / 1.14; els.get(n).z.v0 = (e.o.prof || 36) / 2 + 6 + Math.min(Math.min(q.w, q.h) * 0.3, cartao ? q.w * 0.3 : ((Math.abs(x.tamanho.x * Math.sin(a)) + Math.abs(x.tamanho.z * Math.cos(a))) * s) / 2); } // muito à frente, o giro da câmera o tiraria do meio da caixa
       return id;
     }
     const semCor = (e, o) => { if (e.tipo === "objeto") throw erro(`"${e.id}" é um objeto e não muda de cor na cena. ${o}`); };
