@@ -36,7 +36,7 @@ export interface MotionComposition {
 }
 
 export interface MotionRequest {
-  /** Seção (durations, easings, formats, gestures, transitions, compositions, runtime, safety, loudness, voices, typography, delivery) ou busca livre por cena, gesto ou variável. */
+  /** Seção (durations, easings, formats, gestures, transitions, compositions, runtime, scene, safety, loudness, voices, typography, delivery) ou busca livre por cena, gesto ou variável. */
   query?: string;
   /** Frase a medir: devolve quanto tempo ela precisa ficar parada na tela. */
   text?: string;
@@ -83,6 +83,41 @@ export const MOTION_RUNTIME = {
   ],
 } as const;
 
+/** Cena contínua: mesma API para o palco 2D (SVG) e o 3D (Three.js). Teste em tests/cena.test.ts confere com o runtime. */
+export const MOTION_SCENE = {
+  load: "Depois das peças: inteiro-fala.js, inteiro-cena.js e, no 3D, os arquivos do catálogo 3D e inteiro-cena-3d.js. arquivosDaCena({ dimensao, objetos }) de @inteiro/motion/pecas devolve a lista na ordem.",
+  global: "window.InteiroCena, window.InteiroFala",
+  create: 'window.__timelines["<id>"] = InteiroCena.compor("#<id>-palco", { dimensao: "2d" | "3d", fala }, (cena) => { … })',
+  speech: 'InteiroFala.criar({ cues, palavras, desde? }) lê os .cues.json e .words.json da narração. "quando" é um número em segundos ou "frase:palavra", com "#2" para a segunda vez e "+0,3" para deslocar. Palavra que não foi dita é erro.',
+  contract:
+    "Cada elemento guarda o próprio estado e cada gesto parte dele; a ordem das linhas não importa e qualquer quadro pode ser pedido em qualquer ordem. Coordenadas em px do quadro, com x e y no centro do elemento. fixo: true prende à frente da câmera. No 3D, z em px traz para perto.",
+  start: "npx inteiro motion add cena-continua --id <nome> --out <pasta> --inserir (ou cena-continua-3d)",
+  functions: [
+    { name: "caixa", signature: "caixa(id, { x, y, w?, h?, titulo?, texto?, cor? })", does: "Caixa com moldura, título e texto." },
+    { name: "ficha", signature: "ficha(id, { x, y, texto, mono? })", does: "Texto curto numa pílula que se mede sozinha." },
+    { name: "rotulo", signature: "rotulo(id, { x, y, texto, f?, cor?, voz?, w? })", does: "Texto solto." },
+    { name: "ponto", signature: "ponto(id, { r?, cor? })", does: "Ponto que representa algo que anda." },
+    { name: "seta", signature: "seta(id, { de, ate, tipo?: \"poder\" | \"pedido\" | \"recusa\", texto?, curva?, pontos?, saiPor?, chegaPor? })", does: "Seta que se desenha e acompanha os elementos ligados. Poder é cheia, pedido é tracejado, recusa para antes e termina em X." },
+    { name: "sinal", signature: "sinal(id, { x, y, tipo?: \"certo\" | \"errado\", tam? })", does: "Sinal de certo ou de errado, que se desenha ao aparecer." },
+    { name: "contador", signature: "contador(id, { x, y, valor, rotulo?, prefixo?, sufixo?, casas? })", does: "Número que conta." },
+    { name: "barra", signature: "barra(id, { x, y, w?, valor, max?, rotulo?, sufixo? })", does: "Barra de proporção." },
+    { name: "terminal", signature: "terminal(id, { x, y, linhas, nome?, w?, h? })", does: "Terminal como painel. Linha com $ é comando, + certo, ! erro." },
+    { name: "objeto", signature: "objeto(id, { x, y, w?, h?, objeto: \"3d-…\" | \"2d-…\", t0?, parado? })", does: "Objeto do catálogo dentro da cena, com tempo próprio." },
+    { name: "mostrar", signature: "mostrar(ids, quando, { dur?, distancia?, intervalo? })", does: "Traz para a tela; seta e sinal se desenham." },
+    { name: "esconder", signature: "esconder(ids, quando, { dur? })", does: "Tira da tela e guarda a posição." },
+    { name: "mover", signature: "mover(ids, { x?, y?, z?, dx?, dy?, dz?, escala?, giro?, opacidade?, cor? }, quando, { dur? })", does: "Leva do estado atual ao pedido." },
+    { name: "viajar", signature: "viajar(id, seta | [pontos], quando, { dur?, some? })", does: "Faz um elemento viajar por um caminho." },
+    { name: "escrever", signature: "escrever(id, texto | { titulo?, texto? }, quando)", does: "Troca o texto no lugar." },
+    { name: "contar", signature: "contar(id, valor, quando, { dur? })", does: "Leva o contador ou a barra ao novo valor." },
+    { name: "realcar", signature: "realcar(ids, quando, { por?, cor?, ligado? })", does: "Acende a moldura; com por, volta sozinha." },
+    { name: "linha", signature: "linha(id, n | [n] | \"todas\", quando, { intervalo? })", does: "Mostra linhas inteiras do terminal." },
+    { name: "tocar", signature: "tocar(id, quando, { velocidade?, de?, ate?, repetir? })", does: "Toca o relógio do objeto." },
+    { name: "tempo", signature: "tempo(id, segundosDoObjeto, quando, { dur? })", does: "Leva o objeto até um instante dele e para ali." },
+    { name: "camera", signature: "camera(ids | \"tudo\" | { x, y, zoom } | { por }, quando, { dur?, zoom?, margem?, giro?, inclinacao? })", does: "Câmera: enquadra elementos ou percorre o desenho. Giro e inclinação só no 3D." },
+    { name: "legenda", signature: "legenda({ f?, base?, largura? })", does: "Legenda falada: cada palavra acende quando é dita. Fica fora da câmera." },
+  ],
+} as const;
+
 export const MOTION_DELIVERY = {
   package: "@inteiro/motion",
   cssTokens: "@inteiro/motion/css (custom properties --in-video-*; atributo data-in-video-format para formato)",
@@ -112,6 +147,7 @@ function sections() {
     loudness,
     compositions: COMPOSITIONS,
     runtime: MOTION_RUNTIME,
+    scene: MOTION_SCENE,
     delivery: MOTION_DELIVERY,
   };
 }
@@ -131,6 +167,7 @@ const SECTION_ALIASES: Record<string, SectionName> = {
   safety: "safety", acessibilidade: "safety", a11y: "safety", legendas: "safety",
   loudness: "loudness", audio: "loudness", lufs: "loudness",
   compositions: "compositions", kit: "compositions", cenas: "compositions", scenes: "compositions", hyperframes: "compositions",
+  scene: "scene", cena: "scene", "cena continua": "scene", fala: "scene", narracao: "scene",
   runtime: "runtime", api: "runtime", gsap: "runtime",
   delivery: "delivery", entrega: "delivery", producao: "delivery",
 };
@@ -150,6 +187,7 @@ function matches(query: string) {
     gestures: all.gestures.filter((item) => hit(item.id, item.color)),
     transitions: all.transitions.filter((item) => hit(item.id, item.file)),
     runtime: MOTION_RUNTIME.functions.filter((item) => hit(item.name, item.does)),
+    scene: MOTION_SCENE.functions.filter((item) => hit(item.name, item.does)),
     formats: all.formats.filter((item) => hit(item.id, item.ratio)),
   };
 }

@@ -320,7 +320,7 @@ const definitions = [
       "Opening, chapter, identification, interface callout, metric, two truths, reflection, caption and closing. Each one exists in the HyperFrames kit.",
     ],
     status: ["novo", "new"],
-    keywords: ["lower third", "título", "title", "callout", "legenda", "caption", "end card", "encerramento", "métrica", "kit"],
+    keywords: ["lower third", "título", "title", "callout", "legenda", "caption", "end card", "encerramento", "métrica", "kit", "cena contínua", "continuous scene", "InteiroCena", "seta", "câmera", "terminal"],
     sections: [
       {
         id: "abertura",
@@ -346,6 +346,11 @@ const definitions = [
         id: "encerramento",
         title: ["Encerramento", "Closing"],
         html: (t) => `<p>${t("Marca, tese em voz humana e, se houver, uma ação real em laranja: o único laranja da peça. Sem ação, sem laranja.", "Brand, thesis in the human voice and, if there is one, a real action in orange: the only orange in the piece. No action, no orange.")}</p>${stage(t, { title: t("Encerramento", "Closing"), note: "encerramento.html · 5 s", inner: specimen.encerramento(t) })}`,
+      },
+      {
+        id: "cena",
+        title: ["Cena contínua, 2D e 3D", "Continuous scene, 2D and 3D"],
+        html: (t) => `<p>${t("Para explicar algo ao longo de uma narração. Os elementos têm nome, ficam na tela e guardam o próprio estado; cada gesto parte de onde eles estão e pode ser preso à palavra falada. A mesma cena roda em 2D e em 3D: muda só <code>dimensao</code>.", "For explaining something over a narration. Elements have names, stay on screen and keep their own state; each gesture starts from where they are and can be tied to the spoken word. The same scene runs in 2D and 3D: only <code>dimensao</code> changes.")}</p>${codeBlock(t, "bash", "npx inteiro motion add cena-continua --id minha-cena --out . --inserir   # ou cena-continua-3d")}${codeBlock(t, "js", "cena.caixa(\"app\", { x: 420, y: 400, titulo: \"Aplicativo\" });\ncena.caixa(\"banco\", { x: 1500, y: 400, titulo: \"Banco\" });\ncena.seta(\"pede\", { de: \"app\", ate: \"banco\", tipo: \"pedido\" });\ncena.objeto(\"cadeado\", { x: 1500, y: 200, objeto: \"2d-geral-cadeado\" });\n\ncena.mostrar([\"app\", \"banco\"], \"f1:aplicativo\");  // no instante em que a palavra é dita\ncena.mostrar(\"pede\", \"f1:pede\");                   // a seta se desenha\ncena.mover(\"banco\", { y: 760 }, \"f2:desce\");      // sai de onde está; a seta acompanha\ncena.escrever(\"app\", \"Recebeu\", \"f2:responde\");   // troca no lugar\ncena.camera(\"banco\", \"f2:perto\");\ncena.legenda();")}<ul><li>${t("<strong>Seta</strong>: poder é cheia, pedido é tracejado, recusa para antes do destino e termina em X. A forma diz o tipo sem depender da cor.", "<strong>Arrow</strong>: power is solid, request is dashed, refusal stops short and ends in an X. The shape tells the type without relying on color.")}</li><li>${t("<strong>Peças</strong>: caixa, ficha, rótulo, ponto que viaja, terminal, barra, contador, sinal de certo ou errado e qualquer objeto do catálogo, com tempo próprio.", "<strong>Pieces</strong>: box, chip, label, traveling dot, terminal, bar, counter, right or wrong mark and any catalog object, with its own clock.")}</li><li>${t("<strong>Câmera</strong>: enquadra um elemento, percorre uma seta ou lista e volta ao todo. No 3D, o giro vai de -40 a 40 graus: ela enquadra, não rodopia.", "<strong>Camera</strong>: frames an element, follows an arrow or list and returns to the whole. In 3D, rotation ranges from -40 to 40 degrees: it frames, it does not spin.")}</li><li>${t("<strong>Legenda falada</strong>: acende cada palavra no instante da transcrição, fora da câmera e acima da interface das plataformas no vertical.", "<strong>Spoken caption</strong>: lights each word at its transcript time, outside the camera and above the platform interface in vertical.")}</li></ul>`,
       },
       {
         id: "kit",

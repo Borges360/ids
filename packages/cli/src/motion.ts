@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getObjects } from "@inteiro/agent-core";
-import { arquivos, composicaoHtml, pecas, type Peca } from "@inteiro/motion/pecas";
+import { arquivos, arquivosDaCena, cenasContinuas, composicaoHtml, pecas, type CenaContinua, type Peca } from "@inteiro/motion/pecas";
 import { arquivosDeObjeto, arquivosDoObjeto, objetos, pecaDeObjeto, temasDeObjeto, variaveisDeObjeto, type Objeto, type OpcoesDeObjeto } from "@inteiro/motion/objetos";
 import { bool, EXIT, flag } from "./args.ts";
 
@@ -66,13 +66,15 @@ function list(flags: Flags): Result {
   const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const words = fold(query).split(/\s+/).filter(Boolean), hit = (...values: string[]) => words.every((word) => fold(values.join(" ")).includes(word));
   const rows = [
-    ...(tema || (dim && dim !== "pecas") ? [] : pecas.filter((item) => hit(item.id, item.descricao, item.quando)).map((item) => ({ id: item.id, tipo: "peca", nome: item.descricao }))),
+    ...(tema || (dim && dim !== "pecas") ? [] : [...pecas, ...cenasContinuas].filter((item) => hit(item.id, item.descricao, item.quando)).map((item) => ({ id: item.id, tipo: "peca", nome: item.descricao }))),
     ...objetos.filter((item) => (!dim || item.dimensao === dim) && (!tema || item.tema === tema) && hit(item.id, item.nome, item.uso, item.movimento, item.categoria)).map((item) => ({ id: item.id, tipo: item.dimensao, nome: `${item.nome}: ${item.movimento}` })),
   ];
   return { exitCode: EXIT.ok, data: rows, text: rows.map((row) => `${row.id}  ${row.nome}`).join("\n") || "Nada encontrado." };
 }
 
-const find = (id: string): { peca: Peca; objeto?: Objeto } | null => {
+const find = (id: string): { peca: Peca; objeto?: Objeto; cena?: CenaContinua } | null => {
+  const cena = cenasContinuas.find((item) => item.id === id);
+  if (cena) return { peca: cena, cena };
   const objeto = objetos.find((item) => item.id === id);
   const peca = pecas.find((item) => item.id === (objeto ? pecaDeObjeto[objeto.dimensao] : id));
   return peca ? { peca, ...(objeto ? { objeto } : {}) } : null;
@@ -143,13 +145,13 @@ async function add(cwd: string, id: string, flags: Flags): Promise<Result> {
   if (![inicio, duracao, faixa].every(Number.isFinite) || inicio < 0 || duracao <= 0) return usage("--inicio, --duracao e --faixa precisam ser números; a duração, maior que zero.");
   // Os valores viram o padrão da composição: ela já abre certa no estúdio, e o index ainda pode trocar.
   const peca: Peca = { ...item.peca, variaveis: item.peca.variaveis.map((v) => (v.id in values ? { ...v, default: values[v.id] } : v)) };
-  const file = `compositions/${name}.html`, html = composicaoHtml(peca, name), path = join(out, file), current = await readFile(path, "utf8").catch(() => null);
+  const file = `compositions/${name}.html`, html = item.cena ? (await readFile(join(packages, `motion/hyperframes/compositions/${id}.html`), "utf8")).replaceAll(id, name) : composicaoHtml(peca, name), path = join(out, file), current = await readFile(path, "utf8").catch(() => null);
   if (current !== null && current !== html && !bool(flags, "yes")) return { exitCode: EXIT.review, data: { ok: false, edited: [file] }, text: `${file} já existe com outro conteúdo. Use outro --id ou repita com --yes.` };
   if (!bool(flags, "dry-run")) {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, html);
   }
-  const scripts = [...arquivos, ...(item.objeto ? arquivosDoObjeto(item.objeto) : [])].map((a) => `<script src="assets/${a}"></script>`);
+  const scripts = [...arquivos, ...(item.cena ? arquivosDaCena(item.cena) : []), ...(item.objeto ? arquivosDoObjeto(item.objeto) : [])].map((a) => `<script src="assets/${a}"></script>`);
   const host = `<div id="${name}" data-composition-id="${name}" data-composition-src="${file}"\n  data-start="${inicio}" data-duration="${duracao}" data-track-index="${faixa}" data-track-kind="graphics" data-width="1920" data-height="1080"></div>`;
   if (bool(flags, "inserir")) {
     const index = join(out, "index.html"), antes = await readFile(index, "utf8").catch(() => null);

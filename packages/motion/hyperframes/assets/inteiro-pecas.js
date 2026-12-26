@@ -256,19 +256,37 @@
     const o = { ...opcoes };
     return fabrica({ tl, at: at || 0, p: palco(alvo, o, id), C: cores(), peca: id, dur: Number(o.segundos) || 8 }, o);
   }
-  /** Usado pelas composições geradas: lê as variáveis da cena e devolve a timeline pronta. */
-  function montar(id, alvo, valores) {
-    const no = document.querySelector(alvo);
-    const raiz = no.closest("[data-composition-variables]");
-    const declaradas = raiz ? JSON.parse(raiz.getAttribute("data-composition-variables")) : [];
-    const o = Object.fromEntries(declaradas.map((v) => [v.id, v.default]));
-    // A cena assume o tamanho e a duração de quem a monta: a mesma composição serve em qualquer formato.
+  /** A cena assume o tamanho e a duração de quem a monta: a mesma composição serve em qualquer formato. Devolve o host. */
+  function hospedar(raiz) {
     // Em execução a raiz perde o data-composition-id; o host é o primeiro ancestral que ainda o tem.
     const host = raiz && raiz.parentElement && raiz.parentElement.closest("[data-composition-id]");
     if (host && Number(host.getAttribute("data-width"))) {
       raiz.style.width = `${host.getAttribute("data-width")}px`;
       raiz.style.height = `${host.getAttribute("data-height")}px`;
     }
+    return host;
+  }
+  /** Falha visível: o motivo aparece no quadro e no `hyperframes check`, em vez de uma cena vazia. */
+  function mostrarErro(no, e) {
+    console.error(e.message);
+    no.replaceChildren();
+    caixa({ position: "absolute", inset: "0", display: "flex", alignItems: "center", padding: "14%", boxSizing: "border-box", background: "var(--in-color-background-canvas)", color: "var(--in-color-status-danger)", fontFamily: "var(--in-font-family-sans)", fontSize: "40px", lineHeight: "1.4" }, no, e.message);
+  }
+  /** Motor do catálogo (3D ou 2D) que desenha o objeto, ou um erro que diz o que falta carregar. */
+  function motorDoObjeto(id, peca) {
+    const d = /^(3d|2d)-/.exec(String(id)); if (!d) throw erro(peca, `"${id}" não é um id do catálogo. O formato é 3d-<tema>-<nome> ou 2d-<tema>-<nome>.`);
+    const m = window[d[1] === "3d" ? "InteiroObjetos3D" : "InteiroObjetos2D"];
+    if (!m) throw erro(peca, `faltam os arquivos do catálogo ${d[1].toUpperCase()} no index.html (assets/objetos).`);
+    if (!m.registro[id]) throw erro(peca, `o objeto "${id}" não está carregado. Confira o id e o arquivo do tema em assets/objetos.`);
+    return m;
+  }
+  /** Usado pelas composições geradas: lê as variáveis da cena e devolve a timeline pronta. */
+  function montar(id, alvo, valores) {
+    const no = document.querySelector(alvo);
+    const raiz = no.closest("[data-composition-variables]");
+    const declaradas = raiz ? JSON.parse(raiz.getAttribute("data-composition-variables")) : [];
+    const o = Object.fromEntries(declaradas.map((v) => [v.id, v.default]));
+    const host = hospedar(raiz);
     // Os valores do host só são visíveis dentro do script da composição; por isso chegam como argumento.
     Object.assign(o, valores || {});
     const tl = window.gsap.timeline({ paused: true });
@@ -282,16 +300,13 @@
     o.segundos = Number(host && host.getAttribute("data-duration")) || 8;
     criar(id, tl, alvo, 0, o);
     } catch (e) {
-      // Falha visível: o motivo aparece no quadro e no `hyperframes check`, em vez de uma cena vazia.
-      console.error(e.message);
-      no.replaceChildren();
-      caixa({ position: "absolute", inset: "0", display: "flex", alignItems: "center", padding: "14%", boxSizing: "border-box", background: "var(--in-color-background-canvas)", color: "var(--in-color-status-danger)", fontFamily: "var(--in-font-family-sans)", fontSize: "40px", lineHeight: "1.4" }, no, e.message);
+      mostrarErro(no, e);
     }
     return tl;
   }
 
   window.InteiroPecas = Object.freeze({
     criar, montar, registrar, registro, erro, el, caixa, txt, traco, desenhar, aparecer, seta, cores, quadro, limitar, trecho, mistura, acaso,
-    numero, lista, pares, formatador, escala, achar, largura, quebrar, caber, bloco, cabecalho,
+    numero, lista, pares, formatador, escala, achar, largura, quebrar, caber, bloco, cabecalho, hospedar, mostrarErro, motorDoObjeto,
   });
 })();

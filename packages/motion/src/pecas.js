@@ -2,7 +2,7 @@
 // o catálogo servido aos agentes (kit.catalog.json) e a página Biblioteca da documentação.
 // O desenho de cada peça mora em hyperframes/assets/inteiro-<categoria>.js, registrado com o mesmo id.
 
-import { arquivosDoObjeto } from "./objetos.js";
+import { arquivosDeObjeto, arquivosDoObjeto } from "./objetos.js";
 
 export const categorias = Object.freeze([
   { id: "marca", nome: "Marca e narrativa", descricao: "Abertura, capítulo, identificação, citação e encerramento." },
@@ -15,6 +15,7 @@ export const categorias = Object.freeze([
   { id: "efeitos", nome: "Efeitos e fundos", descricao: "Fundos discretos e marcações que apontam o que importa." },
   { id: "3d", nome: "3D", descricao: "Cenas com profundidade, desenhadas sem biblioteca externa." },
   { id: "objetos", nome: "Objetos e elementos", descricao: "Qualquer objeto 3D ou elemento 2D do catálogo, escolhido pelo id." },
+  { id: "cena", nome: "Cena contínua", descricao: "Cena escrita por código, em 2D ou 3D, que segue a narração e guarda o estado do que está na tela." },
   { id: "transicoes", nome: "Transições", descricao: "Passagens sobre o corte." },
 ]);
 
@@ -186,6 +187,28 @@ export const pecas = Object.freeze([
 /** Arquivos do runtime, na ordem de carga. */
 export const arquivos = Object.freeze(["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", ...[...new Set(pecas.map((p) => p.categoria))].map((c) => `inteiro-${c}.js`)]);
 
+/**
+ * Exemplos de cena contínua. O desenho é código, e não variáveis: copie a composição com outro id e reescreva a cena.
+ * objetos lista os itens do catálogo que a cena usa, para o index.html carregar os arquivos certos.
+ */
+export const cenasContinuas = Object.freeze([
+  { id: "cena-continua", categoria: "cena", segundos: 14, dimensao: "2d", objetos: ["2d-geral-cadeado"], variaveis: [],
+    descricao: "Exemplo de cena contínua 2D: pedido, resposta e recusa entre duas caixas, no tempo da narração.",
+    quando: "Explicação em que as mesmas coisas ficam na tela e mudam conforme a fala.",
+    limites: "O roteiro é código: copie com outro id e reescreva. Até cerca de 8 elementos visíveis ao mesmo tempo." },
+  { id: "cena-continua-3d", categoria: "cena", segundos: 14, dimensao: "3d", objetos: ["3d-geral-cadeado"], variaveis: [],
+    descricao: "O mesmo exemplo de cena contínua no palco 3D, com câmera em perspectiva e objetos do catálogo.",
+    quando: "Quando profundidade ajuda a separar o que está perto do que está longe.",
+    limites: "Só itens 3d- no mundo; os 2d- entram com fixo. Giro da câmera de -40 a 40 graus." },
+]);
+
+const doTema = (id) => { const [d, tema] = String(id).split("-"); return arquivosDoObjeto({ id, dimensao: d, tema }); };
+/** Arquivos que uma cena contínua carrega além dos de `arquivos`, na ordem. O palco 3D pede o motor 3D mesmo sem objetos. */
+export function arquivosDaCena({ dimensao = "2d", objetos = [] } = {}) {
+  const motor = dimensao === "3d" ? arquivosDeObjeto["3d"].filter((a) => !/objetos\/(3d-|castor)/.test(a)) : [];
+  return ["inteiro-fala.js", "inteiro-cena.js", ...new Set([...motor, ...objetos.flatMap(doTema)]), ...(dimensao === "3d" ? ["inteiro-cena-3d.js"] : [])];
+}
+
 const attr = (valor) => JSON.stringify(valor).replaceAll("&", "&amp;").replaceAll("'", "&#39;");
 
 /** HTML de uma composição do kit. `id` permite repetir a mesma peça num vídeo com outro nome. */
@@ -230,10 +253,10 @@ export function indiceHtml(cenas, formato = { width: 1920, height: 1080 }) {
   });
   const total = Math.round(t * 1000) / 1000;
   // Só entram os arquivos do catálogo que as cenas usam (o Three.js pesa 600 KB).
-  const catalogo = [...new Set(cenas.filter((c) => c.peca.categoria === "objetos").flatMap((c) => {
-    const id = c.valores?.objeto ?? c.peca.variaveis.find((v) => v.id === "objeto").default, [d, tema] = id.split("-");
-    return arquivosDoObjeto({ id, dimensao: d, tema });
-  }))];
+  const catalogo = [...new Set(cenas.flatMap((c) => {
+    if (c.peca.categoria === "cena") return arquivosDaCena({ dimensao: c.dimensao ?? c.peca.dimensao, objetos: c.objetos ?? c.peca.objetos });
+    return c.peca.categoria === "objetos" ? doTema(c.valores?.objeto ?? c.peca.variaveis.find((v) => v.id === "objeto").default) : [];
+  }))].sort((a, b) => (a === "inteiro-cena-3d.js") - (b === "inteiro-cena-3d.js"));
   return `<!doctype html>
 <html lang="pt-BR">
   <head>

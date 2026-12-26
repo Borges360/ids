@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import {
   durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeScale,
 } from "../packages/motion/src/video-motion.js";
-import { composicaoHtml, pecas } from "../packages/motion/src/pecas.js";
+import { arquivosDaCena, cenasContinuas, composicaoHtml, pecas } from "../packages/motion/src/pecas.js";
 import { arquivosDeObjeto, objetos, tracosDoObjeto } from "../packages/motion/src/objetos.js";
 import vm from "node:vm";
 
@@ -181,15 +181,19 @@ async function kitCatalogJson() {
     const stated = description.match(/(\d+(?:,\d+)?) s\b/);
     const duration = transition ? seconds(transition.frames) : stated ? Number(stated[1].replace(",", ".")) : null;
     if (peca && transition && peca.segundos !== duration) throw new Error(`${id}: ${peca.segundos} s em pecas.js e ${duration} s em video-motion.js`);
+    const cena = cenasContinuas.find((item) => item.id === id);
+    if (id.startsWith("cena-continua") && !cena) throw new Error(`Cena contínua sem entrada em pecas.js: ${id}`);
+    if (cena && cena.segundos !== duration) throw new Error(`${id}: ${cena.segundos} s em pecas.js e ${duration} s no cabeçalho`);
     const variablesAttr = attr("data-composition-variables");
     items.push({
       id,
       kind,
-      category: peca?.categoria ?? (kind === "transition" ? "transicoes" : "marca"),
+      category: peca?.categoria ?? cena?.categoria ?? (kind === "transition" ? "transicoes" : "marca"),
       file: `hyperframes/compositions/${file}`,
       width: Number(attr("data-width")),
       height: Number(attr("data-height")),
       seconds: duration,
+      ...(cena ? { dimension: cena.dimensao, objects: cena.objetos, scripts: arquivosDaCena(cena) } : {}),
       ...(transition ? { limitPerPiece: transition.limit } : {}),
       description: peca ? peca.descricao : description,
       ...(peca ? { when: peca.quando, limits: peca.limites } : {}),

@@ -7,6 +7,7 @@ A identidade INTEIRO em movimento: vídeo, motion graphics e transições. Viole
 | Vocabulário | `src/video-motion.js` | Durações em quadros, easings do catálogo, intervalos, tempo de leitura, escala tipográfica, formatos, limites de acessibilidade e loudness. Fonte única. |
 | Tokens de vídeo | `css/video-tokens.css` | `--in-video-*` para páginas, prévias e apresentações. Gerado. |
 | Kit HyperFrames | `hyperframes/` | Cenas, sobreposições, gráficos, personagens, objetos e transições e o runtime `InteiroMotion` (GSAP). Ver `hyperframes/LEIAME.md`. |
+| Cena contínua | `hyperframes/assets/inteiro-fala.js`, `inteiro-cena.js`, `inteiro-cena-3d.js` | Cena por código, em 2D ou 3D, presa às palavras da narração: elementos com estado, setas, viajantes, terminal, contador, câmera e legenda falada. Exemplos em `compositions/cena-continua*.html`. |
 | Objetos | `src/objetos-itens.js`, `src/objetos.js`, `hyperframes/assets/objetos/` | 604 objetos 3D (Three.js fixado em `assets/vendor/`) e 604 elementos 2D (SVG) em 15 temas, todos animados por instante. `src/objetos-itens.js` é o manifesto (grupos, temas e itens) e `src/objetos.js` monta ids, arquivos e código; o desenho de cada item fica no arquivo do tema. |
 | Catálogo de objetos | `objetos.catalog.json` | Id, tema, categoria, movimento e valores padrão dos 1.208 itens. Gerado; servido pelo MCP `inteiro_get_objects`. |
 | Catálogo do kit | `kit.catalog.json` | Cenas e transições com duração, descrição e variáveis, lidas das composições. Gerado; servido aos agentes pelo MCP `inteiro_get_motion`. |

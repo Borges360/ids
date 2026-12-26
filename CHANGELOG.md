@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Cena contínua para vídeo, em 2D e 3D** (`InteiroCena`): elementos com nome guardam posição, texto e visibilidade, e cada gesto parte de onde eles estão. Mostrar, esconder, mover, trocar texto no lugar, percorrer com a câmera e pôr um objeto do catálogo com tempo próprio. Peças que se combinam: seta de poder, pedido ou recusa, algo que viaja por um caminho, caixa, ficha, terminal, barra, contador e sinal de certo ou errado. A mesma cena roda nos dois palcos.
+- `InteiroFala` prende a animação à palavra dita, a partir dos arquivos de frases e palavras da narração. A legenda falada segue a voz, em 16:9 e 9:16; `legenda.html` ganha a variável `tempos` e, sem ela, continua no ritmo fixo.
+- `inteiro motion add cena-continua` (ou `cena-continua-3d`) copia o exemplo com outro id. O MCP `inteiro_get_motion` ganha a seção `scene`.
 - **Gráficos de análise**: doze tipos sobre a mesma base, em HTML e CSS com tokens e em React com a mesma marcação (`@inteiro/react/charts`): pontos, fileiras, intervalos, linhas, linha do tempo, quadros, etapas, matriz, barras de chance, progresso, dispersão e faísca. Mostram margem, dado provisório e falta de dado; têm tabela, teclado, RTL e funcionam sem JavaScript, sob política de segurança estrita. `inteiro vendor` entrega `charts.css`, `inteiro-charts.js` e os casos de posição. Guia em `docs/CHARTS.md`. Demanda `graficos-de-analise`.
 - `Chart` usa a mesma base, só com `components.css`: título no tamanho dos demais gráficos e tabela em “Ver os números”, aberta como antes; `tableOpen={false}` recolhe. Quem já traduz `labels` vê o próprio texto de `data` no botão, ou `labels.table`.
 - **Castor**, o mascote oficial, com seção própria na documentação: 54 animações iguais em 3D e 2D (presença, conversa, resultado, sentimentos, reações e ações), nove traços em 3D e quatro em 2D. O item `3d-geral-mascote` passa a ser o castor. O catálogo vai a 604 por dimensão, 1.208 no total.

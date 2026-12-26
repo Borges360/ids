@@ -31,8 +31,42 @@ Copy-Item -Recurse engines\hyperframes\inteiro projetos\<proj>\06_trabalho\hyper
 | `metrica.html` | 5 s | Número que conta em voz machine, leitura humana depois. | `rotulo`, `valor`, `sufixo`, `proporcao`, `leitura` |
 | `duas-verdades.html` | 6 s | Dois lados que se encontram na Costura. | `rotuloA`, `textoA`, `rotuloB`, `textoB`, `sintese` |
 | `reflexao.html` | 7 s | Citação palavra a palavra, CASL 0.40. | `texto`, `autoria` |
-| `legenda.html` | variável | Legenda com a palavra falada em texto primário. | `texto`, `ritmo` |
+| `legenda.html` | variável | Legenda com a palavra falada em texto primário, em 16:9 e 9:16. `tempos` recebe o instante de cada palavra (`InteiroFala.tempos`); vazio, vale o ritmo fixo. | `texto`, `ritmo`, `tempos` |
 | `encerramento.html` | 5 s | Marca, tese e uma ação real em laranja (vazia = sem laranja). | `marca`, `tese`, `acao` |
+
+## Cena contínua, 2D e 3D
+
+`cena-continua.html` e `cena-continua-3d.html` são exemplos de 14 s para copiar e reescrever. A cena é código: os elementos têm nome, guardam o próprio estado e obedecem à narração.
+
+```bash
+npx inteiro motion add cena-continua --id minha-cena --out . --inserir   # ou cena-continua-3d
+```
+
+```js
+const fala = InteiroFala.criar({ cues, palavras });   // conteúdo de .cues.json e .words.json
+window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dimensao: "2d", fala }, (cena) => {
+  cena.caixa("app", { x: 420, y: 400, titulo: "Aplicativo" });
+  cena.caixa("banco", { x: 1500, y: 400, titulo: "Banco" });
+  cena.seta("pede", { de: "app", ate: "banco", tipo: "pedido" });
+  cena.objeto("cadeado", { x: 1500, y: 200, objeto: "2d-geral-cadeado" });
+
+  cena.mostrar(["app", "banco"], "f1:aplicativo");  // no instante em que a palavra é dita
+  cena.mostrar("pede", "f1:pede");                   // a seta se desenha
+  cena.mover("banco", { y: 760 }, "f2:desce");      // sai de onde está; a seta acompanha
+  cena.escrever("app", "Recebeu", "f2:responde");   // troca no lugar
+  cena.camera("banco", "f2:perto");
+  cena.legenda();
+});
+```
+
+- **Instantes**: segundos ou `"frase:palavra"`; `"f1:dado#2"` é a segunda vez e `"f1:dado+0,3"` desloca. Palavra que não foi dita aparece como erro no quadro.
+- **Peças**: `caixa`, `ficha`, `rotulo`, `ponto`, `seta` (`poder`, `pedido`, `recusa`), `sinal`, `contador`, `barra`, `terminal`, `objeto`.
+- **Gestos**: `mostrar`, `esconder`, `mover`, `viajar`, `escrever`, `contar`, `realcar`, `linha`, `tocar`, `tempo`, `camera`, `legenda`. Todos devolvem o instante em que terminam.
+- **Coordenadas**: px do quadro, com `x` e `y` no centro. `cena.vertical` diz se o quadro é 9:16. `fixo: true` tira o elemento da câmera.
+- **Câmera**: um nome ou uma lista enquadra; `{ por: "seta" }` ou `{ por: ["a", "b"] }` percorre; `"tudo"` volta. No vertical, o alvo fica acima da legenda.
+- **3D**: a mesma cena com `dimensao: "3d"`. `z` (px) traz para perto; `giro` vai de -40 a 40 graus. Itens `2d-` só entram com `fixo: true`. O castor e os traços de gravura entram num cartão virado para a câmera.
+
+Scripts, depois dos do kit: `arquivosDaCena({ dimensao, objetos })`, de `@inteiro/motion/pecas`, dá a lista na ordem.
 
 ## Objetos 3D e 2D
 
