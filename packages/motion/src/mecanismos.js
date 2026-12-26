@@ -497,3 +497,89 @@ export const mecanismos = [
       }],
     ]),
 ];
+
+const g = (id, nome, descricao, quando, opcoes, exemplo) => m(id, nome, descricao, quando, opcoes, {}, [exemplo]);
+
+/** Os 13 gráficos do kit como peças da cena: cena.grafico(id, { x, y, tipo, dados }). Todos dividem os mesmos verbos e aceitam x, y, w, h, titulo e limite (o texto que o verbo limite vai escrever, para reservar o lugar). */
+export const verbosDosGraficos = Object.freeze({ destacar: "item?, serie?, coluna?, cor?", soltar: "", atualizar: "item, valor, serie? | dados | nada (usa o próximo de depois)", limite: "valor, texto?, cor?" });
+export const graficosDaCena = [
+  g("barras", ["Barras", "Bars"], ["Barras verticais com o valor em cima.", "Vertical bars with the value on top."], "Comparar até 12 itens de nome curto.", "dados, depois, min, max, prefixo, sufixo, cor", ["Vendas por mês", "Sales by month", 9, (cena) => {
+    cena.grafico("vendas", { x: 600, y: 337, w: 900, h: 480, tipo: "barras", titulo: "Vendas por mês", limite: "meta", dados: "Jan:42; Fev:38; Mar:71; Abr:55; Mai:60; Jun:58", sufixo: " mil" });
+    cena.mostrar("vendas", 0.2);
+    cena.fazer("vendas", "destacar", 2.4, { item: "Mar" });
+    cena.fazer("vendas", "limite", 4, { valor: 50, texto: "meta" });
+    cena.fazer("vendas", "soltar", 5.6);
+    cena.fazer("vendas", "atualizar", 5.8, { item: "Fev", valor: 64 });
+  }]),
+  g("ranking", ["Ranking", "Ranking"], ["Barras deitadas, da maior para a menor.", "Horizontal bars, largest first."], "Nomes longos ou quem lidera.", "dados, depois, ordenar (false mantém a ordem), max, prefixo, sufixo, cor", ["De onde vêm as visitas", "Where visits come from", 8, (cena) => {
+    cena.grafico("visitas", { x: 600, y: 337, w: 960, h: 440, tipo: "ranking", dados: "Busca:46; Redes sociais:23; Indicação:17; E-mail:9; Anúncio:5", sufixo: "%" });
+    cena.mostrar("visitas", 0.2);
+    cena.fazer("visitas", "destacar", 2.6, { item: "Busca" });
+    cena.fazer("visitas", "destacar", 4.6, { item: "Indicação", cor: "ok" });
+  }]),
+  g("barras-agrupadas", ["Barras agrupadas", "Grouped bars"], ["Duas ou três séries lado a lado em cada grupo.", "Two or three series side by side per group."], "Comparar séries no mesmo período.", "dados (Jan:32/38), series, depois, prefixo, sufixo, cores", ["Receita e despesa", "Income and expenses", 8, (cena) => {
+    cena.grafico("caixa", { x: 600, y: 337, w: 960, h: 500, tipo: "barras-agrupadas", series: "Receita; Despesa", dados: "Jan:32/38; Fev:36/37; Mar:45/36; Abr:52/39" });
+    cena.mostrar("caixa", 0.2);
+    cena.fazer("caixa", "destacar", 2.6, { item: "Mar" });
+    cena.fazer("caixa", "destacar", 4.8, { serie: "Receita" });
+  }]),
+  g("linha", ["Linha", "Line"], ["Linha que se desenha, com o valor andando na ponta.", "A line that draws itself, with the value moving at its tip."], "Mudança ao longo do tempo.", "dados, series, depois, zero (false aproxima o eixo), max, prefixo, sufixo, cores", ["Tempo de resposta", "Response time", 9, (cena) => {
+    cena.grafico("tempo", { x: 600, y: 337, w: 1000, h: 480, tipo: "linha", dados: "Jan:820; Fev:790; Mar:760; Abr:610; Mai:540; Jun:470; Jul:430; Ago:410", sufixo: " ms" });
+    cena.mostrar("tempo", 0.2);
+    cena.fazer("tempo", "destacar", 3, { item: "Abr" });
+    cena.fazer("tempo", "limite", 4.8, { valor: 500, texto: "limite combinado" });
+  }]),
+  g("composicao", ["Composição", "Composition"], ["Uma barra de 100% dividida em partes.", "A 100% bar split into parts."], "De que é feito um total.", "dados, depois, cores", ["Onde vai o tempo", "Where time goes", 8, (cena) => {
+    cena.grafico("tempo", { x: 600, y: 337, w: 1000, h: 280, tipo: "composicao", dados: "Revisão:50; Escrita:28; Pesquisa:14; Publicação:8", depois: "Revisão:25; Escrita:45; Pesquisa:20; Publicação:10" });
+    cena.mostrar("tempo", 0.2);
+    cena.fazer("tempo", "destacar", 2.4, { item: "Revisão" });
+    cena.fazer("tempo", "atualizar", 4.4);
+  }]),
+  g("rosca", ["Rosca", "Donut"], ["Rosca com a parte que importa no centro.", "A donut with the key part in the centre."], "Uma fração do todo é a mensagem.", "dados, depois, destaque, cores", ["Por onde acessam", "How people access", 8, (cena) => {
+    cena.grafico("acesso", { x: 600, y: 337, w: 900, h: 460, tipo: "rosca", dados: "Celular:66; Computador:27; Tablet:7" });
+    cena.mostrar("acesso", 0.2);
+    cena.fazer("acesso", "destacar", 2.8, { item: "Computador" });
+    cena.fazer("acesso", "destacar", 4.8, { item: "Celular" });
+  }]),
+  g("dispersao", ["Dispersão", "Scatter"], ["Pontos em dois eixos, com reta de tendência.", "Points on two axes, with a trend line."], "Relação entre duas medidas.", "dados (x/y ou x/y/nome), eixoX, eixoY, tendencia, minX, maxX, minY, maxY; atualizar recebe item, x, y", ["Duração e retenção", "Length and retention", 9, (cena) => {
+    cena.grafico("retencao", { x: 600, y: 337, w: 1000, h: 540, tipo: "dispersao", eixoX: "duração (min)", eixoY: "retenção (%)", dados: "2/78; 3/74; 4/71; 5/66; 6/68; 7/60; 8/57; 9/59; 10/49; 12/44; 13/46; 15/35/Aula 7; 17/33; 18/29" });
+    cena.mostrar("retencao", 0.2);
+    cena.fazer("retencao", "destacar", 3.2, { item: "Aula 7" });
+    cena.fazer("retencao", "atualizar", 5, { item: "Aula 7", x: 6, y: 72 });
+  }]),
+  g("velas", ["Velas", "Candlesticks"], ["Velas de preço: alta cheia, baixa vazada.", "Price candles: filled when up, hollow when down."], "Abertura, máxima, mínima e fechamento.", "dados (dia:abertura/máxima/mínima/fechamento), min, max", ["Duas semanas de preço", "Two weeks of prices", 8, (cena) => {
+    cena.grafico("preco", { x: 600, y: 337, w: 1000, h: 480, tipo: "velas", limite: "compra", dados: "1:100/104/98/103; 2:103/105/99/100; 3:100/101/94/95; 4:95/97/90/91; 5:91/93/86/88; 8:88/94/87/93; 9:93/97/92/96; 10:96/98/93/94; 11:94/101/94/100; 12:100/106/99/105" });
+    cena.mostrar("preco", 0.2);
+    cena.fazer("preco", "destacar", 3, { item: "5" });
+    cena.fazer("preco", "soltar", 4.6);
+    cena.fazer("preco", "limite", 4.8, { valor: 100, texto: "compra" });
+  }]),
+  g("calor", ["Mapa de calor", "Heat map"], ["Matriz em que a intensidade mostra o valor.", "A matrix where intensity shows the value."], "Padrão em duas dimensões, como dia e hora.", "colunas, dados (uma linha por item), valores (false esconde os números), min, max, cor", ["Audiência por hora", "Audience by hour", 8, (cena) => {
+    cena.grafico("horas", { x: 600, y: 337, w: 960, h: 480, tipo: "calor", colunas: "6h; 9h; 12h; 15h; 18h; 21h", dados: "Seg:4/9/18/14/33/52; Ter:5/10/20/15/36/58; Qua:4/11/22/16/38/61; Qui:6/10/19/17/35/55; Sex:3/8/16/13/27/40" });
+    cena.mostrar("horas", 0.2);
+    cena.fazer("horas", "destacar", 2.6, { coluna: "21h" });
+    cena.fazer("horas", "destacar", 4.8, { item: "Qua", coluna: "21h" });
+  }]),
+  g("cascata", ["Cascata", "Waterfall"], ["Entradas e saídas que levam a um total.", "Gains and losses leading to a total."], "Explicar como um número foi formado.", "dados (saída negativa), total (nome, ou false), depois, prefixo, sufixo", ["O que sobrou do mês", "What was left this month", 9, (cena) => {
+    cena.grafico("mes", { x: 600, y: 337, w: 900, h: 480, tipo: "cascata", total: "Saldo", dados: "Renda:9; Extra:2; Casa:-4; Feira:-3" });
+    cena.mostrar("mes", 0.2);
+    cena.fazer("mes", "destacar", 3, { item: "Casa" });
+    cena.fazer("mes", "soltar", 4.6);
+    cena.fazer("mes", "atualizar", 5, { item: "Casa", valor: -2 });
+  }]),
+  g("meta", ["Meta", "Target"], ["Um número contra a sua meta.", "A number against its target."], "Quanto falta, ou quanto passou.", "valor, meta, rotuloMeta, max, prefixo, sufixo, cor", ["Alunos matriculados", "Enrolled students", 7, (cena) => {
+    cena.grafico("alunos", { x: 600, y: 337, w: 900, h: 260, tipo: "meta", valor: 870, meta: 1000 });
+    cena.mostrar("alunos", 0.2);
+    cena.fazer("alunos", "atualizar", 3, { valor: 1040 });
+  }]),
+  g("antes-depois", ["Antes e depois", "Before and after"], ["Duas colunas ligadas por linhas inclinadas.", "Two columns joined by slanted lines."], "O que mudou entre dois momentos.", "dados (item:antes/depois), rotuloAntes, rotuloDepois, prefixo, sufixo, cor", ["Tempo de cada etapa", "Time per step", 8, (cena) => {
+    cena.grafico("etapas", { x: 600, y: 337, w: 900, h: 480, tipo: "antes-depois", sufixo: " min", dados: "Montar:48/12; Testar:35/21; Entregar:18/15" });
+    cena.mostrar("etapas", 0.2);
+    cena.fazer("etapas", "destacar", 3, { item: "Montar" });
+  }]),
+  g("funcao", ["Função", "Function"], ["Curvas de uma ou mais funções de x.", "Curves of one or more functions of x."], "Matemática, sinais e modelos. Para um ponto que anda, use curva.", "fn (x => y, lista ou texto), series, de, ate, min, max", ["Duas curvas", "Two curves", 7, (cena) => {
+    cena.grafico("curvas", { x: 600, y: 337, w: 1000, h: 500, tipo: "funcao", limite: "teto", fn: [(x) => 1 / (1 + Math.exp(-x)), (x) => Math.tanh(x)], series: "sigmoide; tangente", de: -6, ate: 6 });
+    cena.mostrar("curvas", 0.2);
+    cena.fazer("curvas", "limite", 3.4, { valor: 1, texto: "teto" });
+  }]),
+];

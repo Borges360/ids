@@ -26,7 +26,7 @@
   const rgb = (hex) => { const m = /^#([0-9a-f]{6})/i.exec(hex); if (!m) throw erro(`a cor "${hex}" não é um token resolvido.`); const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   const hexa = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
   /** Nome de cor do catálogo ("escolha", "ok", "perigo", "info", "alerta", "real", "neutro"…) → hexadecimal. */
-  function cor(nome) { const C = P.cores(); if (typeof C[nome] !== "string") throw erro(`a cor "${nome}" não existe. Opções: ${Object.keys(C).filter((k) => typeof C[k] === "string").join(", ")}.`); return C[nome]; }
+  function cor(nome) { const C = P.cores(), k = /^serie-([1-5])$/.exec(nome); if (k) return C.series[k[1] - 1]; if (typeof C[nome] !== "string") throw erro(`a cor "${nome}" não existe. Opções: ${Object.keys(C).filter((n) => typeof C[n] === "string").join(", ")} e serie-1 a serie-5.`); return C[nome]; }
   const lum = (hex) => { const [r, v, b] = rgb(hex).map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * v + 0.0722 * b; };
   /** Cor de texto que mais contrasta com o fundo: a clara ou a do próprio quadro. */
   const sobre = (fundo) => { const C = P.cores(), L = lum(fundo); return (lum(C.texto) + 0.05) / (L + 0.05) >= (L + 0.05) / (lum(C.fundo) + 0.05) ? C.texto : C.fundo; };
