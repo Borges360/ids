@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { codigoDoExemplo, itensDaCena, objetosDoCodigo } from "../../packages/motion/src/mecanismos.js";
+import { getMotion } from "../../packages/agent-core/src/motion.ts";
 import { arquivos, arquivosDaCena } from "../../packages/motion/src/pecas.js";
 
 const RAIZ = new URL("../../", import.meta.url), ASSETS = new URL("packages/motion/hyperframes/assets/", RAIZ);
@@ -132,3 +133,28 @@ for (const id of ["3d-geral-cadeado", "2d-geral-cadeado"]) test(`o painel de ${i
   const pausa = painel.locator(".obj-na-cena [data-mo-toggle]"); await pausa.click(); await expect(pausa).toHaveAttribute("aria-pressed", "true");
   expect(falhas).toEqual([]);
 });
+
+/** Quem segue o MCP carrega só os scripts que ele devolveu: página limpa, essa lista e nada mais. */
+const PEDIDOS = [...itensDaCena.map((x) => x.item), "coração", "roubam a senha mas o código no celular barra", "a encomenda para na fila"];
+for (const dimensao of ["2d", "3d"] as const) for (let parte = 0; parte < PARTES; parte++) {
+  test(`o ponto de partida do MCP roda só com os scripts que ele lista, no palco ${dimensao} (${parte + 1} de ${PARTES})`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.route("http://cena.test/**", (r) => {
+      const nome = new URL(r.request().url()).pathname.slice(1);
+      if (nome === "") return r.fulfill({ contentType: "text/html", body: '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="inteiro-brand.css"><div id="palco" style="width:1920px;height:1080px"></div>' });
+      try { return r.fulfill({ contentType: tipo(nome), body: readFileSync(new URL(nome, ASSETS)) }); } catch { return r.fulfill({ status: 404 }); }
+    });
+    const falhas: string[] = []; let pedido = "";
+    page.on("pageerror", (e) => falhas.push(`${pedido}: ${e.message}`));
+    for (pedido of PEDIDOS.filter((_, i) => i % PARTES === parte)) {
+      const { code, scripts, seconds = 6 } = (getMotion({ query: pedido }) as any).sceneStart;
+      await page.goto("http://cena.test/");
+      for (const f of scripts[dimensao]) await page.addScriptTag({ url: `http://cena.test/${f}` });
+      const erro = await page.evaluate(async ({ code, dimensao, seconds }) => {
+        try { const c = (window as any).InteiroCena.criar(document.querySelector("#palco"), { dimensao, segundos: seconds, largura: 1920, altura: 1080 }); new Function("cena", code)(c); for (const t of [0, seconds / 2, seconds]) c.pintar(t); return ""; } catch (e) { return (e as Error).message; }
+      }, { code, dimensao, seconds });
+      if (erro) falhas.push(`${pedido}: ${erro}`);
+    }
+    expect(falhas).toEqual([]);
+  });
+}
