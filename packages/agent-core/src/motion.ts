@@ -219,7 +219,11 @@ function matches(query: string) {
 /** Do assunto ao roteiro: itens que o contam, objetos que o mostram e um ponto de partida que roda. Nunca volta vazio. */
 function sceneFor(query: string) {
   const exact = sceneByName(query);
-  if (exact.length) return { sceneItems: exact.map(fullItem), sceneStart: sceneStart(exact[0]!, query) };
+  if (exact.length) {
+    // "porta" e "prazo" são nome de mecanismo e também assunto: os objetos vêm junto. O id completo pede só o item.
+    const byId = exact.some((x) => x.item === query);
+    return { sceneItems: exact.map(fullItem), ...(byId ? {} : { objects: objectsFor(query) }), sceneStart: sceneStart(exact[0]!, query) };
+  }
   const found = findScenes(query), objects = objectsFor(query), first = found[0]?.item;
   return {
     sceneItems: found.map(({ item, hits }, i) => (i === 0 || found.length <= 3 ? { ...fullItem(item), matched: hits } : { ...catalogRow(item), matched: hits })),
