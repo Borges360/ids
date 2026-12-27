@@ -81,3 +81,17 @@ test("a documentação toca o exemplo nos dois palcos, com a fonte do site, e o 
   }
   expect(falhas).toEqual([]);
 });
+
+// Contorno e preenchimento em dois textos sobrepostos reprovam na conferência do vídeo (content_overlap), e texto sem preenchimento reprova no contraste.
+test("a peça texto-contorno desenha a palavra uma vez só, com contorno e preenchimento no mesmo texto", async ({ page }) => {
+  for (const f of ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-texto.js"]) await page.addScriptTag({ url: `http://cena.test/${f}` });
+  const r = await page.evaluate(() => {
+    const tl: any = { to: () => tl, fromTo: () => tl, set: () => tl };
+    for (const texto of ["Padrão", "Virada"]) (window as any).InteiroPecas.criar("texto-contorno", tl, "#palco", 0, { texto, apoio: "" });
+    return Array.from(document.querySelectorAll("#palco text")).map((n) => {
+      const id = /^url\(#(.+)\)$/.exec(n.getAttribute("fill")!)?.[1] ?? "", paradas = Array.from(document.querySelectorAll(`[id="${id}"] stop`));
+      return { texto: n.textContent, contorno: Number(n.getAttribute("stroke-width")) > 0 && !!n.getAttribute("stroke"), paradas: paradas.map((p) => p.getAttribute("stop-opacity")) };
+    });
+  });
+  expect(r).toEqual(["Padrão", "Virada"].map((texto) => ({ texto, contorno: true, paradas: ["1", "0"] })));
+});
