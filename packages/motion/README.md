@@ -47,6 +47,16 @@ Para acrescentar um item: inclua a linha no manifesto (`src/objetos-itens.js`), 
 
 Para acrescentar um tema: inclua-o em `temas`, com nome, grupo e o item de capa de cada dimensão, e o id em `TemaDeObjeto` (`src/objetos.d.ts`); crie `3d-<tema>.js` e `2d-<tema>.js`. Menu, páginas e busca do site, MCP e CLI leem o manifesto. Cor literal só entra em `paleta.js`.
 
+### Ids são históricos
+
+Quem produz vídeo guarda quais peças usou, então o id de um objeto ou de uma composição não some depois de lançado.
+
+- **Mudou o id?** Registre o antigo em `substitui`, que sai nos catálogos. No objeto, em que o id vem do tema e do nome, é o quarto campo da linha: `["Cadeado novo", "segurança", "fechar", ["3d-geral-cadeado"]]`. Na peça, é um campo em `pecas.js`. Na composição escrita à mão, é `data-substitui='["id-antigo"]'` no `#root`.
+- **Mudou de novo?** Mantenha todos os antigos na lista.
+- **Nome aposentado não volta** como id de outra peça.
+
+`ids-publicados.json` guarda os ids da última versão lançada. `tests/ids-das-pecas.test.ts` compara os catálogos com ele, e a troca de versão o atualiza. Não edite à mão.
+
 ### Exceções à linguagem da marca
 
 Valem só dentro do desenho de um item do catálogo:

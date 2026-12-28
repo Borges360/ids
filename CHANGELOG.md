@@ -20,6 +20,7 @@
 - Catálogo de 250 objetos 3D e 250 elementos 2D animados em `@inteiro/motion`, com seções **3D** e **2D** na documentação (prévia, personalização e código de cada item), ferramenta MCP `inteiro_get_objects` e comandos `inteiro motion list|show|init|add`. O Three.js é usado por cópia fixada, sem CDN.
 - Peças de vídeo prontas no kit HyperFrames: gráficos, personagens, efeitos, 3D e transições novas, com `@inteiro/motion/pecas`.
 - `pack:p0` passa a gerar `@inteiro/motion` e `@inteiro/pi-theme`, exigidos pelo `agent-core` desde a 2.0, e para quando falta um pacote ou um arquivo exportado. O preparo offline do `@inteiro/evaluation` aceita os dois.
+- Ids das peças de vídeo passam a ser históricos: objeto ou composição que muda de id registra o antigo em `substitui`, nos catálogos e no MCP. Um teste compara com a última versão lançada e reprova id que some sem `substitui` ou nome aposentado que volta.
 
 ### Fixed
 - Vídeo: a peça `texto-contorno` passa na conferência do HyperFrames. A palavra era desenhada duas vezes, contorno e cheio, e reprovava por sobreposição e por contraste; agora é um texto só, com a mesma animação.
