@@ -16,6 +16,8 @@ export interface Peca {
   quando: string;
   limites: string;
   variaveis: VariavelDePeca[];
+  /** Ids que esta peça já teve. */
+  substitui?: string[];
 }
 export interface CenaDeVideo {
   peca: Peca;

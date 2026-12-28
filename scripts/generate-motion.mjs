@@ -186,8 +186,12 @@ async function kitCatalogJson() {
     if (id.startsWith("cena-continua") && !cena) throw new Error(`Cena contínua sem entrada em pecas.js: ${id}`);
     if (cena && cena.segundos !== duration) throw new Error(`${id}: ${cena.segundos} s em pecas.js e ${duration} s no cabeçalho`);
     const variablesAttr = attr("data-composition-variables");
+    // Ids antigos: em pecas.js ou, na composição escrita à mão, em data-substitui='["id-antigo"]' no #root.
+    const substituiAttr = attr("data-substitui");
+    const substitui = peca?.substitui ?? cena?.substitui ?? (substituiAttr ? JSON.parse(substituiAttr) : undefined);
     items.push({
       id,
+      ...(substitui ? { substitui } : {}),
       kind,
       category: peca?.categoria ?? cena?.categoria ?? (kind === "transition" ? "transicoes" : "marca"),
       file: `hyperframes/compositions/${file}`,

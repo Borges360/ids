@@ -10,12 +10,14 @@
 //
 // Ao trocar a versão, a que sai é guardada antes em docs-archive/<versão>/ (a partir da tag v<versão>)
 // e continua na lista do site. Se não der para guardar, a troca falha: versão lançada não some.
+// O mesmo vale para os ids das peças de vídeo (scripts/ids-das-pecas.mjs).
 //
 // Sem pré-release (x.y.z-rc.n): a automação usa x.y.z e recusa outro formato.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { atualizarRegistro, REGISTRO } from "./ids-das-pecas.mjs";
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
 const V = String.raw`\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?`;
@@ -82,6 +84,11 @@ export function syncVersion(root, { check = false } = {}) {
   const version = readJson(join(root, "package.json")).version;
   if (!SEMVER.test(version ?? "")) throw new Error(`package.json da raiz com versão ${version}: use x.y.z (sem pré-release)`);
   if (existsSync(join(root, "VERSION"))) (problems ?? []).push("VERSION: segunda fonte de versão; a fonte única é package.json");
+
+  const registroPath = join(root, REGISTRO);
+  if (problems) {
+    if (existsSync(registroPath) && readJson(registroPath).versao !== version) problems.push(`${REGISTRO}: versao = ${readJson(registroPath).versao}`);
+  } else if (atualizarRegistro(root, version)) changed.push(REGISTRO);
 
   const workspaces = workspaceManifests(root);
   const internal = new Set(workspaces.map((ws) => readJson(join(root, ws, "package.json")).name).filter(Boolean));
