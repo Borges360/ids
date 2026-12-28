@@ -1,6 +1,6 @@
 {
   "name": "@inteiro/adapter-devin",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Adaptador INTEIRO para Devin (skills .agents/skills, playbooks e knowledge copiáveis)",
   "license": "MIT"
 }
