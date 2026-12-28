@@ -1,6 +1,7 @@
 // Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/objetos-itens.js. Não editar.
 // Itens do catálogo de objetos 3D e elementos 2D: uma linha por item, na ordem em que a página mostra.
 // [nome, para que serve, movimento], agrupados por tema e categoria. O id é dimensao-tema-nome.
+// Id lançado é histórico: ao mudar o nome ou o tema, ponha o id antigo num quarto campo, ["id-antigo"] (substitui).
 // O desenho de cada item fica em hyperframes/assets/objetos/<dimensao>-<tema>.js.
 
 /** Grupos de temas, na ordem da página. */

@@ -63,7 +63,7 @@ describe("documentação versionada", () => {
       return (JSON.parse(readFileSync(join(dir, "docs-archive/versions.json"), "utf8")) as { versions: Entry[] }).versions.map((entry) => `${entry.version} ${entry.status} ${entry.path}`);
     };
     try {
-      for (const name of ["sync-version.mjs", "archive-docs-version.mjs"]) {
+      for (const name of ["sync-version.mjs", "archive-docs-version.mjs", "ids-das-pecas.mjs"]) {
         mkdirSync(join(dir, "scripts"), { recursive: true });
         cpSync(fileURLToPath(new URL(`../scripts/${name}`, import.meta.url)), join(dir, "scripts", name));
       }

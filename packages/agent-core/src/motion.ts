@@ -28,6 +28,8 @@ import kit from "@inteiro/motion/kit.catalog.json" with { type: "json" };
 
 export interface MotionComposition {
   id: string;
+  /** Ids que esta composição já teve. */
+  substitui?: string[];
   kind: "scene" | "transition" | "placeholder";
   file: string;
   width: number;

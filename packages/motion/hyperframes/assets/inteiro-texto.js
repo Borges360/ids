@@ -27,8 +27,10 @@
   registrar("texto-contorno", (k, o) => {
     const a = k.p.area, f = Math.min(380, a.w / (largura(o.texto, 1) * 1.02)), x = a.x + a.w / 2, y = a.y + a.h / 2 + f * 0.3, at = { f, a: "middle", p: 800 };
     if (f < k.p.tipo.display * 0.6) throw erro(k.peca, "palavra longa demais para o quadro.");
-    const c = txt(k.p.svg, x, y, o.texto, { ...at, cor: "none" }); c.setAttribute("stroke", k.C.escolha); c.setAttribute("stroke-width", 3); aparecer(k.tl, c, k.at + 0.1, D.normal);
-    const cheio = txt(k.p.svg, x, y, o.texto, at); k.tl.fromTo(cheio, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: D.slow, ease: M.ease.standard }, k.at + 0.7); k.tl.to(c, { opacity: 0, duration: D.fast, ease: "none" }, k.at + 0.7 + D.slow);
+    // Um texto só: o contorno é o traço e o preenchimento avança num degradê de corte seco. Dois textos sobrepostos reprovam na conferência do vídeo.
+    const id = `in-preenche-${++uid}`, g = el("linearGradient", { id }, el("defs", {}, k.p.svg)), corte = [1, 0].map((op) => el("stop", { offset: 0, "stop-color": k.C.texto, "stop-opacity": op }, g));
+    const n = txt(k.p.svg, x, y, o.texto, { ...at, cor: `url(#${id})` }); for (const [c, v] of [["stroke", k.C.escolha], ["stroke-width", 3], ["paint-order", "stroke"]]) n.setAttribute(c, v);
+    aparecer(k.tl, n, k.at + 0.1, D.normal); k.tl.fromTo(corte, { attr: { offset: 0 } }, { attr: { offset: 1 }, duration: D.slow, ease: M.ease.standard }, k.at + 0.7); k.tl.fromTo(n, { attr: { "stroke-opacity": 1 } }, { attr: { "stroke-opacity": 0 }, duration: D.fast, ease: "none" }, k.at + 0.7 + D.slow);
     if (o.apoio) { const m = caber(o.apoio, k.p.tipo.body, a.w, 2, k.peca); return M.assentar(k.tl, P.bloco(k.p.svg, x, y + f * 0.22 + m.f * 1.5, m, { a: "middle", cor: k.C.texto2, v: "human" }), k.at + 1.5); }
     return k.at + 0.7 + D.slow;
   });

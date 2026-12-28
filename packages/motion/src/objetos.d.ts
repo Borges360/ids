@@ -12,6 +12,8 @@ export interface Objeto {
   nome: string;
   uso: string;
   movimento: string;
+  /** Ids que esta peça já teve. */
+  substitui?: string[];
 }
 export interface OpcoesDeObjeto {
   texto?: string;

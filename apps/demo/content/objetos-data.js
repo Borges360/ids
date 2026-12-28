@@ -8,12 +8,12 @@ export const temasDeObjeto = Object.freeze(Object.fromEntries(Object.entries(tem
 
 export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Lista plana: { id, dimensao, tema, categoria, nome, uso, movimento }. */
+/** Lista plana: { id, dimensao, tema, categoria, nome, uso, movimento, substitui? }. */
 export const objetos = Object.freeze(
   Object.entries(linhas).flatMap(([dimensao, temas]) =>
     Object.entries(temas).flatMap(([tema, categorias]) =>
       Object.entries(categorias).flatMap(([categoria, itens]) =>
-        itens.map(([nome, uso, movimento]) => Object.freeze({ id: `${dimensao}-${tema}-${slug(nome)}`, dimensao, tema, categoria, nome, uso, movimento })),
+        itens.map(([nome, uso, movimento, substitui]) => Object.freeze({ id: `${dimensao}-${tema}-${slug(nome)}`, dimensao, tema, categoria, nome, uso, movimento, ...(substitui ? { substitui } : {}) })),
       ),
     ),
   ),
