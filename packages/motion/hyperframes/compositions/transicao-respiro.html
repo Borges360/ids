@@ -1,6 +1,7 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; }
+    /* O motor escreve data-width/height na raiz; a peça assume o tamanho de quem a monta, deitado ou em pé. */
+    #root { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
     #tr-veu { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
   </style>
   <!-- Transição Respiro. 1,3 s, corte no meio (0,65 s). Mergulho no canvas Obsidian (nunca preto puro), pausa, volta.

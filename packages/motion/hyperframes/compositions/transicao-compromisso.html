@@ -1,6 +1,7 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; }
+    /* O motor escreve data-width/height na raiz; a peça assume o tamanho de quem a monta, deitado ou em pé. */
+    #root { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
     #tm-painel { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
     #tm-borda { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--in-color-identity-commit); }
   </style>

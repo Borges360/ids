@@ -1,6 +1,7 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; }
+    /* O motor escreve data-width/height na raiz; a peça assume o tamanho de quem a monta, deitado ou em pé. */
+    #root { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
     #tc-painel { position: absolute; inset: 0; background: var(--in-color-background-canvas); }
     #tc-linha { position: absolute; top: 0; bottom: 0; left: 0; width: var(--in-seam-width); background: var(--in-color-identity-primary); }
   </style>
@@ -14,11 +15,11 @@
     (function () {
       const M = window.InteiroMotion;
       const tl = gsap.timeline({ paused: true });
-      const half = 0.5;
+      const half = 0.5, largura = document.querySelector("#tc-painel").clientWidth;
       tl.fromTo("#tc-painel", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: half, ease: M.ease.standard }, 0);
-      tl.fromTo("#tc-linha", { x: 0 }, { x: 1920, duration: half, ease: M.ease.standard }, 0);
+      tl.fromTo("#tc-linha", { x: 0 }, { x: largura, duration: half, ease: M.ease.standard }, 0);
       tl.fromTo("#tc-painel", { clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 100%)", duration: half, ease: M.ease.standard, immediateRender: false }, half + 0.2);
-      tl.fromTo("#tc-linha", { x: 0 }, { x: 1920, duration: half, ease: M.ease.standard, immediateRender: false }, half + 0.2);
+      tl.fromTo("#tc-linha", { x: 0 }, { x: largura, duration: half, ease: M.ease.standard, immediateRender: false }, half + 0.2);
       tl.set("#tc-linha", { opacity: 0 }, half * 2 + 0.2);
       window.__timelines["transicao-costura"] = tl;
     })();

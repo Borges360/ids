@@ -127,7 +127,7 @@ Variáveis comuns: `texto`, `valor`, `tema` (`papel`, `noite`, `violeta`), `core
 
 ## Transições
 
-Sobrepostas ao corte, com o corte no meio da duração. Cada id só pode aparecer uma vez por página: para repetir, copie o arquivo com outro id.
+Sobrepostas ao corte, com o corte no meio da duração. Cada id só pode aparecer uma vez por página: para repetir, copie o arquivo com outro id. Todas seguem o tamanho do vídeo, deitado ou em pé: basta o `data-width` e o `data-height` de onde a transição é montada no `index.html`; o arquivo dela não muda.
 
 | Arquivo | Duração | Quando |
 |---|---|---|
