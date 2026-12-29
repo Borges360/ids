@@ -2,6 +2,131 @@
 
 ## Unreleased
 
+## 2.5.1 — 2026-12-29
+
+### Mudanças de experiência
+- Em vídeo em pé, as transições Respiro, Costura, Encontro e Compromisso cobrem o quadro todo, sem trocar medidas à mão. Em vídeo deitado, nada muda.
+
+### Mudanças técnicas
+- As quatro transições escritas à mão seguem o tamanho de quem as monta, como as demais. Testes no navegador e no código reprovam transição que deixe parte do quadro descoberta no corte ou que tenha medida fixa, em 16:9 e 9:16.
+
+## 2.5.0 — 2026-12-28
+
+### Mudanças de negócio
+- Peças de vídeo que mudam de nome passam a registrar o nome antigo, e um nome aposentado não volta a ser usado.
+
+### Mudanças de experiência
+- A peça de texto com contorno passa na conferência de sobreposição e contraste, com a mesma animação.
+
+### Mudanças técnicas
+- Teste compara os identificadores com a última versão lançada e reprova o que sumir sem registro.
+
+## 2.4.0 — 2026-12-26
+
+### Mudanças de negócio
+- Cena contínua para vídeo, em 2D e 3D, com animação presa à narração falada.
+- Catálogo de cena com modelos, mecanismos e gráficos prontos, que também aceitam objetos e personagem.
+
+### Mudanças de experiência
+- Documentação ganha exemplo ao vivo da cena, a página Catálogo de cena e a cena no painel de cada objeto.
+- Modelos mantêm a conclusão na tela pelo tempo de leitura e aceitam marcos tardios.
+
+### Mudanças técnicas
+- Catálogo de cena disponível no pacote, na linha de comando e no MCP; a busca por assunto ficou mais precisa.
+
+## 2.3.0 — 2026-12-25
+
+### Mudanças de negócio
+- Doze tipos de gráfico de análise, com margem de erro, dado provisório, falta de dado, tabela, teclado e uso sem JavaScript.
+
+### Mudanças de experiência
+- O gráfico simples passa a usar a mesma base, com título e tabela de valores no padrão dos demais.
+
+### Mudanças técnicas
+- Entrega dos gráficos em HTML/CSS e em React, também pela cópia sem npm.
+
+## 2.2.1 — 2026-12-24
+
+### Mudanças de experiência
+- O traço liso volta a ser o padrão do catálogo 3D e 2D, e as cores anteriores dos objetos são restauradas.
+- Páginas do site usam melhor a largura da tela; catálogos ganham colunas e voltam a aparecer em grade.
+
+### Mudanças técnicas
+- Testes lentos ganham folga de tempo para não derrubar o deploy.
+- A automação do GitHub passa a cuidar só de PR e versão, mantendo a busca de segredos.
+
+## 2.2.0 — 2026-12-24
+
+### Mudanças de negócio
+- Dez temas novos no catálogo de objetos 3D e 2D.
+- Castor, o mascote oficial, com animações de presença, sentimentos, reações e ações.
+- Uso dos objetos simplificado: um arquivo, uma etiqueta ou uma lista de parâmetros.
+
+### Mudanças de experiência
+- Catálogo 3D e 2D com índice por área, página por tema, busca e link direto para cada item.
+- Todo componente do site ganha exemplo visual funcionando.
+- Correções em tabelas ordenáveis, abas, interruptor, menu lateral e trilha de navegação.
+
+### Mudanças técnicas
+- CLI, MCP e gerador passam a ler os temas de um manifesto único.
+
+## 2.1.0 — 2026-12-24
+
+### Mudanças de negócio
+- Biblioteca de peças prontas para vídeo e catálogo de 250 objetos 3D e 250 elementos 2D animados.
+
+### Mudanças de experiência
+- Seções 3D e 2D no site, com prévia, personalização e código que roda como está.
+
+### Mudanças técnicas
+- Objetos disponíveis na linha de comando, no MCP e em cenas de vídeo.
+- Geração de versão aceita merge com texto livre e reversões.
+
+## 2.0.2 — 2026-12-24
+
+### Mudanças técnicas
+- O empacotamento passa a incluir os pacotes de motion e de tema do Pi e falha quando falta um arquivo.
+
+## 2.0.1 — 2026-12-23
+
+### Mudanças de experiência
+- Versões 1.5.1 e 1.6.0 da documentação voltam ao seletor, e versões lançadas deixam de sumir do site.
+
+## 2.0.0 — 2026-12-23
+
+### Mudanças de negócio
+- Peças prontas para telas de sistema: casca com menu, indicadores, formulários, filtros e ações em lote.
+- Ordenação de tabelas e tema claro/escuro por padrão, inclusive para sistemas sem npm.
+- Motion, temas do Pi, demandas, skills e guia do Terminal passam a ser consultáveis por agentes.
+
+### Mudanças de experiência
+- Novo visual para telas de trabalho, com contraste mais suave, controles de mesma altura e tabelas mais discretas.
+- Correções na instalação de agentes e menos falsos alertas na auditoria.
+
+### Mudanças técnicas
+- Mudança de valor de token só é aceita quando declarada e aprovada.
+- Testes e build passam para o Jenkins; o GitHub fica com verificações curtas.
+- Referência ao consumidor renomeado atualizada no repositório.
+
+## 1.6.0 — 2026-12-11
+
+### Mudanças de negócio
+- INTEIRO Motion: identidade em vídeo e motion graphics, com kit de cenas, transições e gestos.
+
+### Mudanças de experiência
+- Nova seção Motion na documentação, em português e inglês.
+
+### Mudanças técnicas
+- Demandas de componentes registradas pelos projetos consumidores, com ranking.
+- Geração e conferência automática do kit de vídeo.
+
+## 1.5.1 — 2026-11-29
+
+### Mudanças técnicas
+- Versão única em todos os pacotes, gravada pela automação de release e conferida por teste.
+
+## Detalhe original das versões 1.5.1 a 2.5.0
+
 - **Cena contínua para vídeo, em 2D e 3D** (`InteiroCena`): elementos com nome guardam posição, texto e visibilidade, e cada gesto parte de onde eles estão. Mostrar, esconder, mover, trocar texto no lugar, percorrer com a câmera e pôr um objeto do catálogo com tempo próprio. Peças que se combinam: seta de poder, pedido ou recusa, algo que viaja por um caminho, caixa, ficha, terminal, barra, contador e sinal de certo ou errado. A mesma cena roda nos dois palcos. Em Motion e vídeo › Elementos gráficos, a documentação toca o exemplo nos dois palcos, com pausa e o roteiro ao lado.
 - `InteiroFala` prende a animação à palavra dita, a partir dos arquivos de frases e palavras da narração. A legenda falada segue a voz, em 16:9 e 9:16; `legenda.html` ganha a variável `tempos` e, sem ela, continua no ritmo fixo.
 - `inteiro motion add cena-continua` (ou `cena-continua-3d`) copia o exemplo com outro id. O MCP `inteiro_get_motion` ganha a seção `scene`.
