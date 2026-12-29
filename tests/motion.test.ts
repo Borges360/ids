@@ -61,6 +61,15 @@ describe("INTEIRO Motion", () => {
     }
   });
 
+  // A cobertura do quadro nos dois formatos é conferida no navegador, em tests/browser/transicoes.spec.ts.
+  it.each(compositions.filter((file) => file.startsWith("transicao-")))("%s segue o tamanho de quem a monta, sem medida fixa", (file) => {
+    const html = readFileSync(new URL(file, compositionsDir), "utf8").replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "");
+    // As peças geradas se ajustam em InteiroPecas.montar; as escritas à mão, no CSS da raiz.
+    if (!html.includes("InteiroPecas.montar(")) expect(html).toMatch(/#root \{[^}]*width: 100% !important; height: 100% !important;/);
+    const corpo = html.replace(/ data-(?:width|height)="\d+"| data-composition-variables='[^']*'|[xy]Percent: -?\d+/g, "");
+    expect(corpo.match(/\b\d{3,}\b(?!%).{0,12}/g) ?? [], "medida em px que só serve num formato").toEqual([]);
+  });
+
   it("o reel usa no máximo um laranja: o encerramento com ação", () => {
     const index = read("packages/motion/hyperframes/index.html");
     expect(index).not.toContain("transicao-compromisso.html");

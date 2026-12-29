@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Mudanças de experiência
+- Em vídeo em pé, as transições Respiro, Costura, Encontro e Compromisso cobrem o quadro todo, sem trocar medidas à mão. Em vídeo deitado, nada muda.
+
+### Mudanças técnicas
+- As quatro transições escritas à mão seguem o tamanho de quem as monta, como as demais. Testes no navegador e no código reprovam transição que deixe parte do quadro descoberta no corte ou que tenha medida fixa, em 16:9 e 9:16.
+
 ## 2.5.0 — 2026-12-28
 
 ### Mudanças de negócio
