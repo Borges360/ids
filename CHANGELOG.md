@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.5.1 — 2026-12-29
+
 ### Mudanças de experiência
 - Em vídeo em pé, as transições Respiro, Costura, Encontro e Compromisso cobrem o quadro todo, sem trocar medidas à mão. Em vídeo deitado, nada muda.
 
