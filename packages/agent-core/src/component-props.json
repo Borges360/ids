@@ -803,6 +803,49 @@
       "type": "boolean | undefined"
     }
   ],
+  "confidenceFrom": [],
+  "Reading": [
+    {
+      "name": "conclusion",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "sources",
+      "required": true,
+      "type": "{ agree: number; total: number; }"
+    },
+    {
+      "name": "level",
+      "required": false,
+      "type": "Confidence | undefined"
+    },
+    {
+      "name": "previous",
+      "required": false,
+      "type": "{ conclusion: string; changed: string; } | undefined"
+    },
+    {
+      "name": "unknown",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "actions",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "onDisagree",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "(Partial<Record<\"previous\" | \"changed\" | \"unknown\" | \"disagree\", string>> & { confidence?: ((level: Confidence, agree: number, total: number) => string) | undefined; }) | undefined"
+    }
+  ],
   "Failure": [
     {
       "name": "title",
@@ -926,6 +969,11 @@
       "name": "data",
       "required": true,
       "type": "ChartPoint[]"
+    },
+    {
+      "name": "mechanismLabel",
+      "required": false,
+      "type": "string | undefined"
     }
   ],
   "MasterDetailTemplate": [

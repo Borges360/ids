@@ -14,6 +14,9 @@
 - Lançar versão passa a ter aprovação: um pedido de integração leva a `develop` para a release antes de a versão existir, e a versão publicada sai sempre da `main`.
 - Um número calculado pode mostrar a conta por trás dele: a pessoa abre “Como foi calculado” e vê as parcelas, o total e o que ficou de fora.
 - Quando uma ação falha de novo, a tela diz se o que a pessoa escreveu está guardado e oferece baixar uma cópia. Com o texto em risco, a cópia vem primeiro.
+- Uma conclusão do sistema mostra quantas fontes concordam, o que a fez mudar e o que falta saber, e a pessoa pode discordar.
+- A identidade passa a ter oito leis, um manifesto, sete tensões aprovadas e uma prática sugerida para cada tensão. As práticas são sugestões: cada produto decide se usa.
+- O INTEIRO não tem um traço de ilustração próprio, e nenhum projeto é obrigado a usar ilustração.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -23,6 +26,8 @@
 - No diálogo em pé, a fala não encosta mais nas pessoas. O livro fechado aparece de frente, com o título legível.
 - Novo exemplo completo: um short que explica por que a placa de vídeo esquenta.
 - Na documentação, a página de feedback mostra a primeira e a segunda falha de verdade, e a borda da falha passa de violeta para vermelha.
+- No kit de vídeo, o traço “inteiro” passa a se chamar “castor”. O desenho é o mesmo, e vídeos feitos com o nome antigo continuam iguais.
+- A página de princípios mostra um exemplo de desfazer que funciona.
 
 ### Mudanças técnicas
 - Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
@@ -36,6 +41,8 @@
 - Automação de versão no GitHub Actions passa ao fluxo com aprovação, com fechamento automático do changelog e branches `ajuste/` e `retorno/`.
 - `@inteiro/react` ganha `Mechanism`, e cada item de `metrics` do `DashboardTemplate` aceita `mechanism`, opcional. Quem já usa o painel não muda nada.
 - `@inteiro/react` ganha `Failure`. Durante a nova tentativa, o botão usa `aria-disabled`, para não perder o foco do teclado.
+- `@inteiro/react` ganha `Reading` e `confidenceFrom`, e o `DashboardTemplate` aceita `mechanismLabel`, para o gatilho em outro idioma.
+- Os agentes recebem as oito leis, o manifesto e as práticas nas diretrizes, e `@inteiro/motion` exporta `tracoAtual`, que traduz o nome antigo do traço.
 
 ## 2.5.1 — 2026-12-29
 

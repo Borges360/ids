@@ -2,7 +2,7 @@
 // Cada forma grande com contorno guarda uma marca no SVG; no fim do quadro a marca vira o acabamento. Assim o texto desenhado depois ainda pode limpar o lugar dele.
 (function (g) {
   "use strict";
-  const { lim, ac } = g.InteiroPaleta.tempo, NOMES = ["inteiro"], MARCA = /\u0001(\d+)\u0002/g, n = (v) => +v.toFixed(1);
+  const { lim, ac } = g.InteiroPaleta.tempo, NOMES = ["castor"], MARCA = /\u0001(\d+)\u0002/g, n = (v) => +v.toFixed(1);
   // Preenchimentos claros o bastante para receber tinta escura em qualquer tema.
   const CLARAS = new Set(["branco", "papel", "suave", "metal", "ouro", "destaque", "azul", "madeira"]);
 

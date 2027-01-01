@@ -2357,7 +2357,7 @@
         {
           "id": "traco",
           "type": "string",
-          "label": "Traço: inteiro, linha, gravura, liso… (vazio = padrão do objeto)",
+          "label": "Traço: castor, linha, gravura, liso… (vazio = padrão do objeto)",
           "default": ""
         },
         {
@@ -4266,7 +4266,7 @@
         {
           "id": "traco",
           "type": "string",
-          "label": "Traço: inteiro, linha, gravura, liso… (vazio = padrão do objeto)",
+          "label": "Traço: castor, linha, gravura, liso… (vazio = padrão do objeto)",
           "default": ""
         },
         {

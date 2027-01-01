@@ -151,11 +151,14 @@ export function DashboardTemplate({
   title,
   metrics,
   data,
+  mechanismLabel,
 }: {
   title: string;
   /** `mechanism` abre a conta do valor. Só em valor calculado, previsto ou comparado. */
   metrics: { label: string; value: string; mechanism?: MechanismRow[] }[];
   data: ChartPoint[];
+  /** Texto do gatilho em outro idioma. Sem ele, vale “Como foi calculado”. */
+  mechanismLabel?: string | undefined;
 }) {
   return h(PageTemplate, {
     title,
@@ -170,7 +173,8 @@ export function DashboardTemplate({
             Card,
             { key: m.label, title: m.label },
             h("p", { className: "in-voice-machine" }, m.value),
-            m.mechanism && h(Mechanism, { rows: m.mechanism }),
+            m.mechanism &&
+              h(Mechanism, { rows: m.mechanism, label: mechanismLabel }),
           ),
         ),
       ),

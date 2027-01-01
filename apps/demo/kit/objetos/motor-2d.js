@@ -42,7 +42,7 @@
   }
 
   /** Traço de cada item: o pedido ou o padrão. Todos nascem no estúdio; o castor cuida dos próprios traços. "liso" é o nome antigo de "contorno". */
-  const qualTraco = (id, op) => { const v = op.traco === "liso" ? "contorno" : op.traco || "estudio"; if (v !== "estudio" && v !== "contorno" && !id.startsWith("2d-castor-") && !g.InteiroTraco2D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco2D.nomes.join(", ")}, estudio, contorno.`); return v; };
+  const qualTraco = (id, op) => { const v = op.traco === "liso" ? "contorno" : op.traco === "inteiro" ? "castor" : op.traco || "estudio"; if (v !== "estudio" && v !== "contorno" && !id.startsWith("2d-castor-") && !g.InteiroTraco2D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: ${g.InteiroTraco2D.nomes.join(", ")}, estudio, contorno.`); return v; };
   /** Cria um elemento. opcoes: tema, traco, cores, texto, valor, proporcao, fundo, velocidade, imagemA, imagemB. */
   function criar(id, opcoes) {
     const def = registro[id]; if (!def) throw erro(`"${id}" não existe. Consulte InteiroObjetos2D.ids().`);

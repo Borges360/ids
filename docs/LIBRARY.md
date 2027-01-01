@@ -873,6 +873,30 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## Reading
+
+Categoria: data.
+
+```tsx
+import { Reading } from "@inteiro/react";
+<Reading conclusion="A causa provável é o último deploy." sources={{agree:2,total:3}} previous={{conclusion:"A suspeita era a rede",changed:"Chegou o log do deploy"}} unknown="Se o banco ficou lento" onDisagree={contestar} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| conclusion | sim | `string` |
+| sources | sim | `{ agree: number; total: number; }` |
+| level | não | `Confidence \| undefined` |
+| previous | não | `{ conclusion: string; changed: string; } \| undefined` |
+| unknown | não | `string \| undefined` |
+| actions | não | `ReactNode` |
+| onDisagree | não | `(() => void) \| undefined` |
+| labels | não | `(Partial<Record<"previous" \| "changed" \| "unknown" \| "disagree", string>> & { confidence?: ((level: Confidence, agree: number, total: number) => string) \| undefined; }) \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## DataTable
 
 Categoria: data.
@@ -1444,6 +1468,7 @@ import { DashboardTemplate } from "@inteiro/react";
 | title | sim | `string` |
 | metrics | sim | `{ label: string; value: string; mechanism?: MechanismRow[] \| undefined; }[]` |
 | data | sim | `ChartPoint[]` |
+| mechanismLabel | não | `string \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 

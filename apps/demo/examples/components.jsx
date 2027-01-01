@@ -277,7 +277,7 @@ export const examples = {
   ),
   LoginTemplate: ({ t }) => <I.LoginTemplate title={t("Entrar", "Sign in")} onSubmit={async () => {}} />,
   DashboardTemplate: ({ t }) => (
-    <I.DashboardTemplate title={t("Operação", "Operations")}
+    <I.DashboardTemplate title={t("Operação", "Operations")} mechanismLabel={t("Como foi calculado", "How it was calculated")}
       metrics={[
         { label: t("Latência p95", "p95 latency"), value: "18 ms", mechanism: [
           { label: t("Comparado com", "Compared with"), value: t("20,5 ms nas 24h anteriores", "20.5 ms in the previous 24h") },
@@ -301,6 +301,27 @@ export const examples = {
         note={t("Só entram contas já cadastradas.", "Only bills already registered are included.")} />
     </div>
   ),
+  Reading: ({ t }) => (
+    <I.Reading conclusion={t("A causa provável é o último deploy.", "The likely cause is the last deploy.")}
+      sources={{ agree: 2, total: 3 }}
+      previous={{ conclusion: t("A suspeita era a rede", "The network was the suspect"), changed: t("Chegou o log do deploy", "The deploy log arrived") }}
+      unknown={t("Se o banco ficou lento", "Whether the database slowed down")}
+      actions={<I.Button variant="secondary">{t("Ver as fontes", "See the sources")}</I.Button>}
+      onDisagree={() => {}}
+      labels={t({}, {
+        previous: "Before", changed: "What changed", unknown: "Still unknown", disagree: "Disagree",
+        confidence: (level, agree, total) => `${{ low: "Low", medium: "Medium", high: "High" }[level]} confidence: ${agree} of ${total} ${total === 1 ? "source" : "sources"}`,
+      })} />
+  ),
+  // Prática sugerida, não componente: aparece só na página de princípios.
+  Undo: ({ t }) => {
+    const [archived, setArchived] = useState(true);
+    return (
+      <I.Alert severity={archived ? "success" : "info"} title={archived ? t("Rascunho arquivado.", "Draft archived.") : t("O rascunho voltou para a lista.", "The draft is back in the list.")}>
+        <I.Button variant="secondary" onClick={() => setArchived(!archived)}>{archived ? t("Desfazer", "Undo") : t("Arquivar", "Archive")}</I.Button>
+      </I.Alert>
+    );
+  },
   Failure: ({ t }) => {
     const [attempts, setAttempts] = useState(1);
     return (

@@ -175,7 +175,7 @@ const transicoes = [
 ];
 
 const opcional = (id, label) => texto(id, `${label} (vazio = padrão do objeto)`, "");
-const doCatalogo = (exemplo) => [texto("objeto", "Id do catálogo", exemplo, 80), opcional("texto", "Texto"), opcional("valor", "Número"), opcao("tema", "Tema", "papel", [["papel", "Papel"], ["noite", "Noite"], ["violeta", "Violeta"]]), opcional("traco", "Traço: inteiro, linha, gravura, liso…"),
+const doCatalogo = (exemplo) => [texto("objeto", "Id do catálogo", exemplo, 80), opcional("texto", "Texto"), opcional("valor", "Número"), opcao("tema", "Tema", "papel", [["papel", "Papel"], ["noite", "Noite"], ["violeta", "Violeta"]]), opcional("traco", "Traço: castor, linha, gravura, liso…"),
   texto("cores", "Cores: papel:cor; papel:cor", ""), sim("fundo", "Fundo do tema (desligue para sobrepor)", true), num("velocidade", "Velocidade", 1, 0.1, 5), sim("repetir", "Repetir até o fim da cena", false), texto("imagemA", "Imagem A (transições)", ""), texto("imagemB", "Imagem B (transições)", "")];
 const objetosDoCatalogo = [
   { id: "objeto-3d", segundos: 4, descricao: "Um objeto 3D do catálogo, animado.", quando: "Mostrar uma coisa: peça, ferramenta, símbolo ou cenário.", limites: "Um objeto por cena; para usar outro, copie a composição com outro id.",

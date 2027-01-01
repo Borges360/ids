@@ -343,6 +343,10 @@ Fonte: `deep-research-report.md` — INTEIRO — Identity Design System pessoal,
 | `layout.grid.columns` | Expansão 1.2 / Biblioteca e interoperabilidade | extension |
 | `chart.density.compact` | Expansão 1.2 / Biblioteca e interoperabilidade | extension |
 
+## Identidade
+
+Extensões ao documento mestre, aprovadas pelo dono da identidade em 01/01/2027: leis 6 a 8 (mecanismo, emoção e humor), ausência de traço de ilustração próprio, ampliação da lei 2 para o cuidado, manifesto, sete tensões e práticas sugeridas.
+
 ## Extensões e derivados
 
 As 22 extensões da versão 1.2 foram implementadas a partir do relatório de expansão de 18/10/2026: dimensões de avatar, dialog e gráficos, aliases de espaço/conteúdo/estados, elevação de card, iconografia de alertas e camada de tooltip. Consulte EXPANSION.md para a matriz completa de recomendações.

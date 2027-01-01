@@ -5,11 +5,11 @@
 //
 // Dois usos:
 //   InteiroObjetos3D.criar("3d-castor-acenar", { traco: "nanquim" })   como qualquer item do catálogo
-//   const castor = CastorInteiro(elemento, { traco: "inteiro", animacao: "parado", fundo: "papel" })   um castor vivo na página:
+//   const castor = CastorInteiro(elemento, { traco: "castor", animacao: "parado", fundo: "papel" })   um castor vivo na página:
 //     animar(nome), tracar(nome), girar(radianos), boca(0 a 1), quadro(nome, t), tocar(), pausar(), imagem(), destruir()
 (function (raiz) {
 'use strict';
-var P = raiz.InteiroCastorPoses, T = raiz.THREE, TRACOS = P.TRACOS, ANIMACOES = P.ANIMACOES, lim = P.lim, suave = P.suave;
+var P = raiz.InteiroCastorPoses, T = raiz.THREE, TRACOS = P.TRACOS, qualTraco = P.qualTraco, ANIMACOES = P.ANIMACOES, lim = P.lim, suave = P.suave;
 
 var FS = `precision highp float;
 uniform sampler2D tA,tB;uniform vec2 R;uniform float K,time,S0,S1,W,uT;uniform vec4 c0,c1;uniform vec3 ORA,VIO,SOM;varying vec2 vUv;
@@ -201,10 +201,10 @@ var anim = ANIMACOES[op.animacao] ? op.animacao : 'parado', t0 = null, atual = n
 function laco(ms) { id = raiz.requestAnimationFrame(laco); if (!vivo || ms - ult < 28) return; var dt = Math.min(.06, (ms - ult) / 1000); ult = ms; if (t0 === null) t0 = ms; var t = (ms - t0) / 1000, p = pose(anim, t);
   if (!atual) atual = p; else { var k = 1 - Math.exp(-dt * 16); atual.itens = p.itens; for (var n in p) if (n !== 'itens') for (var i = 0; i < p[n].length; i++) atual[n][i] += (p[n][i] - atual[n][i]) * k; }
   U.time.value = ms / 1000; U.W.value = Math.min(1, U.W.value + dt / .9); f.aplica(atual, ms / 1000); tr.desenha(f); }
-var traco = TRACOS[op.traco] ? op.traco : 'inteiro'; U.S0.value = U.S1.value = TRACOS[traco].n;
+var traco = TRACOS[qualTraco(op.traco)] ? qualTraco(op.traco) : 'castor'; U.S0.value = U.S1.value = TRACOS[traco].n;
 var api = {
   animar: function (n) { if (!ANIMACOES[n]) throw new Error('Animação desconhecida: ' + n); anim = n; t0 = null; vivo = true; return api; },
-  tracar: function (n, direto) { if (!TRACOS[n]) throw new Error('Traço desconhecido: ' + n); if (n !== traco || direto) { U.S0.value = direto ? TRACOS[n].n : TRACOS[traco].n; U.S1.value = TRACOS[n].n; U.W.value = direto ? 1 : 0; traco = n; } return api; },
+  tracar: function (n, direto) { n = qualTraco(n); if (!TRACOS[n]) throw new Error('Traço desconhecido: ' + n); if (n !== traco || direto) { U.S0.value = direto ? TRACOS[n].n : TRACOS[traco].n; U.S1.value = TRACOS[n].n; U.W.value = direto ? 1 : 0; traco = n; } return api; },
   girar: function (a) { if (a === undefined) return f.giro; f.giro = a; return api; },
   boca: function (v) { f.boca = v; return api; },
   quadro: function (n, t) { vivo = false; U.W.value = 1; U.S0.value = U.S1.value; U.time.value = t; f.aplica(pose(n || anim, t), t); tr.desenha(f); atual = null; return api; },
@@ -221,7 +221,7 @@ CastorInteiro.TRACOS = TRACOS; CastorInteiro.ANIMACOES = ANIMACOES; raiz.CastorI
 var R = null, TR = null, cor = null;
 /** Item no formato do motor 3D. ajuste(pose, t) muda a pose antes de desenhar e devolve o deslocamento lateral. No papel, o fundo é o do próprio traço; nos outros temas, o castor é recortado sobre a cor do tema. */
 function item(id, anim, op, ajuste) {
-  var CP = raiz.InteiroPaleta.temas.papel, C = raiz.InteiroPaleta.paleta(op.tema, op.cores), traco = op.traco || 'inteiro', graus = op.giro === undefined || op.giro === '' ? -17 : Number(op.giro), v = Number(op.velocidade) || 1, num = function (x) { return x === undefined || x === '' ? undefined : Number(x); };
+  var CP = raiz.InteiroPaleta.temas.papel, C = raiz.InteiroPaleta.paleta(op.tema, op.cores), traco = qualTraco(op.traco), graus = op.giro === undefined || op.giro === '' ? -17 : Number(op.giro), v = Number(op.velocidade) || 1, num = function (x) { return x === undefined || x === '' ? undefined : Number(x); };
   if (!TRACOS[traco]) throw new Error('INTEIRO Castor: o traço "' + traco + '" não existe. Opções: ' + Object.keys(TRACOS).join(', ') + '.');
   var f = figura(graus * Math.PI / 180), papel = (op.tema || 'papel') === 'papel' && !(op.cores && op.cores.fundo);
   var o = { id: id, raiz: f.raiz, giro: graus, continuo: !ajuste, duracao: (ajuste ? 4 : ANIMACOES[anim].dur) / v, k: { op: op, C: C, padroes: {}, usadas: new Set(['destaque', 'principal']) }, pronto: Promise.resolve() };
