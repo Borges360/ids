@@ -8,7 +8,7 @@
     const arco = (R, r, a, b) => { const s = new T.Shape(); s.absarc(0, 0, R, a, b, false); if (r) s.absarc(0, 0, r, b, a, true); else s.lineTo(0, 0); s.closePath(); return s; };
     const m = {
       ret, arco,
-      /** Base escura do cenário, como na referência. */ base: (w = 7.4, d = 3, y = -0.16) => k.b(w, 0.3, d, "base", 0, y, 0),
+      /** Base escura, só no traço de contorno: no estúdio, o chão é do cenário. */ base: (w = 7.4, d = 3, y = -0.16) => (k.estudio ? k.g(0, y, 0) : k.b(w, 0.3, d, "base", 0, y, 0)),
       /** Placa com cantos redondos. */ placa: (w, h, d, c, x, y, z, p, r = 0.18, f) => k.e(ret(w, h, r), d, c, x, y, z, p, f),
       /** Placa com texto na frente. */ cartaz: (s, w, h, x, y, z, p, o) => { o = o || {}; const q = k.g(x, y, z, p); q.corpo = m.placa(w, h, o.d || 0.22, o.c || "papel", 0, 0, 0, q, o.r); q.texto = k.x(s, w * 0.9, h * 0.8, 0, 0, (o.d || 0.22) / 2 + 0.05, q, o); return q; },
       seta: (L, h, d, c, x, y, z, p) => k.e([[-L / 2, -h / 4], [L / 2 - h * 0.7, -h / 4], [L / 2 - h * 0.7, -h / 2], [L / 2, 0], [L / 2 - h * 0.7, h / 2], [L / 2 - h * 0.7, h / 4], [-L / 2, h / 4]], d, c, x, y, z, p),
@@ -22,12 +22,23 @@
       /** Livro aberto, deitado e inclinado para a câmera. */ aberto: (x, y, z, p, c = "principal") => { const q = k.g(x, y, z, p); q.rotation.x = -0.95; q.capa = k.b(4.7, 3, 0.1, c, 0, 0, -0.14, q); [-1, 1].forEach((s) => { const f = k.b(2.2, 2.75, 0.2, "branco", s * 1.13, 0, 0.02, q); f.rotation.y = -s * 0.07; k.linhas(7, 1.6, 2.1, s * 1.13, 0, 0.18, q, "metal"); }); q.vira = k.g(0, 0, 0.18, q); k.b(2.15, 2.7, 0.03, "branco", 1.1, 0, 0, q.vira, 0.03); k.linhas(7, 1.6, 2.1, 1.13, 0, 0.055, q.vira, "metal"); return q; },
       balao: (w, h, c, x, y, z, p, lado = -1) => { const q = k.g(x, y, z, p); q.corpo = m.placa(w, h, 0.3, c, 0, 0, 0, q, 0.32); q.ponta = k.e([[-0.28, 0.12], [0.34, 0.12], [-0.34 * -lado, -0.62]], 0.24, c, lado * w * 0.26, -h / 2, 0, q); k.pl(0.52, 0.12, c, lado * w * 0.26 + 0.03, -h / 2 + 0.04, 0.17, q); return q; },
       pessoa: (x, y, z, p, o) => {
-        o = o || {}; const q = k.g(x, y, z, p), pele = o.pele || "papel", roupa = o.roupa || "principal", alt = o.alt || 1; q.scale.setScalar(alt);
+        // o.quem: id do elenco (pele, cabelo e roupa dele); sem quem, o primeiro. roupa e cabelo explícitos continuam valendo.
+        const E = g.InteiroElenco, id = (o && o.quem) || E.nomes[0], e = E.pessoas[id] || E.pessoas[E.nomes[0]], { gente } = g.InteiroPaleta;
+        o = o || {}; const q = k.g(x, y, z, p), pele = o.pele && o.pele !== "papel" ? o.pele : gente.pele[e.pele], roupa = o.roupa || (e.escura ? `${e.roupa}-sombra` : e.roupa), pelo = o.cabelo || gente.cabelo[e.cabelo], alt = o.alt || 1; q.scale.setScalar(alt);
         q.pernas = [-0.3, 0.3].map((s) => { const j = k.g(s, 1.35, 0, q); k.c(0.2, 0.2, 1.2, o.calca || "corpo", 0, -0.65, 0, j); k.b(0.38, 0.22, 0.6, "base", 0, -1.25, 0.1, j); return j; });
         q.corpo = k.g(0, 1.35, 0, q); q.tronco = k.c(0.45, 0.66, 1.35, roupa, 0, 0.65, 0, q.corpo); q.cab = k.g(0, 1.45, 0, q.corpo); k.s(0.6, pele, 0, 0.52, 0, q.cab);
+        [-0.2, 0.2].forEach((s) => { k.s(0.115, "branco", s, 0.56, 0.5, q.cab, 0).scale.set(1.1, 0.9, 0.7); });
         q.olhos = [-0.2, 0.2].map((s) => k.s(0.075, "tinta", s, 0.56, 0.57, q.cab, 0)); q.boca = k.t(0.17, 0.032, "tinta", 0, 0.42, 0.56, q.cab, PI, 0); q.boca.rotation.z = PI;
         q.humor = (h) => { q.boca.rotation.z = h < 0 ? 0 : PI; q.boca.position.y = h < 0 ? 0.24 : 0.42; q.boca.scale.set(1, h === 0 ? 0.05 : 1, 1); };
-        if (o.cabelo !== false) { const cb = k.s(0.63, o.cabelo || "corpo", 0, 0.62, -0.13, q.cab); cb.scale.set(1.02, 0.94, 0.94); }
+        if (o.cabelo !== false) {
+          const bola = (r, x, y, z, c = pelo) => k.s(r, c, x, y, z, q.cab), calota = (r, y, c = pelo) => { const v = bola(r, 0, y, -0.13, c); v.scale.set(1.02, 0.94, 0.94); return v; };
+          if (e.penteado === "cachos") { calota(0.62, 0.62); [[0.54, 0.76, -0.1, 0.3], [0.6, 0.38, -0.2, 0.27], [0.34, 1.05, 0.08, 0.28]].forEach(([a, b, c, r]) => [-1, 1].forEach((s) => bola(r, s * a, b, c))); bola(0.34, 0, 1.17, -0.02); }
+          if (e.penteado === "coque") { calota(0.63, 0.62); bola(0.28, 0, 1.33, -0.15); [-0.2, 0.2].forEach((s) => k.t(0.16, 0.025, "ouro", s, 0.56, 0.65, q.cab, null, 0)); }
+          if (e.penteado === "barba") { bola(0.46, 0, 0.13, 0.2).scale.set(1.05, 0.68, 0.75); k.b(0.34, 0.08, 0.1, pelo, 0, 0.47, 0.57, q.cab, 0.03); }
+          if (e.penteado === "rabo") { calota(0.63, 0.62); bola(0.31, 0.64, 0.88, -0.25); bola(0.25, 0.82, 0.56, -0.3); bola(0.16, 0.84, 0.28, -0.3); bola(0.12, 0.5, 1.02, -0.12, "principal"); }
+          if (e.penteado === "turbante") { calota(0.66, 0.78, e.pano).scale.set(1.02, 0.82, 0.96); bola(0.27, 0.08, 1.38, -0.05, e.pano); [-0.62, 0.62].forEach((s) => k.t(0.13, 0.025, "ouro", s, 0.24, 0.05, q.cab, null, 0)); }
+          if (e.penteado === "capuz") { calota(0.71, 0.62, roupa).position.z = -0.22; k.c(0.03, 0.42, 0.55, roupa, 0, 1.36, -0.32, q.cab); k.t(0.62, 0.09, roupa, 0, 0.55, 0.12, q.cab, null); }
+        }
         q.bracos = [-1, 1].map((s) => { const j = k.g(s * 0.52, 1.15, 0, q.corpo); k.c(0.15, 0.15, 0.95, roupa, 0, -0.45, 0, j); k.s(0.19, pele, 0, -1, 0, j); j.mao = k.g(0, -1.05, 0, j); j.rotation.z = s * 0.28; return j; });
         q.anda = (t, e = 1) => { const a = Math.sin(t * 7) * 0.5 * e; q.pernas[0].rotation.x = a; q.pernas[1].rotation.x = -a; q.bracos[0].rotation.x = -a * 0.8; q.bracos[1].rotation.x = a * 0.8; };
         q.vive = (t) => { q.corpo.scale.y = 1 + Math.sin(t * 2.2) * 0.012; const f = (t + 0.7) % 2.7; q.olhos.forEach((v) => { v.scale.y = f < 0.12 ? 0.15 : 1; }); };

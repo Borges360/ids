@@ -55,20 +55,50 @@ export const exitRatio = 0.6;
 /** Distância do gesto Assentar, em px a 1080 de altura. Sem overshoot, sem bounce. */
 export const settleDistance = Object.freeze({ text: 12, block: 24 });
 
-/** Escala tipográfica de vídeo em px, por formato. Recursive em todas. */
-export const typeScale = Object.freeze({
-  landscape: { display: 120, title: 76, heading: 52, body: 40, caption: 32, legend: 44, label: 28 },
-  portrait: { display: 104, title: 84, heading: 60, body: 46, caption: 36, legend: 54, label: 30 },
+/**
+ * Os cinco níveis de texto em vídeo, em px, por formato. Recursive em todos.
+ * O texto ocupa a largura livre dentro da faixa do nível; se nem o menor tamanho couber, a peça dá erro e pede texto mais curto.
+ * `palavras` é quanto cabe no nível; `letra` é o espaço entre letras, em em.
+ */
+export const typeLevels = Object.freeze({
+  landscape: {
+    impacto: { min: 180, max: 240, peso: 1000, entrelinha: 0.92, letra: -0.05, palavras: 2 },
+    titulo: { min: 100, max: 120, peso: 900, entrelinha: 1, letra: -0.02, palavras: 5 },
+    rotulo: { min: 48, max: 48, peso: 800, entrelinha: 1.05, letra: -0.01, palavras: 3 },
+    nota: { min: 34, max: 34, peso: 500, entrelinha: 1.25, letra: 0, palavras: 12 },
+  },
+  portrait: {
+    impacto: { min: 200, max: 280, peso: 1000, entrelinha: 0.92, letra: -0.05, palavras: 2 },
+    titulo: { min: 120, max: 140, peso: 900, entrelinha: 1, letra: -0.02, palavras: 5 },
+    legenda: { min: 96, max: 120, peso: 900, entrelinha: 1.04, letra: -0.02, palavras: 4 },
+    rotulo: { min: 60, max: 60, peso: 800, entrelinha: 1.05, letra: -0.01, palavras: 3 },
+    nota: { min: 40, max: 40, peso: 500, entrelinha: 1.25, letra: 0, palavras: 12 },
+  },
 });
 
-/** Menor texto permitido em vídeo, em px a 1080 de altura (ou de largura, no vertical). */
-export const typeFloor = 28;
+/** Entre o texto principal e o de apoio, o tamanho difere pelo menos isto. */
+export const typeContrast = 1.8;
+
+/** Menor texto permitido em vídeo, em px: o nível `nota` de cada formato. */
+export const typeFloor = Object.freeze({ landscape: 34, portrait: 40 });
+
+/**
+ * Papéis de texto das peças com dados (gráficos, tabelas, diagramas), presos aos níveis acima.
+ * Ali o texto divide espaço com o desenho: parte do papel e pode descer até o piso, nunca abaixo dele.
+ */
+export const typeScale = Object.freeze({
+  landscape: { display: 200, title: 110, heading: 76, body: 48, caption: 40, legend: 56, label: 34 },
+  portrait: { display: 220, title: 126, heading: 96, body: 60, caption: 48, legend: 108, label: 40 },
+});
 
 /**
  * Faixa do 9:16 que TikTok, Reels e Shorts deixam livre ao mesmo tempo, em fração do quadro.
  * As peças prontas põem todo o texto aqui dentro; é mais estreita que o titleSafe, que é orientação geral.
  */
 export const safeBox = Object.freeze({ portrait: { left: 0.112, right: 0.822, top: 0.151, bottom: 0.649 } });
+
+/** Faixa da legenda de impacto no 9:16, logo abaixo da área das peças. Mais embaixo, só cenário. */
+export const captionBox = Object.freeze({ portrait: { left: 0.112, right: 0.822, top: 0.66, bottom: 0.78 } });
 
 /**
  * Formatos de entrega. `titleSafe` é a fração do quadro onde texto pode ficar.
@@ -89,7 +119,20 @@ export const gestures = Object.freeze([
   { id: "tornar-real", ease: "emphasis", frames: 24, color: "color.identity.commit" },
   { id: "respirar", ease: "standard", frames: 36, color: "color.background.canvas" },
   { id: "duas-verdades", ease: "standard", frames: 36, color: null },
+  { id: "impacto", ease: "enter", frames: 9, color: null },
+  { id: "transformar", ease: "standard", frames: 24, color: null },
+  { id: "montar", ease: "enter", frames: 36, color: null },
+  { id: "empurrar", ease: "enter", frames: 15, color: null },
+  { id: "mergulhar", ease: "standard", frames: 45, color: null },
 ]);
+
+/** Impacto: de quantas vezes o tamanho vem, com quanto desfoque (px), em quantos segundos. Freia sem passar do ponto. */
+export const impact = Object.freeze({ from: 2.5, blur: 18, seconds: 0.3 });
+/** Duração padrão dos outros gestos que mexem na forma ou no lugar, em segundos. */
+export const transform = Object.freeze({ seconds: 0.8 });
+export const assemble = Object.freeze({ seconds: 1.2 });
+export const push = Object.freeze({ seconds: 0.5 });
+export const dive = Object.freeze({ seconds: 1.5 });
 
 /** Transições do kit, com duração total em quadros a 30 fps e quantas vezes podem aparecer numa peça. */
 export const transitions = Object.freeze([
@@ -119,7 +162,9 @@ export const voices = Object.freeze({
 /** Limites de acessibilidade aplicados a todo vídeo. */
 export const safety = Object.freeze({
   maxFlashesPerSecond: 3,
-  maxZoom: 1.15,
+  maxZoom: 1.15, // só para a deriva, que dura a cena inteira
+  cameraZoom: 4, // câmera que enquadra
+  diveZoom: 12, // mergulho numa parte
   minTextContrast: 4.5,
   captionCharsPerLine: 42,
   captionLines: 2,
@@ -155,7 +200,14 @@ export function runtimeTokens() {
     settleDistance: { ...settleDistance },
     voices: JSON.parse(JSON.stringify(voices)),
     safety: { ...safety },
-    type: { ...JSON.parse(JSON.stringify(typeScale)), floor: typeFloor },
+    impact: { ...impact },
+    transform: { ...transform },
+    assemble: { ...assemble },
+    push: { ...push },
+    dive: { ...dive },
+    type: Object.fromEntries(Object.keys(typeScale).map((f) => [f, { ...typeScale[f], floor: typeFloor[f], niveis: JSON.parse(JSON.stringify(typeLevels[f])) }])),
+    typeContrast,
     safeBox: JSON.parse(JSON.stringify(safeBox)),
+    captionBox: JSON.parse(JSON.stringify(captionBox)),
   };
 }

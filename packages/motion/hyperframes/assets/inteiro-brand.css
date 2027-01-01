@@ -19,6 +19,10 @@
 }
 
 :root {
+  --in-color-neutral-050: #faf8f4;
+  --in-color-neutral-100: #f4f1ea;
+  --in-color-neutral-200: #e7e2da;
+  --in-color-neutral-300: #d0c9c2;
   --in-color-background-canvas: #111218;
   --in-color-background-surface: #191b23;
   --in-color-background-raised: #22252f;

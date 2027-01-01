@@ -2,8 +2,27 @@
 
 ## Unreleased
 
+### Mudanças de negócio
+- Novo estilo de vídeo em todo o kit: seis cenários com luz, letra que se lê no celular, quinze objetos principais refeitos e um elenco de seis pessoas.
+- A cena contínua ganha gestos para dar impacto, transformar, montar, desmontar, empurrar, mergulhar, separar e cortar, e peças para dar nome a uma parte, medir, mostrar fluxo, comparar tamanhos e mostrar quantidade.
+- Objetos principais têm partes com nome: dá para apontar, tirar da frente e chegar perto de cada uma.
+- Em vídeo em pé, ficha, terminal e código aceitam até três linhas. Acima disso a cena mostra um erro que pede para dividir o conteúdo.
+- Texto que não cabe no tamanho mínimo do seu nível vira erro, em vez de letra pequena.
+
+### Mudanças de experiência
+- O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
+- Nenhum quadro fica congelado: sem gesto, a câmera ainda se move de leve.
+- Legenda de impacto para vídeo em pé, palavra a palavra, com destaque de cor.
+- Documentação ganha a página Estilo de vídeo, com os níveis de texto, os cenários, cada gesto em cinco quadros, os modelos e o elenco.
+- Novo exemplo completo: um short que explica por que a placa de vídeo esquenta.
+
 ### Mudanças técnicas
 - Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
+- Cores dos objetos saem de uma paleta única, derivada dos tokens; teste reprova cor escrita à mão nas peças de vídeo.
+- Catálogo de objetos informa `detalhe` (`completo` ou `simples`) e `partes`; o MCP descreve os gestos e as peças novas pela intenção da frase.
+- O traço padrão dos objetos passa a ser `estudio`; o anterior, `liso`, atende também por `contorno`. Nenhum id de peça mudou.
+- Transformar um elemento no instante em que outro gesto começava podia entrar em laço; a posição é lida antes do gesto.
+- Testes de contraste, destaque do objeto, quadro sem repetição e renderização idêntica. Script `motion:fotos` refaz as fotos da documentação.
 
 ## 2.5.1 — 2026-12-29
 

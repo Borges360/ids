@@ -11,7 +11,7 @@ const OPCOES_EN = {
   texto: "Replaces the object's text. Lists use the same separator as the default value (/, ; or :).",
   valor: "Replaces the number: percentage, price, amount.",
   tema: "Background and outline. noite has a light outline, for dark backgrounds.",
-  traco: "Drawing style. inteiro goes from exact engraving to loose watercolor; liso is flat color with an outline. Each item lists the ones it accepts.",
+  traco: "Drawing style. estudio, the default, has material, light and shadow; contorno is flat color with an outline (formerly liso, still accepted); inteiro goes from exact engraving to loose watercolor. Each item lists the ones it accepts.",
   cores: "Replaces palette colors by role: principal, destaque, apoio, ouro, azul, perigo, corpo, metal…",
   fundo: "false makes the background transparent, to overlay on video.",
   velocidade: "1 is the normal pace; 0.5 takes twice as long.",

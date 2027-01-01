@@ -205,8 +205,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -252,8 +288,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -308,8 +380,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -350,8 +458,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -390,8 +534,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -438,8 +618,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -479,8 +695,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -499,16 +751,19 @@
       "scripts": [
         "inteiro-fala.js",
         "inteiro-cena.js",
+        "inteiro-cena-partes.js",
         "inteiro-mecanismos.js",
         "inteiro-cena-graficos.js",
         "inteiro-modelos.js",
         "vendor/three.min.js",
         "objetos/paleta.js",
+        "objetos/elenco.js",
         "objetos/mapas.js",
         "objetos/traco-3d.js",
         "objetos/motor-3d.js",
         "objetos/modelos-3d.js",
         "objetos/modelos-tema-3d.js",
+        "objetos/principais-3d.js",
         "objetos/3d-geral.js",
         "inteiro-cena-3d.js"
       ],
@@ -530,10 +785,12 @@
       "scripts": [
         "inteiro-fala.js",
         "inteiro-cena.js",
+        "inteiro-cena-partes.js",
         "inteiro-mecanismos.js",
         "inteiro-cena-graficos.js",
         "inteiro-modelos.js",
         "objetos/paleta.js",
+        "objetos/elenco.js",
         "objetos/mapas.js",
         "objetos/traco-2d.js",
         "objetos/motor-2d.js",
@@ -541,6 +798,39 @@
         "objetos/2d-geral.js"
       ],
       "description": "Exemplo de cena contínua no palco 2D: caixas, setas de pedido, resposta e recusa, viajante, terminal, barra, contador, sinal, objeto do catálogo e câmera, tudo preso às palavras da narração. 14 s. Ponto de partida, não peça pronta: copie com outro id e reescreva a cena. O roteiro é o mesmo nos dois palcos; só dimensao e o objeto mudam.",
+      "variables": []
+    },
+    {
+      "id": "cena-placa-de-video",
+      "kind": "scene",
+      "category": "cena",
+      "file": "hyperframes/compositions/cena-placa-de-video.html",
+      "width": 1080,
+      "height": 1920,
+      "seconds": 27,
+      "dimension": "2d",
+      "objects": [
+        "3d-tecnologia-placa-de-video"
+      ],
+      "scripts": [
+        "inteiro-fala.js",
+        "inteiro-cena.js",
+        "inteiro-cena-partes.js",
+        "inteiro-mecanismos.js",
+        "inteiro-cena-graficos.js",
+        "inteiro-modelos.js",
+        "vendor/three.min.js",
+        "objetos/paleta.js",
+        "objetos/elenco.js",
+        "objetos/mapas.js",
+        "objetos/traco-3d.js",
+        "objetos/motor-3d.js",
+        "objetos/modelos-3d.js",
+        "objetos/modelos-tema-3d.js",
+        "objetos/principais-3d.js",
+        "objetos/3d-tecnologia.js"
+      ],
+      "description": "Short de exemplo, vertical, 27 s: por que a placa de vídeo esquenta. Um objeto só do começo ao fim, aberto por partes: tirar partes da frente, mergulhar, rotular, medir e fluir, com a legenda de impacto presa à narração. Copie com outro id e troque o objeto, as partes e as frases.",
       "variables": []
     },
     {
@@ -592,8 +882,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -640,8 +966,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -708,8 +1070,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -768,8 +1166,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -823,8 +1257,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -881,8 +1351,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -935,8 +1441,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -982,8 +1524,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1036,8 +1614,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1083,8 +1697,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1144,8 +1794,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1191,8 +1877,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1260,8 +1982,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1441,8 +2199,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1468,8 +2262,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1631,8 +2461,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1667,8 +2533,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1695,8 +2597,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1777,8 +2715,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1844,8 +2818,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1912,8 +2922,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -1985,8 +3031,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2053,8 +3135,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2107,8 +3225,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2174,8 +3328,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2237,8 +3427,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2317,8 +3543,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2395,8 +3657,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2469,8 +3767,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2523,8 +3857,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2584,8 +3954,160 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legenda-impacto",
+      "kind": "scene",
+      "category": "texto",
+      "file": "hyperframes/compositions/legenda-impacto.html",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 4,
+      "description": "Legenda grande, de 2 a 4 palavras por vez, com contorno e uma palavra em cor.",
+      "when": "Dar força à frase que está sendo dita, sobretudo no vertical.",
+      "limits": "De 2 a 4 palavras por bloco. Com o .words.json, cada palavra aparece quando é dita. Fica entre 66% e 78% da altura no vertical.",
+      "variables": [
+        {
+          "id": "texto",
+          "type": "string",
+          "label": "Legenda (2 a 4 palavras)",
+          "default": "Calor é o inimigo",
+          "maxLength": 60
+        },
+        {
+          "id": "destaque",
+          "type": "string",
+          "label": "Palavra em cor (vazio = a maior)",
+          "default": "Calor",
+          "maxLength": 30
+        },
+        {
+          "id": "cor",
+          "type": "enum",
+          "label": "Cor da palavra",
+          "default": "alerta",
+          "options": [
+            {
+              "value": "alerta",
+              "label": "Ouro"
+            },
+            {
+              "value": "escolha",
+              "label": "Violeta"
+            },
+            {
+              "value": "real",
+              "label": "Laranja"
+            },
+            {
+              "value": "ok",
+              "label": "Verde"
+            },
+            {
+              "value": "perigo",
+              "label": "Vermelho"
+            },
+            {
+              "value": "info",
+              "label": "Azul"
+            }
+          ]
+        },
+        {
+          "id": "palavras",
+          "type": "string",
+          "label": "Transcrição: conteúdo do .words.json (opcional)",
+          "default": ""
+        },
+        {
+          "id": "desde",
+          "type": "number",
+          "label": "Começo da cena na narração, em segundos",
+          "default": 0,
+          "min": 0,
+          "max": 7200
+        },
+        {
+          "id": "fundo",
+          "type": "boolean",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
+          "default": false
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -2815,7 +4337,7 @@
       "width": 1920,
       "height": 1080,
       "seconds": 9,
-      "description": "Duas figuras conversam; quem fala gesticula e a outra escuta.",
+      "description": "Duas figuras conversam; quem fala gesticula, a outra escuta e a fala vira legenda.",
       "when": "Pergunta e resposta com cara de gente.",
       "limits": "1 a 4 falas de até 80 letras.",
       "variables": [
@@ -2823,27 +4345,51 @@
           "id": "quemA",
           "type": "enum",
           "label": "Quem está à esquerda",
-          "default": "b",
+          "default": "cida",
           "options": [
             {
-              "value": "a",
-              "label": "Cabelo curto"
+              "value": "bia",
+              "label": "Bia, cachos"
             },
             {
-              "value": "b",
-              "label": "Coque"
+              "value": "cida",
+              "label": "Cida, coque e óculos"
             },
             {
-              "value": "c",
-              "label": "Cacheado"
+              "value": "davi",
+              "label": "Davi, raspado e barba"
             },
             {
-              "value": "d",
-              "label": "Sem cabelo, óculos"
+              "value": "lia",
+              "label": "Lia, rabo de cavalo"
+            },
+            {
+              "value": "nara",
+              "label": "Nara, turbante"
+            },
+            {
+              "value": "raul",
+              "label": "Raul, capuz (vilão)"
             },
             {
               "value": "robo",
               "label": "Robô"
+            },
+            {
+              "value": "a",
+              "label": "Antigo a (Lia)"
+            },
+            {
+              "value": "b",
+              "label": "Antigo b (Cida)"
+            },
+            {
+              "value": "c",
+              "label": "Antigo c (Bia)"
+            },
+            {
+              "value": "d",
+              "label": "Antigo d (Davi)"
             }
           ]
         },
@@ -2854,24 +4400,48 @@
           "default": "robo",
           "options": [
             {
-              "value": "a",
-              "label": "Cabelo curto"
+              "value": "bia",
+              "label": "Bia, cachos"
             },
             {
-              "value": "b",
-              "label": "Coque"
+              "value": "cida",
+              "label": "Cida, coque e óculos"
             },
             {
-              "value": "c",
-              "label": "Cacheado"
+              "value": "davi",
+              "label": "Davi, raspado e barba"
             },
             {
-              "value": "d",
-              "label": "Sem cabelo, óculos"
+              "value": "lia",
+              "label": "Lia, rabo de cavalo"
+            },
+            {
+              "value": "nara",
+              "label": "Nara, turbante"
+            },
+            {
+              "value": "raul",
+              "label": "Raul, capuz (vilão)"
             },
             {
               "value": "robo",
               "label": "Robô"
+            },
+            {
+              "value": "a",
+              "label": "Antigo a (Lia)"
+            },
+            {
+              "value": "b",
+              "label": "Antigo b (Cida)"
+            },
+            {
+              "value": "c",
+              "label": "Antigo c (Bia)"
+            },
+            {
+              "value": "d",
+              "label": "Antigo d (Davi)"
             }
           ]
         },
@@ -2879,8 +4449,12 @@
           "id": "corA",
           "type": "enum",
           "label": "Cor da esquerda",
-          "default": "menta",
+          "default": "propria",
           "options": [
+            {
+              "value": "propria",
+              "label": "Do personagem"
+            },
             {
               "value": "violeta",
               "label": "Violeta"
@@ -2907,8 +4481,12 @@
           "id": "corB",
           "type": "enum",
           "label": "Cor da direita",
-          "default": "violeta",
+          "default": "propria",
           "options": [
+            {
+              "value": "propria",
+              "label": "Do personagem"
+            },
             {
               "value": "violeta",
               "label": "Violeta"
@@ -2948,8 +4526,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3012,8 +4626,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3025,7 +4675,7 @@
       "width": 1920,
       "height": 1080,
       "seconds": 8,
-      "description": "Uma figura caminha da esquerda para a direita por etapas.",
+      "description": "Uma figura de corpo inteiro caminha da esquerda para a direita por etapas.",
       "when": "Percurso de quem aprende, compra ou usa.",
       "limits": "2 a 4 etapas de até 20 letras.",
       "variables": [
@@ -3047,27 +4697,51 @@
           "id": "variante",
           "type": "enum",
           "label": "Quem",
-          "default": "a",
+          "default": "lia",
           "options": [
             {
-              "value": "a",
-              "label": "Cabelo curto"
+              "value": "bia",
+              "label": "Bia, cachos"
             },
             {
-              "value": "b",
-              "label": "Coque"
+              "value": "cida",
+              "label": "Cida, coque e óculos"
             },
             {
-              "value": "c",
-              "label": "Cacheado"
+              "value": "davi",
+              "label": "Davi, raspado e barba"
             },
             {
-              "value": "d",
-              "label": "Sem cabelo, óculos"
+              "value": "lia",
+              "label": "Lia, rabo de cavalo"
+            },
+            {
+              "value": "nara",
+              "label": "Nara, turbante"
+            },
+            {
+              "value": "raul",
+              "label": "Raul, capuz (vilão)"
             },
             {
               "value": "robo",
               "label": "Robô"
+            },
+            {
+              "value": "a",
+              "label": "Antigo a (Lia)"
+            },
+            {
+              "value": "b",
+              "label": "Antigo b (Cida)"
+            },
+            {
+              "value": "c",
+              "label": "Antigo c (Bia)"
+            },
+            {
+              "value": "d",
+              "label": "Antigo d (Davi)"
             }
           ]
         },
@@ -3075,8 +4749,12 @@
           "id": "cor",
           "type": "enum",
           "label": "Cor da roupa",
-          "default": "violeta",
+          "default": "propria",
           "options": [
+            {
+              "value": "propria",
+              "label": "Do personagem"
+            },
             {
               "value": "violeta",
               "label": "Violeta"
@@ -3108,8 +4786,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3129,27 +4843,51 @@
           "id": "variante",
           "type": "enum",
           "label": "Quem",
-          "default": "c",
+          "default": "davi",
           "options": [
             {
-              "value": "a",
-              "label": "Cabelo curto"
+              "value": "bia",
+              "label": "Bia, cachos"
             },
             {
-              "value": "b",
-              "label": "Coque"
+              "value": "cida",
+              "label": "Cida, coque e óculos"
             },
             {
-              "value": "c",
-              "label": "Cacheado"
+              "value": "davi",
+              "label": "Davi, raspado e barba"
             },
             {
-              "value": "d",
-              "label": "Sem cabelo, óculos"
+              "value": "lia",
+              "label": "Lia, rabo de cavalo"
+            },
+            {
+              "value": "nara",
+              "label": "Nara, turbante"
+            },
+            {
+              "value": "raul",
+              "label": "Raul, capuz (vilão)"
             },
             {
               "value": "robo",
               "label": "Robô"
+            },
+            {
+              "value": "a",
+              "label": "Antigo a (Lia)"
+            },
+            {
+              "value": "b",
+              "label": "Antigo b (Cida)"
+            },
+            {
+              "value": "c",
+              "label": "Antigo c (Bia)"
+            },
+            {
+              "value": "d",
+              "label": "Antigo d (Davi)"
             }
           ]
         },
@@ -3157,23 +4895,51 @@
           "id": "expressao",
           "type": "enum",
           "label": "Expressão",
-          "default": "neutra",
+          "default": "neutro",
           "options": [
             {
-              "value": "neutra",
-              "label": "Neutra"
+              "value": "neutro",
+              "label": "Neutro"
             },
             {
-              "value": "feliz",
-              "label": "Feliz"
+              "value": "duvida",
+              "label": "Dúvida"
             },
             {
               "value": "surpresa",
               "label": "Surpresa"
             },
             {
+              "value": "alivio",
+              "label": "Alívio"
+            },
+            {
+              "value": "medo",
+              "label": "Medo"
+            },
+            {
+              "value": "raiva",
+              "label": "Raiva"
+            },
+            {
+              "value": "tristeza",
+              "label": "Tristeza"
+            },
+            {
+              "value": "orgulho",
+              "label": "Orgulho"
+            },
+            {
+              "value": "neutra",
+              "label": "Neutra (antigo)"
+            },
+            {
+              "value": "feliz",
+              "label": "Feliz (antigo)"
+            },
+            {
               "value": "preocupada",
-              "label": "Preocupada"
+              "label": "Preocupada (antigo)"
             }
           ]
         },
@@ -3181,8 +4947,12 @@
           "id": "cor",
           "type": "enum",
           "label": "Cor da roupa",
-          "default": "azul",
+          "default": "propria",
           "options": [
+            {
+              "value": "propria",
+              "label": "Do personagem"
+            },
             {
               "value": "violeta",
               "label": "Violeta"
@@ -3214,8 +4984,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3227,35 +5033,59 @@
       "width": 1920,
       "height": 1080,
       "seconds": 6,
-      "description": "Uma pessoa ou robô com ação, expressão e fala.",
+      "description": "Uma pessoa do elenco (da cintura para cima) ou o robô, com ação, expressão e fala em legenda.",
       "when": "Dar rosto a quem usa, pergunta ou decide.",
-      "limits": "Fala de até 90 letras.",
+      "limits": "Fala de até 90 letras. Balão só na ação pensar.",
       "variables": [
         {
           "id": "variante",
           "type": "enum",
           "label": "Quem",
-          "default": "a",
+          "default": "bia",
           "options": [
             {
-              "value": "a",
-              "label": "Cabelo curto"
+              "value": "bia",
+              "label": "Bia, cachos"
             },
             {
-              "value": "b",
-              "label": "Coque"
+              "value": "cida",
+              "label": "Cida, coque e óculos"
             },
             {
-              "value": "c",
-              "label": "Cacheado"
+              "value": "davi",
+              "label": "Davi, raspado e barba"
             },
             {
-              "value": "d",
-              "label": "Sem cabelo, óculos"
+              "value": "lia",
+              "label": "Lia, rabo de cavalo"
+            },
+            {
+              "value": "nara",
+              "label": "Nara, turbante"
+            },
+            {
+              "value": "raul",
+              "label": "Raul, capuz (vilão)"
             },
             {
               "value": "robo",
               "label": "Robô"
+            },
+            {
+              "value": "a",
+              "label": "Antigo a (Lia)"
+            },
+            {
+              "value": "b",
+              "label": "Antigo b (Cida)"
+            },
+            {
+              "value": "c",
+              "label": "Antigo c (Bia)"
+            },
+            {
+              "value": "d",
+              "label": "Antigo d (Davi)"
             }
           ]
         },
@@ -3283,7 +5113,7 @@
             },
             {
               "value": "pensar",
-              "label": "Pensar"
+              "label": "Pensar (com balão)"
             },
             {
               "value": "falar",
@@ -3292,6 +5122,14 @@
             {
               "value": "comemorar",
               "label": "Comemorar"
+            },
+            {
+              "value": "recusar",
+              "label": "Recusar"
+            },
+            {
+              "value": "cobrir",
+              "label": "Cobrir a boca"
             }
           ]
         },
@@ -3299,23 +5137,51 @@
           "id": "expressao",
           "type": "enum",
           "label": "Expressão",
-          "default": "feliz",
+          "default": "orgulho",
           "options": [
             {
-              "value": "neutra",
-              "label": "Neutra"
+              "value": "neutro",
+              "label": "Neutro"
             },
             {
-              "value": "feliz",
-              "label": "Feliz"
+              "value": "duvida",
+              "label": "Dúvida"
             },
             {
               "value": "surpresa",
               "label": "Surpresa"
             },
             {
+              "value": "alivio",
+              "label": "Alívio"
+            },
+            {
+              "value": "medo",
+              "label": "Medo"
+            },
+            {
+              "value": "raiva",
+              "label": "Raiva"
+            },
+            {
+              "value": "tristeza",
+              "label": "Tristeza"
+            },
+            {
+              "value": "orgulho",
+              "label": "Orgulho"
+            },
+            {
+              "value": "neutra",
+              "label": "Neutra (antigo)"
+            },
+            {
+              "value": "feliz",
+              "label": "Feliz (antigo)"
+            },
+            {
               "value": "preocupada",
-              "label": "Preocupada"
+              "label": "Preocupada (antigo)"
             }
           ]
         },
@@ -3323,8 +5189,12 @@
           "id": "cor",
           "type": "enum",
           "label": "Cor da roupa",
-          "default": "violeta",
+          "default": "propria",
           "options": [
+            {
+              "value": "propria",
+              "label": "Do personagem"
+            },
             {
               "value": "violeta",
               "label": "Violeta"
@@ -3350,7 +5220,7 @@
         {
           "id": "fala",
           "type": "string",
-          "label": "Fala (vazio = sem balão)",
+          "label": "Fala em legenda (vazio = sem fala)",
           "default": "Oi! Vamos ver como isso funciona.",
           "maxLength": 90
         },
@@ -3375,10 +5245,70 @@
           ]
         },
         {
+          "id": "pensamento",
+          "type": "enum",
+          "label": "Figura no balão (ação pensar)",
+          "default": "duvida",
+          "options": [
+            {
+              "value": "duvida",
+              "label": "Dúvida"
+            },
+            {
+              "value": "ideia",
+              "label": "Ideia"
+            },
+            {
+              "value": "alerta",
+              "label": "Alerta"
+            },
+            {
+              "value": "coracao",
+              "label": "Coração"
+            }
+          ]
+        },
+        {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3575,8 +5505,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3609,8 +5575,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3652,8 +5654,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },
@@ -3693,8 +5731,44 @@
         {
           "id": "fundo",
           "type": "boolean",
-          "label": "Fundo Obsidian (desligue para sobrepor)",
+          "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",
           "default": true
+        },
+        {
+          "id": "cenario",
+          "type": "enum",
+          "label": "Cenário",
+          "default": "estudio",
+          "options": [
+            {
+              "value": "estudio",
+              "label": "Estúdio"
+            },
+            {
+              "value": "bancada",
+              "label": "Bancada"
+            },
+            {
+              "value": "sala-de-maquinas",
+              "label": "Sala de máquinas"
+            },
+            {
+              "value": "grade-tecnica",
+              "label": "Grade técnica"
+            },
+            {
+              "value": "papel",
+              "label": "Papel (claro)"
+            },
+            {
+              "value": "palco",
+              "label": "Palco"
+            },
+            {
+              "value": "chapado",
+              "label": "Uma cor só"
+            }
+          ]
         }
       ]
     },

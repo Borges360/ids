@@ -79,6 +79,50 @@
     return at + d + each * Math.max(0, count - 1);
   }
 
+  /** Chegada que entra depressa e freia, sem passar do ponto. */
+  function freada(u) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 4); }
+
+  /** Impacto: a palavra ou o número principal vem de 2,5 vezes o tamanho, desfocado, e freia. */
+  function impacto(tl, targets, at, options) {
+    var d = opt(options, "duration", T.impact.seconds);
+    tl.fromTo(targets, { scale: opt(options, "from", T.impact.from), opacity: 0, filter: "blur(" + T.impact.blur + "px)", transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, filter: "blur(0px)", transformOrigin: "50% 50%", duration: d, ease: freada, stagger: opt(options, "stagger", 0) }, at);
+    return at + d;
+  }
+
+  /** Transformar: o novo nasce no lugar e no tamanho do antigo e vai até o seu. Os dois precisam já estar na página, em posição final. */
+  function transformar(tl, from, to, at, options) {
+    var d = opt(options, "duration", T.transform.seconds), a = gsap.utils.toArray(from)[0], b = gsap.utils.toArray(to)[0], ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), k = b.offsetWidth ? rb.width / b.offsetWidth || 1 : 1;
+    var dx = (ra.left + ra.width / 2 - rb.left - rb.width / 2) / k, dy = (ra.top + ra.height / 2 - rb.top - rb.height / 2) / k, sx = ra.width / (rb.width || 1), sy = ra.height / (rb.height || 1), o = "50% 50%";
+    tl.fromTo(a, { x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: o }, { x: -dx, y: -dy, scaleX: 1 / (sx || 1), scaleY: 1 / (sy || 1), transformOrigin: o, duration: d, ease: ease.standard }, at);
+    tl.fromTo(b, { x: dx, y: dy, scaleX: sx, scaleY: sy, transformOrigin: o }, { x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: o, duration: d, ease: ease.standard }, at);
+    tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: d * 0.34, ease: "none" }, at + d * 0.28);
+    tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: d * 0.3, ease: "none" }, at + d * 0.12);
+    return at + d;
+  }
+
+  /** Montar: as partes chegam em ordem, cada uma vinda de longe do centro. options.de: [x, y] em px. */
+  function montar(tl, parts, at, options) {
+    var d = opt(options, "duration", T.assemble.seconds), ps = gsap.utils.toArray(parts), de = opt(options, "de", [0, -90]), um = d / (1 + Math.max(0, ps.length - 1) * 0.35);
+    tl.fromTo(ps, { x: de[0], y: de[1], scale: 0.6, opacity: 0, transformOrigin: "50% 50%" }, { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: "50% 50%", duration: um, ease: freada, stagger: um * 0.35 }, at);
+    return at + d;
+  }
+
+  /** Desmontar: o contrário de montar, da última parte para a primeira. */
+  function desmontar(tl, parts, at, options) {
+    var d = opt(options, "duration", T.assemble.seconds), ps = gsap.utils.toArray(parts).reverse(), para = opt(options, "para", [0, -90]), um = d / (1 + Math.max(0, ps.length - 1) * 0.35);
+    tl.to(ps, { x: para[0], y: para[1], scale: 0.6, opacity: 0, transformOrigin: "50% 50%", duration: um, ease: ease.exit, stagger: um * 0.35 }, at);
+    return at + d;
+  }
+
+  /** Empurrar: o novo entra e leva o antigo para fora. options.lado: para onde tudo vai. */
+  function empurrar(tl, next, previous, at, options) {
+    var d = opt(options, "duration", T.push.seconds), v = { esquerda: [-1, 0], direita: [1, 0], cima: [0, -1], baixo: [0, 1] }[opt(options, "lado", "esquerda")];
+    if (!v) throw new Error("INTEIRO Motion: empurrar aceita lado esquerda, direita, cima ou baixo.");
+    tl.fromTo(next, { xPercent: -v[0] * 110, yPercent: -v[1] * 110 }, { xPercent: 0, yPercent: 0, duration: d, ease: freada }, at);
+    tl.fromTo(previous, { xPercent: 0, yPercent: 0 }, { xPercent: v[0] * 110, yPercent: v[1] * 110, duration: d, ease: freada }, at);
+    return at + d;
+  }
+
   /** Sair: uma só saída, mais curta que a entrada, acelerando. */
   function sair(tl, targets, at, options) {
     var d = opt(options, "duration", Math.round(dur.normal * T.exitRatio * 1000) / 1000);
@@ -190,6 +234,12 @@
     cor: cor,
     costurar: costurar,
     assentar: assentar,
+    impacto: impacto,
+    transformar: transformar,
+    montar: montar,
+    desmontar: desmontar,
+    empurrar: empurrar,
+    freada: freada,
     sair: sair,
     escolher: escolher,
     tornarReal: tornarReal,

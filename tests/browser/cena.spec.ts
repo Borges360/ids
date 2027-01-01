@@ -28,11 +28,15 @@ for (const dimensao of ["2d", "3d"] as const) {
       c.mostrar(["a", "b", "f", "k", "q", "t", "r", "o"], 0.2); c.mostrar(["s", "v", "n"], "f:responde"); c.viajar("p", "s", 2); c.contar("k", 90, 1); c.contar("q", 60, 1); c.linha("t", "todas", 1); c.realcar("a", 2); c.mover("b", { dy: 60 }, 3); c.camera("a", 4); c.legenda();
       (window as any).cena = c; const palco = document.querySelector("#palco")!;
       c.pintar(0); await document.fonts.load("500 40px Recursive"); await document.fonts.ready; await new Promise((ok) => setTimeout(ok, 400)); c.pintar(1);
-      return { canvas: palco.querySelectorAll("canvas").length, nos: palco.querySelectorAll("[data-in-elemento]").length, legenda: palco.textContent!.includes("Pede e responde") };
+      return { canvas: palco.querySelectorAll("canvas").length - Number((window as any).InteiroCenarios ? palco.querySelectorAll("[data-in-cenario] canvas").length : 0), nos: palco.querySelectorAll("[data-in-elemento]").length, legenda: palco.textContent!.includes("Pede e responde") };
     }, dimensao);
     expect(erros).toEqual([]);
     expect(r).toEqual({ canvas: dimensao === "3d" ? 1 : 0, nos: dimensao === "3d" ? 0 : 12, legenda: true });
-    const foto = async (t: number) => { await page.evaluate((t) => (window as any).cena.pintar(t), t); return (await page.locator("#palco").screenshot()).toString("base64"); };
+    // No 2D compara o desenho visível: com a câmera em movimento contínuo, a foto varia em pixels de suavização ao saltar no tempo.
+    const foto = async (t: number) => {
+      const desenho = await page.evaluate((t) => { (window as any).cena.pintar(t); const k = document.querySelector("#palco")!.cloneNode(true) as HTMLElement; k.querySelectorAll<HTMLElement>("*").forEach((n) => { if (n.style.visibility === "hidden" || n.style.display === "none" || n.getAttribute("opacity") === "0") n.replaceWith("oculto"); }); return k.innerHTML; }, t);
+      return dimensao === "2d" ? desenho : (await page.locator("#palco").screenshot()).toString("base64");
+    };
     const ts = [0.3, 1.6, 2.4, 3.3, 4.5], frio: string[] = [];
     for (const t of ts) frio.push(await foto(t));
     expect(new Set(frio).size).toBe(ts.length);

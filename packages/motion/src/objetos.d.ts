@@ -3,7 +3,7 @@ export type GrupoDeTema = "trabalho" | "ciencias" | "mundo" | "mascote";
 export type TemaDeObjeto =
   | "geral" | "escrita" | "mercado" | "tecnologia" | "seguranca" | "matematica" | "fisica"
   | "quimica" | "biologia" | "corpo" | "astronomia" | "ambiente" | "geografia" | "historia" | "castor";
-export type TracoDeObjeto = "inteiro" | "linha" | "nanquim" | "esboco" | "gravura" | "hachura" | "relevo" | "pontos" | "aquarela" | "liso";
+export type TracoDeObjeto = "inteiro" | "linha" | "nanquim" | "esboco" | "gravura" | "hachura" | "relevo" | "pontos" | "aquarela" | "estudio" | "contorno" | "liso";
 export interface Objeto {
   id: string;
   dimensao: DimensaoDeObjeto;
@@ -58,7 +58,7 @@ export declare const arquivosDeObjeto: Readonly<Record<DimensaoDeObjeto, string[
 export declare function arquivosDoObjeto(objeto: Pick<Objeto, "id" | "dimensao" | "tema">): string[];
 export declare function tracosDoObjeto(objeto: Pick<Objeto, "id" | "dimensao" | "tema">): TracoDeObjeto[];
 /** Padrões de um item, como estão em objetos.catalog.json. */
-export interface PadroesDeObjeto { texto?: string; valor?: number; giro?: number; cores?: Record<string, string>; imagens?: boolean }
+export interface PadroesDeObjeto { texto?: string; valor?: number; giro?: number; cores?: Record<string, string>; imagens?: boolean; /** completo: modelo com três níveis de detalhe. simples: forma básica, com a mesma luz. */ detalhe?: "completo" | "simples"; /** Partes com nome: aceitam rotular, medir, mergulhar, separar e seta, como "placa.chip". */ partes?: string[] }
 export declare function parametrosDoObjeto(id: string, opcoes?: OpcoesDeObjeto, padroes?: PadroesDeObjeto): Array<[nome: string, valor: unknown, nota: string]>;
 export declare const opcoesDeObjeto: ReadonlyArray<{ id: keyof OpcoesDeObjeto; tipo: string; em: DimensaoDeObjeto[]; para: string }>;
 export declare const pecaDeObjeto: Readonly<Record<DimensaoDeObjeto, string>>;

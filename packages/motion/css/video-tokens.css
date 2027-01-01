@@ -17,23 +17,50 @@
   --in-video-stagger-word: 0.067s;
   --in-video-stagger-item: 0.067s;
   --in-video-stagger-line: 0.133s;
-  --in-video-type-display: 120;
-  --in-video-type-title: 76;
-  --in-video-type-heading: 52;
-  --in-video-type-body: 40;
-  --in-video-type-caption: 32;
-  --in-video-type-legend: 44;
-  --in-video-type-label: 28;
+  --in-video-type-display: 200;
+  --in-video-type-title: 110;
+  --in-video-type-heading: 76;
+  --in-video-type-body: 48;
+  --in-video-type-caption: 40;
+  --in-video-type-legend: 56;
+  --in-video-type-label: 34;
+  --in-video-impacto: 240;
+  --in-video-impacto-min: 180;
+  --in-video-impacto-peso: 1000;
+  --in-video-titulo: 120;
+  --in-video-titulo-min: 100;
+  --in-video-titulo-peso: 900;
+  --in-video-rotulo: 48;
+  --in-video-rotulo-min: 48;
+  --in-video-rotulo-peso: 800;
+  --in-video-nota: 34;
+  --in-video-nota-min: 34;
+  --in-video-nota-peso: 500;
 }
 
 [data-in-video-format="portrait"], [data-in-video-format="feed"] {
-  --in-video-type-display: 104;
-  --in-video-type-title: 84;
-  --in-video-type-heading: 60;
-  --in-video-type-body: 46;
-  --in-video-type-caption: 36;
-  --in-video-type-legend: 54;
-  --in-video-type-label: 30;
+  --in-video-type-display: 220;
+  --in-video-type-title: 126;
+  --in-video-type-heading: 96;
+  --in-video-type-body: 60;
+  --in-video-type-caption: 48;
+  --in-video-type-legend: 108;
+  --in-video-type-label: 40;
+  --in-video-impacto: 280;
+  --in-video-impacto-min: 200;
+  --in-video-impacto-peso: 1000;
+  --in-video-titulo: 140;
+  --in-video-titulo-min: 120;
+  --in-video-titulo-peso: 900;
+  --in-video-legenda: 120;
+  --in-video-legenda-min: 96;
+  --in-video-legenda-peso: 900;
+  --in-video-rotulo: 60;
+  --in-video-rotulo-min: 60;
+  --in-video-rotulo-peso: 800;
+  --in-video-nota: 40;
+  --in-video-nota-min: 40;
+  --in-video-nota-peso: 500;
 }
 
 [data-in-video-format="landscape"] {

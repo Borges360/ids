@@ -38,6 +38,7 @@
       const M = window.InteiroMotion;
       const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
       const tl = gsap.timeline({ paused: true });
+      if (window.InteiroCenarios) window.InteiroCenarios.compor(tl, "#en-fundo");
       M.costurar(tl, "#en-costura", 0.1);
       M.assentar(tl, "#en-marca", 0.3, { distance: M.tokens.settleDistance.block });
       M.assentar(tl, "#en-tese", 0.8);
