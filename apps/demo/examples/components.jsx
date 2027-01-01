@@ -278,8 +278,28 @@ export const examples = {
   LoginTemplate: ({ t }) => <I.LoginTemplate title={t("Entrar", "Sign in")} onSubmit={async () => {}} />,
   DashboardTemplate: ({ t }) => (
     <I.DashboardTemplate title={t("Operação", "Operations")}
-      metrics={[{ label: t("Entregas", "Deliveries"), value: "12" }, { label: t("Falhas", "Failures"), value: "0" }]}
+      metrics={[
+        { label: t("Latência p95", "p95 latency"), value: "18 ms", mechanism: [
+          { label: t("Comparado com", "Compared with"), value: t("20,5 ms nas 24h anteriores", "20.5 ms in the previous 24h") },
+          { label: t("Fonte", "Source"), value: t("Prometheus, a cada 1 min", "Prometheus, every 1 min") },
+        ] },
+        { label: t("Fila", "Queue"), value: "0" },
+      ]}
       data={[{ label: t("Ontem", "Yesterday"), value: 8 }, { label: t("Hoje", "Today"), value: 12 }]} />
+  ),
+  Mechanism: ({ t }) => (
+    <div className="in-kpi">
+      <span className="in-kpi__label">{t("Saldo previsto para 31/01", "Expected balance on Jan 31")}</span>
+      <p className="in-kpi__value">{t("R$ 2.140,00", "R$ 2,140.00")}</p>
+      <I.Mechanism label={t("Como foi calculado", "How it was calculated")}
+        rows={[
+          { label: t("Saldo de hoje", "Balance today"), value: t("R$ 5.340,00", "R$ 5,340.00") },
+          { label: t("Contas a pagar até 31/01", "Bills due by Jan 31"), value: t("− R$ 2.740,00", "− R$ 2,740.00") },
+          { label: t("Mercado e transporte previstos", "Expected groceries and transport"), value: t("− R$ 460,00", "− R$ 460.00") },
+        ]}
+        total={{ label: t("Saldo previsto", "Expected balance"), value: t("R$ 2.140,00", "R$ 2,140.00") }}
+        note={t("Só entram contas já cadastradas.", "Only bills already registered are included.")} />
+    </div>
   ),
   MasterDetailTemplate: ({ t }) => (
     <I.MasterDetailTemplate title={t("Projetos", "Projects")} list={<I.List items={["Inteiro", "Aurora"]} />}

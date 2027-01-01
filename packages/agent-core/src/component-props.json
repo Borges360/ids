@@ -776,6 +776,33 @@
       "type": "string | undefined"
     }
   ],
+  "Mechanism": [
+    {
+      "name": "rows",
+      "required": true,
+      "type": "MechanismRow[]"
+    },
+    {
+      "name": "total",
+      "required": false,
+      "type": "MechanismRow | undefined"
+    },
+    {
+      "name": "label",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    }
+  ],
   "PageTemplate": [
     {
       "name": "title",
@@ -846,7 +873,7 @@
     {
       "name": "metrics",
       "required": true,
-      "type": "{ label: string; value: string; }[]"
+      "type": "{ label: string; value: string; mechanism?: MechanismRow[] | undefined; }[]"
     },
     {
       "name": "data",

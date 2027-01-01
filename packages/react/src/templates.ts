@@ -18,6 +18,7 @@ import {
   type ChartPoint,
   type NavItem,
 } from "./components.ts";
+import { Mechanism, type MechanismRow } from "./identity.ts";
 
 const ShellContext = createContext(false);
 export function PageTemplate({
@@ -152,7 +153,8 @@ export function DashboardTemplate({
   data,
 }: {
   title: string;
-  metrics: { label: string; value: string }[];
+  /** `mechanism` abre a conta do valor. Só em valor calculado, previsto ou comparado. */
+  metrics: { label: string; value: string; mechanism?: MechanismRow[] }[];
   data: ChartPoint[];
 }) {
   return h(PageTemplate, {
@@ -168,6 +170,7 @@ export function DashboardTemplate({
             Card,
             { key: m.label, title: m.label },
             h("p", { className: "in-voice-machine" }, m.value),
+            m.mechanism && h(Mechanism, { rows: m.mechanism }),
           ),
         ),
       ),

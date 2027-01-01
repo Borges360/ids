@@ -827,6 +827,27 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## Mechanism
+
+Categoria: data.
+
+```tsx
+import { Mechanism } from "@inteiro/react";
+<Mechanism rows={[{label:"Contas fixas",value:"R$ 2.900"},{label:"Parcela nova",value:"R$ 250"}]} total={{label:"Previsto",value:"R$ 3.150"}} note="Não inclui viagens." />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| rows | sim | `MechanismRow[]` |
+| total | não | `MechanismRow \| undefined` |
+| label | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| defaultOpen | não | `boolean \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## DataTable
 
 Categoria: data.
@@ -1390,13 +1411,13 @@ Categoria: templates.
 
 ```tsx
 import { DashboardTemplate } from "@inteiro/react";
-<DashboardTemplate title="Operação" metrics={[{label:"Entregas",value:"12"}]} data={[{label:"Hoje",value:12}]} />
+<DashboardTemplate title="Operação" metrics={[{label:"Latência p95",value:"18 ms",mechanism:[{label:"Comparado com",value:"20,5 ms nas 24h anteriores"}]},{label:"Fila",value:"0"}]} data={[{label:"Hoje",value:12}]} />
 ```
 
 | Prop | Obrigatória | Tipo |
 |---|---|---|
 | title | sim | `string` |
-| metrics | sim | `{ label: string; value: string; }[]` |
+| metrics | sim | `{ label: string; value: string; mechanism?: MechanismRow[] \| undefined; }[]` |
 | data | sim | `ChartPoint[]` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".

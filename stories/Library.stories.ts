@@ -1,4 +1,4 @@
-import { createElement as h } from "react";
+import { createElement as h, type ReactNode } from "react";
 import {
   Button,
   TextField,
@@ -25,6 +25,7 @@ import {
   Breadcrumbs,
   InlineEdit,
   CodeBlock,
+  Mechanism,
 } from "../packages/react/src/index.ts";
 export default {
   title: "Biblioteca/Componentes",
@@ -182,5 +183,54 @@ export const Display = {
       h(Tooltip, { text: "Contexto adicional" }, "Ajuda"),
       h(Popover, { label: "Filtros" }, h(Checkbox, { label: "Apenas ativos" })),
       h(CodeBlock, null, "npm run build"),
+    ),
+};
+
+const indicator = (label: string, value: string, mechanism: ReactNode) =>
+  h(
+    "div",
+    { className: "in-kpi" },
+    h("span", { className: "in-kpi__label" }, label),
+    h("p", { className: "in-kpi__value" }, value),
+    mechanism,
+  );
+const balance = (props: Partial<Parameters<typeof Mechanism>[0]> = {}) =>
+  indicator(
+    "Saldo previsto para 31/01",
+    "R$ 2.140,00",
+    h(Mechanism, {
+      rows: [
+        { label: "Saldo de hoje", value: "R$ 5.340,00" },
+        { label: "Contas a pagar até 31/01", value: "− R$ 2.740,00" },
+        { label: "Mercado e transporte previstos", value: "− R$ 460,00" },
+      ],
+      total: { label: "Saldo previsto", value: "R$ 2.140,00" },
+      ...props,
+    }),
+  );
+/** Largura de celular, sem depender da janela do Storybook. */
+const narrow = (children: ReactNode) =>
+  h("div", { style: { maxInlineSize: 320 } }, children);
+export const MechanismClosed = { render: () => balance() };
+export const MechanismOpen = { render: () => balance({ defaultOpen: true }) };
+export const MechanismWithNote = {
+  render: () =>
+    indicator(
+      "Latência p95",
+      "18 ms",
+      h(Mechanism, {
+        defaultOpen: true,
+        rows: [
+          { label: "O que é", value: "95% das respostas levam até 18 ms" },
+          { label: "Comparado com", value: "20,5 ms nas 24h anteriores" },
+        ],
+        note: "Medido a cada minuto.",
+      }),
+    ),
+};
+export const MechanismNarrow = {
+  render: () =>
+    narrow(
+      balance({ defaultOpen: true, note: "Só entram contas já cadastradas." }),
     ),
 };

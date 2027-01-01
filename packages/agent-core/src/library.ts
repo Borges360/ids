@@ -50,6 +50,7 @@ const groups: Record<string, string[]> = {
   feedback: ["Alert", "Banner", "Toast", "Progress", "Spinner", "Skeleton"],
   navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
   data: [
+    "Mechanism",
     "DataTable",
     "Chart",
     "DotChart",
@@ -164,6 +165,8 @@ const examples: Record<string, string> = {
   Drawer:
     '<Drawer open={open} onClose={() => setOpen(false)} title="Filtros">Conteúdo</Drawer>',
   Tabs: '<Tabs label="Projeto" items={[{id:"overview",label:"Visão geral",content:<p>Resumo</p>}]} />',
+  Mechanism:
+    '<Mechanism rows={[{label:"Contas fixas",value:"R$ 2.900"},{label:"Parcela nova",value:"R$ 250"}]} total={{label:"Previsto",value:"R$ 3.150"}} note="Não inclui viagens." />',
   DataTable:
     '<DataTable caption="Projetos" rows={[{id:"1",name:"Inteiro"}]} rowKey="id" columns={[{key:"name",label:"Nome"}]} />',
   Chart:
@@ -204,7 +207,7 @@ const examples: Record<string, string> = {
     '<AppShell title="Inteiro" navigation={[{href:"/",label:"Início"}]}><h1>Projeto</h1></AppShell>',
   LoginTemplate: "<LoginTemplate onSubmit={authenticate} />",
   DashboardTemplate:
-    '<DashboardTemplate title="Operação" metrics={[{label:"Entregas",value:"12"}]} data={[{label:"Hoje",value:12}]} />',
+    '<DashboardTemplate title="Operação" metrics={[{label:"Latência p95",value:"18 ms",mechanism:[{label:"Comparado com",value:"20,5 ms nas 24h anteriores"}]},{label:"Fila",value:"0"}]} data={[{label:"Hoje",value:12}]} />',
   MasterDetailTemplate:
     '<MasterDetailTemplate title="Projetos" list={<List items={["Inteiro"]} />} detail={<Card>Detalhes</Card>} />',
   SettingsTemplate:
