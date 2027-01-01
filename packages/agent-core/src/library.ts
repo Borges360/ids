@@ -59,6 +59,7 @@ const groups: Record<string, string[]> = {
   navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
   data: [
     "Mechanism",
+    "Reading",
     "DataTable",
     "Chart",
     "DotChart",
@@ -183,6 +184,8 @@ const examples: Record<string, string> = {
     '<Alert title="Não foi possível salvar" severity="danger">Verifique a conexão.</Alert>',
   Banner: '<Banner title="Manutenção programada" />',
   Toast: '<Toast title="Alterações salvas" severity="success" />',
+  Reading:
+    '<Reading conclusion="A causa provável é o último deploy." sources={{agree:2,total:3}} previous={{conclusion:"A suspeita era a rede",changed:"Chegou o log do deploy"}} unknown="Se o banco ficou lento" onDisagree={contestar} />',
   Failure:
     '<Failure title="Não foi possível salvar." cause="A conexão foi interrompida antes da confirmação." attempts={2} draft="saved" onRetry={salvar} onExport={baixar} supportCode="SV-1043" />',
   Avatar: '<Avatar name="Luiz Borges" />',

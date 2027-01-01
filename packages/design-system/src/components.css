@@ -1494,3 +1494,91 @@ body:has(> .in-system) {
   color: var(--in-color-action-disabled-foreground);
   transform: none;
 }
+
+/* ---- Leitura ---- */
+.in-reading {
+  display: grid;
+  gap: var(--in-space-300);
+}
+.in-reading p {
+  margin: 0;
+}
+.in-reading > .in-reading__conclusion {
+  font-size: var(--in-type-heading-h3-size);
+  line-height: var(--in-type-heading-h3-line-height);
+  font-weight: var(--in-type-heading-h3-weight);
+  letter-spacing: var(--in-type-heading-h3-tracking);
+  text-wrap: balance;
+}
+.in-reading__confidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--in-space-200);
+  color: var(--in-color-text-secondary);
+}
+.in-reading__meter {
+  display: inline-flex;
+  gap: var(--in-space-050);
+}
+.in-reading__meter > i {
+  box-sizing: border-box;
+  inline-size: var(--in-space-500);
+  block-size: var(--in-space-150);
+  border: var(--in-border-hairline) solid var(--in-color-text-secondary);
+  border-radius: var(--in-radius-xs);
+}
+.in-reading__meter > [data-on] {
+  background: var(--in-color-text-primary);
+  border-color: var(--in-color-text-primary);
+}
+/* O caminho até a conclusão: a Costura liga a leitura antiga ao dado que a mudou. */
+.in-reading__trail {
+  display: grid;
+  margin: 0;
+}
+.in-reading__trail dt {
+  color: var(--in-color-text-secondary);
+  font-size: var(--in-type-body-sm-size);
+  line-height: var(--in-type-body-sm-line-height);
+}
+.in-reading__trail dd {
+  margin: 0;
+}
+.in-reading__trail > div {
+  position: relative;
+  padding-inline-start: var(--in-space-500);
+  padding-block-end: var(--in-space-300);
+}
+.in-reading__trail > div::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--in-space-200) 0;
+  inset-inline-start: var(--in-space-100);
+  border-inline-start: var(--in-border-seam) solid var(--in-color-border-subtle);
+}
+.in-reading__trail > div::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset-block-start: var(--in-space-150);
+  inset-inline-start: 0;
+  inline-size: 10px;
+  block-size: 10px;
+  border: var(--in-border-seam) solid var(--in-color-text-secondary);
+  border-radius: var(--in-radius-full);
+  background: var(--in-color-background-surface);
+}
+.in-reading__trail > [data-step="changed"]::after {
+  border-color: var(--in-color-identity-primary);
+  background: var(--in-color-identity-primary);
+}
+.in-reading__trail > [data-step="unknown"]::after {
+  border-style: dashed;
+}
+.in-reading__trail > :last-child {
+  padding-block-end: 0;
+}
+.in-reading__trail > :last-child::before {
+  display: none;
+}
