@@ -3,7 +3,7 @@
 // Só peças com contorno recebem traço. Tinta impressa, letras e telas passam intactas, para continuarem legíveis.
 (function (g) {
   "use strict";
-  const T = g.THREE, NOMES = ["inteiro", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela"], ESCALA = 4.2;
+  const T = g.THREE, NOMES = ["castor", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela"], ESCALA = 4.2;
 
   const VERT = `uniform float uD,uS;varying vec3 vN,vP;varying float vD;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;
     vP=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz))*uS;vD=(-p.z-uD)*uS+10.;gl_Position=projectionMatrix*p;}`;

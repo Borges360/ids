@@ -3,7 +3,8 @@ export type GrupoDeTema = "trabalho" | "ciencias" | "mundo" | "mascote";
 export type TemaDeObjeto =
   | "geral" | "escrita" | "mercado" | "tecnologia" | "seguranca" | "matematica" | "fisica"
   | "quimica" | "biologia" | "corpo" | "astronomia" | "ambiente" | "geografia" | "historia" | "castor";
-export type TracoDeObjeto = "inteiro" | "linha" | "nanquim" | "esboco" | "gravura" | "hachura" | "relevo" | "pontos" | "aquarela" | "estudio" | "contorno" | "liso";
+/** "liso" e "inteiro" são os nomes antigos de "contorno" e "castor". */
+export type TracoDeObjeto = "castor" | "linha" | "nanquim" | "esboco" | "gravura" | "hachura" | "relevo" | "pontos" | "aquarela" | "estudio" | "contorno" | "liso" | "inteiro";
 export interface Objeto {
   id: string;
   dimensao: DimensaoDeObjeto;
@@ -57,6 +58,8 @@ export declare const objetos: ReadonlyArray<Objeto>;
 export declare const arquivosDeObjeto: Readonly<Record<DimensaoDeObjeto, string[]>>;
 export declare function arquivosDoObjeto(objeto: Pick<Objeto, "id" | "dimensao" | "tema">): string[];
 export declare function tracosDoObjeto(objeto: Pick<Objeto, "id" | "dimensao" | "tema">): TracoDeObjeto[];
+/** Nome atual de um traço, para quem ainda usa o antigo. */
+export declare function tracoAtual(nome: TracoDeObjeto): TracoDeObjeto;
 /** Padrões de um item, como estão em objetos.catalog.json. */
 export interface PadroesDeObjeto { texto?: string; valor?: number; giro?: number; cores?: Record<string, string>; imagens?: boolean; /** completo: modelo com três níveis de detalhe. simples: forma básica, com a mesma luz. */ detalhe?: "completo" | "simples"; /** Partes com nome: aceitam rotular, medir, mergulhar, separar e seta, como "placa.chip". */ partes?: string[] }
 export declare function parametrosDoObjeto(id: string, opcoes?: OpcoesDeObjeto, padroes?: PadroesDeObjeto): Array<[nome: string, valor: unknown, nota: string]>;

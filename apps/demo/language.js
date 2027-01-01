@@ -211,7 +211,7 @@ const englishPages = Object.freeze({
   ],
   "introduction/principles": [
     "Principles",
-    "Five laws approved in the master document. Each has a consequence, example and counterexample. The documentation brief's tensions are a proposed reading, not a replacement.",
+    "Eight laws, seven tensions and one suggested practice for each tension. Each law has a consequence, example and counterexample.",
   ],
   "start/setup": [
     "Installation and use",
@@ -291,7 +291,7 @@ const englishPages = Object.freeze({
   ],
   "patterns/feedback": [
     "Feedback, failure and disclosure",
-    "Errors, empty states, waiting and destructive actions have text. The interface does not celebrate or hide consequences.",
+    "Errors, empty states, waiting and destructive actions have text. The interface reacts after the fact and does not hide consequences.",
   ],
   "practice/identity": [
     "Identity in practice",

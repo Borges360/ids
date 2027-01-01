@@ -313,6 +313,15 @@ export const examples = {
         confidence: (level, agree, total) => `${{ low: "Low", medium: "Medium", high: "High" }[level]} confidence: ${agree} of ${total} ${total === 1 ? "source" : "sources"}`,
       })} />
   ),
+  // Prática sugerida, não componente: aparece só na página de princípios.
+  Undo: ({ t }) => {
+    const [archived, setArchived] = useState(true);
+    return (
+      <I.Alert severity={archived ? "success" : "info"} title={archived ? t("Rascunho arquivado.", "Draft archived.") : t("O rascunho voltou para a lista.", "The draft is back in the list.")}>
+        <I.Button variant="secondary" onClick={() => setArchived(!archived)}>{archived ? t("Desfazer", "Undo") : t("Arquivar", "Archive")}</I.Button>
+      </I.Alert>
+    );
+  },
   Failure: ({ t }) => {
     const [attempts, setAttempts] = useState(1);
     return (
