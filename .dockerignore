@@ -1,6 +1,4 @@
 .git
-.codex
-.cursor
 .pi
 node_modules
 **/node_modules
