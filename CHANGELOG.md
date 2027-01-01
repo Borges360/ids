@@ -9,6 +9,7 @@
 - Em vídeo em pé, ficha, terminal e código aceitam até três linhas. Acima disso a cena mostra um erro que pede para dividir o conteúdo.
 - Texto que não cabe no tamanho mínimo do seu nível vira erro, em vez de letra pequena.
 - Lançar versão passa a ter aprovação: um pedido de integração leva a `develop` para a release antes de a versão existir, e a versão publicada sai sempre da `main`.
+- Um número calculado pode mostrar a conta por trás dele: a pessoa abre “Como foi calculado” e vê as parcelas, o total e o que ficou de fora.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -25,6 +26,7 @@
 - Transformar um elemento no instante em que outro gesto começava podia entrar em laço; a posição é lida antes do gesto.
 - Testes de contraste, destaque do objeto, quadro sem repetição e renderização idêntica. Script `motion:fotos` refaz as fotos da documentação.
 - Automação de versão no GitHub Actions passa ao fluxo com aprovação, com fechamento automático do changelog e branches `ajuste/` e `retorno/`.
+- `@inteiro/react` ganha `Mechanism`, e cada item de `metrics` do `DashboardTemplate` aceita `mechanism`, opcional. Quem já usa o painel não muda nada.
 
 ## 2.5.1 — 2026-12-29
 

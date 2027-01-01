@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "67 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "68 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -228,6 +228,11 @@ export const libraryPages = [
         "html": "<div class=\"component-example\" data-component-example=\"Pagination\"></div><p>navigation · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Pagination } from \"@inteiro/react\";\n&lt;Pagination page={1} pageCount={4} onPageChange={setPage} /&gt;</code></pre>"
       },
       {
+        "id": "mechanism",
+        "title": "Mechanism",
+        "html": "<div class=\"component-example\" data-component-example=\"Mechanism\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Mechanism } from \"@inteiro/react\";\n&lt;Mechanism rows={[{label:\"Contas fixas\",value:\"R$ 2.900\"},{label:\"Parcela nova\",value:\"R$ 250\"}]} total={{label:\"Previsto\",value:\"R$ 3.150\"}} note=\"Não inclui viagens.\" /&gt;</code></pre>"
+      },
+      {
         "id": "datatable",
         "title": "DataTable",
         "html": "<div class=\"component-example\" data-component-example=\"DataTable\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DataTable } from \"@inteiro/react\";\n&lt;DataTable caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\"}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"}]} /&gt;</code></pre>"
@@ -315,7 +320,7 @@ export const libraryPages = [
       {
         "id": "dashboardtemplate",
         "title": "DashboardTemplate",
-        "html": "<div class=\"component-example\" data-component-example=\"DashboardTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DashboardTemplate } from \"@inteiro/react\";\n&lt;DashboardTemplate title=\"Operação\" metrics={[{label:\"Entregas\",value:\"12\"}]} data={[{label:\"Hoje\",value:12}]} /&gt;</code></pre>"
+        "html": "<div class=\"component-example\" data-component-example=\"DashboardTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DashboardTemplate } from \"@inteiro/react\";\n&lt;DashboardTemplate title=\"Operação\" metrics={[{label:\"Latência p95\",value:\"18 ms\",mechanism:[{label:\"Comparado com\",value:\"20,5 ms nas 24h anteriores\"}]},{label:\"Fila\",value:\"0\"}]} data={[{label:\"Hoje\",value:12}]} /&gt;</code></pre>"
       },
       {
         "id": "masterdetailtemplate",

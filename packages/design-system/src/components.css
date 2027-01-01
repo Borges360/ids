@@ -1408,3 +1408,61 @@ body:has(> .in-system) {
     padding: var(--in-space-400);
   }
 }
+
+/* ---- Mecanismo ----
+   A conta usa .in-dl; o total fecha com a Costura. */
+.in-dl > [data-total] {
+  border-block-start: var(--in-border-seam) solid
+    var(--in-color-identity-primary);
+}
+.in-dl > [data-total] :is(dt, dd) {
+  color: var(--in-color-text-primary);
+  font-weight: var(--in-font-weight-medium);
+}
+/* Valores ficam à direita mesmo quando quebram a linha no celular. */
+.in-mechanism .in-dl > div > dd {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.in-mechanism > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--in-space-200);
+  min-block-size: var(--in-touch-target-min);
+  padding-inline-end: var(--in-space-200);
+  border-radius: var(--in-radius-xs);
+  color: var(--in-color-text-secondary);
+  list-style: none;
+  cursor: pointer;
+}
+.in-mechanism > summary::-webkit-details-marker {
+  display: none;
+}
+.in-mechanism > summary::before {
+  content: "";
+  inline-size: var(--in-space-150);
+  block-size: var(--in-space-150);
+  border-block-end: var(--in-border-seam) solid currentColor;
+  border-inline-end: var(--in-border-seam) solid currentColor;
+  transform: rotate(-45deg);
+}
+.in-mechanism[open] > summary::before,
+[dir="rtl"] .in-mechanism > summary::before {
+  transform: rotate(45deg);
+}
+[dir="rtl"] .in-mechanism[open] > summary::before {
+  transform: rotate(-45deg);
+}
+.in-mechanism > summary:hover {
+  color: var(--in-color-text-primary);
+}
+.in-mechanism > summary:focus-visible {
+  outline: var(--in-border-focus) solid var(--in-color-focus-ring);
+  outline-offset: 2px;
+}
+.in-mechanism__note {
+  margin-block: var(--in-space-200) 0;
+  color: var(--in-color-text-secondary);
+  font-size: var(--in-type-body-sm-size);
+  line-height: var(--in-type-body-sm-line-height);
+}
