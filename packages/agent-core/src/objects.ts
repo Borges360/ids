@@ -22,6 +22,10 @@ export interface CatalogObject extends Objeto {
   giro?: number;
   cores: Record<string, string>;
   tracos: TracoDeObjeto[];
+  /** completo: modelo detalhado; simples: forma básica, com a mesma luz. */
+  detalhe?: "completo" | "simples";
+  /** Partes com nome, para rotular, medir, mergulhar e separar: "<id na cena>.<parte>". */
+  partes?: string[];
 }
 
 export interface ObjectsRequest {
@@ -108,7 +112,7 @@ export function objectsFor(query: string, limit = 12) {
   }
   return [...out.values()];
 }
-const short = (item: CatalogObject) => ({ id: item.id, nome: item.nome, movimento: item.movimento });
+const short = (item: CatalogObject) => ({ id: item.id, nome: item.nome, movimento: item.movimento, ...(item.detalhe === "completo" ? { detalhe: item.detalhe } : {}) });
 
 /** Contagem por dimensão, tema e categoria: o mapa que cabe numa resposta curta. */
 function summary(items: CatalogObject[]) {
@@ -155,6 +159,7 @@ function detail(id: string, options?: OpcoesDeObjeto) {
     },
     codigo: { cena: code.cena, importar: code.importar, componente: code.componente, pagina: code.pagina, pacote: code.pacote, video: code.video, cli: code.cli, manual: code.manual },
     regras: [
+      ...(item.partes ? [`Tem partes com nome: ${item.partes.join(", ")}. Na cena, "<id>.<parte>" aceita rotular, medir, mergulhar, fluir e seta; fazer(id, "separar") abre a vista explodida e fazer(id, "cortar") mostra o interior.`] : []),
       "Em explicação narrada, use codigo.cena: o objeto entra na cena contínua, age na palavra falada e pode ir dentro de um mecanismo ou modelo. inteiro_get_motion, com o assunto em query, diz qual.",
       "Na página, use a tag (componente) ou a lista de parâmetros (pagina): um arquivo só, que carrega o resto. O código manual é para quem controla o tempo quadro a quadro.",
       `No vídeo, a composição ${pecaDeObjeto[item.dimensao]} aparece uma vez por projeto. Para outro objeto, use inteiro motion add com outro --id.`,

@@ -8,22 +8,22 @@
   /** Cartão com texto centrado. Todos os cartões de um diagrama usam o mesmo tamanho de letra. */
   function cartao(k, x, y, w, h, texto, f, on) {
     const g = el("g", {}, k.p.svg);
-    el("rect", { x, y, width: w, height: h, rx: 12, fill: on ? k.C.escolhaSutil : k.C.painel, stroke: on ? k.C.escolha : k.C.borda, "stroke-width": 2 }, g);
-    const linhas = quebrar(texto, f, w - 40);
-    bloco(g, x + w / 2, y + h / 2 + f * 0.35 - ((linhas.length - 1) * f * 1.25) / 2, { f, linhas }, { a: "middle", p: on ? 600 : 500 });
+    const cor = on ? k.C.escolha : k.C.superficie; P.placa(g, x, y, w, h, { cor });
+    const linhas = quebrar(texto, f, w - 20);
+    bloco(g, x + w / 2, y + h / 2 + f * 0.35 - ((linhas.length - 1) * f * 1.25) / 2, { f, linhas }, { a: "middle", p: 700, cor: P.sobre(cor) });
     return g;
   }
-  const tamanho = (k, textos, f, w, linhas) => Math.min(...textos.map((s) => caber(s, f, w - 40, linhas, k.peca).f));
+  const tamanho = (k, textos, f, w, linhas, piso) => Math.min(...textos.map((s) => caber(s, f, w - 20, linhas, k.peca, piso).f));
 
   registrar("diagrama-fluxo", (k, o) => {
-    const b = cabecalho(k, o), s = lista(o.passos, { peca: k.peca, nome: "passos", min: 2, max: 5, letras: 32 }), n = s.length, V = k.p.vertical, on = achar(s, o.destaque, k.peca), vao = V ? 64 : 84;
+    const b = cabecalho(k, o), s = lista(o.passos, { peca: k.peca, nome: "passos", min: 2, max: 5, letras: 32 }), n = s.length, V = k.p.vertical, on = achar(s, o.destaque, k.peca), vao = V ? 78 : 90;
     const w = V ? b.w : (b.w - vao * (n - 1)) / n, h = V ? Math.min(150, (b.h - vao * (n - 1)) / n) : 220, f = tamanho(k, s, k.p.tipo.body, w, V ? 2 : 3), y0 = V ? b.y + (b.h - n * h - (n - 1) * vao) / 2 : b.y + (b.h - h) / 2;
     let t = b.fim;
     s.forEach((x, i) => {
       const cx = V ? b.x : b.x + i * (w + vao), cy = V ? y0 + i * (h + vao) : y0;
-      if (i) { const r = V ? seta(k.p.svg, b.x + w / 2, cy - vao + 10, b.x + w / 2, cy - 12, { cor: k.C.forte }) : seta(k.p.svg, cx - vao + 12, cy + h / 2, cx - 14, cy + h / 2, { cor: k.C.forte }); desenhar(k.tl, r[0], t, 0.25); t = desenhar(k.tl, r[1], t + 0.18, 0.15); }
+      if (i) { const r = V ? seta(k.p.svg, b.x + w / 2, cy - vao + 10, b.x + w / 2, cy - 14, { cor: k.C.forte, l: 15, t: 30 }) : seta(k.p.svg, cx - vao + 12, cy + h / 2, cx - 14, cy + h / 2, { cor: k.C.forte }); desenhar(k.tl, r[0], t, 0.25); t = desenhar(k.tl, r[1], t + 0.18, 0.15); }
       const g = cartao(k, cx, cy, w, h, x, f, i === on);
-      if (!V) txt(g, cx, cy - 24, String(i + 1).padStart(2, "0"), { f: 28, v: "machine", cor: i === on ? k.C.escolha : k.C.texto3 });
+      if (!V) txt(g, cx, cy - 24, String(i + 1).padStart(2, "0"), { f: k.p.tipo.floor, p: 700, v: "machine", cor: i === on ? k.C.escolha : k.C.texto3 });
       t = M.assentar(k.tl, g, t, { distance: 16 });
     });
     return t;
@@ -35,12 +35,12 @@
     const n = ds.length, V = k.p.vertical, on = achar(ds.map((d) => d.d), o.destaque, k.peca), f = k.p.tipo.caption, fd = k.p.tipo.body; let fim = b.fim; const total = 0.5 * n + 0.4;
     if (V) {
       const x = b.x + 14, passo = b.h / n;
-      desenhar(k.tl, traco(k.p.svg, `M${x} ${b.y + 10} V${b.y + b.h - passo * 0.4}`, { cor: k.C.neutro, l: 4 }), b.fim, total);
+      desenhar(k.tl, traco(k.p.svg, `M${x} ${b.y + 10} V${b.y + b.h - passo * 0.4}`, { cor: k.C.neutro, l: 9 }), b.fim, total);
       ds.forEach((d, i) => { const y = b.y + 24 + i * passo, g = el("g", {}, k.p.svg), m = caber(d.t, f, b.w - 70, 2, k.peca); el("circle", { cx: x, cy: y, r: i === on ? 14 : 11, fill: i === on ? k.C.escolha : k.C.forte, stroke: k.C.fundo, "stroke-width": 5 }, g); txt(g, x + 48, y + fd * 0.35, d.d, { f: fd, v: "machine", p: 700, cor: i === on ? k.C.escolha : k.C.texto }); bloco(g, x + 48, y + fd * 0.35 + m.f * 1.4, m, { cor: k.C.texto2 }); fim = M.assentar(k.tl, g, b.fim + 0.2 + i * 0.5); });
       return fim;
     }
     const slot = b.w / n, y = b.y + b.h * 0.42;
-    desenhar(k.tl, traco(k.p.svg, `M${b.x} ${y} H${b.x + b.w}`, { cor: k.C.neutro, l: 4 }), b.fim, total);
+    desenhar(k.tl, traco(k.p.svg, `M${b.x} ${y} H${b.x + b.w}`, { cor: k.C.neutro, l: 9 }), b.fim, total);
     ds.forEach((d, i) => { const x = b.x + 14 + i * slot, g = el("g", {}, k.p.svg), m = caber(d.t, k.p.tipo.caption + 4, slot - 40, 3, k.peca); if (largura(d.d, fd, true) > slot - 20) throw erro(k.peca, `a data "${d.d}" não cabe. Encurte.`); el("circle", { cx: x, cy: y, r: i === on ? 15 : 11, fill: i === on ? k.C.escolha : k.C.forte, stroke: k.C.fundo, "stroke-width": 5 }, g); txt(g, x - 12, y - 44, d.d, { f: fd + 8, v: "machine", p: 700, cor: i === on ? k.C.escolha : k.C.texto }); bloco(g, x - 12, y + 74, m, { cor: i === on ? k.C.texto : k.C.texto2 }); fim = M.assentar(k.tl, g, b.fim + 0.2 + i * 0.5); });
     return fim;
   });
@@ -56,9 +56,9 @@
       t = M.assentar(k.tl, cs[i], t, { duration: 0.35 });
       let a0 = ang(i), a1 = ang(i + 1); while (dentro(a0, i) && a0 < a1) a0 += 0.01; while (dentro(a1, (i + 1) % n) && a1 > a0) a1 -= 0.01;
       if (a1 - a0 < 0.06) return;
-      const pts = Array.from({ length: 25 }, (_, j) => pt(a0 + ((a1 - a0) * j) / 24)), e = pts[24], p = pts[21], g = Math.atan2(e[1] - p[1], e[0] - p[0]), q = (r) => `${e[0] - 18 * Math.cos(g + r)} ${e[1] - 18 * Math.sin(g + r)}`;
-      desenhar(k.tl, traco(k.p.svg, `M${pts.map((v) => v.join(" ")).join(" L")}`, { cor: k.C.forte }), t, 0.35);
-      t = desenhar(k.tl, traco(k.p.svg, `M${q(0.5)} L${e.join(" ")} L${q(-0.5)}`, { cor: k.C.forte }), t + 0.25, 0.15);
+      const pts = Array.from({ length: 25 }, (_, j) => pt(a0 + ((a1 - a0) * j) / 24)), e = pts[24], p = pts[21], g = Math.atan2(e[1] - p[1], e[0] - p[0]), q = (r) => `${e[0] - 26 * Math.cos(g + r)} ${e[1] - 26 * Math.sin(g + r)}`;
+      desenhar(k.tl, traco(k.p.svg, `M${pts.map((v) => v.join(" ")).join(" L")}`, { cor: k.C.forte, l: V ? 14 : 11 }), t, 0.35);
+      t = desenhar(k.tl, traco(k.p.svg, `M${q(0.5)} L${e.join(" ")} L${q(-0.5)}`, { cor: k.C.forte, l: V ? 14 : 11 }), t + 0.25, 0.15);
     });
     if (o.centro) { const m = caber(o.centro, k.p.tipo.heading, Math.max(200, 2 * rx - w - 60), 2, k.peca); t = M.assentar(k.tl, bloco(k.p.svg, cx, cy + m.f * 0.35 - (m.linhas.length - 1) * m.f * 0.6, m, { a: "middle", v: "human", cor: k.C.texto }), t); }
     return t;
@@ -67,13 +67,13 @@
   registrar("diagrama-arvore", (k, o) => {
     const V = k.p.vertical, b = cabecalho(k, o), rs = lista(o.ramos, { peca: k.peca, nome: "ramos", min: 2, max: V ? 3 : 4 }).map((s) => { const i = s.indexOf(":"); return i < 0 ? { n: s, f: [] } : { n: s.slice(0, i).trim(), f: s.slice(i + 1).split(",").map((x) => x.trim()).filter(Boolean) }; });
     rs.forEach((r) => { if (r.f.length > 3) throw erro(k.peca, `"${r.n}" tem ${r.f.length} folhas; o limite é 3.`); });
-    const n = rs.length, slot = b.w / n, w = Math.min(slot - 24, 400), h = V ? 96 : 108, W = Math.min(b.w * 0.6, 420), f = tamanho(k, rs.map((r) => r.n), k.p.tipo.caption + 4, w, 1), folhas = rs.flatMap((r) => r.f), ff = folhas.length ? Math.min(...folhas.map((s) => caber(s, Math.min(f, k.p.tipo.caption), w - 30, 2, k.peca).f)) : 28;
+    const n = rs.length, slot = b.w / n, w = Math.min(slot - (V ? 10 : 24), 400), h = V ? 96 : 108, W = Math.min(b.w * 0.6, 420), f = tamanho(k, rs.map((r) => r.n), Math.min(k.p.tipo.caption + 4, V ? 36 : 99), w, 1, 34), folhas = rs.flatMap((r) => r.f), ff = folhas.length ? Math.min(...folhas.map((s) => caber(s, Math.min(f, k.p.tipo.caption), w - 30, 2, k.peca).f)) : k.p.tipo.floor;
     const cx = b.x + b.w / 2, y1 = b.y + 10, y2 = y1 + h + (V ? 110 : 120), y3 = y2 + h + 34;
     let t = M.assentar(k.tl, cartao(k, cx - W / 2, y1, W, h, o.raiz, caber(o.raiz, k.p.tipo.body, W - 40, 1, k.peca).f, true), b.fim), fim = t;
     const ym = (y1 + h + y2) / 2;
     rs.forEach((r, i) => {
       const x = b.x + slot * (i + 0.5), ti = t + i * 0.3;
-      desenhar(k.tl, traco(k.p.svg, `M${cx} ${y1 + h} V${ym} H${x} V${y2}`, { cor: k.C.neutro, l: 3 }), ti, D.normal);
+      desenhar(k.tl, traco(k.p.svg, `M${cx} ${y1 + h} V${ym} H${x} V${y2}`, { cor: k.C.neutro, l: V ? 12 : 9 }), ti, D.normal);
       fim = M.assentar(k.tl, cartao(k, x - w / 2, y2, w, h, r.n, f, false), ti + 0.35);
       let y = y3 + ff;
       r.f.forEach((s, j) => { const g = el("g", {}, k.p.svg), ls = quebrar(s, ff, w - 60); el("rect", { x: x - w / 2 + 8, y: y - ff * 0.45, width: 14, height: 4, rx: 2, fill: k.C.forte }, g); bloco(g, x - w / 2 + 36, y, { f: ff, linhas: ls }, { cor: k.C.texto2 }); y += ls.length * ff * 1.25 + 16; fim = M.assentar(k.tl, g, ti + 0.6 + j * 0.15); });
@@ -85,7 +85,7 @@
   registrar("diagrama-rede-neural", (k, o) => {
     const b = cabecalho(k, o), cs = String(o.camadas).split("/").map((v) => P.numero(v, k.peca)), n = cs.length;
     if (n < 2 || n > 6 || cs.some((c) => c < 1 || c > 8 || !Number.isInteger(c))) throw erro(k.peca, "use de 2 a 6 camadas com 1 a 8 neurônios, como 3/5/5/2.");
-    const nomes = o.nomes ? lista(o.nomes, { peca: k.peca, nome: "nomes", min: n, max: n, letras: 16 }) : [], f = Math.max(28, k.p.tipo.label), H = b.h - (nomes.length ? f * 2.4 : 0), passo = Math.min(H / Math.max(...cs), 130), r = passo * 0.3, m = Math.max(60, nomes.length ? Math.max(largura(nomes[0], f), largura(nomes[n - 1], f)) / 2 : 0), dx = (b.w - 2 * m) / (n - 1), pos = cs.map((c, i) => Array.from({ length: c }, (_, j) => [b.x + m + i * dx, b.y + H / 2 + (j - (c - 1) / 2) * passo]));
+    const nomes = o.nomes ? lista(o.nomes, { peca: k.peca, nome: "nomes", min: n, max: n, letras: 16 }) : [], f = Math.max(k.p.tipo.floor, k.p.tipo.label), H = b.h - (nomes.length ? f * 2.4 : 0), passo = Math.min(H / Math.max(...cs), 130), r = passo * 0.3, m = Math.max(60, nomes.length ? Math.max(largura(nomes[0], f), largura(nomes[n - 1], f)) / 2 : 0), dx = (b.w - 2 * m) / (n - 1), pos = cs.map((c, i) => Array.from({ length: c }, (_, j) => [b.x + m + i * dx, b.y + H / 2 + (j - (c - 1) / 2) * passo]));
     if (nomes.length && Math.max(...nomes.map((s) => largura(s, f))) > dx - 8) throw erro(k.peca, "nomes das camadas não cabem lado a lado. Encurte ou deixe vazio.");
     const arestas = []; pos.slice(1).forEach((c, i) => pos[i].forEach((a, p) => c.forEach((z, q) => arestas.push({ i, l: el("line", { x1: a[0], y1: a[1], x2: z[0], y2: z[1], stroke: k.C.neutro, "stroke-width": 2, opacity: 0 }, k.p.svg), s: acaso(p * 11 + q, i) }))));
     const pulsos = arestas.filter((a) => a.s > 0.55).map((a) => ({ ...a, c: el("circle", { r: 6, fill: k.C.escolha, opacity: 0 }, k.p.svg) }));

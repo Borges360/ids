@@ -87,7 +87,7 @@ export const mecanismos = [
   m("conversa", ["Conversa entre lados", "Exchange between sides"], ["Dois a quatro lados trocando mensagens, na ordem em que acontecem.", "Two to four sides exchanging messages in order."], "Protocolos, atendimento, negociação, quem pede e quem responde.",
     "lados (2 a 4 nomes), passos (quantas mensagens cabem), w, passo", { enviar: "de, ate, texto?, tipo?, cor?", escutar: "n?, texto?" }, [
       ["Entrar com código", "Signing in with a code", 9, (cena) => {
-        cena.conversa("login", { x: 600, y: 337, w: 1080, passos: 4, lados: ["Pessoa", "Aplicativo", "Servidor"] });
+        cena.conversa("login", { x: 600, y: 337, w: 1020, passos: 4, lados: ["Pessoa", "Aplicativo", "Servidor"] });
         cena.mostrar("login", 0.2);
         cena.fazer("login", "enviar", 1.2, { de: "Pessoa", ate: "Aplicativo", texto: "quero entrar", tipo: "pedido" });
         cena.fazer("login", "enviar", 2.6, { de: "Aplicativo", ate: "Servidor", texto: "código?", tipo: "pedido" });

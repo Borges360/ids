@@ -13,8 +13,8 @@
 (function (g) {
   "use strict";
   const base = {
-    "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js"],
-    "2d": ["objetos/paleta.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
+    "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js", "objetos/principais-3d.js"],
+    "2d": ["objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
   };
   const castor = { "3d": ["objetos/castor-poses.js", "objetos/castor-gestos.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js", "objetos/castor-gestos.js"] };
   /** Parâmetros aceitos. Os de número chegam como texto quando vêm de um atributo. */
