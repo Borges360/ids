@@ -10,6 +10,7 @@
 - Texto que não cabe no tamanho mínimo do seu nível vira erro, em vez de letra pequena.
 - Lançar versão passa a ter aprovação: um pedido de integração leva a `develop` para a release antes de a versão existir, e a versão publicada sai sempre da `main`.
 - Um número calculado pode mostrar a conta por trás dele: a pessoa abre “Como foi calculado” e vê as parcelas, o total e o que ficou de fora.
+- Quando uma ação falha de novo, a tela diz se o que a pessoa escreveu está guardado e oferece baixar uma cópia. Com o texto em risco, a cópia vem primeiro.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -17,6 +18,7 @@
 - Legenda de impacto para vídeo em pé, palavra a palavra, com destaque de cor.
 - Documentação ganha a página Estilo de vídeo, com os níveis de texto, os cenários, cada gesto em cinco quadros, os modelos e o elenco.
 - Novo exemplo completo: um short que explica por que a placa de vídeo esquenta.
+- Na documentação, a página de feedback mostra a primeira e a segunda falha de verdade, e a borda da falha passa de violeta para vermelha.
 
 ### Mudanças técnicas
 - Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
@@ -27,6 +29,7 @@
 - Testes de contraste, destaque do objeto, quadro sem repetição e renderização idêntica. Script `motion:fotos` refaz as fotos da documentação.
 - Automação de versão no GitHub Actions passa ao fluxo com aprovação, com fechamento automático do changelog e branches `ajuste/` e `retorno/`.
 - `@inteiro/react` ganha `Mechanism`, e cada item de `metrics` do `DashboardTemplate` aceita `mechanism`, opcional. Quem já usa o painel não muda nada.
+- `@inteiro/react` ganha `Failure`. Durante a nova tentativa, o botão usa `aria-disabled`, para não perder o foco do teclado.
 
 ## 2.5.1 — 2026-12-29
 

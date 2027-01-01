@@ -301,6 +301,20 @@ export const examples = {
         note={t("Só entram contas já cadastradas.", "Only bills already registered are included.")} />
     </div>
   ),
+  Failure: ({ t }) => {
+    const [attempts, setAttempts] = useState(1);
+    return (
+      <I.Failure title={t("Não foi possível salvar.", "Could not save.")}
+        cause={t("A conexão foi interrompida antes da confirmação.", "The connection was interrupted before confirmation.")}
+        attempts={attempts} draft="saved" supportCode="SV-1043"
+        onRetry={() => setAttempts(attempts + 1)} onExport={() => {}}
+        labels={t({}, {
+          retry: "Try again", export: "Download a copy", attempts: (n) => `${n} attempts so far.`,
+          saved: "Your text is saved in this browser.", unsaved: "Your text is not saved yet. Do not close this page.",
+          support: "If it continues, give this code to support:",
+        })} />
+    );
+  },
   MasterDetailTemplate: ({ t }) => (
     <I.MasterDetailTemplate title={t("Projetos", "Projects")} list={<I.List items={["Inteiro", "Aurora"]} />}
       detail={<I.Card title="Inteiro">{t("Detalhes do item escolhido.", "Details of the selected item.")}</I.Card>} />

@@ -47,7 +47,15 @@ const groups: Record<string, string[]> = {
     "Grid",
   ],
   overlays: ["Dialog", "Drawer", "Tooltip", "Popover"],
-  feedback: ["Alert", "Banner", "Toast", "Progress", "Spinner", "Skeleton"],
+  feedback: [
+    "Alert",
+    "Banner",
+    "Toast",
+    "Failure",
+    "Progress",
+    "Spinner",
+    "Skeleton",
+  ],
   navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
   data: [
     "Mechanism",
@@ -175,6 +183,8 @@ const examples: Record<string, string> = {
     '<Alert title="Não foi possível salvar" severity="danger">Verifique a conexão.</Alert>',
   Banner: '<Banner title="Manutenção programada" />',
   Toast: '<Toast title="Alterações salvas" severity="success" />',
+  Failure:
+    '<Failure title="Não foi possível salvar." cause="A conexão foi interrompida antes da confirmação." attempts={2} draft="saved" onRetry={salvar} onExport={baixar} supportCode="SV-1043" />',
   Avatar: '<Avatar name="Luiz Borges" />',
   AvatarGroup: '<AvatarGroup><Avatar name="Luiz Borges" /></AvatarGroup>',
   Badge: '<Badge severity="success">Concluído</Badge>',

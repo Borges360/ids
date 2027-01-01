@@ -803,6 +803,53 @@
       "type": "boolean | undefined"
     }
   ],
+  "Failure": [
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "cause",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "attempts",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "name": "draft",
+      "required": false,
+      "type": "\"saved\" | \"unsaved\" | undefined"
+    },
+    {
+      "name": "onRetry",
+      "required": true,
+      "type": "() => void"
+    },
+    {
+      "name": "retrying",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "onExport",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ retry: string; export: string; attempts: (n: number) => string; saved: string; unsaved: string; support: string; }> | undefined"
+    }
+  ],
   "PageTemplate": [
     {
       "name": "title",

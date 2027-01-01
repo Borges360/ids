@@ -257,7 +257,7 @@ export const RECIPES: Recipe[] = [
     sourceSection: "Voz + inputs + status",
     when: "Algo falhou.",
     tokens: ["color.status.danger", "color.status.danger-subtle"],
-    steps: ["O que aconteceu. Por quê, se souber. O que fazer.", "Não 😅."],
+    steps: ["O que aconteceu. Por quê, se souber. O que fazer.", "Na segunda falha, diga o que houve com o que a pessoa escreveu e ofereça outra saída.", "Não 😅."],
     good: "Não foi possível salvar. A conexão foi interrompida antes da confirmação. Tentar novamente",
     bad: "Oops! Algo deu errado 😅"
   },

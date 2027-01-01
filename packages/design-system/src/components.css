@@ -1460,9 +1460,37 @@ body:has(> .in-system) {
   outline: var(--in-border-focus) solid var(--in-color-focus-ring);
   outline-offset: 2px;
 }
-.in-mechanism__note {
+.in-mechanism__note,
+.in-failure__support {
   margin-block: var(--in-space-200) 0;
   color: var(--in-color-text-secondary);
   font-size: var(--in-type-body-sm-size);
   line-height: var(--in-type-body-sm-line-height);
+}
+
+/* ---- Falha ---- */
+.in-failure {
+  display: grid;
+  gap: var(--in-space-300);
+}
+.in-failure p {
+  margin: 0;
+}
+.in-failure__draft {
+  padding: var(--in-space-200) var(--in-space-300);
+  border-radius: var(--in-radius-sm);
+  background: var(--in-color-status-success-subtle);
+  color: var(--in-color-text-primary);
+}
+.in-failure__draft[data-draft="unsaved"] {
+  background: var(--in-color-status-warning-subtle);
+}
+/* O código de suporte não se parte em duas linhas. */
+.in-failure__support > span {
+  display: inline-block;
+}
+.in-failure .in-button[aria-disabled="true"] {
+  background: var(--in-color-action-disabled-background);
+  color: var(--in-color-action-disabled-foreground);
+  transform: none;
 }
