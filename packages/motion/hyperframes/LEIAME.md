@@ -74,7 +74,7 @@ window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dim
 - **Partes do objeto**: nos modelos `completo`, `"placa.chip"` é um alvo como outro qualquer. `esconder(["placa.carcaca"], t)` tira a parte da frente e mostra o que há atrás; `mostrar` a devolve. `inteiro motion show <id>` lista as partes.
 - **Peças de explicação**: `rotular`, `medir`, `fluir`, `escala` e `multidao`. O medidor exige o valor: ele não inventa número.
 
-`cena-placa-de-video.html` é um short inteiro feito só com estas peças. As fotos quadro a quadro estão na documentação, em **Motion, Estilo de vídeo**, e são refeitas com `npm run motion:fotos`.
+`cena-placa-de-video.html` é um short inteiro feito só com estas peças. As fotos quadro a quadro estão na documentação, em **Motion, Catálogo de cena**, e são refeitas com `npm run motion:fotos`.
 
 ### Catálogo de cena
 

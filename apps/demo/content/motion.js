@@ -1,6 +1,8 @@
 // Seção Motion da documentação: identidade INTEIRO em vídeo, motion graphics e transições.
 // Uma fonte para os dois idiomas: cada seção é uma função de t(pt, en). Os números vêm de @inteiro/motion,
 // pela cópia gerada motion-data.js: o site publicado só serve apps/demo.
+import "../kit/objetos/paleta.js";
+import "../kit/objetos/elenco.js";
 import { esc } from "./format.js";
 import { roteiro as roteiroDaCena } from "./cena-exemplo.js";
 import { codigoDoExemplo, itensDaCena } from "./cena-catalogo.js";
@@ -28,8 +30,11 @@ function table(head, rows) {
 }
 const m = (value) => `<span class="in-voice-machine">${value}</span>`;
 
-/** Foto do estilo de vídeo, tirada do kit por scripts/fotos-do-estilo.mjs. */
-const foto = (t, id, pt, en) => `<figure class="in-mo-foto"><img src="./assets/estilo/${id}.jpg" alt="${esc(t(pt, en))}" loading="lazy" decoding="async"><figcaption>${esc(t(pt, en))}</figcaption></figure>`;
+/** Foto tirada do próprio kit por scripts/fotos-do-kit.mjs. */
+const foto = (t, id, pt, en) => `<figure class="in-mo-foto"><img src="./assets/motion/${id}.jpg" alt="${esc(t(pt, en))}" loading="lazy" decoding="async"><figcaption>${esc(t(pt, en))}</figcaption></figure>`;
+/** Pessoas do elenco, lidas do kit, e a descrição de cada uma em inglês. */
+const PESSOAS = globalThis.InteiroElenco.pessoas;
+const DESCRICOES = { bia: "voluminous curls", amina: "headscarf and long dress", caio: "quiff and square glasses", cida: "high bun and round glasses", davi: "shaved head and full beard", igor: "cap and hoodie", jonas: "side-parted gray hair, short beard and suit", lia: "high ponytail and freckles", malu: "long braids and blazer", nara: "knotted head wrap and hoops", otto: "bald, white mustache and suspenders", rafa: "tall hair with faded sides and jacket", raul: "deep hood and goatee; plays the villain", sofia: "long wavy hair, lab coat and stethoscope", teca: "child, two buns and dungarees", yuki: "bob with straight fringe", luiz: "short wavy hair, beard joined to the mustache and dark hoodie", iara: "very long straight hair, parted in the middle", zeca: "white coily hair and beard", nico: "child, straight hair with fringe" };
 /** [foto, quando usar, quando usar em inglês, código] */
 const GESTOS = [
   ["gesto-impacto", "O número ou a palavra que a pessoa precisa guardar. Chega de perto e para no tamanho certo.", "The number or word people must remember. It comes from close up and stops at the right size.", 'cena.impacto("graus", "f2:oitenta");'],
@@ -292,18 +297,6 @@ const definitions = [
           Object.keys(typeScale.landscape).map((role) => [`<code>--in-video-type-${role}</code>`, m(`${typeScale.landscape[role]} px`), m(`${typeScale.portrait[role]} px`)]),
         )}`,
       },
-    ],
-  },
-  {
-    id: "motion/style",
-    title: ["Estilo de vídeo", "Video style"],
-    lede: [
-      "Letra que se lê no celular, cenário com luz, objeto com volume e gesto que mostra o que a frase diz. Todas as imagens desta página saem do próprio kit.",
-      "Type you can read on a phone, scenery with light, objects with volume and gestures that show what the line says. Every picture on this page comes from the kit itself.",
-    ],
-    status: ["novo", "new"],
-    keywords: ["estilo", "cenário", "tipografia", "gesto", "impacto", "mergulhar", "montar", "elenco", "style", "scenery", "gesture", "cast"],
-    sections: [
       {
         id: "niveis",
         title: ["Cinco níveis de texto", "Five text levels"],
@@ -311,26 +304,6 @@ const definitions = [
           [t("Nível", "Level"), t("Deitado", "Landscape"), t("Em pé", "Portrait"), t("Palavras", "Words")],
           Object.entries(typeLevels.portrait).map(([n, p]) => { const l = typeLevels.landscape[n], faixa = (x) => (x ? (x.min === x.max ? `${x.min} px` : `${x.min}–${x.max} px`) : "—"); return [`<code>${n}</code>`, m(faixa(l)), m(faixa(p)), t(`até ${p.palavras}`, `up to ${p.palavras}`)]; }),
         )}<div class="in-mo-fotos in-mo-fotos--par">${foto(t, "niveis-em-pe", "Os cinco níveis em pé", "The five levels in portrait")}${foto(t, "niveis-deitado", "Os quatro níveis deitado, em que a legenda sai em arquivo", "The four landscape levels, where captions ship as a file")}</div>`,
-      },
-      {
-        id: "cenarios",
-        title: ["Cenários", "Scenery"],
-        html: (t) => `<p>${t("Todo quadro tem luz, chão e profundidade. O cenário fica desfocado e mais escuro que o objeto, e se move devagar com a câmera. Sem escolher nenhum, vale <code>estudio</code>.", "Every frame has light, floor and depth. The scenery stays blurred and darker than the object, and moves slowly with the camera. When none is chosen, <code>estudio</code> applies.")}</p>${foto(t, "cenarios", "A mesma placa nos seis cenários", "The same card in all six sets")}${codeBlock(t, "js", 'cena.cenario("bancada");')}`,
-      },
-      {
-        id: "gestos-da-cena",
-        title: ["Gestos, quadro a quadro", "Gestures, frame by frame"],
-        html: (t) => `<p>${t("Cada gesto existe para um tipo de frase. Fora deles, a câmera respira: dois quadros seguidos nunca são iguais.", "Each gesture exists for one kind of line. Outside them the camera breathes: no two frames in a row are the same.")}</p>${GESTOS.map(([id, pt, en, codigo]) => `<h3><code>${id.replace(/^\w+-/, "")}</code></h3><p>${t(pt, en)}</p>${foto(t, id, `${id.replace(/^\w+-/, "")} em cinco quadros`, `${id.replace(/^\w+-/, "")} in five frames`)}${codeBlock(t, "js", codigo)}`).join("")}`,
-      },
-      {
-        id: "modelos-principais",
-        title: ["Modelos principais", "Main models"],
-        html: (t) => `<p>${t("Quinze modelos foram refeitos com material, sombra e partes com nome, que dá para rotular, tirar da frente e mergulhar. No catálogo eles aparecem como <code>completo</code>; os demais, como <code>simples</code>: prefira os completos para o objeto que é assunto da frase.", "Fifteen models were rebuilt with materials, shadow and named parts you can label, take away and dive into. The catalog marks them <code>completo</code>; the others are <code>simples</code>: prefer complete ones for the object the line is about.")}</p><div class="in-mo-fotos in-mo-fotos--par">${MODELOS.map(([id, pt, en]) => foto(t, `modelo-${id}`, `${pt}: frente, lado e perto`, `${en}: front, side and close`)).join("")}</div>`,
-      },
-      {
-        id: "elenco",
-        title: ["Elenco", "Cast"],
-        html: (t) => `<p>${t("Seis pessoas, sempre as mesmas, com expressões, gestos e olhar que segue quem fala. Nenhuma pisca ou gesticula ao acaso: o mesmo instante dá sempre o mesmo quadro.", "Six people, always the same, with expressions, gestures and eyes that follow whoever speaks. Nobody blinks or moves at random: the same instant always gives the same frame.")}</p>${foto(t, "elenco", "Bia, Cida, Davi, Lia, Nara e Raul", "Bia, Cida, Davi, Lia, Nara and Raul")}`,
       },
     ],
   },
@@ -433,6 +406,48 @@ const definitions = [
     ],
   },
   {
+    id: "motion/characters",
+    title: ["Personagens", "Characters"],
+    lede: [
+      "Vinte pessoas de idades, corpos e jeitos diferentes, para dar rosto a quem pergunta, decide ou usa. Cor chapada, sem contorno: a luz corta cada pessoa em duas metades.",
+      "Twenty people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Flat color, no outline: the light cuts each person into two halves.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["personagem", "pessoa", "elenco", "expressão", "emoção", "gesto", "roupa", "diálogo", "character", "people", "cast", "expression", "outfit", ...Object.values(PESSOAS).map((p) => p.nome)],
+    sections: [
+      {
+        id: "elenco",
+        title: ["Quem são", "Who they are"],
+        html: (t) => `<p>${t("Escolha pelo papel que a pessoa tem na história, e mantenha a mesma do começo ao fim do vídeo.", "Choose by the role the person plays in the story, and keep the same one from start to end of the video.")}</p>${foto(t, "elenco", "As vinte pessoas do elenco", "The twenty people in the cast")}${table([t("Nome", "Name"), t("Idade", "Age"), t("Como é", "Looks"), t("No código", "In code")], Object.entries(PESSOAS).map(([id, p]) => [p.nome, String(p.idade), t(p.descricao, DESCRICOES[id]), `<code>${id}</code>`]))}`,
+      },
+      {
+        id: "recorte",
+        title: ["Como são desenhadas", "How they are drawn"],
+        html: (t) => `<p>${t("A linha entre a luz e a sombra desce pela testa, contorna o nariz e a boca e acompanha o olhar. A sombra vai para o violeta e nunca fica tão escura que suma no fundo. As roupas têm cor apagada; o violeta aparece só na costura e em detalhes pequenos.", "The line between light and shadow runs down the forehead, around the nose and mouth, and follows the gaze. Shadow moves toward violet and never gets dark enough to vanish into the background. Clothes are muted; violet appears only on the seam and in small details.")}</p>`,
+      },
+      {
+        id: "expressoes",
+        title: ["Expressões", "Expressions"],
+        html: (t) => `<p>${t("Sobrancelha, olho, boca, cabeça e ombros mudam juntos, para a emoção se ler no celular. De uma expressão para outra, o rosto passa por todos os meios-termos.", "Brows, eyes, mouth, head and shoulders change together, so the emotion reads on a phone. Between two expressions the face goes through every step in between.")}</p>${foto(t, "personagem-expressoes", "As nove expressões", "The nine expressions")}`,
+      },
+      {
+        id: "gestos-do-personagem",
+        title: ["Gestos", "Gestures"],
+        html: (t) => `<p>${t("Um gesto por fala. Quem fala gesticula, quem escuta olha para quem fala. Com <code>segurar</code>, a mão recebe um de oito objetos.", "One gesture per line. The speaker gestures and the listener looks at the speaker. With <code>segurar</code>, the hand takes one of eight objects.")}</p>${foto(t, "personagem-gestos", "Os gestos de mão", "The hand gestures")}${foto(t, "personagem-objetos", "Os objetos que cabem na mão", "The objects that fit in the hand")}`,
+      },
+      {
+        id: "roupas",
+        title: ["Roupas e corpo inteiro", "Outfits and full body"],
+        html: (t) => `<p>${t("Cada pessoa tem a própria roupa. Para mudar de contexto, qualquer uma veste as onze do guarda-roupa, na cor que a cena pedir. O corpo inteiro serve para quando a ação usa as pernas.", "Each person has their own outfit. To change context, anyone can wear the eleven in the wardrobe, in the color the scene needs. Full body is for actions that use the legs.")}</p>${foto(t, "personagem-roupas", "A mesma pessoa com cada roupa", "The same person in each outfit")}${foto(t, "personagem-corpo", "Corpo inteiro", "Full body")}`,
+      },
+      {
+        id: "usar-personagem",
+        title: ["Usar no vídeo", "Using it in a video"],
+        html: (t) => `<p>${t("Quatro composições usam o elenco: uma pessoa que fala, um diálogo, alguém trabalhando e um percurso a pé. Pessoa, expressão, gesto, roupa e cor são variáveis.", "Four compositions use the cast: one person speaking, a dialogue, someone at work and a walk through steps. Person, expression, gesture, outfit and color are variables.")}</p>${codeBlock(t, "bash", "npx inteiro motion show personagem\nnpx inteiro motion add personagem --id apresentadora --out . --inserir\nnpx inteiro motion add personagem-dialogo --id conversa --out . --inserir")}`,
+      },
+    ],
+  },
+  {
     id: "motion/scene",
     title: ["Catálogo de cena", "Scene catalog"],
     lede: [
@@ -440,7 +455,7 @@ const definitions = [
       "Ready-made scenes, mechanisms and charts that combine in one continuous scene. Everything runs in 2D and 3D, with your data.",
     ],
     status: ["novo", "new"],
-    keywords: ["cena", "mecanismo", "modelo", "explicação", "2d", "3d", "InteiroCena", ...itensDaCena.flatMap((x) => [x.nome.pt, x.nome.en])],
+    keywords: ["cena", "cenário", "gesto", "impacto", "mergulhar", "montar", "mecanismo", "modelo", "explicação", "2d", "3d", "InteiroCena", ...itensDaCena.flatMap((x) => [x.nome.pt, x.nome.en])],
     sections: [
       {
         id: "modelos",
@@ -448,9 +463,24 @@ const definitions = [
         html: (t) => `<p>${t(`${totalDeCena("modelo")} histórias que se repetem em qualquer assunto. O modelo recebe os textos e os números, monta a cena e a encaixa no quadro, na horizontal ou na vertical. Cada momento pode ser preso a uma palavra da narração.`, `${totalDeCena("modelo")} stories that recur in any subject. A model takes the text and numbers, builds the scene and fits it to the frame, horizontal or vertical. Each moment can be tied to a spoken word.`)}</p>${gradeDeCena(t, "modelo")}`,
       },
       {
+        id: "cenarios",
+        title: ["Cenários", "Scenery"],
+        html: (t) => `<p>${t("Todo quadro tem luz, chão e profundidade. O cenário fica desfocado e mais escuro que o objeto, e se move devagar com a câmera. Sem escolher nenhum, vale <code>estudio</code>.", "Every frame has light, floor and depth. The scenery stays blurred and darker than the object, and moves slowly with the camera. When none is chosen, <code>estudio</code> applies.")}</p>${foto(t, "cenarios", "A mesma placa nos seis cenários", "The same card in all six sets")}${codeBlock(t, "js", 'cena.cenario("bancada");')}`,
+      },
+      {
+        id: "gestos-da-cena",
+        title: ["Gestos da cena, quadro a quadro", "Scene gestures, frame by frame"],
+        html: (t) => `<p>${t("Cada gesto existe para um tipo de frase. Fora deles, a câmera respira: dois quadros seguidos nunca são iguais.", "Each gesture exists for one kind of line. Outside them the camera breathes: no two frames in a row are the same.")}</p>${GESTOS.map(([id, pt, en, codigo]) => `<h3><code>${id.replace(/^\w+-/, "")}</code></h3><p>${t(pt, en)}</p>${foto(t, id, `${id.replace(/^\w+-/, "")} em cinco quadros`, `${id.replace(/^\w+-/, "")} in five frames`)}${codeBlock(t, "js", codigo)}`).join("")}`,
+      },
+      {
         id: "objetos-na-cena",
         title: ["Objetos dentro da cena", "Objects inside the scene"],
         html: (t) => `<p>${t(`Os itens do <a href="#/3d/catalog">catálogo 3D</a> e do <a href="#/2d/catalog">catálogo 2D</a> entram nas cenas. Em ${itensDaCena.filter((x) => x.opcoes.includes("objetos (")).length} modelos e mecanismos, escolha um objeto pelo nome do item; todo modelo também aceita um personagem ao lado. Os 3D servem aos dois palcos. O objeto pode agir numa palavra da narração.`, `Items from the <a href="#/3d/catalog">3D catalog</a> and the <a href="#/2d/catalog">2D catalog</a> go into the scenes. In ${itensDaCena.filter((x) => x.opcoes.includes("objetos (")).length} models and mechanisms, pick an object by item name; every model also takes a character at its side. 3D objects work on both stages. An object can act on a spoken word.`)}</p>${codeBlock(t, "js", 'cena.modelo("ataque-e-defesa", {\n  alvo: "Conta", ataque: "senha roubada", defesa: "código",\n  objetos: { Conta: "3d-seguranca-cofre-de-banco", "senha roubada": "3d-seguranca-anzol-com-envelope" },\n  quem: "castor-apontar",\n}, { defesa: "f2:código" });\n\n// Um objeto solto também recebe seta, câmera e tempo.\ncena.objeto("celular", { x: 400, y: 540, objeto: "3d-seguranca-celular-com-codigo", nome: "seu celular", parado: true });\ncena.tocar("celular", "f2:código");')}<p>${t("Pelo MCP, passe a frase da narração em inteiro_get_motion: a resposta traz a cena, os objetos e o roteiro já combinado.", "Through MCP, pass the narration sentence to inteiro_get_motion: the answer brings the scene, the objects and the combined script.")}</p>`,
+      },
+      {
+        id: "objetos-principais",
+        title: ["Objetos principais", "Main objects"],
+        html: (t) => `<p>${t("Quinze objetos têm material, sombra e partes com nome, que dá para rotular, tirar da frente e mergulhar. No catálogo eles aparecem como <code>completo</code>; os demais, como <code>simples</code>: prefira os completos para o objeto que é assunto da frase.", "Fifteen objects have materials, shadow and named parts you can label, take away and dive into. The catalog marks them <code>completo</code>; the others are <code>simples</code>: prefer complete ones for the object the line is about.")}</p><div class="in-mo-fotos in-mo-fotos--par">${MODELOS.map(([id, pt, en]) => foto(t, `modelo-${id}`, `${pt}: frente, lado e perto`, `${en}: front, side and close`)).join("")}</div>`,
       },
       {
         id: "mecanismos",
