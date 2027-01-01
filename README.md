@@ -187,7 +187,7 @@ Mudar o significado de `primary` — de violeta para laranja, por exemplo — é
 
 - `main` recebe somente `release` e `hotfix`.
 - `develop` integra. Features saem daqui e voltam para cá.
-- `release/*` entra em `main` e em `develop`.
+- `release/*` nasce da `main`, recebe a `develop` por PR e entra em `main`; a volta para `develop` é por `retorno/*`.
 - `hotfix/*` sai de `main` e volta para `main` e `develop`.
 
 Licença [MIT](LICENSE).
