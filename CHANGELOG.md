@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.1.0 — 2027-01-01
+
 ### Mudanças de negócio
 - Novo estilo de vídeo em todo o kit: seis cenários com luz, letra que se lê no celular, quinze objetos principais refeitos e um elenco de seis pessoas.
 - A cena contínua ganha gestos para dar impacto, transformar, montar, desmontar, empurrar, mergulhar, separar e cortar, e peças para dar nome a uma parte, medir, mostrar fluxo, comparar tamanhos e mostrar quantidade.
@@ -354,15 +356,18 @@ Anunciada como release candidate com todos os pacotes numa única versão. Não 
 # 1.2.0 — 2026-10-18
 
 ## Added
+
 - Biblioteca React com formulários, navegação, overlays, feedback, dados e templates; contrato consultável no MCP.
 - Fonte JSON única; 22 tokens de extensão; exportação Figma/Tokens Studio e plugin local de variáveis.
 - Storybook, axe, testes de teclado/navegador, orçamento de bundle, CI e Jenkinsfile.
 - Guias de biblioteca, governança, implantação e rastreabilidade das recomendações.
 
 ## Fixed
+
 - Tema automático passa a aplicar todos os valores light, inclusive em providers aninhados.
 - Pacote React incluído em typecheck e distribuído como ESM com declarações.
 
 ## Migration
+
 - Catálogo de tokens 1.1.0: editar `source/catalog.json`; exports anteriores preservados. Pacotes IDS 1.2.0.
 - React exige build antes de consumir pelo workspace ou tarball. Consulte `docs/LIBRARY.md`.
