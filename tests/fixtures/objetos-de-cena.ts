@@ -10,7 +10,7 @@ export function motoresDeObjeto() {
       registro, fontes: Promise.resolve(), pintar() {},
       criar(id: string) {
         const o = registro[id]!;
-        return { duracao: o.segundos, traco: "liso", pronto: Promise.resolve(), ...(o.tema === "castor" ? { pintar() {} } : { tamanho: { x: 1, y: 1, z: 1 } }) };
+        return { duracao: o.segundos, traco: "estudio", pronto: Promise.resolve(), ...(o.tema === "castor" ? { pintar() {} } : { tamanho: { x: 1, y: 1, z: 1 } }) };
       },
     };
   };

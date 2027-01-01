@@ -12,7 +12,7 @@
       font-variation-settings: var(--in-font-voice-editorial-reflection);
     }
     #re-autoria {
-      margin-top: 40px; font-size: 28px; color: var(--in-color-text-tertiary);
+      margin-top: 40px; font-size: 34px; color: var(--in-color-text-tertiary);
       font-variation-settings: var(--in-font-voice-machine);
     }
     .in-mo-palavra { display: inline-block; }
@@ -31,6 +31,7 @@
     (function () {
       const M = window.InteiroMotion;
       const tl = gsap.timeline({ paused: true });
+      if (window.InteiroCenarios) window.InteiroCenarios.compor(tl, "#re-fundo");
       const words = M.palavras("#re-texto");
       M.costurar(tl, "#re-costura", 0.2, { duration: M.dur.slow });
       const end = M.assentar(tl, words, 0.6, { duration: M.dur.deliberate, stagger: M.tokens.stagger.word * 1.5, distance: 8 });

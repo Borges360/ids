@@ -61,10 +61,20 @@ window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dim
 
 - **Instantes**: segundos ou `"frase:palavra"`; `"f1:dado#2"` é a segunda vez e `"f1:dado+0,3"` desloca. Palavra que não foi dita aparece como erro no quadro.
 - **Peças**: `caixa`, `ficha`, `rotulo`, `ponto`, `seta` (`poder`, `pedido`, `recusa`), `sinal`, `contador`, `barra`, `terminal`, `objeto`.
-- **Gestos**: `mostrar`, `esconder`, `mover`, `viajar`, `escrever`, `contar`, `realcar`, `linha`, `tocar`, `tempo`, `camera`, `legenda`. Todos devolvem o instante em que terminam.
+- **Gestos**: `mostrar`, `esconder`, `mover`, `viajar`, `escrever`, `contar`, `realcar`, `linha`, `tocar`, `tempo`, `camera`, `legenda`, e os de impacto na lista abaixo. Todos devolvem o instante em que terminam.
 - **Coordenadas**: px do quadro, com `x` e `y` no centro. `cena.vertical` diz se o quadro é 9:16. `fixo: true` tira o elemento da câmera.
-- **Câmera**: um nome ou uma lista enquadra; `{ por: "seta" }` ou `{ por: ["a", "b"] }` percorre; `"tudo"` volta. No vertical, o alvo fica acima da legenda. O enquadramento automático vai até 2×; `zoomMaximo` muda.
+- **Câmera**: um nome ou uma lista enquadra; `{ por: "seta" }` ou `{ por: ["a", "b"] }` percorre; `"tudo"` volta. No vertical, o alvo fica acima da legenda. O enquadramento vai até 4×; mais perto que isso, `mergulhar` (até 12×). Parada, a câmera ainda respira; `deriva: false` desliga.
 - **3D**: a mesma cena com `dimensao: "3d"`. `z` (px) traz para perto; `giro` vai de -40 a 40 graus. Itens `2d-` só entram com `fixo: true`. O castor e os traços de gravura entram num cartão virado para a câmera.
+
+### Estilo da cena
+
+- **Cenário**: `cena.cenario("bancada")`. Há `estudio` (o padrão), `bancada`, `sala-de-maquinas`, `grade-tecnica`, `papel` e `palco`. Nas composições prontas, é a variável `cenario`.
+- **Texto**: cinco níveis (`impacto`, `titulo`, `legenda`, `rotulo`, `nota`) com faixa de tamanho. A letra ocupa a largura livre dentro da faixa e nunca encolhe abaixo dela: o que não cabe aparece como erro no quadro, com o que fazer. Em pé, ficha, terminal e código têm até 3 linhas.
+- **Gestos de impacto**: `impacto` (o que a pessoa precisa guardar), `transformar` (uma coisa vira outra), `montar` e `desmontar`, `empurrar` (o novo toma o lugar do antigo), `mergulhar` (ir para dentro), `separar`, `juntar`, `cortar` e `fechar` (como é por dentro).
+- **Partes do objeto**: nos modelos `completo`, `"placa.chip"` é um alvo como outro qualquer. `esconder(["placa.carcaca"], t)` tira a parte da frente e mostra o que há atrás; `mostrar` a devolve. `inteiro motion show <id>` lista as partes.
+- **Peças de explicação**: `rotular`, `medir`, `fluir`, `escala` e `multidao`. O medidor exige o valor: ele não inventa número.
+
+`cena-placa-de-video.html` é um short inteiro feito só com estas peças. As fotos quadro a quadro estão na documentação, em **Motion, Estilo de vídeo**, e são refeitas com `npm run motion:fotos`.
 
 ### Catálogo de cena
 

@@ -1,5 +1,5 @@
 {
-  "versao": "2.5.1",
+  "versao": "3.0.0",
   "vigentes": [
     "2d-ambiente-balanco-de-emissoes",
     "2d-ambiente-biomas-no-mapa",
@@ -1221,6 +1221,7 @@
     "cena-3d-superficie",
     "cena-continua",
     "cena-continua-3d",
+    "cena-placa-de-video",
     "conteudo-codigo",
     "conteudo-conversa",
     "conteudo-lista",
@@ -1259,6 +1260,7 @@
     "grafico-rosca",
     "grafico-velas",
     "legenda",
+    "legenda-impacto",
     "lower-third",
     "metrica",
     "objeto-3d",

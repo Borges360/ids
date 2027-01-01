@@ -1,1 +1,1 @@
-export const IDS_VERSION = "2.5.1";
+export const IDS_VERSION = "3.0.0";

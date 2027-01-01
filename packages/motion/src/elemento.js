@@ -5,11 +5,13 @@ import "../hyperframes/assets/inteiro-elemento.js";
 const modulos = {
   "vendor/three.min.js": () => import("../hyperframes/assets/vendor/three.min.js"),
   "objetos/paleta.js": () => import("../hyperframes/assets/objetos/paleta.js"),
+  "objetos/elenco.js": () => import("../hyperframes/assets/objetos/elenco.js"),
   "objetos/mapas.js": () => import("../hyperframes/assets/objetos/mapas.js"),
   "objetos/traco-3d.js": () => import("../hyperframes/assets/objetos/traco-3d.js"),
   "objetos/motor-3d.js": () => import("../hyperframes/assets/objetos/motor-3d.js"),
   "objetos/modelos-3d.js": () => import("../hyperframes/assets/objetos/modelos-3d.js"),
   "objetos/modelos-tema-3d.js": () => import("../hyperframes/assets/objetos/modelos-tema-3d.js"),
+  "objetos/principais-3d.js": () => import("../hyperframes/assets/objetos/principais-3d.js"),
   "objetos/castor-poses.js": () => import("../hyperframes/assets/objetos/castor-poses.js"),
   "objetos/castor-gestos.js": () => import("../hyperframes/assets/objetos/castor-gestos.js"),
   "objetos/castor.js": () => import("../hyperframes/assets/objetos/castor.js"),

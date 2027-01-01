@@ -13,7 +13,7 @@ const cores = (JSON.parse(read("packages/tokens/dist/json/tokens.json")) as { da
 const w: Record<string, any> = { console, document: { documentElement: {} }, getComputedStyle: () => ({ getPropertyValue: (n: string) => cores[n.replace("--in-", "").replace(/^color-(\w+)-/, "color.$1.")] ?? "#808080" }) };
 w.window = w;
 Object.assign(w, motoresDeObjeto());
-for (const f of ["motion.tokens", "motion", "pecas", "graficos", "fala", "cena", "mecanismos", "cena-graficos", "modelos"]) runInNewContext(read(`packages/motion/hyperframes/assets/inteiro-${f}.js`), w);
+for (const f of ["motion.tokens", "motion", "pecas", "graficos", "cenarios", "fala", "cena", "cena-partes", "mecanismos", "cena-graficos", "modelos"]) runInNewContext(read(`packages/motion/hyperframes/assets/inteiro-${f}.js`), w);
 const { InteiroCena } = w;
 const elementos = (c: any): any[] => [...InteiroCena.util.ordenados(c, false), ...InteiroCena.util.ordenados(c, true)];
 const nova = (largura: number, altura: number, segundos = 12, dimensao = "2d") => InteiroCena.roteiro({ largura, altura, segundos, dimensao });

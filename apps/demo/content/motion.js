@@ -5,7 +5,7 @@ import { esc } from "./format.js";
 import { roteiro as roteiroDaCena } from "./cena-exemplo.js";
 import { codigoDoExemplo, itensDaCena } from "./cena-catalogo.js";
 import {
-  FPS, UI_TO_VIDEO, durations, easings, formats, hold, holdFor, loudness, safety, seconds, stagger, typeScale, voices,
+  FPS, UI_TO_VIDEO, durations, easings, formats, hold, holdFor, loudness, safety, seconds, stagger, typeContrast, typeFloor, typeLevels, typeScale, voices,
 } from "./motion-data.js";
 
 const UI_MS = { "motion.none": 0, "motion.snap": 90, "motion.fast": 140, "motion.normal": 200, "motion.deliberate": 320, "motion.slow": 480, "motion.ambient": 700 };
@@ -27,6 +27,23 @@ function table(head, rows) {
   return `<div class="table-wrap"><table><thead><tr>${head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 const m = (value) => `<span class="in-voice-machine">${value}</span>`;
+
+/** Foto do estilo de vídeo, tirada do kit por scripts/fotos-do-estilo.mjs. */
+const foto = (t, id, pt, en) => `<figure class="in-mo-foto"><img src="./assets/estilo/${id}.jpg" alt="${esc(t(pt, en))}" loading="lazy" decoding="async"><figcaption>${esc(t(pt, en))}</figcaption></figure>`;
+/** [foto, quando usar, quando usar em inglês, código] */
+const GESTOS = [
+  ["gesto-impacto", "O número ou a palavra que a pessoa precisa guardar. Chega de perto e para no tamanho certo.", "The number or word people must remember. It comes from close up and stops at the right size.", 'cena.impacto("graus", "f2:oitenta");'],
+  ["gesto-transformar", "Uma coisa vira outra.", "One thing becomes another.", 'cena.transformar("senha", "chave", "f2:vira");'],
+  ["gesto-montar", "As peças se juntam e formam o objeto.", "Parts come together and form the object.", 'cena.montar("placa", "f1");'],
+  ["gesto-desmontar", "O objeto se abre em peças e sai.", "The object opens into parts and leaves.", 'cena.desmontar("placa", "f5");'],
+  ["gesto-empurrar", "O novo toma o lugar do antigo.", "The new takes the place of the old.", 'cena.empurrar("depois", "antes", "f3:agora");'],
+  ["gesto-mergulhar", "Ir para dentro, até a parte que importa.", "Go inside, down to the part that matters.", 'cena.esconder(["placa.carcaca", "placa.ventoinhas"], "f2");   // tira da frente\ncena.mergulhar("placa.chip", "f2:dentro");'],
+  ["peca-rotular", "Dar nome a uma parte, com fio até ela.", "Name a part, with a line to it.", 'cena.rotular("placa.ventoinhas", { texto: "Ventoinha", apoio: "empurra o ar" }, "f4:ventoinhas");'],
+  ["peca-medir", "Mostrar o valor de uma grandeza no lugar em que ela acontece.", "Show a reading at the place where it happens.", 'cena.medir("placa.chip", { valor: 83, unidade: "°C", de: 35, max: 110 }, "f3:calor");'],
+  ["peca-fluir", "Ar, calor, água ou dado passando por um caminho.", "Air, heat, water or data moving along a path.", 'cena.fluir("ar", { por: [[140, 980], "placa.ventoinhas", [940, 90]], tipo: "ar" }, "f4:ar");'],
+  ["peca-multidao", "Quantos são, e quantos deles importam.", "How many there are, and how many of them matter.", 'cena.multidao("gente", { x: 540, y: 800, objeto: "geral-pessoa-generica", quantidade: 200, destaque: 1 }, "f1");'],
+];
+const MODELOS = [["tecnologia-placa-de-video", "Placa de vídeo", "Graphics card"], ["tecnologia-processador", "Processador", "Processor"], ["tecnologia-cooler", "Cooler", "Cooler"], ["tecnologia-rack-de-servidor", "Rack de servidor", "Server rack"], ["tecnologia-mini-pc", "Mini PC", "Mini PC"], ["tecnologia-banco-de-dados", "Banco de dados", "Database"], ["geral-notebook", "Notebook", "Laptop"], ["geral-celular", "Celular", "Phone"], ["geral-janela-de-app", "Janela de aplicativo", "App window"], ["geral-cadeado", "Cadeado", "Padlock"], ["seguranca-chave-publica", "Chave", "Key"], ["seguranca-cofre-de-banco", "Cofre", "Safe"], ["seguranca-envelope-lacrado", "Envelope", "Envelope"], ["escrita-livro-fechado", "Livro", "Book"], ["escrita-lupa", "Lupa", "Magnifying glass"]];
 
 /** Um quadro de vídeo em miniatura, sempre escuro, com pausa. */
 function stage(t, { title, note, inner, cls = "", format, cycle }) {
@@ -270,10 +287,50 @@ const definitions = [
       {
         id: "escala",
         title: ["Escala para vídeo", "Scale for video"],
-        html: (t) => `<p>${t("Em px de quadro. O piso é 28 px: abaixo disso o texto não é legível num telefone.", "In frame pixels. The floor is 28 px: below it text is not legible on a phone.")}</p>${table(
+        html: (t) => `<p>${t(`Em px de quadro. O piso é ${typeFloor.landscape} px deitado e ${typeFloor.portrait} px em pé: abaixo disso o texto não é legível num telefone.`, `In frame pixels. The floor is ${typeFloor.landscape} px in landscape and ${typeFloor.portrait} px in portrait: below it text is not legible on a phone.`)}</p>${table(
           [t("Papel", "Role"), "16:9 · 1:1", "9:16 · 4:5"],
           Object.keys(typeScale.landscape).map((role) => [`<code>--in-video-type-${role}</code>`, m(`${typeScale.landscape[role]} px`), m(`${typeScale.portrait[role]} px`)]),
         )}`,
+      },
+    ],
+  },
+  {
+    id: "motion/style",
+    title: ["Estilo de vídeo", "Video style"],
+    lede: [
+      "Letra que se lê no celular, cenário com luz, objeto com volume e gesto que mostra o que a frase diz. Todas as imagens desta página saem do próprio kit.",
+      "Type you can read on a phone, scenery with light, objects with volume and gestures that show what the line says. Every picture on this page comes from the kit itself.",
+    ],
+    status: ["novo", "new"],
+    keywords: ["estilo", "cenário", "tipografia", "gesto", "impacto", "mergulhar", "montar", "elenco", "style", "scenery", "gesture", "cast"],
+    sections: [
+      {
+        id: "niveis",
+        title: ["Cinco níveis de texto", "Five text levels"],
+        html: (t) => `<p>${t(`O texto ocupa a largura livre dentro da faixa do nível. Se nem o menor tamanho couber, a peça dá erro e pede um texto mais curto: a letra nunca encolhe para caber. Entre o texto principal e o de apoio, o tamanho difere pelo menos ${String(typeContrast).replace(".", ",")} vez. O piso é ${typeFloor.landscape} px deitado e ${typeFloor.portrait} px em pé.`, `Text fills the free width within the range of its level. If even the smallest size does not fit, the piece fails and asks for shorter text: type never shrinks to fit. Main and supporting text differ by at least ${typeContrast} times. The floor is ${typeFloor.landscape} px in landscape and ${typeFloor.portrait} px in portrait.`)}</p>${table(
+          [t("Nível", "Level"), t("Deitado", "Landscape"), t("Em pé", "Portrait"), t("Palavras", "Words")],
+          Object.entries(typeLevels.portrait).map(([n, p]) => { const l = typeLevels.landscape[n], faixa = (x) => (x ? (x.min === x.max ? `${x.min} px` : `${x.min}–${x.max} px`) : "—"); return [`<code>${n}</code>`, m(faixa(l)), m(faixa(p)), t(`até ${p.palavras}`, `up to ${p.palavras}`)]; }),
+        )}<div class="in-mo-fotos in-mo-fotos--par">${foto(t, "niveis-em-pe", "Os cinco níveis em pé", "The five levels in portrait")}${foto(t, "niveis-deitado", "Os quatro níveis deitado, em que a legenda sai em arquivo", "The four landscape levels, where captions ship as a file")}</div>`,
+      },
+      {
+        id: "cenarios",
+        title: ["Cenários", "Scenery"],
+        html: (t) => `<p>${t("Todo quadro tem luz, chão e profundidade. O cenário fica desfocado e mais escuro que o objeto, e se move devagar com a câmera. Sem escolher nenhum, vale <code>estudio</code>.", "Every frame has light, floor and depth. The scenery stays blurred and darker than the object, and moves slowly with the camera. When none is chosen, <code>estudio</code> applies.")}</p>${foto(t, "cenarios", "A mesma placa nos seis cenários", "The same card in all six sets")}${codeBlock(t, "js", 'cena.cenario("bancada");')}`,
+      },
+      {
+        id: "gestos-da-cena",
+        title: ["Gestos, quadro a quadro", "Gestures, frame by frame"],
+        html: (t) => `<p>${t("Cada gesto existe para um tipo de frase. Fora deles, a câmera respira: dois quadros seguidos nunca são iguais.", "Each gesture exists for one kind of line. Outside them the camera breathes: no two frames in a row are the same.")}</p>${GESTOS.map(([id, pt, en, codigo]) => `<h3><code>${id.replace(/^\w+-/, "")}</code></h3><p>${t(pt, en)}</p>${foto(t, id, `${id.replace(/^\w+-/, "")} em cinco quadros`, `${id.replace(/^\w+-/, "")} in five frames`)}${codeBlock(t, "js", codigo)}`).join("")}`,
+      },
+      {
+        id: "modelos-principais",
+        title: ["Modelos principais", "Main models"],
+        html: (t) => `<p>${t("Quinze modelos foram refeitos com material, sombra e partes com nome, que dá para rotular, tirar da frente e mergulhar. No catálogo eles aparecem como <code>completo</code>; os demais, como <code>simples</code>: prefira os completos para o objeto que é assunto da frase.", "Fifteen models were rebuilt with materials, shadow and named parts you can label, take away and dive into. The catalog marks them <code>completo</code>; the others are <code>simples</code>: prefer complete ones for the object the line is about.")}</p><div class="in-mo-fotos in-mo-fotos--par">${MODELOS.map(([id, pt, en]) => foto(t, `modelo-${id}`, `${pt}: frente, lado e perto`, `${en}: front, side and close`)).join("")}</div>`,
+      },
+      {
+        id: "elenco",
+        title: ["Elenco", "Cast"],
+        html: (t) => `<p>${t("Seis pessoas, sempre as mesmas, com expressões, gestos e olhar que segue quem fala. Nenhuma pisca ou gesticula ao acaso: o mesmo instante dá sempre o mesmo quadro.", "Six people, always the same, with expressions, gestures and eyes that follow whoever speaks. Nobody blinks or moves at random: the same instant always gives the same frame.")}</p>${foto(t, "elenco", "Bia, Cida, Davi, Lia, Nara e Raul", "Bia, Cida, Davi, Lia, Nara and Raul")}`,
       },
     ],
   },
@@ -455,7 +512,7 @@ const definitions = [
             [t("Um primary por quadro? Laranja no máximo uma vez?", "One primary per frame? Orange at most once?"), "☐"],
             [t("≥ 2/3 das passagens são cortes?", "≥ 2/3 of transitions are cuts?"), "☐"],
             [t("Títulos parados depois de assentar?", "Titles still after they settle?"), "☐"],
-            [t("Texto ≥ 28 px e dentro da área de título?", "Text ≥ 28 px and inside title-safe?"), "☐"],
+            [t(`Texto ≥ ${typeFloor.landscape} px deitado, ≥ ${typeFloor.portrait} px em pé, e dentro da área de título?`, `Text ≥ ${typeFloor.landscape} px in landscape, ≥ ${typeFloor.portrait} px in portrait, and inside title-safe?`), "☐"],
             [t("Canvas Obsidian, nunca preto puro?", "Obsidian canvas, never pure black?"), "☐"],
             [t("Legendas, loudness e licenças conferidas?", "Captions, loudness and licenses checked?"), "☐"],
           ],

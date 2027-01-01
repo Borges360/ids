@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cena-placa-de-video-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Short de exemplo, vertical, 27 s: por que a placa de vídeo esquenta. Um objeto só do começo ao fim, aberto por partes: tirar partes da frente, mergulhar,
+       rotular, medir e fluir, com a legenda de impacto presa à narração. Copie com outro id e troque o objeto, as partes e as frases. -->
+  <div id="root" data-composition-id="cena-placa-de-video" data-width="1080" data-height="1920" data-composition-variables='[]'>
+    <div id="cena-placa-de-video-palco"></div>
+  </div>
+  <script>
+    (function () {
+      // Num vídeo real, cues e palavras vêm dos arquivos .cues.json e .words.json da narração. Aqui as palavras se distribuem pela frase.
+      const cues = [
+        { id: "f1", texto: "Por que a placa de vídeo esquenta tanto?", inicio: 0.2, fim: 3 },
+        { id: "f2", texto: "Dentro dela há um chip com bilhões de transistores.", inicio: 3.5, fim: 7.2 },
+        { id: "f3", texto: "Cada vez que um deles liga, um pouco de energia vira calor.", inicio: 7.7, fim: 11.8 },
+        { id: "f4", texto: "As aletas espalham o calor, e as ventoinhas empurram o ar.", inicio: 12.4, fim: 17 },
+        { id: "f5", texto: "Com poeira no caminho, o chip passa de oitenta graus.", inicio: 17.6, fim: 21.6 },
+        { id: "f6", texto: "Limpou a poeira, a placa respira.", inicio: 22.3, fim: 25.2 },
+      ];
+      const palavras = cues.flatMap((c) => {
+        const ps = c.texto.split(" "), soma = ps.reduce((a, p) => a + p.length + 2, 0);
+        let t = c.inicio;
+        return ps.map((p) => { const d = ((c.fim - c.inicio) * (p.length + 2)) / soma, r = [p, t, t + d * 0.92]; t += d; return r; });
+      });
+      const fala = window.InteiroFala.criar({ cues, palavras });
+
+      window.__timelines["cena-placa-de-video"] = window.InteiroCena.compor("#cena-placa-de-video-palco", { dimensao: "2d", fala }, function (cena) {
+        cena.cenario("bancada");
+        cena.objeto("placa", { x: 540, y: 730, w: 1120, h: 800, objeto: "3d-tecnologia-placa-de-video", visivel: true });
+        cena.legenda();
+
+        // 1. A pergunta: a placa já está em cena e a câmera chega.
+        cena.camera({ x: 540, y: 760, zoom: 1.18 }, 0.2, { dur: 2.4 });
+        cena.impacto("placa", "f1:esquenta");
+
+        // 2. Dentro dela: a frente sai e a câmera mergulha até o chip.
+        cena.camera("tudo", "f2", { dur: 0.6 });
+        cena.esconder(["placa.carcaca", "placa.ventoinhas", "placa.aletas", "placa.dissipador"], "f2:dentro", { dur: 0.9 });
+        cena.mergulhar("placa.chip", "f2:chip", { dur: 1.3 });
+
+        // 3. Energia vira calor, com o número preso ao chip.
+        cena.fluir("calor", { por: ["placa.chip", [760, 560], [900, 260]], tipo: "calor" }, "f3:liga");
+        cena.medir("placa.chip", { id: "graus", valor: 62, unidade: "°C", de: 35, max: 110, apoio: "no chip" }, "f3:energia");
+
+        // 4. Quem leva o calor embora.
+        cena.esconder("calor", "f4");
+        cena.camera("tudo", "f4", { dur: 0.9 });
+        cena.mostrar(["placa.dissipador", "placa.aletas"], "f4:aletas", { dur: 0.8 });
+        cena.rotular("placa.aletas", { id: "nome", texto: "Aletas", lado: "baixo" }, "f4:aletas");
+        cena.mostrar(["placa.ventoinhas", "placa.carcaca"], "f4:ventoinhas", { dur: 0.8 });
+        cena.fluir("ar", { por: [[250, 1180], "placa.ventoinhas", "placa.aletas", [820, 250]], tipo: "ar" }, "f4:empurram");
+
+        // 5. A poeira fecha o caminho: o ar some e o número sobe.
+        cena.esconder(["ar", "nome"], "f5:poeira");
+        cena.camera("placa.ventoinhas", "f5:caminho", { dur: 1.1, zoom: 1.7 });
+        cena.contar("graus", 84, "f5:passa", { dur: 1.4 });
+        cena.mover("graus", { cor: "perigo" }, "f5:oitenta");
+
+        // 6. Limpa, volta ao normal.
+        cena.camera("tudo", "f6", { dur: 0.8 });
+        cena.fluir("ar-limpo", { por: [[250, 1180], "placa.ventoinhas", "placa.aletas", [820, 250]], tipo: "ar" }, "f6:poeira");
+        cena.contar("graus", 58, "f6:placa", { dur: 1.6 });
+        cena.mover("graus", { cor: "ok" }, "f6:respira");
+      });
+    })();
+  </script>
+</template>

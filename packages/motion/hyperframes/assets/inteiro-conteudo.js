@@ -26,15 +26,14 @@
 
   // Janela comum de código e terminal.
   function janela(k, b, nome, linhas, max, colunas) {
-    if (linhas.length > max) throw erro(k.peca, `${linhas.length} linhas; o limite é ${max}.`);
+    if (k.p.vertical) max = 3; if (linhas.length > max) throw erro(k.peca, `${linhas.length} linhas; o limite${k.p.vertical ? " no vertical" : ""} é ${max}. Divida em duas cenas.`);
     const maior = Math.max(1, ...linhas.map((l) => l.length)); if (maior > colunas) throw erro(k.peca, `uma linha tem ${maior} letras; o limite neste formato é ${colunas}. Quebre a linha.`);
-    const barra = 64, f = Math.max(k.p.vertical ? 28 : 28, Math.min(40, Math.floor((b.w - 110) / (maior * 0.6)), Math.floor((b.h - barra - 60) / (linhas.length * 1.5)))), h = Math.min(b.h, barra + 64 + linhas.length * f * 1.5);
+    const barra = 64, f = Math.max(k.p.tipo.floor, Math.min(k.p.vertical ? 60 : 44, Math.floor((b.w - 110) / (maior * 0.6)), Math.floor((b.h - barra - 60) / (linhas.length * 1.5)))), h = Math.min(b.h, barra + 64 + linhas.length * f * 1.5);
     if (maior * f * 0.6 > b.w - 100) throw erro(k.peca, `uma linha de ${maior} letras não cabe a ${f} px. Quebre a linha.`);
     if (barra + 40 + linhas.length * f * 1.5 > b.h) throw erro(k.peca, "o bloco não cabe na altura. Use menos linhas.");
     const y = b.y + Math.max(0, (b.h - h) / 2), g = el("g", {}, k.p.svg);
-    el("rect", { x: b.x, y, width: b.w, height: h, rx: 12, fill: k.C.painel, stroke: k.C.borda, "stroke-width": 2 }, g);
-    el("line", { x1: b.x, x2: b.x + b.w, y1: y + barra, y2: y + barra, stroke: k.C.borda, "stroke-width": 2 }, g);
-    txt(g, b.x + 32, y + barra / 2 + 10, nome, { f: 28, v: "machine", cor: k.C.texto2 });
+    P.placa(g, b.x, y, b.w, h, { cor: k.C.superficie }); el("rect", { x: b.x + 10, y: y + barra, width: b.w - 20, height: h - barra - 10, rx: 8, fill: k.C.fundo }, g);
+    txt(g, b.x + 32, y + barra / 2 + 10, nome, { f: k.p.tipo.floor, v: "machine", p: 700, cor: P.sobre(k.C.superficie) });
     return { t: M.assentar(k.tl, g, b.fim - 0.1), f, x: b.x + 40, y: y + barra + 28 + f, passo: f * 1.5 };
   }
   const CHAVE = new Set("def return if elif else for while in not and or is None True False class import from as with lambda try except raise async await const let var function new export default true false null undefined typeof of switch case break continue public private protected static void int string bool echo fn use select SELECT FROM WHERE AND OR ORDER BY GROUP JOIN ON LIMIT INSERT UPDATE DELETE".split(" "));
@@ -69,10 +68,10 @@
 
   registrar("conteudo-conversa", (k, o) => {
     const b = cabecalho(k, o), ls = linhasDe(o.falas).map((s) => s.trim()).filter(Boolean); if (!ls.length || ls.length > 5) throw erro(k.peca, `${ls.length} falas; use de 1 a 5.`);
-    const f = k.p.vertical ? 38 : 38, max = b.w * (k.p.vertical ? 0.84 : 0.58), it = ls.map((s) => { const r = s[0] === ">", texto = r ? s.slice(1).trim() : s; if (texto.length > 110) throw erro(k.peca, `fala com ${texto.length} letras; o limite é 110.`); const q = quebrar(texto, f, max - 72); return { r, q, w: Math.max(...q.map((l) => largura(l, f))) + 72, h: q.length * f * 1.3 + 44 }; });
+    const f = k.p.vertical ? 42 : 46, max = b.w * (k.p.vertical ? 0.88 : 0.62), it = ls.map((s) => { const r = s[0] === ">", texto = r ? s.slice(1).trim() : s; if (texto.length > 110) throw erro(k.peca, `fala com ${texto.length} letras; o limite é 110.`); const q = quebrar(texto, f, max - 72); return { r, q, w: Math.max(...q.map((l) => largura(l, f))) + 72, h: q.length * f * 1.3 + 44 }; });
     const total = it.reduce((s, x) => s + x.h, 0) + 28 * (it.length - 1); if (total > b.h) throw erro(k.peca, "a conversa não cabe na altura. Use menos falas ou frases menores.");
     let y = b.y + (b.h - total) / 2, t = b.fim;
-    it.forEach((x) => { const g = el("g", {}, k.p.svg), px = x.r ? b.x + b.w - x.w : b.x; el("rect", { x: px, y, width: x.w, height: x.h, rx: 20, fill: x.r ? k.C.escolhaSutil : k.C.elevado, stroke: x.r ? k.C.escolha : k.C.borda, "stroke-width": 2 }, g); x.q.forEach((l, i) => txt(g, px + 36, y + 22 + f * (1 + i * 1.3), l, { f, v: x.r ? "human" : "rational" })); M.assentar(k.tl, g, t, { distance: 24 }); y += x.h + 28; t += Number(o.ritmo) || 1.2; });
+    it.forEach((x) => { const g = el("g", {}, k.p.svg), px = x.r ? b.x + b.w - x.w : b.x; const cor = x.r ? k.C.escolha : k.C.superficie; P.placa(g, px, y, x.w, x.h, { cor, r: 26 }); x.q.forEach((l, i) => txt(g, px + 36, y + 22 + f * (1 + i * 1.3), l, { f, p: 700, cor: P.sobre(cor), v: x.r ? "human" : "rational" })); M.assentar(k.tl, g, t, { distance: 24 }); y += x.h + 28; t += Number(o.ritmo) || 1.2; });
     return t;
   });
 })();
