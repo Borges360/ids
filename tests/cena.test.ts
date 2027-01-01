@@ -14,7 +14,7 @@ function carregar() {
   w.window = w;
   w.document = { documentElement: {} };
   w.getComputedStyle = () => ({ getPropertyValue: (n: string) => cores[n.replace("--in-", "").replace(/^color-(\w+)-/, "color.$1.")] ?? "#808080" });
-  for (const f of ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js"]) runInNewContext(read(`packages/motion/hyperframes/assets/${f}`), w);
+  for (const f of ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-partes.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js"]) runInNewContext(read(`packages/motion/hyperframes/assets/${f}`), w);
   return w as { InteiroCena: any; InteiroFala: any };
 }
 const { InteiroCena, InteiroFala } = carregar();
@@ -104,7 +104,7 @@ describe("cena contínua: estado", () => {
 
 describe("cena contínua: distribuição", () => {
   it("o MCP descreve os gestos e as peças que existem", () => {
-    const c = nova(), publicos = Object.keys(c).filter((n) => typeof c[n] === "function"), internos = ["quando", "estado", "limites", "medida", "formato", "achar", "estadoDaCamera", "zoomMaximo", ...Object.keys(InteiroCena.mecanismos).filter((n) => n !== "grafico")];
+    const c = nova(), publicos = Object.keys(c).filter((n) => typeof c[n] === "function"), internos = ["quando", "estado", "limites", "medida", "formato", "achar", "estadoDaCamera", "zoomMaximo", "olhar", "luzEm", ...Object.keys(InteiroCena.mecanismos).filter((n) => n !== "grafico")];
     expect(MOTION_SCENE.functions.map(({ name }) => name).sort()).toEqual(publicos.filter((n) => !internos.includes(n)).sort());
   });
   it("cada exemplo declara os arquivos na ordem e o index só os carrega quando há cena", () => {
@@ -113,6 +113,6 @@ describe("cena contínua: distribuição", () => {
       for (const f of [...arquivos, ...fs]) { read(`packages/motion/hyperframes/assets/${f}`); const i = html.indexOf(`assets/${f}"`); expect(i, f).toBeGreaterThan(anterior); anterior = i; }
       expect(read(`packages/motion/hyperframes/compositions/${cena.id}.html`)).toContain(`dimensao: "${cena.dimensao}"`);
     }
-    expect(indiceHtml([{ peca: pecas[0]! }])).not.toContain("inteiro-cena");
+    expect(indiceHtml([{ peca: pecas[0]! }])).not.toContain("inteiro-cena.js");
   });
 });

@@ -146,14 +146,14 @@ describe("catálogo de objetos 3D e 2D", () => {
     }
   });
 
-  it("o padrão é o traço liso; só o castor nasce no traço INTEIRO", () => {
+  it("o padrão é o traço estúdio, e liso continua valendo como contorno; só o castor nasce no traço INTEIRO", () => {
     const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
     for (const o of objetos) {
       const castor = o.tema === "castor" || o.id === "3d-geral-mascote";
-      expect(tracosDoObjeto(o)[0], o.id).toBe(castor ? "inteiro" : "liso");
+      expect(tracosDoObjeto(o)[0], o.id).toBe(castor ? "inteiro" : "estudio");
       if (castor) continue;
-      if (o.dimensao === "2d") expect(limpo(motor2d.criar(o.id).svg(2)), o.id).toBe(limpo(motor2d.criar(o.id, { traco: "liso" }).svg(2)));
-      else { const x = motor3d.criar(o.id); expect(x.traco, o.id).toBe("liso"); x.destruir(); }
+      if (o.dimensao === "2d") { expect(motor2d.criar(o.id).traco, o.id).toBe("estudio"); expect(limpo(motor2d.criar(o.id, { traco: "contorno" }).svg(2)), o.id).toBe(limpo(motor2d.criar(o.id, { traco: "liso" }).svg(2))); }
+      else { const x = motor3d.criar(o.id); expect(x.traco, o.id).toBe("estudio"); x.destruir(); }
     }
   });
 
