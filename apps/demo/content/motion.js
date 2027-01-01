@@ -34,7 +34,7 @@ const m = (value) => `<span class="in-voice-machine">${value}</span>`;
 const foto = (t, id, pt, en) => `<figure class="in-mo-foto"><img src="./assets/motion/${id}.jpg" alt="${esc(t(pt, en))}" loading="lazy" decoding="async"><figcaption>${esc(t(pt, en))}</figcaption></figure>`;
 /** Pessoas do elenco, lidas do kit, e a descrição de cada uma em inglês. */
 const PESSOAS = globalThis.InteiroElenco.pessoas;
-const DESCRICOES = { bia: "voluminous curls", amina: "headscarf and long dress", caio: "quiff and square glasses", cida: "high bun and round glasses", davi: "shaved head and full beard", igor: "cap and hoodie", jonas: "side-parted gray hair, short beard and suit", lia: "high ponytail and freckles", malu: "long braids and blazer", nara: "knotted head wrap and hoops", otto: "bald, white mustache and suspenders", rafa: "tall hair with faded sides and jacket", raul: "deep hood and goatee; plays the villain", sofia: "long wavy hair, lab coat and stethoscope", teca: "child, two buns and dungarees", yuki: "bob with straight fringe" };
+const DESCRICOES = { bia: "voluminous curls", amina: "headscarf and long dress", caio: "quiff and square glasses", cida: "high bun and round glasses", davi: "shaved head and full beard", igor: "cap and hoodie", jonas: "side-parted gray hair, short beard and suit", lia: "high ponytail and freckles", malu: "long braids and blazer", nara: "knotted head wrap and hoops", otto: "bald, white mustache and suspenders", rafa: "tall hair with faded sides and jacket", raul: "deep hood and goatee; plays the villain", sofia: "long wavy hair, lab coat and stethoscope", teca: "child, two buns and dungarees", yuki: "bob with straight fringe", luiz: "short wavy hair, beard joined to the mustache and dark hoodie", iara: "very long straight hair, parted in the middle", zeca: "white coily hair and beard", nico: "child, straight hair with fringe" };
 /** [foto, quando usar, quando usar em inglês, código] */
 const GESTOS = [
   ["gesto-impacto", "O número ou a palavra que a pessoa precisa guardar. Chega de perto e para no tamanho certo.", "The number or word people must remember. It comes from close up and stops at the right size.", 'cena.impacto("graus", "f2:oitenta");'],
@@ -409,8 +409,8 @@ const definitions = [
     id: "motion/characters",
     title: ["Personagens", "Characters"],
     lede: [
-      "Dezesseis pessoas de idades, corpos e jeitos diferentes, para dar rosto a quem pergunta, decide ou usa. Cada uma se reconhece só pela silhueta.",
-      "Sixteen people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Each one is recognizable by silhouette alone.",
+      "Vinte pessoas de idades, corpos e jeitos diferentes, para dar rosto a quem pergunta, decide ou usa. Cor chapada, sem contorno: a luz corta cada pessoa em duas metades.",
+      "Twenty people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Flat color, no outline: the light cuts each person into two halves.",
     ],
     status: ["novo", "new"],
     keywords: ["personagem", "pessoa", "elenco", "expressão", "emoção", "gesto", "roupa", "diálogo", "character", "people", "cast", "expression", "outfit", ...Object.values(PESSOAS).map((p) => p.nome)],
@@ -418,7 +418,12 @@ const definitions = [
       {
         id: "elenco",
         title: ["Quem são", "Who they are"],
-        html: (t) => `<p>${t("Escolha pelo papel que a pessoa tem na história, e mantenha a mesma do começo ao fim do vídeo.", "Choose by the role the person plays in the story, and keep the same one from start to end of the video.")}</p>${foto(t, "elenco", "As dezesseis pessoas do elenco", "The sixteen people in the cast")}${table([t("Nome", "Name"), t("Idade", "Age"), t("Como é", "Looks"), t("No código", "In code")], Object.entries(PESSOAS).map(([id, p]) => [p.nome, String(p.idade), t(p.descricao, DESCRICOES[id]), `<code>${id}</code>`]))}`,
+        html: (t) => `<p>${t("Escolha pelo papel que a pessoa tem na história, e mantenha a mesma do começo ao fim do vídeo.", "Choose by the role the person plays in the story, and keep the same one from start to end of the video.")}</p>${foto(t, "elenco", "As vinte pessoas do elenco", "The twenty people in the cast")}${table([t("Nome", "Name"), t("Idade", "Age"), t("Como é", "Looks"), t("No código", "In code")], Object.entries(PESSOAS).map(([id, p]) => [p.nome, String(p.idade), t(p.descricao, DESCRICOES[id]), `<code>${id}</code>`]))}`,
+      },
+      {
+        id: "recorte",
+        title: ["Como são desenhadas", "How they are drawn"],
+        html: (t) => `<p>${t("A linha entre a luz e a sombra desce pela testa, contorna o nariz e a boca e acompanha o olhar. A sombra vai para o violeta e nunca fica tão escura que suma no fundo. As roupas têm cor apagada; o violeta aparece só na costura e em detalhes pequenos.", "The line between light and shadow runs down the forehead, around the nose and mouth, and follows the gaze. Shadow moves toward violet and never gets dark enough to vanish into the background. Clothes are muted; violet appears only on the seam and in small details.")}</p>`,
       },
       {
         id: "expressoes",

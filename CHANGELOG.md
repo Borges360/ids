@@ -4,7 +4,7 @@
 
 ### Mudanças de negócio
 - Novo estilo de vídeo em todo o kit: seis cenários com luz, letra que se lê no celular, quinze objetos principais refeitos e pessoas para contar a história.
-- O elenco dos vídeos foi redesenhado e passa a ter dezesseis pessoas, de criança a idoso, com corpos, cabelos e roupas diferentes. Qualquer uma pode vestir onze roupas, na cor que a cena pedir.
+- O elenco dos vídeos foi redesenhado e passa a ter vinte pessoas, de criança a idoso, com corpos, cabelos e roupas diferentes. Qualquer uma pode vestir onze roupas, na cor que a cena pedir.
 - Pessoa pode segurar um de oito objetos: celular, livro, lâmpada, café, chave, moeda, lupa ou caixa.
 - Nova expressão de alegria, que passa a ser a padrão de quem acena ou comemora.
 - A cena contínua ganha gestos para dar impacto, transformar, montar, desmontar, empurrar, mergulhar, separar e cortar, e peças para dar nome a uma parte, medir, mostrar fluxo, comparar tamanhos e mostrar quantidade.
@@ -22,6 +22,7 @@
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
 - Nenhum quadro fica congelado: sem gesto, a câmera ainda se move de leve.
 - Legenda de impacto para vídeo em pé, palavra a palavra, com destaque de cor.
+- Pessoas em cor chapada, sem contorno: a luz corta cada uma em duas metades, as roupas têm cor apagada e o violeta fica só na costura e em detalhes.
 - Documentação ganha a página Personagens, com quem são, as expressões, os gestos e as roupas. Os níveis de texto ficam em Tipografia cinética; cenários, gestos da cena e objetos principais, em Catálogo de cena.
 - No diálogo em pé, a fala não encosta mais nas pessoas. O livro fechado aparece de frente, com o título legível.
 - Novo exemplo completo: um short que explica por que a placa de vídeo esquenta.
@@ -34,6 +35,7 @@
 - Cores dos objetos saem de uma paleta única, derivada dos tokens; teste reprova cor escrita à mão nas peças de vídeo.
 - Catálogo de objetos informa `detalhe` (`completo` ou `simples`) e `partes`; o MCP descreve os gestos e as peças novas pela intenção da frase.
 - O traço padrão dos objetos passa a ser `estudio`; o anterior, `liso`, atende também por `contorno`. Nenhum id de peça mudou.
+- As cores das pessoas ficam em `recorte`, na paleta do kit. Um teste garante que a sombra não some em fundo escuro.
 - Pessoas dos objetos 2D usam a cabeça do próprio elenco, e as 3D seguem o mesmo cabelo, pele e roupa. As peças de personagem ganham a variável `traje`.
 - No MCP, a lista de scripts de uma cena inclui `inteiro-cenarios.js`, sem o qual `cenario` dava erro, e o limite informado da câmera passa de 2 para 4 vezes, o valor real.
 - Transformar um elemento no instante em que outro gesto começava podia entrar em laço; a posição é lida antes do gesto.

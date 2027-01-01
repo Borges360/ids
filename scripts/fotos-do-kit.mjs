@@ -20,7 +20,7 @@ const cena = (montar, t, { W = 1080, H = 1920, segundos = 8, legenda = "" } = {}
 /** Cinco quadros do mesmo gesto, do começo ao fim. */
 const tira = (montar, t0, dur) => [0.02, 0.25, 0.5, 0.75, 1].map((u) => cena(montar, (t0 + dur * u).toFixed(3), { W: 1080, H: 1080, legenda: `${(dur * u).toFixed(2).replace(".", ",")} s` }));
 const placa = (w = 860) => `c.objeto("o", { x: 540, y: 520, w: ${w}, h: ${Math.round(w * 0.72)}, objeto: "${PLACA}", visivel: true })`;
-const PESSOAS = ["bia", "amina", "caio", "cida", "davi", "igor", "jonas", "lia", "malu", "nara", "otto", "rafa", "raul", "sofia", "teca", "yuki"];
+const PESSOAS = ["bia", "amina", "caio", "cida", "davi", "igor", "jonas", "lia", "malu", "nara", "otto", "rafa", "raul", "sofia", "teca", "yuki", "luiz", "iara", "zeca", "nico"];
 const EXPRESSOES = [["neutro", "neutro"], ["alegria", "alegria"], ["orgulho", "orgulho"], ["alivio", "alívio"], ["duvida", "dúvida"], ["surpresa", "surpresa"], ["medo", "medo"], ["raiva", "raiva"], ["tristeza", "tristeza"]];
 const GESTOS = [["acenar", "acenar", "alegria"], ["apontar", "apontar", "orgulho"], ["mostrar", "mostrar", "orgulho"], ["segurar", "segurar", "alegria"], ["pensar", "pensar", "duvida"], ["recusar", "recusar", "raiva"], ["cobrir", "cobrir", "medo"], ["comemorar", "comemorar", "alegria"]];
 const ROUPAS = [["proprio", "a dela"], ["camiseta", "camiseta"], ["listrada", "listrada"], ["camisa", "camisa"], ["cardigan", "cardigã"], ["sueter", "suéter"], ["moletom", "moletom"], ["blazer", "blazer"], ["jaqueta", "jaqueta"], ["jaleco", "jaleco"], ["suspensorio", "suspensório"], ["jardineira", "jardineira"]];
@@ -40,12 +40,12 @@ const folhas = {
   "peca-fluir": { itens: tira(`${placa(700)}; c.fluir("ar", { por: [[140, 980], "o.ventoinhas", "o.aletas", [940, 90]], tipo: "ar" }, 1)`, 1.1, 1.6) },
   "peca-multidao": { itens: tira(`c.multidao("g", { x: 540, y: 520, w: 900, h: 760, objeto: "geral-pessoa-generica", quantidade: 200, destaque: 1 }, 1)`, 1, 1.2) },
   ...Object.fromEntries(modelos.map((id) => [`modelo-${id.slice(3)}`, { cols: 3, w: 320, itens: [["frente", -24, 10, 1], ["lado", -68, 14, 1], ["perto", -20, 14, 2]].map(([legenda, giro, inclinacao, aproximar]) => cena(`c.objeto("o", { x: 540, y: 400, w: 1000, h: 740, objeto: "${id}", giro: ${giro}, inclinacao: ${inclinacao}, aproximar: ${aproximar}, t0: 2.4, parado: true, visivel: true })`, 2, { H: 800, legenda })) }])),
-  elenco: { cols: 4, w: 300, itens: PESSOAS.map((q) => pessoa(q, q === "raul" ? {} : { expressao: "orgulho" })) },
-  "personagem-expressoes": { cols: 3, w: 400, itens: EXPRESSOES.map(([x, legenda], i) => pessoa(["sofia", "teca", "otto", "cida", "caio", "yuki", "igor", "nara", "rafa"][i], { expressao: x }, legenda, 560)) },
+  elenco: { cols: 5, w: 240, itens: PESSOAS.map((q) => pessoa(q, q === "raul" ? {} : { expressao: "orgulho" })) },
+  "personagem-expressoes": { cols: 3, w: 400, itens: EXPRESSOES.map(([x, legenda], i) => pessoa(["iara", "luiz", "rafa", "cida", "igor", "nico", "lia", "nara", "zeca"][i], { expressao: x }, legenda, 560)) },
   "personagem-gestos": { cols: 4, w: 300, itens: GESTOS.map(([gesto, legenda, expressao]) => pessoa("malu", { gesto, expressao, lado: 1, segura: gesto === "segurar" ? "lampada" : undefined }, legenda)) },
   "personagem-objetos": { cols: 4, w: 300, itens: [["celular", "celular"], ["livro", "livro"], ["lampada", "lâmpada"], ["cafe", "café"], ["chave", "chave"], ["moeda", "moeda"], ["lupa", "lupa"], ["caixa", "caixa"]].map(([segura, legenda], i) => pessoa(["yuki", "jonas", "bia", "cida", "davi", "otto", "sofia", "igor"][i], { gesto: "segurar", segura, lado: 1, olhar: [0.5, 0.5], expressao: "orgulho" }, legenda)) },
   "personagem-roupas": { cols: 6, w: 200, itens: ROUPAS.map(([traje, legenda]) => pessoa("lia", { traje, expressao: "orgulho", roupa: ["proprio", "moletom"].includes(traje) ? undefined : "principal" }, legenda)) },
-  "personagem-corpo": { cols: 8, w: 150, itens: ["amina", "davi", "igor", "jonas", "nara", "rafa", "teca", "yuki"].map((q, i) => pessoa(q, { corpo: "inteiro", expressao: "orgulho", anda: i % 2 ? 1.1 : undefined })) },
+  "personagem-corpo": { cols: 8, w: 150, itens: ["luiz", "amina", "igor", "nara", "jonas", "iara", "teca", "rafa"].map((q, i) => pessoa(q, { corpo: "inteiro", expressao: "orgulho", anda: i % 2 ? 1.1 : undefined })) },
 };
 function niveis(W, H) {
   const T = H > W ? [["impacto", "83 °C", 0.2], ["titulo", "Calor demais", 0.36], ["rotulo", "Ventoinha", 0.47], ["nota", "medido em laboratório", 0.55], ["legenda", "o chip esquenta", 0.72]] : [["impacto", "83 °C", 0.3], ["titulo", "Calor demais", 0.55], ["rotulo", "Ventoinha", 0.72], ["nota", "medido em laboratório", 0.85]];

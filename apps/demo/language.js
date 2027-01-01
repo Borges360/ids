@@ -163,7 +163,7 @@ const englishPages = Object.freeze({
   ],
   "motion/characters": [
     "Characters",
-    "Sixteen people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Each one is recognizable by silhouette alone.",
+    "Twenty people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Flat color, no outline: the light cuts each person into two halves.",
   ],
   "motion/transitions": [
     "Transitions",

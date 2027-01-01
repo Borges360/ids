@@ -13,9 +13,9 @@ const E = (globalThis as unknown as { InteiroElenco: Elenco }).InteiroElenco;
 const invalido = /NaN|undefined|Infinity|\[object/;
 
 describe("elenco", () => {
-  it("são dezesseis pessoas, cada uma com um cabelo só dela", () => {
-    expect(E.nomes).toHaveLength(16);
-    expect(new Set(E.nomes.map((q) => E.pessoas[q]!.penteado)).size).toBe(16);
+  it("são vinte pessoas, cada uma com um cabelo só dela", () => {
+    expect(E.nomes).toHaveLength(20);
+    expect(new Set(E.nomes.map((q) => E.pessoas[q]!.penteado)).size).toBe(20);
   });
   it("toda pessoa se desenha em qualquer expressão, gesto, roupa e enquadramento", () => {
     for (const q of E.nomes) {
@@ -30,9 +30,18 @@ describe("elenco", () => {
     expect(E.desenhar("bia", estado)).toBe(E.desenhar("bia", { ...estado }));
   });
   it("pessoa, roupa e objeto que não existem viram erro com as opções", () => {
-    expect(() => E.desenhar("zeca")).toThrow(/Opções: bia/);
+    expect(() => E.desenhar("fulano")).toThrow(/Opções: bia/);
     expect(() => E.desenhar("bia", { traje: "armadura" })).toThrow(/Opções: camiseta/);
     expect(() => E.desenhar("bia", { gesto: "segurar", segura: "piano" })).toThrow(/Opções: celular/);
+  });
+  it("a sombra nunca some no fundo escuro", () => {
+    const claridade = (c: string) => [1, 3, 5].reduce((s, i, j) => s + parseInt(c.slice(i, i + 2), 16) * [0.3, 0.59, 0.11][j]!, 0);
+    for (const q of E.nomes) {
+      // O tronco aparece duas vezes: primeiro na luz, depois na sombra, dentro do recorte.
+      const sombra = E.desenhar(q, { id: "s" }).split('<clipPath id="s-c">')[1]!.split("</clipPath>")[1]!, cores = [...sombra.matchAll(/<path d="M[^"]*V760Z" fill="(#[0-9a-f]{6})"/gi)].map((m) => m[1]!);
+      expect(cores.length, q).toBeGreaterThan(0);
+      expect(claridade(cores[0]!), q).toBeGreaterThan(60);
+    }
   });
   it("as peças de personagem oferecem todo o elenco e todas as roupas", () => {
     const opcoes = (peca: string, id: string) => (pecas.find((p) => p.id === peca)!.variaveis.find((v) => v.id === id) as unknown as { options: { value: string }[] }).options.map((o) => o.value);

@@ -5,7 +5,7 @@
 // O 3D usa só a base, porque a luz da cena cria os demais. O 2D e os personagens usam os três.
 (function (g) {
   "use strict";
-  const { temas, tons, castor, gente } = {
+  const { temas, tons, castor, gente, recorte } = {
     "temas": {
       "papel": {
         "fundo": "#f4f1ea",
@@ -98,6 +98,64 @@
       "boca": "#4A1720",
       "lingua": "#E5727C",
       "iris": "#3A2418"
+    },
+    "recorte": {
+      "papel": "#f4f1ea",
+      "tinta": "#17131f",
+      "tintaNoite": "#0f0c18",
+      "branco": "#fbf7ef",
+      "brancoNoite": "#c9bfd6",
+      "violeta": "#a78bfa",
+      "noite": "#2a1a52",
+      "reflexo": "#8577bd",
+      "fundo": "#2c1a46",
+      "lume": "#ffe3c4",
+      "mecha": "#c79a7a",
+      "ouro": "#c9a25c",
+      "cinza": "#8b8496",
+      "grafite": "#3d3947",
+      "gravata": "#5b4d86",
+      "cafe": "#6a4634",
+      "calca": "#625c6e",
+      "brim": "#55688f",
+      "boca": "#3b0f1e",
+      "lingua": "#c4565f",
+      "labio": "#5a1426",
+      "labioClaro": "#c98a80",
+      "agua": "#9cc2ff",
+      "aguaNoite": "#7fa6ee",
+      "grisalhoDia": "#8d8790",
+      "grisalhoNoite": "#a49fc0",
+      "pele": {
+        "clara": "#f1c4a0",
+        "rosada": "#eab08d",
+        "oliva": "#d39e6f",
+        "parda": "#be7e53",
+        "marrom": "#955e3d",
+        "escura": "#6a4430"
+      },
+      "cabelo": {
+        "preto": "#3d3033",
+        "castanho": "#56372a",
+        "cacau": "#6E4028",
+        "cobre": "#A4522B",
+        "loiro": "#D9A95C",
+        "grisalho": "#c6c0c6"
+      },
+      "roupa": {
+        "principal": "#8478ae",
+        "apoio": "#5e8d84",
+        "azul": "#6f8bb0",
+        "indigo": "#5d6f98",
+        "destaque": "#b5805a",
+        "perigo": "#a8656d",
+        "ouro": "#b0935c",
+        "metal": "#8b8496",
+        "base": "#77727f",
+        "papel": "#d7d0c6",
+        "areia": "#cbbda4",
+        "corpo": "#4f4a5a"
+      }
     }
   };
   const base = temas.papel, PAPEIS = Object.keys(base);
@@ -119,5 +177,5 @@
     osc: (t, per = 1, f = 0) => Math.sin((t / per + f) * Math.PI * 2), m: (a, b, e) => a + (b - a) * e,
     ac: (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); },
   };
-  g.InteiroPaleta = Object.freeze({ temas, castor, gente, paleta, tresTons, mistura, tempo, papeis: PAPEIS });
+  g.InteiroPaleta = Object.freeze({ temas, castor, gente, recorte, paleta, tresTons, mistura, tempo, papeis: PAPEIS });
 })(typeof window === "undefined" ? globalThis : window);

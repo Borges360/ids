@@ -85,7 +85,7 @@
       cursor: (x, y, s = 1, c = "branco") => k.g(k.pg([[0, 0], [0, 30], [7, 23], [12, 34], [18, 31], [13, 21], [22, 20]], c, { b: 2.5 }), { x, y, e: s }),
       /** Pessoa de frente, com a cabeça do elenco; o: quem (id do elenco), roupa, humor (-1 a 1), bracos ([esq, dir] em graus), anda (fase), semRosto. */
       pessoa: (x, y, s, o = {}) => {
-        const E = g.InteiroElenco, quem = E.pessoas[o.quem] ? o.quem : E.nomes[0], e = E.pessoas[quem], pele = g.InteiroPaleta.gente.pele[e.pele], r = o.roupa || (e.escura ? `${e.roupa}-sombra` : e.roupa), b = o.bracos || [12, 12], f = o.anda === undefined ? 0 : Math.sin(o.anda) * 16, h = o.humor === undefined ? 0.6 : o.humor;
+        const E = g.InteiroElenco, quem = E.pessoas[o.quem] ? o.quem : E.nomes[0], e = E.pessoas[quem], pele = g.InteiroPaleta.recorte.pele[e.pele], r = o.roupa || (e.escura ? `${e.roupa}-sombra` : e.roupa), b = o.bracos || [12, 12], f = o.anda === undefined ? 0 : Math.sin(o.anda) * 16, h = o.humor === undefined ? 0.6 : o.humor;
         const br = (l, a) => k.g(k.r(-7, 0, 14, 44, r, { r: 7 }) + k.c(0, 47, 8, pele), { x: l * 25, y: -62, rot: -l * a }), cab = E.desenhar(quem, { so: o.semRosto ? "contorno" : "cabeca", antes: "neutro", expressao: h < 0 ? "tristeza" : "orgulho", k: n(Math.min(1, Math.abs(h))) });
         return k.g([-1, 1].map((l) => k.g(k.r(-8, 0, 16, 42, "corpo", { r: 5 }), { x: l * 12, y: -14, rot: l * f })).join("") + br(-1, b[0]) + br(1, b[1]) + k.r(-9, -82, 18, 18, pele, { b: 0 }) + k.d("M-28 -52Q-26 -72 0 -72Q26 -72 28 -52L31 -8H-31Z", r) + `<g transform="translate(-84 -201) scale(0.28)">${cab}</g>`, { x, y, e: s });
       },
