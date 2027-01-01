@@ -183,7 +183,7 @@ export const MCP_TOOLS = [
             texto: { type: "string", maxLength: 600 },
             valor: { type: "number" },
             tema: { type: "string", enum: ["papel", "noite", "violeta"] },
-            traco: { type: "string", enum: ["inteiro", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela", "estudio", "contorno", "liso"] },
+            traco: { type: "string", enum: ["castor", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela", "estudio", "contorno", "liso", "inteiro"] },
             cores: { type: "object", additionalProperties: { type: "string", maxLength: 40 } },
             fundo: { type: "boolean" },
             velocidade: { type: "number" },

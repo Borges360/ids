@@ -2,10 +2,10 @@
 // As medidas dos volumes são as de castor.js. O contorno do corpo é a soma suave das elipses projetadas, por isso acompanha qualquer pose.
 (function (g) {
   "use strict";
-  const { ANIMACOES, ADERECOS, pose, piscada } = g.InteiroCastorPoses, { lim } = g.InteiroPaleta.tempo, P = g.InteiroPaleta.castor;
+  const { ANIMACOES, ADERECOS, pose, piscada, qualTraco } = g.InteiroCastorPoses, { lim } = g.InteiroPaleta.tempo, P = g.InteiroPaleta.castor;
   const U = 70, CHAO = 266, OSSO = 0.55, { sin, cos, sqrt, hypot, PI, abs, max, min } = Math;
   /** cor: quanto o pelo tinge (0 a 1; "meio" vai do papel à cor). linha: alcance da gravura, da esquerda para a direita. */
-  const TRACOS = { inteiro: { cor: "meio", linha: 0.62 }, linha: { cor: 0, linha: 0 }, gravura: { cor: 0, linha: 1.05 }, aquarela: { cor: 1, linha: 0 } };
+  const TRACOS = { castor: { cor: "meio", linha: 0.62 }, linha: { cor: 0, linha: 0 }, gravura: { cor: 0, linha: 1.05 }, aquarela: { cor: 1, linha: 0 } };
 
   // Matrizes 3 × 3 em lista: giro em cada eixo, produto e aplicação.
   const mx = (a) => [1, 0, 0, 0, cos(a), -sin(a), 0, sin(a), cos(a)], my = (a) => [cos(a), 0, sin(a), 0, 1, 0, -sin(a), 0, cos(a)], mz = (a) => [cos(a), -sin(a), 0, sin(a), cos(a), 0, 0, 0, 1];
@@ -21,7 +21,7 @@
   const dist = (e, x, y) => { x -= e.x; y -= e.y; const u = e.a * x + e.b * y, v = e.b * x + e.d * y, k0 = sqrt(max(0, x * u + y * v)), k1 = hypot(u, v); return k1 < 1e-6 ? -1 : (k0 * (k0 - 1)) / k1; };
 
   const desenho = (anim) => (k) => {
-    const nome = k.op.traco || "inteiro", T = TRACOS[nome]; if (!T) throw new Error(`INTEIRO Castor 2D: o traço "${nome}" não existe. Opções: ${Object.keys(TRACOS).join(", ")}.`);
+    const nome = qualTraco(k.op.traco), T = TRACOS[nome]; if (!T) throw new Error(`INTEIRO Castor 2D: o traço "${nome}" não existe. Opções: ${Object.keys(TRACOS).join(", ")}.`);
     k.duracao = ANIMACOES[anim].dur; k.continuo = true; k.hex("destaque"); k.hex("principal");
     const giro = (k.op.giro === undefined || k.op.giro === "" ? -17 : Number(k.op.giro)) * (PI / 180), n = (v) => +v.toFixed(1), noite = (k.op.tema || "papel") !== "papel", TINTA = P.tinta;
     const linha = (p, fecha) => `M${p.map((q) => `${n(q[0])} ${n(q[1])}`).join("L")}${fecha ? "Z" : ""}`;

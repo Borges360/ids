@@ -4,6 +4,7 @@ import {
   opcoesDeObjeto,
   pecaDeObjeto,
   temasDeObjeto,
+  tracoAtual,
   type DimensaoDeObjeto,
   type Objeto,
   type OpcoesDeObjeto,
@@ -127,7 +128,8 @@ function summary(items: CatalogObject[]) {
 /** Linhas de roteiro que põem um objeto na cena. */
 export const objectSceneCode = (id: string) => codigoDeObjeto(id, undefined, BY_ID.get(id)).cena;
 
-function detail(id: string, options?: OpcoesDeObjeto) {
+function detail(id: string, asked?: OpcoesDeObjeto) {
+  const options = asked?.traco ? { ...asked, traco: tracoAtual(asked.traco) } : asked;
   const item = BY_ID.get(id);
   if (!item) {
     const near = rank(DOCS, subjectWords(id.replace(/^[23]d-/, "")).filter((word) => word.length > 3)).slice(0, 8).map((found) => found.item);
