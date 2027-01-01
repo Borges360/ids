@@ -27,6 +27,7 @@ import {
   CodeBlock,
   Failure,
   Mechanism,
+  Reading,
 } from "../packages/react/src/index.ts";
 export default {
   title: "Biblioteca/Componentes",
@@ -257,3 +258,50 @@ export const FailureRetrying = {
 export const FailureNarrow = {
   render: () => narrow(failure({ draft: "unsaved" })),
 };
+
+const reading = (props: Partial<Parameters<typeof Reading>[0]> = {}) =>
+  h(Reading, {
+    conclusion: "A causa provável é o último deploy.",
+    sources: { agree: 2, total: 3 },
+    actions: h(Button, { variant: "secondary" }, "Ver as fontes"),
+    ...props,
+  });
+const revised = {
+  previous: {
+    conclusion: "A suspeita era a rede",
+    changed: "Chegou o log do deploy",
+  },
+  unknown: "Se o banco ficou lento",
+  onDisagree: () => {},
+};
+export const ReadingLow = {
+  render: () =>
+    reading({
+      conclusion: "A lentidão pode ter vindo da rede.",
+      sources: { agree: 1, total: 3 },
+      unknown: "O log do deploy ainda não chegou",
+    }),
+};
+export const ReadingMedium = { render: () => reading() };
+export const ReadingHigh = {
+  render: () =>
+    reading({
+      conclusion: "A lentidão veio do deploy 2f41c9a.",
+      sources: { agree: 3, total: 3 },
+      previous: {
+        conclusion: "A causa provável era o último deploy",
+        changed: "O banco respondeu normalmente",
+      },
+      onDisagree: () => {},
+    }),
+};
+export const ReadingRevised = { render: () => reading(revised) };
+export const ReadingWithoutActions = {
+  render: () =>
+    h(Reading, {
+      conclusion: "“Porquê” está correto nesta frase.",
+      sources: { agree: 1, total: 1 },
+      unknown: "Se a editora segue outra norma",
+    }),
+};
+export const ReadingNarrow = { render: () => narrow(reading(revised)) };

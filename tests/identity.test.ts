@@ -9,6 +9,8 @@ import {
   DashboardTemplate,
   Failure,
   Mechanism,
+  Reading,
+  confidenceFrom,
 } from "../packages/react/src/index.ts";
 afterEach(cleanup);
 
@@ -73,6 +75,22 @@ describe("Mechanism", () => {
     expect(cards).toHaveLength(2);
     expect(cards[0]!.querySelectorAll(".in-mechanism")).toHaveLength(1);
     expect(cards[1]!.querySelector(".in-mechanism")).toBeNull();
+    expect(cards[0]!.querySelector("summary")!.textContent).toBe(
+      "Como foi calculado",
+    );
+  });
+  it("o painel aceita o texto do gatilho em outro idioma", () => {
+    const { container } = render(
+      h(DashboardTemplate, {
+        title: "Operations",
+        data: [{ label: "Today", value: 12 }],
+        metrics: [{ label: "p95", value: "18 ms", mechanism: rows }],
+        mechanismLabel: "How it was calculated",
+      }),
+    );
+    expect(
+      container.querySelector(".in-mechanism > summary")!.textContent,
+    ).toBe("How it was calculated");
   });
   it("não tem violação de acessibilidade", async () => {
     const { container } = render(h(Mechanism, { rows, defaultOpen: true }));
@@ -160,5 +178,105 @@ describe("Failure", () => {
       rules: { "color-contrast": { enabled: false } },
     });
     expect(result.violations).toEqual([]);
+  });
+});
+
+describe("confidenceFrom", () => {
+  it.each([
+    [3, 3, "high"],
+    [2, 2, "medium"],
+    [2, 3, "medium"],
+    [5, 6, "medium"],
+    [1, 1, "low"],
+    [1, 3, "low"],
+  ] as const)("%i de %i é %s", (agree, total, level) =>
+    expect(confidenceFrom(agree, total)).toBe(level),
+  );
+  it.each([
+    [0, 0],
+    [4, 3],
+    [-1, 3],
+  ])("recusa %i de %i", (agree, total) =>
+    expect(() => confidenceFrom(agree, total)).toThrow(RangeError),
+  );
+});
+
+describe("Reading", () => {
+  const base = {
+    conclusion: "A causa provável é o último deploy.",
+    sources: { agree: 2, total: 3 },
+  };
+  it("escreve o nível e, sem os opcionais, não deixa nada vazio", () => {
+    const { container } = render(h(Reading, base));
+    expect(container.textContent).toBe(
+      "A causa provável é o último deploy.Confiança média: 2 de 3 fontes",
+    );
+    expect(container.querySelector("dl, footer, button")).toBeNull();
+    expect(container.querySelector("[aria-live=polite]")!.textContent).toBe(
+      base.conclusion,
+    );
+  });
+  it("o nível informado pelo produto prevalece", () => {
+    const { container } = render(h(Reading, { ...base, level: "high" }));
+    expect(container.textContent).toContain("Confiança alta: 2 de 3 fontes");
+  });
+  it("uma fonte fica no singular", () => {
+    const { container } = render(
+      h(Reading, { ...base, sources: { agree: 1, total: 1 } }),
+    );
+    expect(container.textContent).toMatch(/1 de 1 fonte$/);
+  });
+  it("um traço por fonte até cinco; acima disso, só o texto", () => {
+    const { container, rerender } = render(h(Reading, base));
+    expect(container.querySelectorAll(".in-reading__meter > i")).toHaveLength(
+      3,
+    );
+    expect(container.querySelectorAll("[data-on]")).toHaveLength(2);
+    rerender(h(Reading, { ...base, sources: { agree: 5, total: 6 } }));
+    expect(container.querySelector(".in-reading__meter")).toBeNull();
+  });
+  it("liga a leitura antiga, o que mudou e o que falta saber, e deixa discordar", async () => {
+    const disagree = vi.fn();
+    const { container } = render(
+      h(Reading, {
+        ...base,
+        previous: {
+          conclusion: "A suspeita era a rede",
+          changed: "Chegou o log do deploy",
+        },
+        unknown: "Se o banco ficou lento",
+        onDisagree: disagree,
+      }),
+    );
+    expect(
+      Array.from(container.querySelectorAll("[data-step]")).map((step) => [
+        step.getAttribute("data-step"),
+        step.textContent,
+      ]),
+    ).toEqual([
+      ["previous", "AntesA suspeita era a rede"],
+      ["changed", "O que mudouChegou o log do deploy"],
+      ["unknown", "Falta saberSe o banco ficou lento"],
+    ]);
+    await userEvent.click(screen.getByRole("button", { name: "Discordar" }));
+    expect(disagree).toHaveBeenCalledTimes(1);
+    const result = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(result.violations).toEqual([]);
+  });
+  it("aceita textos em outro idioma", () => {
+    const { container } = render(
+      h(Reading, {
+        ...base,
+        unknown: "x",
+        labels: {
+          unknown: "Still unknown",
+          confidence: (level, agree, total) => `${level}: ${agree} of ${total}`,
+        },
+      }),
+    );
+    expect(container.textContent).toContain("medium: 2 of 3");
+    expect(container.textContent).toContain("Still unknown");
   });
 });

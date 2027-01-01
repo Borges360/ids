@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "69 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "70 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -236,6 +236,11 @@ export const libraryPages = [
         "id": "mechanism",
         "title": "Mechanism",
         "html": "<div class=\"component-example\" data-component-example=\"Mechanism\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Mechanism } from \"@inteiro/react\";\n&lt;Mechanism rows={[{label:\"Contas fixas\",value:\"R$ 2.900\"},{label:\"Parcela nova\",value:\"R$ 250\"}]} total={{label:\"Previsto\",value:\"R$ 3.150\"}} note=\"Não inclui viagens.\" /&gt;</code></pre>"
+      },
+      {
+        "id": "reading",
+        "title": "Reading",
+        "html": "<div class=\"component-example\" data-component-example=\"Reading\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Reading } from \"@inteiro/react\";\n&lt;Reading conclusion=\"A causa provável é o último deploy.\" sources={{agree:2,total:3}} previous={{conclusion:\"A suspeita era a rede\",changed:\"Chegou o log do deploy\"}} unknown=\"Se o banco ficou lento\" onDisagree={contestar} /&gt;</code></pre>"
       },
       {
         "id": "datatable",
