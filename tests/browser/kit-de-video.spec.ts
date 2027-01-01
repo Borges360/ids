@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { arquivos, arquivosDaCena } from "../../packages/motion/src/pecas.js";
 
-// O estilo de vídeo medido no desenho: cenário com luz, objeto que se destaca, quadro que nunca congela e render que se repete.
+// O kit de vídeo medido no desenho: cenário com luz, objeto que se destaca, quadro que nunca congela e render que se repete.
 const ASSETS = new URL("../../packages/motion/hyperframes/assets/", import.meta.url);
 const TIPOS: Record<string, string> = { js: "text/javascript", css: "text/css" }, OBJETO = "3d-tecnologia-placa-de-video";
 /* eslint-disable @typescript-eslint/no-explicit-any */

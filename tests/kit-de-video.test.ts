@@ -14,7 +14,7 @@ for (const f of ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas
 const P = w.InteiroPecas, tipo = (f: string) => w.InteiroMotion.tokens.type[f];
 const nova = (o = {}) => w.InteiroCena.roteiro({ largura: 1080, altura: 1920, segundos: 10, ...o });
 
-describe("estilo de vídeo: texto", () => {
+describe("kit de vídeo: texto", () => {
   it("há cinco níveis no vertical e quatro no horizontal, e nenhum passa do piso para baixo", () => {
     expect(Object.keys(typeLevels.portrait)).toEqual(expect.arrayContaining(["impacto", "titulo", "legenda", "rotulo", "nota"]));
     expect(Object.keys(typeLevels.landscape)).not.toContain("legenda");
@@ -31,7 +31,7 @@ describe("estilo de vídeo: texto", () => {
   it("a faixa da legenda fica entre 66% e 78% da altura", () => { expect(captionBox.portrait).toMatchObject({ top: 0.66, bottom: 0.78 }); });
 });
 
-describe("estilo de vídeo: cor", () => {
+describe("kit de vídeo: cor", () => {
   const nomes = ["escolha", "real", "ok", "alerta", "perigo", "info"];
   it("o texto se lê no cenário escuro e no claro, e em cima de qualquer cor", () => {
     for (const claro of [false, true]) { const C = P.cores(claro); for (const n of ["texto", "texto2", ...nomes]) expect(P.contraste(C[n], C.fundo), `${n} claro=${claro}`).toBeGreaterThanOrEqual(4.5); }
@@ -42,7 +42,7 @@ describe("estilo de vídeo: cor", () => {
   });
 });
 
-describe("estilo de vídeo: gestos", () => {
+describe("kit de vídeo: gestos", () => {
   it("impacto chega de longe e para no tamanho certo, sem passar do ponto", () => {
     const c = nova(); c.contador("n", { x: 540, y: 800, valor: 3 }); c.impacto("n", 1);
     const e = Array.from({ length: 12 }, (_, i) => c.estado("n", 1 + i * 0.05).escala);
@@ -66,7 +66,7 @@ describe("estilo de vídeo: gestos", () => {
   });
 });
 
-describe("estilo de vídeo: o que a peça recusa", () => {
+describe("kit de vídeo: o que a peça recusa", () => {
   it("no vertical, terminal e ficha com mais de 3 linhas pedem para dividir", () => {
     expect(() => { const c = nova(); c.terminal("t", { x: 540, y: 800, linhas: ["$ a", "+ b", "+ c", "! d"] }); c.medida(c.achar("t")); }).toThrow(/[Dd]ivida/);
     expect(() => nova().registro("r", { x: 540, y: 800, campos: { a: 1, b: 2, c: 3, d: 4 } })).toThrow(/[Dd]ivida/);

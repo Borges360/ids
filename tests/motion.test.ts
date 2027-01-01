@@ -104,9 +104,9 @@ describe("INTEIRO Motion", () => {
       "motion/overview",
       "motion/language",
       "motion/typography",
-      "motion/style",
       "motion/transitions",
       "motion/graphics",
+      "motion/characters",
       "motion/scene",
       "motion/production",
     ]);

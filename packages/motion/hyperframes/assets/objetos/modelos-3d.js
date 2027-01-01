@@ -37,6 +37,18 @@
           if (e.penteado === "barba") { bola(0.46, 0, 0.13, 0.2).scale.set(1.05, 0.68, 0.75); k.b(0.34, 0.08, 0.1, pelo, 0, 0.47, 0.57, q.cab, 0.03); }
           if (e.penteado === "rabo") { calota(0.63, 0.62); bola(0.31, 0.64, 0.88, -0.25); bola(0.25, 0.82, 0.56, -0.3); bola(0.16, 0.84, 0.28, -0.3); bola(0.12, 0.5, 1.02, -0.12, "principal"); }
           if (e.penteado === "turbante") { calota(0.66, 0.78, e.pano).scale.set(1.02, 0.82, 0.96); bola(0.27, 0.08, 1.38, -0.05, e.pano); [-0.62, 0.62].forEach((s) => k.t(0.13, 0.025, "ouro", s, 0.24, 0.05, q.cab, null, 0)); }
+          const dois = (r, x, y, z, c) => [-1, 1].map((s) => bola(r, s * x, y, z, c));
+          if (e.penteado === "topete") { calota(0.63, 0.63); bola(0.3, -0.16, 1.04, 0.2); bola(0.34, 0.16, 1.1, 0.16); bola(0.24, 0.42, 0.98, 0.08); }
+          if (e.penteado === "lado") { calota(0.64, 0.64); bola(0.3, -0.18, 1.02, 0.18); bola(0.42, 0, 0.16, 0.2).scale.set(1.05, 0.62, 0.75); k.b(0.3, 0.07, 0.1, pelo, 0, 0.47, 0.57, q.cab, 0.03); }
+          if (e.penteado === "calvo") { dois(0.19, 0.56, 0.46, -0.05); dois(0.16, 0.58, 0.66, -0.12); dois(0.13, 0.11, 0.36, 0.55).forEach((v) => v.scale.set(1.3, 0.6, 0.6)); }
+          if (e.penteado === "veu") { calota(0.73, 0.55, e.pano).position.z = -0.2; k.t(0.6, 0.1, e.pano, 0, 0.53, 0.14, q.cab, null); bola(0.58, 0, -0.16, 0, e.pano).scale.set(1, 0.55, 0.9); }
+          if (e.penteado === "alto") { calota(0.64, 0.66); dois(0.38, 0.24, 1.14, 0.08); dois(0.38, 0.24, 1.14, -0.3); dois(0.2, 0.46, 0.84, -0.1); }
+          if (e.penteado === "trancas") { calota(0.64, 0.63); [[0.58, -0.05], [0.56, -0.24], [0.42, -0.42]].forEach(([a, c]) => [-1, 1].forEach((s) => { k.c(0.07, 0.07, 1.2, pelo, s * a, 0.02, c, q.cab); k.c(0.09, 0.09, 0.1, "ouro", s * a, -0.56, c, q.cab); })); }
+          if (e.penteado === "bone") { bola(0.5, 0, 0.42, -0.2); calota(0.67, 0.72, e.pano); k.c(0.46, 0.46, 0.07, e.pano, 0, 0.84, 0.42, q.cab); bola(0.07, 0, 1.36, -0.12, e.pano); }
+          if (e.penteado === "ondas") { calota(0.65, 0.63); dois(0.27, 0.52, 0.4, -0.18); dois(0.29, 0.58, 0.02, -0.16); dois(0.24, 0.5, -0.34, -0.14); bola(0.5, 0, 0.1, -0.34); }
+          if (e.penteado === "chiquinhas") { calota(0.63, 0.63); dois(0.33, 0.56, 1.12, -0.08); dois(0.1, 0.4, 0.96, 0, "destaque"); }
+          if (e.penteado === "chanel") { calota(0.67, 0.61); dois(0.32, 0.46, 0.28, -0.1); k.b(0.86, 0.2, 0.2, pelo, 0, 0.9, 0.44, q.cab, 0.09); }
+          if (e.oculos && e.penteado !== "coque") [-0.21, 0.21].forEach((s) => k.t(0.16, 0.025, "tinta", s, 0.56, 0.65, q.cab, null, 0));
           if (e.penteado === "capuz") { calota(0.71, 0.62, roupa).position.z = -0.22; k.c(0.03, 0.42, 0.55, roupa, 0, 1.36, -0.32, q.cab); k.t(0.62, 0.09, roupa, 0, 0.55, 0.12, q.cab, null); }
         }
         q.bracos = [-1, 1].map((s) => { const j = k.g(s * 0.52, 1.15, 0, q.corpo); k.c(0.15, 0.15, 0.95, roupa, 0, -0.45, 0, j); k.s(0.19, pele, 0, -1, 0, j); j.mao = k.g(0, -1.05, 0, j); j.rotation.z = s * 0.28; return j; });
