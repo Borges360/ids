@@ -64,6 +64,7 @@
     "generate:motion": "node scripts/generate-motion.mjs",
     "generate:charts": "node --experimental-strip-types scripts/generate-charts.mjs",
     "check:charts": "node --experimental-strip-types scripts/generate-charts.mjs --check",
+    "motion:fotos": "node scripts/fotos-do-estilo.mjs",
     "check:motion": "node scripts/generate-motion.mjs --check",
     "generate:agent-knowledge": "node --experimental-strip-types scripts/generate-agent-knowledge.ts",
     "check:agent-knowledge": "node --experimental-strip-types scripts/generate-agent-knowledge.ts --check",

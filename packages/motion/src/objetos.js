@@ -19,8 +19,8 @@ export const objetos = Object.freeze(
 );
 
 const BASE = {
-  "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js"],
-  "2d": ["objetos/paleta.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
+  "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js", "objetos/principais-3d.js"],
+  "2d": ["objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
 };
 const DO_CASTOR = { "3d": ["objetos/castor-poses.js", "objetos/castor-gestos.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js", "objetos/castor-gestos.js"] };
 /** Todos os arquivos de cada dimensão, em ordem de carga, a partir de assets/. */
@@ -34,7 +34,7 @@ const ehCastor = (o) => o.tema === "castor" || o.id === "3d-geral-mascote";
 /** Traços que o item aceita; o primeiro é o padrão dele. */
 export const tracosDoObjeto = (o) => {
   if (ehCastor(o)) return o.dimensao === "3d" ? TRACOS_3D : ["inteiro", "linha", "gravura", "aquarela"];
-  return o.dimensao === "3d" ? ["liso", ...TRACOS_3D] : ["liso", "inteiro"];
+  return o.dimensao === "3d" ? ["estudio", "contorno", ...TRACOS_3D] : ["estudio", "contorno", "inteiro"];
 };
 
 /** Opções aceitas por criar(id, opcoes). `em` diz em qual dimensão a opção vale. */
@@ -42,7 +42,7 @@ export const opcoesDeObjeto = Object.freeze([
   { id: "texto", tipo: "texto", em: ["3d", "2d"], para: "Troca o texto do objeto. Listas usam o mesmo separador do valor padrão (/, ; ou :)." },
   { id: "valor", tipo: "número", em: ["3d", "2d"], para: "Troca o número: porcentagem, preço, quantidade." },
   { id: "tema", tipo: "papel | noite | violeta", em: ["3d", "2d"], para: "Fundo e contorno. noite tem contorno claro, para fundo escuro." },
-  { id: "traco", tipo: "inteiro | linha | gravura | aquarela | liso…", em: ["3d", "2d"], para: "Jeito de desenhar. inteiro vai da gravura exata à aquarela solta; liso é cor chapada com contorno. A lista de cada item vem em tracos." },
+  { id: "traco", tipo: "estudio | contorno | inteiro | linha | gravura | aquarela…", em: ["3d", "2d"], para: "Jeito de desenhar. estudio, o padrão, tem material, luz e sombra; contorno é a cor chapada com fio em volta (antes se chamava liso, que continua valendo); inteiro vai da gravura exata à aquarela solta. A lista de cada item vem em tracos." },
   { id: "cores", tipo: "objeto { papel: cor }", em: ["3d", "2d"], para: "Troca cores da paleta por papel: principal, destaque, apoio, ouro, azul, perigo, corpo, metal…" },
   { id: "fundo", tipo: "verdadeiro | falso", em: ["3d", "2d"], para: "falso deixa o fundo transparente, para sobrepor a um vídeo." },
   { id: "velocidade", tipo: "número", em: ["3d", "2d"], para: "1 é o ritmo normal; 0.5 leva o dobro do tempo." },

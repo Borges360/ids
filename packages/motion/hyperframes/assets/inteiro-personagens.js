@@ -1,117 +1,118 @@
-// INTEIRO Motion — personagens genéricos. Um só esqueleto: a pose é uma função do tempo, e pés, mãos e olhos têm alvo.
-// Tom de pele neutro (o osso do texto) e roupa na paleta de dados: ninguém em particular, qualquer pessoa.
+// INTEIRO Motion — personagens. As pessoas são o elenco fixo de objetos/elenco.js, da cintura para cima;
+// corpo inteiro só na jornada. O robô é desenhado aqui, no mesmo quadro. Fala é legenda; balão é só pensamento.
 (function () {
   "use strict";
   const M = window.InteiroMotion, P = window.InteiroPecas;
   const { el, txt, traco, desenhar, aparecer, registrar, lista, largura, quebrar, caber, erro, cabecalho, quadro, trecho, mistura, acaso, limitar } = P;
-  const D = M.dur, sen = Math.sin, PI2 = Math.PI * 2;
-  const corDe = (C, id) => ({ violeta: C.escolha, menta: C.ok, azul: C.info, ambar: C.alerta, neutro: C.forte })[id] || C.escolha;
-
-  // Medidas em unidades do boneco: 400 de altura, pés em y = 0.
-  const OMBRO = -262, QUADRIL = -150, BRACO = 60, PERNA = 66;
-  /** Articulação de dois ossos: do ponto a ao alvo b, dobrando para o lado `s`. */
-  function junta(a, b, L, s) {
-    let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; const max = L * 2 - 0.5; if (d > max) { dx *= max / d; dy *= max / d; d = max; }
-    const h = Math.sqrt(Math.max(0, L * L - (d * d) / 4)); return [[a[0] + dx / 2 - (dy / d) * h * s, a[1] + dy / 2 + (dx / d) * h * s], [a[0] + dx, a[1] + dy]];
-  }
+  const D = M.dur, sen = Math.sin;
   const n1 = (v) => v.toFixed(1);
 
-  /** Monta o boneco num <g>. `mover(pose)` redesenha tudo a partir da pose. */
-  function boneco(pai, C, variante, cor, o) {
-    o = o || {}; const robo = variante === "robo", pele = robo ? C.forte : C.texto, roupa = robo ? C.elevado : corDe(C, cor), calca = C.neutro, acento = corDe(C, cor), cabelo = C.neutro;
-    const g = el("g", {}, pai), membro = (c, l) => el("path", { fill: "none", stroke: c, "stroke-width": l, "stroke-linecap": "round", "stroke-linejoin": "round" }, g), sombra = o.sombra === false ? null : el("ellipse", { cx: 0, cy: 6, rx: 74, ry: 9, fill: C.rebaixado }, g);
-    const bracoT = membro(roupa, 25), maoT = el("circle", { r: 13, fill: pele }, g), pernas = [membro(calca, 30), membro(calca, 30)], pes = [0, 1].map(() => el("path", { fill: C.forte }, g));
-    const tronco = el("g", {}, g); el("path", { d: robo ? "M-46 -276 h92 a14 14 0 0 1 14 14 v104 a14 14 0 0 1 -14 14 h-92 a14 14 0 0 1 -14 -14 v-104 a14 14 0 0 1 14 -14 Z" : "M-30 -282 H30 Q56 -282 56 -250 L48 -150 Q46 -136 32 -136 H-32 Q-46 -136 -48 -150 L-56 -250 Q-56 -282 -30 -282 Z", fill: roupa, stroke: robo ? C.forte : "none", "stroke-width": 4 }, tronco);
-    if (robo) el("circle", { cx: 0, cy: -216, r: 15, fill: acento }, tronco);
-    const cab = el("g", {}, g); if (!robo) el("rect", { x: -13, y: -304, width: 26, height: 34, rx: 10, fill: pele }, cab);
-    if (robo) { el("line", { x1: 0, x2: 0, y1: -386, y2: -412, stroke: C.forte, "stroke-width": 6 }, cab); el("circle", { cx: 0, cy: -416, r: 9, fill: acento }, cab); el("rect", { x: -13, y: -300, width: 26, height: 26, fill: C.neutro }, cab); el("rect", { x: -56, y: -388, width: 112, height: 92, rx: 24, fill: C.forte }, cab); el("rect", { x: -44, y: -374, width: 88, height: 62, rx: 16, fill: C.rebaixado }, cab); }
-    else {
-      if (variante === "b") el("circle", { cx: 0, cy: -398, r: 22, fill: cabelo }, cab);
-      if (variante === "c") [[-42, -350], [-40, -378], [-20, -396], [6, -400], [30, -390], [44, -368], [44, -344]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 20, fill: cabelo }, cab));
-      el("circle", { cx: 0, cy: -342, r: 46, fill: pele }, cab);
-      if (variante === "a") el("path", { d: "M-47 -346 Q-50 -394 0 -394 Q50 -394 47 -346 Q40 -366 18 -370 Q-12 -374 -30 -364 Q-42 -358 -47 -346 Z", fill: cabelo }, cab);
-      if (variante === "b") el("path", { d: "M-48 -336 Q-54 -394 0 -394 Q54 -394 48 -336 Q44 -364 0 -372 Q-44 -364 -48 -336 Z", fill: cabelo }, cab);
-      if (variante === "c") el("path", { d: "M-46 -350 Q-44 -390 0 -390 Q44 -390 46 -350 Q24 -374 0 -372 Q-24 -374 -46 -350 Z", fill: cabelo }, cab);
-    }
-    const tinta = robo ? acento : C.fundo, rosto = el("g", {}, cab), olhos = [-17, 17].map((x) => el("ellipse", { cx: x, cy: -344, rx: robo ? 8 : 5.5, ry: robo ? 9 : 7, fill: tinta }, rosto)), boca = el("path", { fill: "none", stroke: tinta, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, rosto), sobr = [-17, 17].map(() => el("path", { fill: "none", stroke: robo ? "none" : cabelo, "stroke-width": 5, "stroke-linecap": "round" }, rosto));
-    if (variante === "d") [-19, 19].forEach((x) => el("circle", { cx: x, cy: -343, r: 15, fill: "none", stroke: C.neutro, "stroke-width": 4 }, rosto)), el("path", { d: "M-4 -344 H4", stroke: C.neutro, "stroke-width": 4 }, rosto);
-    const bracoF = membro(roupa, 25), maoF = el("circle", { r: 13, fill: pele }, g); if (robo) { bracoT.setAttribute("stroke", C.neutro); bracoF.setAttribute("stroke", C.neutro); }
-    const seg = (no, a, j, b) => no.setAttribute("d", `M${n1(a[0])} ${n1(a[1])} L${n1(j[0])} ${n1(j[1])} L${n1(b[0])} ${n1(b[1])}`);
-    function mover(p) {
-      const y = p.sobe || 0, q = [p.quadrilX || 0, QUADRIL + y], inc = p.inclina || 0;
-      tronco.setAttribute("transform", `translate(${n1(q[0])} ${n1(y)}) rotate(${n1(inc)} 0 ${QUADRIL})`);
-      const ox = q[0] - Math.sin((-inc * Math.PI) / 180) * (QUADRIL - OMBRO); cab.setAttribute("transform", `translate(${n1(ox + (p.cabX || 0))} ${n1(y + (p.cabY || 0))}) rotate(${n1((p.cabR || 0) + inc)} 0 -300)`);
-      const [cE, mE] = junta([ox - 42, OMBRO + y], p.maoE, BRACO, p.dobraE === undefined ? 1 : p.dobraE), [cD, mD] = junta([ox + 42, OMBRO + y], p.maoD, BRACO, p.dobraD === undefined ? -1 : p.dobraD);
-      seg(bracoT, [ox - 42, OMBRO + y], cE, mE); seg(bracoF, [ox + 42, OMBRO + y], cD, mD); maoT.setAttribute("cx", n1(mE[0])); maoT.setAttribute("cy", n1(mE[1])); maoF.setAttribute("cx", n1(mD[0])); maoF.setAttribute("cy", n1(mD[1]));
-      [p.peE || [-22, 0], p.peD || [22, 0]].forEach((pe, i) => { const a = [q[0] + (i ? 20 : -20), q[1] + 6], alvo = [pe[0], pe[1] - 14], [j, f] = junta(a, alvo, PERNA, p.joelho || -1); seg(pernas[i], a, j, f); pes[i].setAttribute("d", `M${n1(f[0] - 15)} ${n1(f[1] + 14)} v-10 q0 -12 15 -12 h8 q20 4 20 22 Z`); });
-      const lx = (p.olhaX || 0) * 6, ly = (p.olhaY || 0) * 5; rosto.setAttribute("transform", `translate(${n1(lx)} ${n1(ly)})`); olhos.forEach((e) => e.setAttribute("ry", n1(Math.max(0.8, (robo ? 9 : p.expr === "surpresa" ? 9 : 7) * (1 - (p.pisca || 0))))));
-      const ab = limitar(p.abre || 0, 0, 1), by = robo ? -324 : -320; boca.setAttribute("fill", ab > 0.05 || p.expr === "surpresa" ? tinta : "none");
-      boca.setAttribute("d", p.expr === "surpresa" && ab <= 0.05 ? `M-6 ${by} a6 8 0 1 0 12 0 a6 8 0 1 0 -12 0 Z` : ab > 0.05 ? `M-11 ${by - 2} Q0 ${n1(by - 2 + ab * 4)} 11 ${by - 2} Q9 ${n1(by + 4 + ab * 14)} 0 ${n1(by + 4 + ab * 14)} Q-9 ${n1(by + 4 + ab * 14)} -11 ${by - 2} Z` : p.expr === "feliz" ? `M-14 ${by - 3} Q0 ${by + 13} 14 ${by - 3}` : p.expr === "preocupada" ? `M-11 ${by + 5} Q0 ${by - 6} 11 ${by + 5}` : `M-9 ${by} H9`);
-      sobr.forEach((s, i) => { const x = i ? 17 : -17, l = i ? 1 : -1, e = p.expr, y0 = e === "surpresa" ? -368 : -361, dn = e === "preocupada" ? 6 : 0; s.setAttribute("d", `M${x - 9 * l} ${y0 - dn} L${x + 9 * l} ${y0 + dn * 0.6}`); }); if (sombra) sombra.setAttribute("rx", n1(74 + (p.sobe || 0) * 0.5));
-    }
-    return { g, mover };
+  // Valores antigos das variáveis continuam valendo.
+  const QUEM = { a: "lia", b: "cida", c: "bia", d: "davi" };
+  const ROUPA = { violeta: "principal", menta: "apoio", azul: "azul", ambar: "destaque", neutro: "metal" };
+  const HUMOR = { neutra: "neutro", feliz: "orgulho", preocupada: "medo" };
+  const GESTO = { parado: "repouso", falar: "mostrar" };
+  const humor = (x) => HUMOR[x] || x || "neutro";
+  function elenco(peca) {
+    const E = window.InteiroElenco;
+    if (!E) throw erro(peca, "carregue assets/objetos/paleta.js e assets/objetos/elenco.js antes de assets/inteiro-personagens.js.");
+    return E;
   }
 
-  // Vida em repouso: respiração e piscada. Partes defasadas, nunca tudo junto.
-  function repouso(t, s, expr) { const r = sen((t / 3.4) * PI2 + s), ciclo = 3.1 + acaso(s, 3), f = (t + acaso(s, 5) * ciclo) % ciclo; return { maoE: [-66 + r * 1.5, -150 + r * 2], maoD: [66 - r * 1.5, -150 + sen((t / 3.4) * PI2 + s - 0.6) * 2], cabY: r * 1.6, sobe: 0, pisca: f < 0.16 ? sen((f / 0.16) * Math.PI) : 0, expr }; }
-  const ate = (a, b, k) => [mistura(a[0], b[0], k), mistura(a[1], b[1], k)];
-  /** Pose de uma ação no instante t. `v` é a direção para onde a pessoa se dirige (1 direita, −1 esquerda). */
-  function pose(acao, t, s, expr, v) {
-    const p = repouso(t, s, expr), k = trecho(t, 0.6, 0.55), c = trecho(t, 0.5, 0.45), u = Math.max(0, t - 0.95), lado = v < 0 ? "maoE" : "maoD", X = v < 0 ? -1 : 1, dob = v < 0 ? "dobraE" : "dobraD";
-    if (acao === "acenar") { p[dob] = mistura(-X, X, k); p[lado] = ate(p[lado], [X * (104 + sen(u * 9) * 18 * limitar(2.6 - u * 0.5, 0.25, 1)), -346], k); p.cabR = X * 4 * c; p.olhaX = X * 0.3 * c; }
-    if (acao === "apontar") { p[lado] = ate(p[lado], [X * 158, -268 + sen(t * 1.8) * 2], k); p.cabR = X * 4 * c; p.olhaX = X * c; p.inclina = X * 3 * k; }
-    if (acao === "mostrar") { p[dob] = mistura(-X, X, k); p[lado] = ate(p[lado], [X * 134, -218 + sen(t * 1.8) * 3], k); p.olhaX = X * 0.8 * c; p.cabR = X * 3 * c; }
-    if (acao === "pensar") { p[lado] = ate(p[lado], [X * 20, -292], k); p[v < 0 ? "maoD" : "maoE"] = ate(p[v < 0 ? "maoD" : "maoE"], [X * 10, -196], trecho(t, 0.7, 0.5)); p.cabR = -X * 5 * c; p.olhaX = X * 0.6 * c; p.olhaY = -0.9 * c; }
-    if (acao === "falar") { p.dobraD = mistura(-1, 1, k); p.dobraE = mistura(1, -1, trecho(t, 0.75, 0.6)); const i = Math.floor(t * 7), a = acaso(i, s + 9), b = acaso(i + 1, s + 9); p.abre = k * mistura(a, b, t * 7 - i) * 0.9; const g = sen(t * 2.3 + s); p.maoD = ate(p.maoD, [92 + g * 12, -212 - Math.max(0, sen(t * 1.7 + s)) * 26], k); p.maoE = ate(p.maoE, [-84 - sen(t * 1.9) * 8, -186 - Math.max(0, sen(t * 1.4 + 2)) * 18], trecho(t, 0.75, 0.6)); p.cabR = sen(t * 1.6 + s) * 2.4 * k; p.olhaX = X * 0.7 * c; }
-    if (acao === "comemorar") { p.dobraD = mistura(-1, 1, trecho(t, 0.66, 0.55)); p.dobraE = mistura(1, -1, k); const pulo = u > 0 && u < 1.8 ? Math.max(0, sen(((u % 0.9) / 0.6) * Math.PI)) * ((u % 0.9) < 0.6 ? 1 : 0) : 0; p.maoE = ate(p.maoE, [-92 - sen(u * 7) * 6, -362], k); p.maoD = ate(p.maoD, [92 + sen(u * 7 + 0.8) * 6, -362], trecho(t, 0.66, 0.55)); p.sobe = -26 * pulo; p.peE = [-22, -26 * pulo]; p.peD = [22, -26 * pulo]; p.expr = "feliz"; p.abre = 0.55 * k; }
-    return p;
+  /** Robô da cintura para cima, no quadro 600 × 760. Devolve o conteúdo SVG. */
+  function robo(C, e) {
+    const cor = C.escolha, k = e.k === undefined ? 1 : e.k, x = e.expressao, kg = e.kg === undefined ? 1 : e.kg, resp = sen((e.vida || 0) * 1.9) * 4, g = e.gesto || "repouso", lado = e.lado < 0 ? -1 : 1;
+    const r = (a, b, w, h, rx, f, o = "") => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="${rx}" fill="${f}"${o}/>`, t = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const ALVO = { apontar: [566, 520], mostrar: [528, 590], recusar: [500, 540], pensar: [370, 500], acenar: [540, 440], comemorar: [520, 330], segurar: [430, 640], cobrir: [340, 380] }, ambos = g === "comemorar" || g === "recusar" || g === "cobrir";
+    const braco = (l, ativo) => { const X = (v) => (l < 0 ? 600 - v : v), a = ativo && ALVO[g] ? ALVO[g] : null, m = a ? [mistura(500, a[0], kg), mistura(880, a[1], kg)] : [500, 880], d = `M${X(440)} ${590 + resp}L${X(a ? mistura(506, 526, kg) : 506)} ${a ? mistura(660, 690, kg) : 660}L${n1(X(m[0]))} ${n1(m[1])}`; return t(d, C.forte, 62) + t(d, C.neutro, 40) + `<circle cx="${n1(X(m[0]))}" cy="${n1(m[1])}" r="40" fill="${C.forte}"/>`; };
+    const pisca = e.vida && (e.vida + 1.3) % 3 < 0.14, feliz = x === "orgulho" || x === "alivio", triste = x === "tristeza" || x === "medo" || x === "raiva", ry = pisca ? 4 : (x === "surpresa" ? 32 : feliz ? 12 : 25), fala = e.fala || 0;
+    const boca = x === "surpresa" ? `<ellipse cx="300" cy="352" rx="18" ry="${n1(22 * k)}" fill="${cor}"/>` : fala > 0.05 ? r(266, 340, 68, n1(10 + fala * 34), 14, cor) : t(`M262 ${triste ? 362 : 346}Q300 ${triste ? 330 : feliz ? 384 : 362} 338 ${triste ? 362 : 346}`, cor, 12);
+    return r(270, 440, 60, 110, 8, C.neutro) + r(150, 520 + resp, 300, 240 - resp, 60, C.elevado, ` stroke="${C.forte}" stroke-width="10"`) + `<circle cx="300" cy="${640 + resp}" r="34" fill="${cor}"/>`
+      + `<g transform="translate(0 ${n1(resp * 0.5)}) rotate(${x === "duvida" ? -7 * k : 0} 300 450)">${t("M300 186V130", C.forte, 14)}<circle cx="300" cy="118" r="24" fill="${cor}"/>${r(140, 180, 320, 270, 70, C.forte)}${r(174, 214, 252, 202, 44, C.rebaixado)}${[244, 356].map((a) => `<ellipse cx="${a}" cy="288" rx="22" ry="${ry}" fill="${cor}"/>`).join("")}${boca}</g>`
+      + braco(-lado, ambos) + braco(lado, true);
   }
-  /** Passo de caminhada: `x` é a distância já andada, em unidades do boneco. O pé apoiado não escorrega. */
-  function andar(x, t, s, expr, w) {
-    const p = repouso(t, s, expr), L = 118, f = (x / L) % 1, pe = (q) => { q = ((q % 1) + 1) % 1; return q < 0.5 ? [L * 0.25 - q * L, 0] : [-L * 0.25 + (q - 0.5) * L, -sen((q - 0.5) * PI2) * 26]; };
-    p.peE = ate([-22, 0], pe(f), w); p.peD = ate([22, 0], pe(f + 0.5), w); p.sobe = -Math.abs(sen(f * PI2)) * 5 * w; const b = Math.cos(f * PI2) * 38; p.maoE = ate(p.maoE, [-40 - b, -160], w); p.maoD = ate(p.maoD, [40 + b, -160], w); p.inclina = 4 * w; p.olhaX = 0.8 * w; return p;
+
+  /** Uma figura (pessoa do elenco ou robô) num <svg> de x, y, largura w. `posar(estado)` redesenha o quadro. */
+  function figura(k, pai, quem, x, y, w, o = {}) {
+    const E = elenco(k.peca), id = QUEM[quem] || quem, h = (w * (o.inteiro ? 1500 : 760)) / 600;
+    if (id !== "robo" && !E.pessoas[id]) throw erro(k.peca, `"${quem}" não existe. Opções: ${E.nomes.join(", ")}, robo.`);
+    const no = el("svg", { x: n1(x), y: n1(y), width: n1(w), height: n1(h), viewBox: `0 0 600 ${o.inteiro ? 1500 : 760}`, overflow: "visible" }, pai), uid = `${pai.ownerSVGElement ? "f" : "s"}-${String(k.peca).replace(/\W/g, "")}-${id}-${Math.round(x)}-${Math.round(k.at * 100)}`;
+    // Da cintura para baixo a figura se desfaz no cenário: corte reto flutuando parece recorte mal feito.
+    const g = el("g", {}, no); if (!o.inteiro) { const d = el("defs", {}, no), G = el("linearGradient", { id: `${uid}-some`, gradientUnits: "userSpaceOnUse", x1: 0, y1: 610, x2: 0, y2: 765 }, d); el("stop", { offset: 0, "stop-color": k.C.claro }, G); el("stop", { offset: 1, "stop-color": k.C.claro, "stop-opacity": 0 }, G); el("rect", { x: -300, y: -300, width: 1200, height: 1300, fill: `url(#${uid}-some)` }, el("mask", { id: `${uid}-cintura`, maskUnits: "userSpaceOnUse", x: -300, y: -300, width: 1200, height: 1300 }, d)); g.setAttribute("mask", `url(#${uid}-cintura)`); }
+    return { no, w, h, posar(e) { g.innerHTML = id === "robo" ? robo(k.C, e) : E.desenhar(id, { id: uid, roupa: ROUPA[o.cor], corpo: o.inteiro ? "inteiro" : "meio", ...e }); } };
   }
+
+  /** Estado de uma ação no instante t: sai do neutro e do repouso e chega à expressão e ao gesto. */
+  function pose(acao, t, expr, v) {
+    const g = GESTO[acao] || acao || "repouso", e = { vida: t + 0.01, antes: "neutro", expressao: humor(expr), k: trecho(t, 0.4, 0.5), gestoAntes: "repouso", gesto: g, kg: trecho(t, 0.6, 0.55), lado: v, olhar: [0, 0] };
+    if (acao === "apontar" || acao === "mostrar") e.olhar = [v * e.kg, 0];
+    if (acao === "pensar") e.olhar = [v * 0.6 * e.kg, -0.9 * e.kg];
+    if (acao === "comemorar") e.expressao = "orgulho";
+    if (acao === "falar") e.fala = boca(t, 9) * e.kg;
+    return e;
+  }
+  const boca = (t, s) => { const i = Math.floor(t * 7); return mistura(acaso(i, s), acaso(i + 1, s), t * 7 - i) * 0.9; };
   function chao(k, x0, x1, y, at) { desenhar(k.tl, traco(k.p.svg, `M${x0} ${y} H${x1}`, { cor: k.C.borda, l: 3 }), at, D.deliberate); }
 
-  /** Balão com cauda apontando para (px, py). Devolve o grupo. */
-  function balao(k, x, y, w, texto, f, px, resp) {
-    const ls = quebrar(texto, f, w - 72), W = Math.max(...ls.map((l) => largura(l, f))) + 72, h = ls.length * f * 1.3 + 48, x0 = limitar(x, k.p.area.x, k.p.area.x + k.p.area.w - W), g = el("g", {}, k.p.svg), cx = limitar(px, x0 + 40, x0 + W - 40), c = resp ? k.C.escolha : k.C.neutro;
-    el("rect", { x: x0, y: y - h, width: W, height: h, rx: 22, fill: k.C.elevado, stroke: c, "stroke-width": 2 }, g); el("path", { d: `M${cx - 16} ${y - 2} L${cx} ${y + 24} L${cx + 16} ${y - 2}`, fill: k.C.elevado, stroke: c, "stroke-width": 2, "stroke-linejoin": "round" }, g); ls.forEach((l, i) => txt(g, x0 + 36, y - h + 24 + f * (1 + i * 1.3) - 2, l, { f })); return { g, h };
+  /** Fala como legenda grande: centrada em cx, com a base em `base`. Desce do tamanho de título ao de rótulo até caber em 3 linhas. */
+  function legenda(k, texto, cx, base, w) {
+    const N = k.p.tipo.niveis; let f = N.titulo.min, ls;
+    for (;; f -= 4) { ls = quebrar(texto, f, w * 0.88); if (f <= N.rotulo.min || (ls.length <= 3 && ls.every((l) => largura(l, f) <= w * 0.88))) break; }
+    const g = el("g", {}, k.p.svg); ls.forEach((l, i) => { const t = txt(g, cx, base - (ls.length - 1 - i) * f * 1.08, l, { f, p: 900, a: "middle" }); t.setAttribute("stroke", k.C.fundo); t.setAttribute("stroke-width", n1(f * 0.2)); t.setAttribute("stroke-linejoin", "round"); t.setAttribute("paint-order", "stroke"); });
+    return { g, f, h: ls.length * f * 1.08 };
+  }
+
+  /** Balão de pensamento, com uma figura dentro. */
+  function pensamento(k, qual, x, y, r) {
+    const C = k.C, g = el("g", {}, k.p.svg), s = el("g", { transform: `translate(${n1(x)} ${n1(y)}) scale(${n1(r / 100)})` }, g), c = { fill: "none", stroke: C.escolha, "stroke-width": 13, "stroke-linecap": "round", "stroke-linejoin": "round" };
+    [[-108, 118, 13], [-82, 90, 20]].forEach(([cx, cy, rr]) => el("circle", { cx, cy, r: rr, fill: C.texto }, s)); [[-52, 8, 60], [4, -36, 70], [58, 2, 60], [12, 36, 64], [-26, 24, 60]].forEach(([cx, cy, rr]) => el("circle", { cx, cy, r: rr, fill: C.texto }, s));
+    const d = { duvida: "M-30 -30Q-26 -62 4 -62Q36 -60 34 -32Q32 -14 12 -4Q2 4 2 18M2 50v2", ideia: "M-18 24Q-18 8 -30 -4Q-46 -26 -32 -46Q-20 -66 2 -66Q24 -66 36 -46Q50 -26 34 -4Q22 8 22 24ZM-14 42h32M-8 58h20", alerta: "M2 -64L62 44H-58ZM2 -24v30M2 26v2", coracao: "M2 46Q-62 4 -50 -32Q-40 -58 -16 -50Q-4 -46 2 -32Q8 -46 20 -50Q44 -58 54 -32Q66 4 2 46Z" }[qual];
+    if (!d) throw erro(k.peca, `pensamento "${qual}" não existe. Opções: duvida, ideia, alerta, coracao.`);
+    el("path", { d, ...c }, s); return g;
   }
 
   registrar("personagem", (k, o) => {
-    const a = k.p.area, V = k.p.vertical, H = V ? a.h * 0.56 : a.h * 0.8, e = H / 420, x = V || o.lado === "centro" ? a.x + a.w / 2 : o.lado === "direita" ? a.x + a.w * 0.8 : a.x + a.w * 0.2, y = a.y + a.h - 10, v = o.lado === "direita" ? -1 : 1;
-    chao(k, x - 190 * e, x + 190 * e, y, k.at); const fora = el("g", {}, k.p.svg), pos = el("g", { transform: `translate(${x} ${y}) scale(${e})` }, fora), b = boneco(pos, k.C, o.variante, o.cor); M.assentar(k.tl, fora, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => b.mover(pose(o.acao, t, 1, o.expressao, v)));
+    const a = k.p.area, V = k.p.vertical, lat = !V && o.lado !== "centro" && !!o.fala, v = o.lado === "direita" ? -1 : 1;
+    const y1 = a.y + a.h - 10, cabe = o.fala && !lat ? a.h * (V ? 0.74 : 0.72) : a.h * (V ? 0.76 : 0.94), w = Math.min((cabe * 600) / 760, a.w), H = (w * 760) / 600;
+    const leg = o.fala && !lat ? legenda(k, o.fala, a.x + a.w / 2, y1 - 12, a.w) : null, base = leg ? y1 - leg.h - 40 : y1;
+    const x = V || o.lado === "centro" ? a.x + (a.w - w) / 2 : o.lado === "direita" ? a.x + a.w - w : a.x;
+    chao(k, x, x + w, base, k.at); const fora = el("g", {}, k.p.svg), fig = figura(k, fora, o.variante, x, base - H, w, { cor: o.cor }); M.assentar(k.tl, fora, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => fig.posar(pose(o.acao, t, o.expressao, v)));
+    if (o.acao === "pensar") { const r = w * 0.17; M.assentar(k.tl, pensamento(k, o.pensamento || "duvida", limitar(x + w / 2 + v * w * 0.4, a.x + r * 1.3, a.x + a.w - r * 1.3), base - H + r * 0.6, r), k.at + 0.9); }
     if (!o.fala) return k.at + 1.2;
-    const f = k.p.tipo.body, alto = y - 440 * e, lat = !V && o.lado !== "centro";
-    if (lat) { const w = a.w * 0.5, ls = quebrar(o.fala, f + 6, w - 72), W = Math.max(...ls.map((l) => largura(l, f + 6))) + 72, h = ls.length * (f + 6) * 1.3 + 48, bx = v > 0 ? x + 180 * e : x - 180 * e - W, by = y - 372 * e, g = el("g", {}, k.p.svg); el("rect", { x: bx, y: by, width: W, height: h, rx: 22, fill: k.C.elevado, stroke: k.C.neutro, "stroke-width": 2 }, g); const cx = v > 0 ? bx : bx + W; el("path", { d: `M${cx + v * 2} ${by + 30} L${cx - v * 26} ${by + 48} L${cx + v * 2} ${by + 66}`, fill: k.C.elevado, stroke: k.C.neutro, "stroke-width": 2, "stroke-linejoin": "round" }, g); ls.forEach((l, i) => txt(g, bx + 36, by + 22 + (f + 6) * (1 + i * 1.3), l, { f: f + 6 })); return M.assentar(k.tl, g, k.at + 1); }
-    const { g } = balao(k, x - a.w * 0.35, alto - 26, a.w * 0.9, o.fala, f, x); return M.assentar(k.tl, g, k.at + 1);
+    if (leg) { k.p.svg.appendChild(leg.g); return M.assentar(k.tl, leg.g, k.at + 1); }
+    const W = a.w - w - 24, L = legenda(k, o.fala, v > 0 ? x + w + 24 + W / 2 : a.x + W / 2, 0, W); L.g.setAttribute("transform", `translate(0 ${n1(a.y + (a.h + L.h) / 2)})`); const g = el("g", {}, k.p.svg); g.appendChild(L.g); return M.assentar(k.tl, g, k.at + 1);
   });
 
   registrar("personagem-dialogo", (k, o) => {
     const a = k.p.area, V = k.p.vertical, fs = String(o.falas).replace(/\\n/g, "\n").split("\n").map((s) => s.trim()).filter(Boolean).map((s) => ({ d: s[0] === ">", s: s[0] === ">" ? s.slice(1).trim() : s })); if (!fs.length || fs.length > 4 || fs.some((f) => f.s.length > 80)) throw erro(k.peca, "use de 1 a 4 falas com até 80 letras cada.");
-    const e = (V ? a.h * 0.46 : a.h * 0.64) / 420, y = a.y + a.h - 10, xs = V ? [a.x + a.w * 0.24, a.x + a.w * 0.76] : [a.x + a.w * 0.22, a.x + a.w * 0.78], r = Number(o.ritmo) || 2.6, t0 = 1; chao(k, a.x, a.x + a.w, y, k.at);
-    const bs = [[o.quemA, o.corA], [o.quemB, o.corB]].map(([q, c], i) => { const f = el("g", {}, k.p.svg), b = boneco(el("g", { transform: `translate(${xs[i]} ${y}) scale(${e})` }, f), k.C, q, c); M.assentar(k.tl, f, k.at + 0.1 + i * 0.15, { distance: 24 }); return b; });
-    quadro(k.tl, k.at, k.dur, (t) => bs.forEach((b, i) => { const n = Math.floor((t - t0) / r), f = t >= t0 ? fs[n] : null, fala = f && f.d === (i === 1), u = t - t0 - n * r, v = i ? -1 : 1, p = pose("parado", t, i + 2, "feliz", v); p.olhaX = v * 0.8; if (fala) { const q = pose("falar", u + 0.4, i + 2, "feliz", v), w = trecho(u, 0, 0.35) * (1 - trecho(u, r - 0.7, 0.35)); p.maoE = ate(p.maoE, q.maoE, w); p.maoD = ate(p.maoD, q.maoD, w); p.dobraE = mistura(1, q.dobraE, w); p.dobraD = mistura(-1, q.dobraD, w); p.abre = u < r - 0.7 ? q.abre : 0; p.cabR = q.cabR * w; } else if (f) p.cabR = sen(t * 3) * 1.6; b.mover(p); }));
-    let t = k.at + t0; fs.forEach((f, i) => { const { g } = balao(k, xs[f.d ? 1 : 0] - (f.d ? a.w * (V ? 0.6 : 0.3) : 100), y - 440 * e - 26, a.w * (V ? 0.92 : 0.5), f.s, k.p.tipo.body, xs[f.d ? 1 : 0], f.d); M.assentar(k.tl, g, t); if (i < fs.length - 1) M.sair(k.tl, g, t + r - 0.25); t += r; }); return t;
+    const y1 = a.y + a.h - 10, base = y1 - a.h * (V ? 0.24 : 0.28), w = Math.min(a.w * (V ? 0.58 : 0.44), ((base - a.y) * 600) / 760), H = (w * 760) / 600, xs = [a.x, a.x + a.w - w], r = Number(o.ritmo) || 2.6, t0 = 1;
+    // No vertical a dupla sobe para o meio do quadro, onde o olho está.
+    const pe = V ? Math.min(base, a.y + (a.h + H) / 2) : base; chao(k, a.x, a.x + a.w, pe, k.at);
+    const bs = [[o.quemA, o.corA], [o.quemB, o.corB]].map(([q, c], i) => { const f = el("g", {}, k.p.svg), b = figura(k, f, q, xs[i], pe - H, w, { cor: c }); M.assentar(k.tl, f, k.at + 0.1 + i * 0.15, { distance: 24 }); return b; });
+    quadro(k.tl, k.at, k.dur, (t) => bs.forEach((b, i) => { const n = Math.floor((t - t0) / r), f = t >= t0 ? fs[n] : null, fala = f && f.d === (i === 1), u = t - t0 - n * r, v = i ? -1 : 1, q = fala ? trecho(u, 0, 0.35) * (1 - trecho(u, r - 0.6, 0.35)) : 0;
+      b.posar({ vida: t + i * 1.4 + 0.01, antes: "neutro", expressao: fala ? "orgulho" : "neutro", k: fala ? q : 1, gestoAntes: "repouso", gesto: "mostrar", kg: q, lado: v, olhar: [v * 0.8, 0], fala: fala && u < r - 0.7 ? boca(u, i + 2) : 0 });
+      b.no.setAttribute("opacity", n1(f && !fala ? 0.72 : 1)); }));
+    let t = k.at + t0; fs.forEach((f, i) => { const { g } = legenda(k, f.s, a.x + a.w / 2, Math.min(y1 - 12, pe + a.h * 0.22), a.w); M.assentar(k.tl, g, t); if (i < fs.length - 1) M.sair(k.tl, g, t + r - 0.25); t += r; }); return t;
   });
 
   registrar("personagem-mesa", (k, o) => {
-    const a = k.p.area, V = k.p.vertical, e = (V ? a.h * 0.5 : a.h * 0.78) / 420, y = a.y + a.h - 10, x = V ? a.x + a.w / 2 : a.x + a.w * 0.3, C = k.C, avisos = o.avisos ? lista(o.avisos, { peca: k.peca, nome: "avisos", max: 4, letras: 30 }) : [];
-    chao(k, x - 260 * e, x + 260 * e, y, k.at); const f = el("g", {}, k.p.svg), pos = el("g", { transform: `translate(${x} ${y}) scale(${e})` }, f), b = boneco(pos, C, o.variante, o.cor, { sombra: false });
-    // A mesa cobre as pernas; o computador fica de costas para quem assiste.
-    el("rect", { x: -230, y: -158, width: 460, height: 16, rx: 6, fill: C.forte }, pos); [-200, 184].forEach((v) => el("rect", { x: v, y: -142, width: 16, height: 142, fill: C.neutro }, pos)); el("rect", { x: -184, y: -142, width: 368, height: 100, fill: C.painel }, pos);
-    el("path", { d: "M-78 -236 q0 -10 10 -10 h136 q10 0 10 10 l6 78 h-168 Z", fill: C.elevado, stroke: C.forte, "stroke-width": 4 }, pos); const luz = el("circle", { cx: 0, cy: -200, r: 8, fill: C.escolha }, pos); el("rect", { x: 128, y: -188, width: 30, height: 30, rx: 5, fill: C.neutro }, pos);
-    M.assentar(k.tl, f, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => { const p = repouso(t, 4, o.expressao); p.maoE = [-42 + sen(t * 11) * 4, -176 + sen(t * 17) * 3]; p.maoD = [42 + sen(t * 13 + 1) * 4, -176 + sen(t * 19 + 2) * 3]; p.dobraE = 1; p.dobraD = -1; p.olhaY = 0.8; p.cabY = 3; p.cabR = sen(t * 0.9) * 1.5; b.mover(p); luz.setAttribute("opacity", n1(0.65 + 0.35 * sen(t * 2))); });
-    let t = k.at + 1; const F = k.p.tipo.body, H = F + 44, vao = 20, bx = V ? a.x : a.x + a.w * 0.6, topo = V ? a.y : a.y + (a.h - avisos.length * (H + vao)) / 2;
-    avisos.forEach((s, i) => { const m = caber(s, F, (V ? a.w : a.w * 0.4) - 90, 1, k.peca), u = i === avisos.length - 1, g = el("g", {}, k.p.svg), yy = topo + i * (H + vao), W = largura(s, m.f) + 90; el("rect", { x: bx, y: yy, width: W, height: H, rx: 12, fill: C.elevado, stroke: u ? C.escolha : C.borda, "stroke-width": 2 }, g); el("circle", { cx: bx + 34, cy: yy + H / 2, r: 8, fill: u ? C.escolha : C.forte }, g); txt(g, bx + 60, yy + H / 2 + m.f * 0.35, s, { f: m.f, cor: u ? C.texto : C.texto2 }); M.assentar(k.tl, g, t, { distance: 24 }); t += 1; }); return t;
+    const a = k.p.area, V = k.p.vertical, C = k.C, avisos = o.avisos ? lista(o.avisos, { peca: k.peca, nome: "avisos", max: 4, letras: 30 }) : [];
+    const y1 = a.y + a.h - 10, w = Math.min(V ? a.w * 0.92 : a.w * 0.52, (a.h * (V ? 0.62 : 0.94) * 600) / 760), H = (w * 760) / 600, x = V ? a.x + (a.w - w) / 2 : a.x, e = w / 600;
+    const f = el("g", {}, k.p.svg), fig = figura(k, f, o.variante, x, y1 - H, w, { cor: o.cor });
+    // A mesa corta a figura na cintura; o computador fica de costas para quem assiste.
+    const pos = el("g", { transform: `translate(${n1(x + w / 2)} ${n1(y1)}) scale(${e.toFixed(3)})` }, f);
+    el("rect", { x: -340, y: -64, width: 680, height: 30, rx: 12, fill: C.forte }, pos); el("rect", { x: -310, y: -34, width: 620, height: 34, fill: C.painel }, pos);
+    el("path", { d: "M-138 -182 q0 -18 18 -18 h240 q18 0 18 18 l10 118 h-296 Z", fill: C.elevado, stroke: C.forte, "stroke-width": 7 }, pos); const luz = el("circle", { cx: 0, cy: -132, r: 17, fill: C.escolha }, pos);
+    M.assentar(k.tl, f, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => { fig.posar({ vida: t + 0.01, expressao: humor(o.expressao), olhar: [sen(t * 1.3) * 0.25, 0.9] }); luz.setAttribute("opacity", n1(0.65 + 0.35 * sen(t * 2))); });
+    let t = k.at + 1; const F = k.p.tipo.body, h = F + 44, vao = 20, bx = V ? a.x : x + w + 24, topo = V ? Math.max(a.y, y1 - H - avisos.length * (h + vao)) : a.y + (a.h - avisos.length * (h + vao)) / 2;
+    avisos.forEach((s, i) => { const m = caber(s, F, (V ? a.w : a.x + a.w - bx) - 90, 1, k.peca), u = i === avisos.length - 1, g = el("g", {}, k.p.svg), yy = topo + i * (h + vao), W = largura(s, m.f) + 90; el("rect", { x: bx, y: yy, width: W, height: h, rx: 12, fill: C.elevado, stroke: u ? C.escolha : C.borda, "stroke-width": 2 }, g); el("circle", { cx: bx + 34, cy: yy + h / 2, r: 8, fill: u ? C.escolha : C.forte }, g); txt(g, bx + 60, yy + h / 2 + m.f * 0.35, s, { f: m.f, cor: u ? C.texto : C.texto2 }); M.assentar(k.tl, g, t, { distance: 24 }); t += 1; }); return t;
   });
 
   registrar("personagem-jornada", (k, o) => {
-    const b = cabecalho(k, o), s = lista(o.etapas, { peca: k.peca, nome: "etapas", min: 2, max: 4, letras: 20 }), n = s.length, V = k.p.vertical, f = Math.min(...s.map((x) => caber(x, k.p.tipo.body, b.w / n - 16, 1, k.peca).f)), y = b.y + b.h - f * 3, e = Math.min((b.h - f * 3.4) / 430, V ? 1.1 : 1.35), xs = s.map((_, i) => b.x + (b.w * (i + 0.5)) / n);
-    chao(k, b.x, b.x + b.w, y, k.at + 0.2); const g = el("g", {}, k.p.svg), pos = el("g", {}, g), c = boneco(pos, k.C, o.variante, o.cor), ini = Math.max(0.8, b.fim - k.at), passo = Math.max(1.1, (k.dur - ini - 0.9) / n), anda = Math.min(passo * 0.72, 1.6), x0 = b.x - 30;
+    const b = cabecalho(k, o), s = lista(o.etapas, { peca: k.peca, nome: "etapas", min: 2, max: 4, letras: 20 }), n = s.length, V = k.p.vertical, f = Math.min(...s.map((x) => caber(x, k.p.tipo.body, b.w / n - 16, 1, k.peca).f)), y = b.y + b.h - f * 3, H = Math.min(b.h - f * 3.4, V ? 950 : 800), w = (H * 600) / 1500, xs = s.map((_, i) => b.x + (b.w * (i + 0.5)) / n);
+    chao(k, b.x, b.x + b.w, y, k.at + 0.2); const g = el("g", {}, k.p.svg), pos = el("g", {}, g), fig = figura(k, pos, o.variante, -w / 2, -H * 0.985, w, { cor: o.cor, inteiro: true }), ini = Math.max(0.8, b.fim - k.at), passo = Math.max(1.1, (k.dur - ini - 0.9) / n), anda = Math.min(passo * 0.72, 1.6), x0 = b.x + w * 0.2;
     aparecer(k.tl, g, k.at + ini - 0.3, 0.3); const X = (t) => { const i = Math.floor(t / passo); if (t < 0) return x0; if (i >= n) return xs[n - 1]; return mistura(i ? xs[i - 1] : x0, xs[i], trecho(t - i * passo, 0, anda, (z) => z * z * (3 - 2 * z))); };
-    quadro(k.tl, k.at, k.dur, (t) => { const u = t - ini, x = X(u), i = Math.floor(u / passo), l = u - i * passo, w = u >= 0 && i < n ? limitar(Math.min(l / 0.2, (anda - l) / 0.25), 0, 1) : 0, fimT = u - passo * (n - 1) - anda; pos.setAttribute("transform", `translate(${n1(x)} ${n1(y)}) scale(${e})`); c.mover(fimT > 0 ? pose("comemorar", fimT + 0.4, 1, "feliz", 1) : andar((x - x0) / e, t, 1, "feliz", w)); });
+    quadro(k.tl, k.at, k.dur, (t) => { const u = t - ini, x = X(u), i = Math.floor(u / passo), l = u - i * passo, m = u >= 0 && i < n ? limitar(Math.min(l / 0.2, (anda - l) / 0.25), 0, 1) : 0, fimT = u - passo * (n - 1) - anda, sobe = m * Math.abs(sen(t * 9)) * H * 0.008; pos.setAttribute("transform", `translate(${n1(x)} ${n1(y - sobe)})`); fig.posar(fimT > 0 ? pose("comemorar", fimT + 0.5, "orgulho", 1) : { vida: t + 0.01, expressao: "orgulho", antes: "neutro", k: 0.6, anda: m > 0.05 ? t * 9 : undefined, olhar: [0.8 * m, 0] }); });
     let fim = b.fim; s.forEach((r, i) => { const h = el("g", {}, k.p.svg), t = k.at + ini + i * passo + anda * 0.85; el("circle", { cx: xs[i], cy: y, r: 13, fill: k.C.escolha, stroke: k.C.fundo, "stroke-width": 5 }, h); txt(h, xs[i], y + f * 1.9, r, { f, a: "middle", p: 600 }); fim = M.assentar(k.tl, h, t); }); return fim;
   });
 
@@ -123,5 +124,4 @@
     k.tl.fromTo(todos, { opacity: 0 }, { opacity: 1, duration: D.normal, ease: M.ease.enter, stagger: Math.min(0.07, 1 / n) }, b.fim); const t = b.fim + 1.5; if (sel.length) k.tl.fromTo(sel, { attr: { fill: k.C.neutro } }, { attr: { fill: k.C.escolha }, duration: D.fast, ease: M.ease.standard, stagger: Math.min(0.12, 1 / n) }, t);
     const no = el("g", {}, k.p.svg), q = `${m} de ${n}`, y = b.y + b.h - f * 0.5, L = caber(`${q} ${o.legenda}`, f, b.w, 1, k.peca), tx = txt(no, b.x + b.w / 2, y, undefined, { f: L.f, a: "middle" }); el("tspan", { "font-weight": 700, fill: k.C.escolha }, tx, q); el("tspan", { fill: k.C.texto2 }, tx, ` ${o.legenda}`); return M.assentar(k.tl, no, t + 0.5);
   });
-  Object.defineProperty(window, "InteiroBoneco", { value: Object.freeze({ boneco, pose, andar, balao }) });
 })();

@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #legenda-impacto-palco { position: absolute; inset: 0; }
+  </style>
+  <!-- Legenda grande, de 2 a 4 palavras por vez, com contorno e uma palavra em cor. 4 s. Quando: Dar força à frase que está sendo dita, sobretudo no vertical. Limites: De 2 a 4 palavras por bloco. Com o .words.json, cada palavra aparece quando é dita. Fica entre 66% e 78% da altura no vertical.
+       Gerado de packages/motion/src/pecas.js. Não editar: mude as variáveis no index.html. -->
+  <div id="root" data-composition-id="legenda-impacto" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"texto","type":"string","label":"Legenda (2 a 4 palavras)","default":"Calor é o inimigo","maxLength":60},{"id":"destaque","type":"string","label":"Palavra em cor (vazio = a maior)","default":"Calor","maxLength":30},{"id":"cor","type":"enum","label":"Cor da palavra","default":"alerta","options":[{"value":"alerta","label":"Ouro"},{"value":"escolha","label":"Violeta"},{"value":"real","label":"Laranja"},{"value":"ok","label":"Verde"},{"value":"perigo","label":"Vermelho"},{"value":"info","label":"Azul"}]},{"id":"palavras","type":"string","label":"Transcrição: conteúdo do .words.json (opcional)","default":""},{"id":"desde","type":"number","label":"Começo da cena na narração, em segundos","default":0,"min":0,"max":7200},{"id":"fundo","type":"boolean","label":"Com cenário atrás (desligue para sobrepor a um vídeo)","default":false},{"id":"cenario","type":"enum","label":"Cenário","default":"estudio","options":[{"value":"estudio","label":"Estúdio"},{"value":"bancada","label":"Bancada"},{"value":"sala-de-maquinas","label":"Sala de máquinas"},{"value":"grade-tecnica","label":"Grade técnica"},{"value":"papel","label":"Papel (claro)"},{"value":"palco","label":"Palco"},{"value":"chapado","label":"Uma cor só"}]}]'>
+    <div id="legenda-impacto-palco" data-in-quadro-inteiro></div>
+  </div>
+  <script>
+    window.__timelines["legenda-impacto"] = window.InteiroPecas.montar("legenda-impacto", "#legenda-impacto-palco", window.__hyperframes.getVariables());
+  </script>
+</template>

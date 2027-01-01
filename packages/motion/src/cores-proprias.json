@@ -1,0 +1,8 @@
+{
+  "castor": { "papel": "#F4F1EA", "pelo": "#A86940", "sombra": "#754630", "barriga": "#F2D1A6", "cauda": "#6B4538", "bochecha": "#E66140", "tinta": "#13121A", "dente": "#FFFCF5", "chao": "#B8A8DB" },
+  "gente": {
+    "pele": { "clara": "#F0C3A0", "rosada": "#E8AE8C", "oliva": "#D09A6B", "parda": "#B9784D", "marrom": "#8D5636", "escura": "#5F3A28" },
+    "cabelo": { "preto": "#211A1D", "castanho": "#4A2C20", "cacau": "#6E4028", "cobre": "#A4522B", "loiro": "#D9A95C", "grisalho": "#C9C5CF" },
+    "rubor": "#FF7A6B", "boca": "#4A1720", "lingua": "#E5727C", "iris": "#3A2418"
+  }
+}

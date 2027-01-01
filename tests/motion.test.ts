@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { durations, easings, holdFor, runtimeTokens, typeScale } from "../packages/motion/src/video-motion.js";
+import { durations, easings, holdFor, runtimeTokens, typeFloor, typeScale } from "../packages/motion/src/video-motion.js";
 import { MOTION_RUNTIME } from "../packages/agent-core/src/motion.ts";
 // @ts-expect-error módulo .js sem tipos
 import { motionPages, motionEnglishSections } from "../apps/demo/content/motion.js";
@@ -34,9 +34,9 @@ describe("INTEIRO Motion", () => {
     expect(runtime.duration.deliberate).toBe(0.8);
   });
 
-  it("nenhum texto de vídeo fica abaixo do piso de 28 px", () => {
-    for (const scale of Object.values(typeScale as Record<string, Record<string, number>>)) {
-      for (const size of Object.values(scale)) expect(size).toBeGreaterThanOrEqual(28);
+  it("nenhum texto de vídeo fica abaixo do piso do formato", () => {
+    for (const [format, scale] of Object.entries(typeScale as Record<string, Record<string, number>>)) {
+      for (const size of Object.values(scale)) expect(size).toBeGreaterThanOrEqual((typeFloor as Record<string, number>)[format]!);
     }
   });
 
@@ -99,11 +99,12 @@ describe("INTEIRO Motion", () => {
     }
   });
 
-  it("a documentação tem sete páginas e o inglês mantém as âncoras", () => {
+  it("a documentação tem oito páginas e o inglês mantém as âncoras", () => {
     expect(motionPages.map((page: { id: string }) => page.id)).toEqual([
       "motion/overview",
       "motion/language",
       "motion/typography",
+      "motion/style",
       "motion/transitions",
       "motion/graphics",
       "motion/scene",

@@ -20,12 +20,15 @@
 // Saída não versionada (binários já versionados em packages/composition/fonts):
 //   packages/motion/hyperframes/assets/fonts/*.woff2
 //
-// Nenhum hexadecimal é escrito à mão: cada cor vem de packages/tokens/dist/json/tokens.json.
+//   packages/motion/hyperframes/assets/objetos/paleta.js         papéis de cor dos objetos, com três tons, e o relógio deles
+//
+// Nenhum hexadecimal é escrito à mão: cada cor vem de packages/tokens/dist/json/tokens.json. A exceção é
+// packages/motion/src/cores-proprias.json: o castor e os tons de pele e cabelo.
 import { readFile, readdir, writeFile, mkdir, copyFile, cp, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeScale,
+  durations, easings, formats, runtimeTokens, seconds, stagger, transitions, typeLevels, typeScale,
 } from "../packages/motion/src/video-motion.js";
 import { arquivosDaCena, cenasContinuas, composicaoHtml, pecas } from "../packages/motion/src/pecas.js";
 import { arquivosDeObjeto, objetos, tracosDoObjeto } from "../packages/motion/src/objetos.js";
@@ -64,9 +67,11 @@ function videoTokensCss() {
   for (const item of easings) lines.push(`  --in-video-ease-${item.id}: var(--in-${item.token.replace(".", "-")});`);
   for (const [key, frames] of Object.entries(stagger)) lines.push(`  --in-video-stagger-${key}: ${seconds(frames)}s;`);
   for (const [role, px] of Object.entries(typeScale.landscape)) lines.push(`  --in-video-type-${role}: ${px};`);
+  for (const [nivel, v] of Object.entries(typeLevels.landscape)) lines.push(`  --in-video-${nivel}: ${v.max};`, `  --in-video-${nivel}-min: ${v.min};`, `  --in-video-${nivel}-peso: ${v.peso};`);
   lines.push("}", "");
   lines.push('[data-in-video-format="portrait"], [data-in-video-format="feed"] {');
   for (const [role, px] of Object.entries(typeScale.portrait)) lines.push(`  --in-video-type-${role}: ${px};`);
+  for (const [nivel, v] of Object.entries(typeLevels.portrait)) lines.push(`  --in-video-${nivel}: ${v.max};`, `  --in-video-${nivel}-min: ${v.min};`, `  --in-video-${nivel}-peso: ${v.peso};`);
   lines.push("}", "");
   for (const format of formats) {
     lines.push(`[data-in-video-format="${format.id}"] {`);
@@ -86,6 +91,10 @@ function runtimeJs() {
 
 // 3. Marca do kit: o vídeo sai no tema escuro (Obsidian), com Recursive embutida.
 const BRAND = [
+  "color.neutral.050",
+  "color.neutral.100",
+  "color.neutral.200",
+  "color.neutral.300",
   "color.background.canvas",
   "color.background.surface",
   "color.background.raised",
@@ -214,11 +223,35 @@ const specimensSource = await readFile(join(root, "packages/motion/css/specimens
 const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/video-motion.js. Não editar.\n${motionSource.replace(/\r\n/g, "\n")}`;
 const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}`;
 
+const lf = (text) => text.replace(/\r\n/g, "\n");
+// Paleta dos objetos: os papéis saem do catálogo de tokens; só o castor e os tons de gente (pele e cabelo) têm cor própria.
+const LUZ = 0.45, SOMBRA = 0.42; // quanto cada tom anda até o branco e até a tinta
+async function paletaJs() {
+  const c = (nome) => read(`color.${nome}`).toLowerCase();
+  const mistura = (a, b, k) => { const n = (h) => parseInt(h.slice(1), 16), A = n(a), B = n(b); return `#${[16, 8, 0].map((s) => Math.round(((A >> s) & 255) * (1 - k) + ((B >> s) & 255) * k).toString(16).padStart(2, "0")).join("")}`; };
+  const tinta = c("text.inverse"), branco = c("neutral.050"), principal = c("identity.primary"), escuro = mistura(principal, tinta, SOMBRA);
+  const papel = {
+    fundo: c("neutral.100"), contorno: tinta, tinta, papel: c("neutral.100"), branco,
+    // O coadjuvante não é cinza: é o violeta da casa, na sombra.
+    base: mistura(c("background.raised"), escuro, 0.18), corpo: mistura(c("border.subtle"), escuro, 0.5), metal: mistura(c("text.primary"), c("status.info"), 0.12),
+    principal, destaque: c("identity.commit"), apoio: c("status.success"), ouro: c("status.warning"), azul: c("status.info"), perigo: c("status.danger"),
+    madeira: mistura(c("orange.700"), c("neutral.400"), 0.45), suave: c("violet.200"),
+  };
+  const temas = {
+    papel,
+    noite: { ...papel, fundo: c("background.canvas"), contorno: c("text.primary"), corpo: mistura(papel.corpo, principal, 0.12) },
+    violeta: { ...papel, fundo: c("violet.200"), metal: mistura(papel.metal, c("neutral.600"), 0.35) },
+  };
+  const proprias = JSON.parse(await readFile(join(root, "packages/motion/src/cores-proprias.json"), "utf8"));
+  const cores = { temas, tons: { luz: LUZ, sombra: SOMBRA }, castor: proprias.castor, gente: proprias.gente };
+  return `// Gerado por scripts/generate-motion.mjs a partir dos tokens e de packages/motion/src/paleta.fonte.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/paleta.fonte.js"), "utf8")).replace("__CORES__", JSON.stringify(cores, null, 2).replace(/\n/g, "\n  "))}`;
+}
+
 // 6. Catálogo de objetos. Os padrões são lidos do próprio desenho: cada objeto é criado e posado uma vez.
 const assetsDir = join(root, "packages/motion/hyperframes/assets");
-const lf = (text) => text.replace(/\r\n/g, "\n");
 const kitFiles = [...new Set([...arquivosDeObjeto["3d"], ...arquivosDeObjeto["2d"]])];
-const kitSource = new Map(await Promise.all([...kitFiles, "vendor/three.LICENSE"].map(async (file) => [file, lf(await readFile(join(assetsDir, file), "utf8"))])));
+const paletaPath = "objetos/paleta.js";
+const kitSource = new Map(await Promise.all([...kitFiles, "vendor/three.LICENSE"].map(async (file) => [file, file === paletaPath ? await paletaJs() : lf(await readFile(join(assetsDir, file), "utf8"))])));
 function objetosCatalogJson() {
   globalThis.self = globalThis;
   for (const file of kitFiles) vm.runInThisContext(kitSource.get(file), { filename: file });
@@ -234,7 +267,7 @@ function objetosCatalogJson() {
     const { texto, valor, imagens } = x.k.padroes, papel = globalThis.InteiroPaleta.temas.papel;
     // Só entram as cores que o desenho pediu à paleta: é a lista do que vale a pena trocar.
     const cores = Object.fromEntries([...(x.k.usadas ?? [])].filter((c) => !["contorno", "tinta", "papel", "branco", "fundo"].includes(c)).sort().map((c) => [c, papel[c]]));
-    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, tracos: tracosDoObjeto(o) };
+    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, ...(o.dimensao === "3d" ? { detalhe: x.k.modelo || o.tema === "castor" ? "completo" : "simples", ...(Object.keys(x.k.partes ?? {}).length ? { partes: Object.keys(x.k.partes) } : {}) } : {}), tracos: tracosDoObjeto(o) };
     x.destruir();
     return `    ${JSON.stringify(linha)}`;
   });
@@ -264,9 +297,9 @@ export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).o
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 // 8. Cena contínua no site: a prévia roda o roteiro das próprias composições de exemplo, sem GSAP.
-const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", "inteiro-cena-3d.js"];
+const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-partes.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", "inteiro-cena-3d.js"];
 const cenaFontes = await Promise.all(cenaArquivos.map(async (file) => [file, lf(await readFile(join(assetsDir, file), "utf8"))]));
-const cenaPartes = await Promise.all(cenasContinuas.map(async (cena) => {
+const cenaPartes = await Promise.all(cenasContinuas.filter((c) => c.id.startsWith("cena-continua")).map(async (cena) => {
   const html = lf(await readFile(join(root, `packages/motion/hyperframes/compositions/${cena.id}.html`), "utf8"));
   const m = /\n( +const cues = \[[\s\S]*?)\n +const fala = [^\n]*\n[\s\S]*?function \(cena\) \{\n([\s\S]*?)\n {6}\}\);\n/.exec(html);
   if (!m) throw new Error(`${cena.id}.html mudou de forma: não achei a narração e o roteiro para a prévia do site.`);
@@ -297,6 +330,7 @@ const outputs = [
   ["apps/demo/content/cena-exemplo.js", cenaConteudo],
   ["apps/demo/content/cena-catalogo.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/mecanismos.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/mecanismos.js"), "utf8"))}`],
   ["packages/motion/src/elemento.js", elementoSource],
+  [`packages/motion/hyperframes/assets/${paletaPath}`, kitSource.get(paletaPath)],
   ["apps/demo/kit/inteiro-brand.css", brandCss().replaceAll('url("fonts/', 'url("/packages/composition/fonts/')], // o site já serve a fonte daqui,
   ["packages/motion/hyperframes/assets/inteiro-motion.tokens.js", runtimeJs()],
   ["packages/motion/hyperframes/assets/inteiro-brand.css", brandCss()],

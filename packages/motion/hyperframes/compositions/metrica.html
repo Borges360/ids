@@ -7,9 +7,9 @@
       padding: 56px 64px 60px; border-radius: 12px; background: var(--in-color-background-surface);
       border: 1px solid var(--in-color-border-subtle); font-family: var(--in-font-family-sans);
     }
-    #me-rotulo { font-size: 30px; color: var(--in-color-text-secondary); }
+    #me-rotulo { font-size: 34px; color: var(--in-color-text-secondary); }
     #me-numero {
-      margin-top: 16px; font-size: 168px; line-height: 1; font-weight: 600; color: var(--in-color-text-primary);
+      margin-top: 16px; font-size: 210px; line-height: 1; font-weight: 1000; color: var(--in-color-text-primary);
       font-variation-settings: var(--in-font-voice-machine); font-variant-numeric: tabular-nums;
     }
     #me-trilho { margin-top: 40px; height: 8px; border-radius: 4px; background: var(--in-color-background-raised); overflow: hidden; }
@@ -37,6 +37,7 @@
       const valor = Number(vars.valor ?? 38);
       const sufixo = vars.sufixo ?? " min";
       const tl = gsap.timeline({ paused: true });
+      if (window.InteiroCenarios) window.InteiroCenarios.compor(tl, "#me-fundo");
       tl.fromTo("#me-cartao", { opacity: 0 }, { opacity: 1, duration: M.dur.normal, ease: M.ease.enter }, 0);
       M.assentar(tl, "#me-rotulo", 0.15);
       M.contar(tl, "#me-numero", 0.4, { to: valor, suffix: sufixo, duration: M.dur.slow });

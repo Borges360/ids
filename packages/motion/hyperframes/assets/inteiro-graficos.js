@@ -22,11 +22,11 @@
   }
   // Rótulos do eixo de categorias: todos no mesmo tamanho, até 2 linhas.
   function rotulosX(k, itens, cx, slot, y, forte) {
-    const f0 = k.p.tipo.caption, medidos = itens.map((s) => caber(s, f0, slot, 2, k.peca)), f = Math.min(...medidos.map((m) => m.f));
+    const f0 = k.p.tipo.caption, medidos = itens.map((s) => caber(s, f0, slot, 2, k.peca, k.p.vertical ? 32 : 0)), f = Math.min(...medidos.map((m) => m.f));
     return itens.map((s, i) => bloco(k.p.svg, cx(i), y + f, { f, linhas: P.quebrar(s, f, slot) }, { a: "middle", cor: i === forte ? k.C.texto : k.C.texto2, p: i === forte ? 600 : 400 }));
   }
   function altRotulos(k, itens, slot) {
-    const m = itens.map((s) => caber(s, k.p.tipo.caption, slot, 2, k.peca));
+    const m = itens.map((s) => caber(s, k.p.tipo.caption, slot, 2, k.peca, k.p.vertical ? 32 : 0));
     return Math.max(...m.map((x) => x.linhas.length)) * k.p.tipo.caption * 1.25 + 20;
   }
   // Barra com a ponta de dados arredondada e a base reta.
@@ -172,7 +172,7 @@
     const b = cabecalho(k, o), ds = pares(o.dados, { peca: k.peca, min: 2, max: 5, campos: 1 }), total = ds.reduce((s, d) => s + d.valor, 0);
     if (ds.some((d) => d.valor <= 0)) throw erro(k.peca, "composição pede valores maiores que zero.");
     const forte = achar(ds.map((d) => d.rotulo), o.destaque, k.peca), cs = ds.map((_, i) => (forte < 0 ? k.C.series[i] : i === forte ? k.C.escolha : [k.C.neutro, k.C.forte][i % 2]));
-    const f = k.p.tipo.body, lin = f * 1.9, alt = k.p.vertical ? 110 : 130, colunas = k.p.vertical ? 1 : ds.length, linhas = Math.ceil(ds.length / colunas);
+    const colunas = k.p.vertical ? (ds.length > 3 ? 2 : 1) : ds.length, f = k.p.tipo.body, lin = f * 1.9, alt = k.p.vertical ? 110 : 130, linhas = Math.ceil(ds.length / colunas);
     const topo = b.y + Math.max(0, (b.h - alt - 56 - linhas * lin * 1.6) / 2), W = b.w - 4 * (ds.length - 1);
     let x = b.x, fim = b.fim;
     ds.forEach((d, i) => {
@@ -319,7 +319,7 @@
   registrar("grafico-antes-depois", (k, o) => {
     const b = cabecalho(k, o), ds = pares(o.dados, { peca: k.peca, min: 1, max: 5, campos: 2 }), vs = ds.flatMap((d) => d.valores), fmt = formatador(vs, o), f = k.p.tipo.caption, forte = achar(ds.map((d) => d.rotulo), o.destaque, k.peca);
     const mn = Math.min(...vs), mx = Math.max(...vs), y0 = b.y + f * 2.4, h = b.h - f * 3.2, py = (v) => (mx === mn ? y0 + h / 2 : y0 + h - ((v - mn) / (mx - mn)) * h);
-    const lad = Math.max(...vs.map((v) => largura(fmt(v), f, true))) + 30, dir = Math.max(...ds.map((d) => largura(`${fmt(d.valores[1])} ${d.rotulo}`, f))) + 34; if (lad + dir > b.w * 0.75) throw erro(k.peca, "rótulos longos demais. Encurte os nomes.");
+    const lad = Math.max(...vs.map((v) => largura(fmt(v), f, true))) + 30, dir = Math.max(...ds.map((d) => largura(`${fmt(d.valores[1])} ${d.rotulo}`, f))) + 34; if (lad + dir > b.w * 0.82) throw erro(k.peca, "rótulos longos demais. Encurte os nomes.");
     const xa = b.x + lad, xb = b.x + b.w - dir;
     aparecer(k.tl, [txt(k.p.svg, xa, b.y + f, o.antes, { f, a: "middle", cor: k.C.texto2 }), txt(k.p.svg, xb, b.y + f, o.depois, { f, a: "middle", cor: k.C.texto2 }), ...[xa, xb].map((x) => el("line", { x1: x, x2: x, y1: y0 - 14, y2: y0 + h + 14, stroke: k.C.borda, "stroke-width": 2 }, k.p.svg))], b.fim - 0.2);
     // Afasta rótulos próximos mantendo a ordem dos valores.

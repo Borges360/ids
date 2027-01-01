@@ -9,7 +9,7 @@
     }
     #cap-costura { margin-top: 32px; width: 240px; height: var(--in-seam-width); background: var(--in-color-identity-primary); }
     #cap-titulo {
-      margin-top: 32px; font-size: 76px; line-height: 1.08; font-weight: 650; max-width: 1400px;
+      margin-top: 32px; font-size: 104px; line-height: 1.06; font-weight: 800; max-width: 1400px;
       color: var(--in-color-text-primary); font-variation-settings: var(--in-font-voice-signal);
     }
   </style>
@@ -27,6 +27,7 @@
     (function () {
       const M = window.InteiroMotion;
       const tl = gsap.timeline({ paused: true });
+      if (window.InteiroCenarios) window.InteiroCenarios.compor(tl, "#cap-fundo");
       M.assentar(tl, "#cap-numero", 0.1);
       M.costurar(tl, "#cap-costura", 0.3, { axis: "inline" });
       M.assentar(tl, "#cap-titulo", 0.6, { distance: M.tokens.settleDistance.block });
