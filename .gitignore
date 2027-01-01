@@ -47,11 +47,7 @@ examples/nextjs/*.tsbuildinfo
 .claude/settings.local.json
 .claude/skills/harness-*/
 .claude/skills/grill-me/
-.cursor/skills/harness-*/
-.cursor/skills/grill-me/
 .pi/skills/grill-me/
-.codex/*
-!.codex/config.toml
 
 # Documentação congelada (inclui packages/tokens/dist/css de cada versão)
 !docs-archive/**/dist/

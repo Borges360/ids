@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Mudanças técnicas
+- Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
+
 ## 2.5.1 — 2026-12-29
 
 ### Mudanças de experiência
