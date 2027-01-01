@@ -189,7 +189,7 @@ const castorUso = (t) => {
 
 const NOME_EM = { "3d": ["em 3D", "in 3D"], "2d": ["em 2D", "in 2D"] };
 const paginas = [
-  { id: "castor/overview", menu: ["O mascote", "The mascot"], title: ["Castor", "Beaver"], sections: castorAbertura, lede: ["O mascote oficial do INTEIRO, em 3D e em 2D, com sentimentos, reações e ações.", "INTEIRO's official mascot, in 3D and 2D, with feelings, reactions and actions."] },
+  { id: "castor/overview", menu: ["O mascote", "The mascot"], title: ["Castor", "Beaver"], sections: castorAbertura, lede: ["O mascote do kit de vídeo, em 3D e em 2D, com sentimentos, reações e ações.", "The video kit's mascot, in 3D and 2D, with feelings, reactions and actions."] },
   { id: "castor/usage", menu: ["Como usar", "How to use"], title: ["Usar o castor", "Using the beaver"], sections: castorUso, lede: ["Coloque o castor numa página, num projeto com empacotador ou num vídeo.", "Put the beaver on a page, in a bundled project or in a video."] },
   ...Object.keys(DIM).flatMap((d) => [
   { id: `${d}/catalog`, menu: ["Catálogo", "Catalog"], title: DIM[d].nome, sections: (t) => [{ id: "temas", title: t("Temas", "Themes"), html: indice(d, t) }],

@@ -58,7 +58,7 @@ A demonstração abre em `http://127.0.0.1:4173/`. Temas light e dark, densidade
 
 ### Num projeto
 
-Os quatro tarballs entram no mesmo `npm install`. A dependência cruzada é `1.2.0`.
+Os quatro tarballs entram no mesmo `npm install`. Use os quatro da mesma versão.
 
 ```bash
 mkdir -p artifacts
@@ -70,10 +70,10 @@ npm pack -w @inteiro/design-system --pack-destination artifacts
 
 ```bash
 npm install \
-  ../IDS/artifacts/inteiro-tokens-1.2.0.tgz \
-  ../IDS/artifacts/inteiro-agent-core-1.2.0.tgz \
-  ../IDS/artifacts/inteiro-cli-1.2.0.tgz \
-  ../IDS/artifacts/inteiro-design-system-1.2.0.tgz
+  ../IDS/artifacts/inteiro-tokens-*.tgz \
+  ../IDS/artifacts/inteiro-agent-core-*.tgz \
+  ../IDS/artifacts/inteiro-cli-*.tgz \
+  ../IDS/artifacts/inteiro-design-system-*.tgz
 
 npx inteiro init --yes
 npx inteiro doctor

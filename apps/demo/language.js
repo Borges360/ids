@@ -247,7 +247,7 @@ const englishPages = Object.freeze({
   ],
   "foundations/tokens": [
     "Tokens",
-    "338 tokens in version 1.1.0. Primitive, semantic and component levels. DTCG 2025.10 exchange. CSS prefix --in-.",
+    "338 tokens. Primitive, semantic and component levels. DTCG 2025.10 exchange. CSS prefix --in-.",
   ],
   "foundations/themes": [
     "Themes and density",
@@ -255,27 +255,27 @@ const englishPages = Object.freeze({
   ],
   "components/catalog": [
     "Catalog",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/button": [
     "Button",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/input": [
     "Forms",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/card": [
     "Cards and panels",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/badge": [
     "Badges and identity",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/specified": [
     "Composition and interaction",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/library": [
     "React library",

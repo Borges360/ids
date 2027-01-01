@@ -24,6 +24,10 @@
 - Na documentação, a página de feedback mostra a primeira e a segunda falha de verdade, e a borda da falha passa de violeta para vermelha.
 - No kit de vídeo, o traço “inteiro” passa a se chamar “castor”. O desenho é o mesmo, e vídeos feitos com o nome antigo continuam iguais.
 - A página de princípios mostra um exemplo de desfazer que funciona.
+- No celular, o índice “Nesta página” começa fechado, e o título aparece logo. Em tela larga, ele abre sozinho.
+- Tabelas largas da documentação podem ser roladas pelo teclado, e o leitor de tela encontra a área principal da página.
+- A documentação para de citar versões antigas e de dizer que faltam componentes que já existem.
+- O painel de exemplo em inglês não mistura mais textos em português.
 
 ### Mudanças técnicas
 - Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
@@ -37,6 +41,7 @@
 - `@inteiro/react` ganha `Failure`. Durante a nova tentativa, o botão usa `aria-disabled`, para não perder o foco do teclado.
 - `@inteiro/react` ganha `Reading` e `confidenceFrom`, e o `DashboardTemplate` aceita `mechanismLabel`, para o gatilho em outro idioma.
 - Os agentes recebem as oito leis, o manifesto e as práticas nas diretrizes, e `@inteiro/motion` exporta `tracoAtual`, que traduz o nome antigo do traço.
+- O `DashboardTemplate` aceita `chartTitle` e `chartLabels`, para o gráfico em outro idioma.
 
 ## 2.5.1 — 2026-12-29
 

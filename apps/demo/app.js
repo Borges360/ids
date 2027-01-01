@@ -271,6 +271,7 @@ function refreshLocaleChrome() {
     const objetoFields = [...article.querySelectorAll(".obj-filtros input, .obj-filtros select")].map((field) => field.value);
     renderPage(page, group);
     buildToc();
+    focusWideTables();
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindCena(article);
     bindObjetos(article, activeLocale);
@@ -361,6 +362,19 @@ function refreshLocaleChrome() {
   if (searchInput.value.trim()) runSearch();
 }
 
+// Em janela estreita o índice fica acima do texto: começa fechado para o conteúdo vir primeiro.
+const wideToc = window.matchMedia("(min-width: 1181px)");
+wideToc.addEventListener("change", () => toc.querySelector(".toc-panel")?.toggleAttribute("open", wideToc.matches));
+
+// Tabela que rola para o lado precisa receber foco pelo teclado.
+function focusWideTables() {
+  article.querySelectorAll(".table-wrap").forEach((wrap) => {
+    if (wrap.scrollWidth > wrap.clientWidth) wrap.tabIndex = 0;
+    else wrap.removeAttribute("tabindex");
+  });
+}
+window.addEventListener("resize", focusWideTables);
+
 function buildToc() {
   const heads = [...article.querySelectorAll("h2, h3")].filter((head) => head.id);
   if (heads.length < 2) {
@@ -370,7 +384,7 @@ function buildToc() {
   }
   toc.hidden = false;
   const route = parseHash();
-  toc.innerHTML = `<details class="toc-panel" open><summary class="kicker">${esc(demoText(activeLocale, "onThisPage"))}</summary><ol>${heads
+  toc.innerHTML = `<details class="toc-panel"${wideToc.matches ? " open" : ""}><summary class="kicker">${esc(demoText(activeLocale, "onThisPage"))}</summary><ol>${heads
     .map(
       (head) =>
         `<li class="${head.tagName === "H3" ? "toc-sub" : ""}"><a href="#/${route.page}/${head.id}">${esc(head.textContent ?? "")}</a></li>`
@@ -757,6 +771,7 @@ function show(route, { focusTitle = false } = {}) {
   renderCrumbs(page, group);
   renderPage(page, group);
   buildToc();
+  focusWideTables();
   bindPlaygrounds();
   bindMotion();
   bindCena(article);

@@ -152,6 +152,8 @@ export function DashboardTemplate({
   metrics,
   data,
   mechanismLabel,
+  chartTitle = "Evolução",
+  chartLabels,
 }: {
   title: string;
   /** `mechanism` abre a conta do valor. Só em valor calculado, previsto ou comparado. */
@@ -159,6 +161,10 @@ export function DashboardTemplate({
   data: ChartPoint[];
   /** Texto do gatilho em outro idioma. Sem ele, vale “Como foi calculado”. */
   mechanismLabel?: string | undefined;
+  /** Título do gráfico em outro idioma. */
+  chartTitle?: string;
+  /** Textos da tabela do gráfico em outro idioma. */
+  chartLabels?: Parameters<typeof Chart>[0]["labels"];
 }) {
   return h(PageTemplate, {
     title,
@@ -178,7 +184,11 @@ export function DashboardTemplate({
           ),
         ),
       ),
-      h(Chart, { title: "Evolução", data }),
+      h(Chart, {
+        title: chartTitle,
+        data,
+        ...(chartLabels && { labels: chartLabels }),
+      }),
     ),
   });
 }
