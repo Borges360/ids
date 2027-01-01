@@ -677,6 +677,31 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## Failure
+
+Categoria: feedback.
+
+```tsx
+import { Failure } from "@inteiro/react";
+<Failure title="Não foi possível salvar." cause="A conexão foi interrompida antes da confirmação." attempts={2} draft="saved" onRetry={salvar} onExport={baixar} supportCode="SV-1043" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| title | sim | `string` |
+| cause | não | `string \| undefined` |
+| attempts | sim | `number` |
+| draft | não | `"saved" \| "unsaved" \| undefined` |
+| onRetry | sim | `() => void` |
+| retrying | não | `boolean \| undefined` |
+| onExport | não | `(() => void) \| undefined` |
+| supportCode | não | `string \| undefined` |
+| labels | não | `Partial<{ retry: string; export: string; attempts: (n: number) => string; saved: string; unsaved: string; support: string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## Progress
 
 Categoria: feedback.

@@ -146,13 +146,8 @@ export const patternPages = [
         id: "erro",
         title: "Erro e recuperação",
         html: `
-          <article class="in-card" data-kind="reflection">
-            <p class="kicker">Falha</p>
-            <p>Não foi possível salvar.<br />A conexão foi interrompida antes da confirmação.</p>
-            <button class="in-button in-button--secondary" type="button" data-retry>Tentar novamente</button>
-            <p class="in-voice-machine" data-retry-status role="status"></p>
-          </article>
-          <p>Tentar novamente é secondary: a pessoa já escolheu salvar. O botão registra a tentativa nesta página; não há rede para repetir. Recuperação diz o que foi refeito e o que continua pendente.</p>
+          <div class="component-example" data-component-example="Failure"></div>
+          <p>Use Tentar novamente para ver a segunda falha: a tela diz o que houve com o texto e oferece outra saída. Tentar novamente continua à frente enquanto o texto está guardado. Se não estiver, guardar uma cópia vem primeiro. Não há rede para repetir nesta página.</p>
         `
       },
       {

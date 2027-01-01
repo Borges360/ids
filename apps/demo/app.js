@@ -258,7 +258,6 @@ function refreshLocaleChrome() {
     const contrastState = contrast && { fg: contrast.querySelector('[name="fg"]').value, bg: contrast.querySelector('[name="bg"]').value };
     const checkedRows = [...article.querySelectorAll('.ex-table input[type="checkbox"]')].map((input) => input.checked);
     const feedback = page.id === "patterns/feedback" ? {
-      retry: Boolean(article.querySelector('[data-retry-status]')?.textContent),
       created: Boolean(article.querySelector('[data-create-env]')?.disabled),
       confirmation: article.querySelector('[data-confirm-status]')?.dataset.result,
       disclosure: Boolean(article.querySelector('details.disclosure')?.open),
@@ -290,7 +289,6 @@ function refreshLocaleChrome() {
     article.querySelectorAll('.ex-table input[type="checkbox"]').forEach((input, index) => { input.checked = checkedRows[index] ?? false; });
     if (feedback) {
       bindConfirm();
-      if (feedback.retry) article.querySelector('[data-retry-status]').textContent = demoFeedbackText('retry');
       if (feedback.created) {
         article.querySelector('[data-create-env]').disabled = true;
         article.querySelector('[data-env-status]').textContent = demoFeedbackText('created');
@@ -692,10 +690,6 @@ function bindConfirm() {
       dialog._return?.focus();
     });
   }
-  article.querySelector("[data-retry]")?.addEventListener("click", (event) => {
-    const status = event.currentTarget.parentElement.querySelector("[data-retry-status]");
-    status.textContent = demoFeedbackText("retry");
-  });
   article.querySelector("[data-create-env]")?.addEventListener("click", (event) => {
     const status = article.querySelector("[data-env-status]");
     status.textContent = demoFeedbackText("created");
@@ -705,8 +699,8 @@ function bindConfirm() {
 
 function demoFeedbackText(key) {
   const messages = {
-    en: { confirmed: '“project-x” marked deleted in this demonstration. No files were removed.', cancelled: 'Deletion cancelled.', retry: 'Another attempt was recorded here. There is no remote connection to retry.', created: 'Environment “local” created in this demonstration.' },
-    "pt-BR": { confirmed: '“projeto-x” marcado como excluído nesta demonstração. Nenhum arquivo foi removido.', cancelled: 'Exclusão cancelada.', retry: 'Nova tentativa registrada aqui. Não há conexão remota para repetir.', created: 'Ambiente “local” criado nesta demonstração.' },
+    en: { confirmed: '“project-x” marked deleted in this demonstration. No files were removed.', cancelled: 'Deletion cancelled.', created: 'Environment “local” created in this demonstration.' },
+    "pt-BR": { confirmed: '“projeto-x” marcado como excluído nesta demonstração. Nenhum arquivo foi removido.', cancelled: 'Exclusão cancelada.', created: 'Ambiente “local” criado nesta demonstração.' },
   };
   return messages[activeLocale]?.[key] ?? messages.en[key];
 }

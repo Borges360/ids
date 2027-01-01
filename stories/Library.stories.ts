@@ -25,6 +25,7 @@ import {
   Breadcrumbs,
   InlineEdit,
   CodeBlock,
+  Failure,
   Mechanism,
 } from "../packages/react/src/index.ts";
 export default {
@@ -233,4 +234,26 @@ export const MechanismNarrow = {
     narrow(
       balance({ defaultOpen: true, note: "Só entram contas já cadastradas." }),
     ),
+};
+
+const failure = (props: Partial<Parameters<typeof Failure>[0]> = {}) =>
+  h(Failure, {
+    title: "Não foi possível salvar.",
+    cause: "A conexão foi interrompida antes da confirmação.",
+    attempts: 2,
+    supportCode: "SV-1043",
+    onRetry: () => {},
+    onExport: () => {},
+    ...props,
+  });
+export const FailureFirst = { render: () => failure({ attempts: 1 }) };
+export const FailureSavedDraft = { render: () => failure({ draft: "saved" }) };
+export const FailureUnsavedDraft = {
+  render: () => failure({ draft: "unsaved" }),
+};
+export const FailureRetrying = {
+  render: () => failure({ draft: "saved", retrying: true }),
+};
+export const FailureNarrow = {
+  render: () => narrow(failure({ draft: "unsaved" })),
 };

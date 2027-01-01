@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "68 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "69 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -186,6 +186,11 @@ export const libraryPages = [
         "id": "toast",
         "title": "Toast",
         "html": "<div class=\"component-example\" data-component-example=\"Toast\"></div><p>feedback · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Toast } from \"@inteiro/react\";\n&lt;Toast title=\"Alterações salvas\" severity=\"success\" /&gt;</code></pre>"
+      },
+      {
+        "id": "failure",
+        "title": "Failure",
+        "html": "<div class=\"component-example\" data-component-example=\"Failure\"></div><p>feedback · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Failure } from \"@inteiro/react\";\n&lt;Failure title=\"Não foi possível salvar.\" cause=\"A conexão foi interrompida antes da confirmação.\" attempts={2} draft=\"saved\" onRetry={salvar} onExport={baixar} supportCode=\"SV-1043\" /&gt;</code></pre>"
       },
       {
         "id": "progress",
