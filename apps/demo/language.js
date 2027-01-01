@@ -134,7 +134,7 @@ const itemLabels = Object.freeze({
     "motion/overview": "Overview",
     "motion/language": "Language",
     "motion/typography": "Kinetic typography",
-    "motion/style": "Video style",
+    "motion/characters": "Characters",
     "motion/transitions": "Transitions",
     "motion/graphics": "Graphic elements",
     "motion/scene": "Scene catalog",
@@ -161,9 +161,9 @@ const englishPages = Object.freeze({
     "Kinetic typography",
     "Recursive animates what no other brand font could: the voice moves from machine to rational to human without changing family.",
   ],
-  "motion/style": [
-    "Video style",
-    "Type you can read on a phone, scenery with light, objects with volume and gestures that show what the line says. Every picture on this page comes from the kit itself.",
+  "motion/characters": [
+    "Characters",
+    "Twenty people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Flat color, no outline: the light cuts each person into two halves.",
   ],
   "motion/transitions": [
     "Transitions",

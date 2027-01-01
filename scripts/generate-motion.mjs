@@ -224,7 +224,7 @@ const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages
 const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}`;
 
 const lf = (text) => text.replace(/\r\n/g, "\n");
-// Paleta dos objetos: os papéis saem do catálogo de tokens; só o castor e os tons de gente (pele e cabelo) têm cor própria.
+// Paleta dos objetos: os papéis saem do catálogo de tokens; só o castor e as pessoas têm cor própria.
 const LUZ = 0.45, SOMBRA = 0.42; // quanto cada tom anda até o branco e até a tinta
 async function paletaJs() {
   const c = (nome) => read(`color.${nome}`).toLowerCase();
@@ -243,7 +243,7 @@ async function paletaJs() {
     violeta: { ...papel, fundo: c("violet.200"), metal: mistura(papel.metal, c("neutral.600"), 0.35) },
   };
   const proprias = JSON.parse(await readFile(join(root, "packages/motion/src/cores-proprias.json"), "utf8"));
-  const cores = { temas, tons: { luz: LUZ, sombra: SOMBRA }, castor: proprias.castor, gente: proprias.gente };
+  const cores = { temas, tons: { luz: LUZ, sombra: SOMBRA }, castor: proprias.castor, gente: proprias.gente, recorte: proprias.recorte };
   return `// Gerado por scripts/generate-motion.mjs a partir dos tokens e de packages/motion/src/paleta.fonte.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/paleta.fonte.js"), "utf8")).replace("__CORES__", JSON.stringify(cores, null, 2).replace(/\n/g, "\n  "))}`;
 }
 
