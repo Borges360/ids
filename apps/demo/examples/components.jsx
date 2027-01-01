@@ -277,7 +277,8 @@ export const examples = {
   ),
   LoginTemplate: ({ t }) => <I.LoginTemplate title={t("Entrar", "Sign in")} onSubmit={async () => {}} />,
   DashboardTemplate: ({ t }) => (
-    <I.DashboardTemplate title={t("Operação", "Operations")} mechanismLabel={t("Como foi calculado", "How it was calculated")}
+    <I.DashboardTemplate title={t("Operação", "Operations")} mechanismLabel={t("Como foi calculado", "How it was calculated")} chartTitle={t("Evolução", "Trend")}
+      chartLabels={{ series: t("Série", "Series"), value: t("Valor", "Value"), data: t("dados", "data"), table: t("Ver os números", "See the numbers") }}
       metrics={[
         { label: t("Latência p95", "p95 latency"), value: "18 ms", mechanism: [
           { label: t("Comparado com", "Compared with"), value: t("20,5 ms nas 24h anteriores", "20.5 ms in the previous 24h") },

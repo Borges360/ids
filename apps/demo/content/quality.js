@@ -154,7 +154,7 @@ npm run test:contrast`)}
         id: "versao",
         title: "Versão, depreciação e migração",
         html: `
-          <p>SemVer mais contrato visual. Versão do IDS <span class="in-voice-machine">1.2.0</span>; catálogo de tokens <span class="in-voice-machine">1.1.0</span>. Changelog na raiz.</p>
+          <p>SemVer mais contrato visual. A versão atual está na ficha no alto de cada página. Changelog na raiz.</p>
           <p><code>color.accent</code> está depreciado. O substituto é <code>color.identity.commit</code>. Não use <code>--in-color-accent</code> em código novo.</p>
           ${code("bash", "npx inteiro migrate .")}
           <p>A migração de um sistema genérico (Inter, roxo <span class="in-voice-machine">#8B5CF6</span>, laranja <span class="in-voice-machine">#FF9138</span>) para INTEIRO é mudança de linguagem, não search-and-replace. Ver <code>docs/MIGRATION.md</code>.</p>

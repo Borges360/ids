@@ -974,6 +974,16 @@
       "name": "mechanismLabel",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "chartTitle",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "chartLabels",
+      "required": false,
+      "type": "{ series: string; value: string; data: string; table?: string | undefined; } | undefined"
     }
   ],
   "MasterDetailTemplate": [
@@ -1322,6 +1332,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "groups",
       "required": false,
       "type": "ChartGroup[] | undefined"
@@ -1365,11 +1380,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "ScatterChart": [
@@ -1444,6 +1454,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1467,11 +1482,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "LineChart": [
@@ -1705,6 +1715,11 @@
       "type": "boolean | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1723,11 +1738,6 @@
       "name": "domain",
       "required": false,
       "type": "Domain | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "ChanceBars": [
@@ -1777,6 +1787,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1800,11 +1815,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "IntervalChart": [
@@ -1859,6 +1869,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1887,11 +1902,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "MatrixChart": [
@@ -1951,6 +1961,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1974,11 +1989,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "SampleProgress": [
@@ -2028,6 +2038,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -2051,11 +2066,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "StageChart": [
@@ -2105,6 +2115,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -2133,11 +2148,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ]
 }

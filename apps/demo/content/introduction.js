@@ -15,7 +15,7 @@ export const introductionPages = [
         html: `
           <blockquote class="manifesto in-voice-signal">Não eliminar a tensão. Dar forma a ela.</blockquote>
           <p>INTEIRO não é uma personalidade artificialmente perfeita, nem uma marca que precisa parecer profunda. É a infraestrutura visual de alguém que pensa de modo estruturado, questiona premissas e reconhece conflito sem dissolver a estrutura.</p>
-          <p>O repositório transforma o documento mestre em artefatos instaláveis: tokens DTCG 2025.10, CSS, CLI, API para agentes, MCP e recipes. O IDS está na versão <span class="in-voice-machine">1.2.0</span>; o catálogo de tokens passa a <span class="in-voice-machine">1.1.0</span>. Os pacotes são instalados pelo monorepo ou por tarball local.</p>
+          <p>O repositório transforma o documento mestre em artefatos instaláveis: tokens DTCG 2025.10, CSS, CLI, API para agentes, MCP e recipes. Os pacotes são instalados pelo monorepo ou por tarball local.</p>
           ${reflection("<p>Inteiro não é não ter partes em conflito. É conseguir fazê-las pertencer ao mesmo sistema.</p>")}
         `
       },
@@ -44,8 +44,8 @@ export const introductionPages = [
         title: "Para quem",
         html: `
           <p>Para quem implementa interfaces desta identidade: desenvolvedores, designers e agentes de IA que precisam decidir sem descaracterizar o sistema.</p>
-          <p>Não é um kit de marketing, um dashboard administrativo nem uma biblioteca React completa. O produto declarável hoje é um contrato: tokens, CSS e recipes em <span class="in-voice-machine">@inteiro/agent-core</span>.</p>
-          ${commitNote("<p>Use INTEIRO quando a interface precisa distinguir escolha, compromisso com o mundo e interpretação. Não use quando o produto pede outra personalidade, outro idioma visual ou uma suíte de componentes que este repositório ainda não implementa.</p>")}
+          <p>Não é um kit de marketing, nem um dashboard administrativo pronto. É um catálogo de tokens, CSS, componentes React, templates, peças de vídeo e práticas, que cada produto usa como precisar.</p>
+          ${commitNote("<p>Use INTEIRO quando a interface precisa distinguir escolha, compromisso com o mundo e interpretação. Não use quando o produto pede outra personalidade, outro idioma visual ou componentes que o catálogo não tem.</p>")}
         `
       },
       {
@@ -55,9 +55,8 @@ export const introductionPages = [
           <ul>
             <li>Não há pacote npm público. A instalação é local ou por tarball.</li>
             <li>A biblioteca React inclui Button, TextField, Dialog, tabelas, gráficos e templates. Consulte a Biblioteca React e o Storybook.</li>
-            <li>Classes CSS publicadas: botão, campo, card, badge, vozes e agrupamentos.</li>
-            <li>Dialog, tabela, navegação, empty state e loading são recipes — especificação com passos, sem classe <span class="in-voice-machine">.in-*</span> própria.</li>
-            <li>IconButton, Textarea, Select, Checkbox, Radio, Switch, Tabs, Toast, Tooltip, Popover, Drawer, Pagination e similares não existem no catálogo. Não devem ser inventados como se já fizessem parte do sistema.</li>
+            <li>As classes CSS e os componentes React seguem o mesmo contrato. A lista atual está na <a href="#/components/library">Biblioteca React</a>.</li>
+            <li>Componente que não está no catálogo não deve ser apresentado como parte do sistema.</li>
           </ul>
           <p>O mapa completo está no <a href="#/components/catalog">catálogo</a>.</p>
         `

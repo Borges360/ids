@@ -1049,13 +1049,13 @@ import { IntervalChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | domain | não | `Domain \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1126,6 +1126,7 @@ import { EventTimeline } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | groups | não | `ChartGroup[] \| undefined` |
 | minForReference | não | `number \| undefined` |
 | description | sim | `string` |
@@ -1135,7 +1136,6 @@ import { EventTimeline } from "@inteiro/react/charts";
 | domain | não | `Domain \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1205,13 +1205,13 @@ import { StageChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | scale | não | `"log" \| "linear" \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1243,12 +1243,12 @@ import { MatrixChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1278,12 +1278,12 @@ import { ChanceBars } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1313,12 +1313,12 @@ import { SampleProgress } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1353,12 +1353,12 @@ import { ScatterChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1385,11 +1385,11 @@ import { Sparkline } from "@inteiro/react/charts";
 | title | sim | `string` |
 | id | não | `string \| undefined` |
 | loading | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | scale | não | `"log" \| "linear" \| undefined` |
 | domain | não | `Domain \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1469,6 +1469,8 @@ import { DashboardTemplate } from "@inteiro/react";
 | metrics | sim | `{ label: string; value: string; mechanism?: MechanismRow[] \| undefined; }[]` |
 | data | sim | `ChartPoint[]` |
 | mechanismLabel | não | `string \| undefined` |
+| chartTitle | não | `string \| undefined` |
+| chartLabels | não | `{ series: string; value: string; data: string; table?: string \| undefined; } \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 

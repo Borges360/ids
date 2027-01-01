@@ -86,7 +86,18 @@ describe("Mechanism", () => {
         data: [{ label: "Today", value: 12 }],
         metrics: [{ label: "p95", value: "18 ms", mechanism: rows }],
         mechanismLabel: "How it was calculated",
+        chartTitle: "Trend",
+        chartLabels: {
+          series: "Series",
+          value: "Value",
+          data: "data",
+          table: "See the numbers",
+        },
       }),
+    );
+    expect(container.textContent).toContain("See the numbers");
+    expect(container.textContent).not.toMatch(
+      /Evolução|Ver os números|Série|dados/,
     );
     expect(
       container.querySelector(".in-mechanism > summary")!.textContent,
