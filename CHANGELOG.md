@@ -24,6 +24,7 @@
 - Documentação, exemplos e skills usam `data-in-theme="auto"` no modelo inicial. Quem já fixou um tema não muda.
 - Página de prova no Storybook (Biblioteca/Sistema) e testes de navegador das peças novas nos quatro temas, nas duas densidades e em 320 px.
 - Com as peças de sistema, os limites de tamanho sobem de novo, em bytes comprimidos: `components.css` passa de 9.500 para 11.500, e o pacote React, de 17.000 para 23.000.
+- Demandas `campo-senha-revelar` e `barra-de-acoes-em-lote` marcadas como atendidas na 3.1.0.
 
 ## 3.1.0 — 2027-01-01
 

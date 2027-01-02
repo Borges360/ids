@@ -1,6 +1,6 @@
 # Campo de senha com mostrar/ocultar
 
-> Demanda `campo-senha-revelar` · tipo: variante · status: aberta
+> Demanda `campo-senha-revelar` · tipo: variante · status: implementada na 3.1.0
 
 ## Propósito
 Variante do TextField para senha com botão Mostrar/Ocultar acessível.
@@ -59,8 +59,11 @@ No revisor e no saude-financeira o botão fica fora do campo e o deixa mais curt
 ## Alternativas avaliadas
 TextField type=password não tem a ação; IconButton ao lado exige montar a composição em cada tela.
 
+## Como saiu
+Entregue como `PasswordField`, com o botão dentro do campo. O estado do botão vai no nome (“Mostrar senha” e “Ocultar senha”), sem `aria-pressed`, e os textos ficam em `labels`.
+
 ## Critérios de aceite
-- [ ] Componente React e classes CSS com tokens.
-- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.
-- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.
+- [x] Componente React e classes CSS com tokens.
+- [x] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.
+- [x] Testes de teclado, axe e revisão visual nos temas e densidades.
 - [ ] Projetos de origem avisados para trocar a implementação provisória.
