@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.2.0 — 2027-01-02
+
 ### Mudanças de negócio
 
 - Nova casca para sistemas, pronta para usar: barra lateral com grupos, espaço de trabalho, ação principal e conta. No celular, ela vira um menu que abre por cima da página.
