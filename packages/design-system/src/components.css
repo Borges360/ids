@@ -1719,15 +1719,30 @@ body:has(> .in-system) {
   justify-content: space-between;
   font-weight: var(--in-font-weight-semibold);
 }
-.in-kpi__value {
+/* O número encolhe com o cartão, para não se dividir em duas linhas. */
+.in-kpi__value:has(> .in-kpi__number) {
+  container-type: inline-size;
   overflow-wrap: anywhere;
 }
-.in-kpi__value > span {
+.in-kpi__number {
+  font-size: clamp(
+    var(--in-type-heading-h3-size),
+    12cqi,
+    var(--in-type-heading-h2-size)
+  );
+}
+.in-kpi__total {
   color: var(--in-color-text-secondary);
   font-size: var(--in-type-body-sm-size);
 }
+.in-kpi[data-in-emphasis] .in-kpi__number {
+  font-size: clamp(
+    var(--in-type-heading-h3-size),
+    12cqi,
+    var(--in-type-heading-h1-size)
+  );
+}
 .in-kpi[data-in-emphasis] > .in-kpi__value {
-  font-size: var(--in-type-heading-h1-size);
   line-height: var(--in-type-heading-h1-line-height);
   font-weight: var(--in-font-weight-semibold);
 }

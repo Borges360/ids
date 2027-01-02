@@ -152,6 +152,18 @@ test("controles têm área de toque de pelo menos 24 px, e botões, 44 px", asyn
   }
 });
 
+test("valor em destaque não se divide no cartão estreito", async ({ page }) => {
+  for (const density of ["calm", "focus"]) {
+    await open(page, "hard", { width: 320, density });
+    const lines = await page.evaluate(() => {
+      const number = document.querySelector(".in-kpi__number")!;
+      number.textContent = "R$\u00a0999.999,99";
+      return number.getClientRects().length;
+    });
+    expect(lines, density).toBe(1);
+  }
+});
+
 test("cartão tem a mesma margem acima do título e abaixo do conteúdo", async ({
   page,
 }) => {

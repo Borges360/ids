@@ -381,8 +381,8 @@ export function Kpi({
     h(
       "p",
       { className: "in-kpi__value" },
-      value,
-      total && h("span", null, " ", total),
+      h("span", { className: "in-kpi__number" }, value),
+      total && h("span", { className: "in-kpi__total" }, " ", total),
     ),
     children,
     mechanism && h(Mechanism, mechanism),
