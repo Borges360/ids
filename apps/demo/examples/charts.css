@@ -172,6 +172,12 @@ a.in-chart__item {
   }
 }
 
+/* No indicador, o rótulo já dá nome ao gráfico para quem vê. */
+.in-kpi > .in-chart .in-chart__title {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
 /* ---- Grade, referência, linha ---- */
 .in-chart__grid {
   stroke: var(--in-color-border-subtle);
@@ -206,6 +212,9 @@ a.in-chart__item {
 .in-chart [data-in-series="2"] .in-chart__line,
 .in-chart__line[data-in-series="2"] {
   stroke-dasharray: 8 6;
+}
+.in-chart__line[data-in-forecast] {
+  stroke-dasharray: 4 5;
 }
 .in-chart [data-in-series="3"] .in-chart__line,
 .in-chart__line[data-in-series="3"] {

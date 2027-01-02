@@ -15,6 +15,7 @@ Classes CSS em `@inteiro/design-system/css/components`:
 Estados globais: rest, hover, active, focus-visible, selected, loading, disabled, readonly, success, warning, invalid. Foco ≠ seleção.
 
 Uso correto: um primary e, se houver fronteira com o mundo, um commit.  
+O vermelho cheio (`danger`) fica só na confirmação, no botão que executa a exclusão. Na lista ou no cartão, “Excluir” é secondary ou ghost e abre a confirmação.  
 Uso incorreto: quatro botões violet; Costura em todo card; pill como botão padrão; erro só com borda vermelha.
 
 `AppShell`, `DashboardTemplate`, `MasterDetailTemplate` e os demais templates implementam composições da biblioteca. As recipes `profile` e `stepper` continuam orientando fluxos específicos de cada produto. O MCP `inteiro_get_component` descreve o que está implementado; `inteiro_get_component_recipe` orienta decisões de composição.

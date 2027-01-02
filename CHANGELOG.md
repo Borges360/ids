@@ -17,6 +17,10 @@
 - Uma conclusão do sistema mostra quantas fontes concordam, o que a fez mudar e o que falta saber, e a pessoa pode discordar.
 - A identidade passa a ter oito leis, um manifesto, sete tensões aprovadas e uma prática sugerida para cada tensão. As práticas são sugestões: cada produto decide se usa.
 - O INTEIRO não tem um traço de ilustração próprio, e nenhum projeto é obrigado a usar ilustração.
+- A tabela permite escolher linhas e agir sobre todas de uma vez, com a contagem do que foi escolhido.
+- O formulário avisa quando há alterações não salvas.
+- O gráfico de linhas separa o que já aconteceu do que é previsão: linha cheia até hoje, tracejada depois.
+- O vermelho cheio passa a ser só do botão que confirma a exclusão.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -33,6 +37,13 @@
 - Tabelas largas da documentação podem ser roladas pelo teclado, e o leitor de tela encontra a área principal da página.
 - A documentação para de citar versões antigas e de dizer que faltam componentes que já existem.
 - O painel de exemplo em inglês não mistura mais textos em português.
+- Formulário sai alinhado sem ajuste: até dois campos por linha, mensagem de erro perto do campo e botões no rodapé, com largura própria. Os campos podem ficar em grupos com nome e explicação.
+- Números, dinheiro e porcentagens ficam à direita na tabela, com o cabeçalho do mesmo lado.
+- A tabela ganha título, filtros, total e avisos próprios para quando está carregando, quando a busca não acha nada e quando os dados não carregam. Com uma página só, os botões de página somem.
+- A altura da linha da tabela é a mesma em qualquer projeto.
+- Cartão com título fica com a mesma margem em cima e embaixo.
+- O painel mostra os indicadores em uma faixa própria, com o número maior; um deles pode ter destaque.
+- Em tela larga, botão empilhado com outros elementos não se estica mais. No celular, continua ocupando a linha.
 
 ### Mudanças técnicas
 - Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
@@ -51,6 +62,11 @@
 - Os agentes recebem as oito leis, o manifesto e as práticas nas diretrizes, e `@inteiro/motion` exporta `tracoAtual`, que traduz o nome antigo do traço.
 - O `DashboardTemplate` aceita `chartTitle` e `chartLabels`, para o gráfico em outro idioma.
 - Demandas dos projetos atualizadas pelo levantamento de 01/01/2027: duas novas (navegação em dois níveis e calendário de mês) e quatro com mais projetos (casca com barra lateral, lista de descrição, campo de senha e seletor de arquivo).
+- React: novos `FormSection`, `FormFooter` e `Kpi`. `DataTable` ganha `title`, `description`, `toolbar`, `selection`, `bulkActions`, `footer`, `status`, `failureCause`, `onRetry` e `labels`; `DataColumn`, `align`; `Button`, `flush`; `Progress`, `severity`; `LineChart`, `step`, `forecastFrom` e `nowLabel`. Tudo opcional.
+- `Form` usa `in-form-grid` no lugar de `in-stack`, e `Grid` dentro dele também. `DashboardTemplate` usa `in-kpis` no lugar de `in-grid` com `Card`. Quem seleciona essas classes em teste ou estilo próprio precisa ajustar.
+- As peças do INTEIRO declaram `box-sizing: border-box` com especificidade zero.
+- Página de prova no Storybook (Biblioteca/Garantias) e testes de navegador que medem alinhamento, espaçamento, contraste, área de toque e rolagem nos quatro temas e nas duas densidades.
+- Limite de tamanho de `components.css` passa de 8.000 para 9.000 bytes comprimidos.
 
 ## 2.5.1 — 2026-12-29
 

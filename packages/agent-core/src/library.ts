@@ -27,6 +27,8 @@ const groups: Record<string, string[]> = {
     "DatePicker",
     "TimePicker",
     "Form",
+    "FormSection",
+    "FormFooter",
     "InlineEdit",
   ],
   display: [
@@ -58,6 +60,7 @@ const groups: Record<string, string[]> = {
   ],
   navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
   data: [
+    "Kpi",
     "Mechanism",
     "Reading",
     "DataTable",
@@ -174,10 +177,11 @@ const examples: Record<string, string> = {
   Drawer:
     '<Drawer open={open} onClose={() => setOpen(false)} title="Filtros">Conteúdo</Drawer>',
   Tabs: '<Tabs label="Projeto" items={[{id:"overview",label:"Visão geral",content:<p>Resumo</p>}]} />',
+  Kpi: '<Kpi emphasis label="Saldo previsto" value="R$ 2.140,00" mechanism={{rows:[{label:"Saldo de hoje",value:"R$ 5.340,00"},{label:"Contas a pagar",value:"− R$ 3.200,00"}]}} />',
   Mechanism:
     '<Mechanism rows={[{label:"Contas fixas",value:"R$ 2.900"},{label:"Parcela nova",value:"R$ 250"}]} total={{label:"Previsto",value:"R$ 3.150"}} note="Não inclui viagens." />',
   DataTable:
-    '<DataTable caption="Projetos" rows={[{id:"1",name:"Inteiro"}]} rowKey="id" columns={[{key:"name",label:"Nome"}]} />',
+    '<DataTable title="Projetos" caption="Projetos" rows={[{id:"1",name:"Inteiro",items:12}]} rowKey="id" columns={[{key:"name",label:"Nome"},{key:"items",label:"Itens"}]} selection={{selected,onChange:setSelected}} bulkActions={<Button variant="secondary">Arquivar</Button>} status="ready" />',
   Chart:
     '<Chart title="Entregas" kind="bar" data={[{label:"Outubro",value:12}]} />',
   Alert:
@@ -213,6 +217,10 @@ const examples: Record<string, string> = {
   List: '<List items={["Primeiro", "Segundo"]} />',
   Grid: '<Grid><Card title="Métrica">12</Card></Grid>',
   Form: '<Form onSubmit={save}><TextField label="Nome" required /><Button type="submit">Salvar</Button></Form>',
+  FormSection:
+    '<FormSection title="Cobrança" description="Aparece na fatura."><TextField label="Valor" /><TextField label="Vencimento" /></FormSection>',
+  FormFooter:
+    '<FormFooter dirty={changed}><Button variant="ghost">Descartar</Button><Button type="submit">Salvar</Button></FormFooter>',
   InlineEdit: '<InlineEdit label="Nome" value={name} onSave={setName} />',
   PageTemplate:
     '<PageTemplate title="Projeto"><Card>Conteúdo</Card></PageTemplate>',

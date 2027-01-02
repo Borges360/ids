@@ -117,6 +117,25 @@ export const examples = {
       </I.Form>
     );
   },
+  FormSection: ({ t }) => (
+    <I.Form onSubmit={(event) => event.preventDefault()}>
+      <I.FormSection title={t("Cobrança", "Billing")} description={t("Aparece na fatura.", "Shown on the invoice.")}>
+        <I.TextField label={t("Valor (R$)", "Amount (R$)")} defaultValue="0,00" error={t("Informe um valor maior que zero.", "Enter an amount above zero.")} />
+        <I.TextField label={t("Vencimento", "Due date")} defaultValue="15/01/2027" />
+      </I.FormSection>
+    </I.Form>
+  ),
+  FormFooter: ({ t }) => {
+    const [dirty, setDirty] = useState(true);
+    return (
+      <I.Form onSubmit={(event) => { event.preventDefault(); setDirty(false); }}>
+        <I.TextField label={t("Nome", "Name")} defaultValue="Aurora" onChange={() => setDirty(true)} />
+        <I.FormFooter dirty={dirty} dirtyLabel={t("Alterações não salvas", "Unsaved changes")}>
+          <I.Button type="submit">{t("Salvar", "Save")}</I.Button>
+        </I.FormFooter>
+      </I.Form>
+    );
+  },
   InlineEdit: ({ t }) => {
     const [value, setValue] = useState("Inteiro");
     return <I.InlineEdit label={t("Nome", "Name")} value={value} onSave={setValue} />;
@@ -246,8 +265,18 @@ export const examples = {
     const [page, setPage] = useState(1);
     return <I.Pagination page={page} pageCount={4} onPageChange={setPage} />;
   },
-  DataTable: ({ t }) => (
-    <I.DataTable caption={t("Projetos", "Projects")} rowKey="id"
+  DataTable: ({ t }) => {
+    const [selected, setSelected] = useState(["2"]);
+    return (
+    <I.DataTable caption={t("Projetos", "Projects")} title={t("Projetos", "Projects")} rowKey="id"
+      searchLabel={t("Buscar", "Search")} emptyMessage={t("Nenhum resultado", "No results")}
+      selection={{ selected, onChange: setSelected }}
+      bulkActions={<I.Button variant="secondary">{t("Arquivar", "Archive")}</I.Button>}
+      footer={<><span>{t("Total", "Total")}</span><span>43</span></>}
+      labels={t({}, {
+        selectAll: "Select all on this page", selectRow: (name) => `Select ${name}`, bulkActions: "Actions for the selection",
+        selected: (n) => <strong>{n} selected</strong>, clearSelection: "Clear", noMatch: (q) => `Nothing for “${q}”`, clearSearch: "Clear search",
+      })}
       rows={[
         { id: "1", name: "Inteiro", owner: "Ana", items: 12 },
         { id: "2", name: "Aurora", owner: "Rui", items: 4 },
@@ -258,7 +287,8 @@ export const examples = {
         { key: "owner", label: t("Responsável", "Owner") },
         { key: "items", label: t("Itens", "Items") },
       ]} />
-  ),
+    );
+  },
   Chart: ({ t }) => (
     <I.Chart title={t("Entregas", "Deliveries")} kind="bar" data={[
       { label: t("Outubro", "October"), value: 12 },
@@ -287,6 +317,17 @@ export const examples = {
         { label: t("Fila", "Queue"), value: "0" },
       ]}
       data={[{ label: t("Ontem", "Yesterday"), value: 8 }, { label: t("Hoje", "Today"), value: 12 }]} />
+  ),
+  Kpi: ({ t }) => (
+    <I.Kpi emphasis label={t("Saldo previsto para 31/01", "Expected balance on Jan 31")} value={t("R$ 2.140,00", "R$ 2,140.00")}
+      detail={<I.Badge severity="success">{t("R$ 640,00 acima de dezembro", "R$ 640.00 above December")}</I.Badge>}
+      mechanism={{
+        label: t("Como foi calculado", "How it was calculated"),
+        rows: [
+          { label: t("Saldo de hoje", "Balance today"), value: t("R$ 5.340,00", "R$ 5,340.00") },
+          { label: t("Contas a pagar", "Bills due"), value: t("− R$ 3.200,00", "− R$ 3,200.00") },
+        ],
+      }} />
   ),
   Mechanism: ({ t }) => (
     <div className="in-kpi">

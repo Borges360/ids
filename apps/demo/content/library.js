@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "70 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "73 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -71,6 +71,16 @@ export const libraryPages = [
         "id": "form",
         "title": "Form",
         "html": "<div class=\"component-example\" data-component-example=\"Form\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Form } from \"@inteiro/react\";\n&lt;Form onSubmit={save}&gt;&lt;TextField label=\"Nome\" required /&gt;&lt;Button type=\"submit\"&gt;Salvar&lt;/Button&gt;&lt;/Form&gt;</code></pre>"
+      },
+      {
+        "id": "formsection",
+        "title": "FormSection",
+        "html": "<div class=\"component-example\" data-component-example=\"FormSection\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { FormSection } from \"@inteiro/react\";\n&lt;FormSection title=\"Cobrança\" description=\"Aparece na fatura.\"&gt;&lt;TextField label=\"Valor\" /&gt;&lt;TextField label=\"Vencimento\" /&gt;&lt;/FormSection&gt;</code></pre>"
+      },
+      {
+        "id": "formfooter",
+        "title": "FormFooter",
+        "html": "<div class=\"component-example\" data-component-example=\"FormFooter\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { FormFooter } from \"@inteiro/react\";\n&lt;FormFooter dirty={changed}&gt;&lt;Button variant=\"ghost\"&gt;Descartar&lt;/Button&gt;&lt;Button type=\"submit\"&gt;Salvar&lt;/Button&gt;&lt;/FormFooter&gt;</code></pre>"
       },
       {
         "id": "inlineedit",
@@ -233,6 +243,11 @@ export const libraryPages = [
         "html": "<div class=\"component-example\" data-component-example=\"Pagination\"></div><p>navigation · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Pagination } from \"@inteiro/react\";\n&lt;Pagination page={1} pageCount={4} onPageChange={setPage} /&gt;</code></pre>"
       },
       {
+        "id": "kpi",
+        "title": "Kpi",
+        "html": "<div class=\"component-example\" data-component-example=\"Kpi\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Kpi } from \"@inteiro/react\";\n&lt;Kpi emphasis label=\"Saldo previsto\" value=\"R$ 2.140,00\" mechanism={{rows:[{label:\"Saldo de hoje\",value:\"R$ 5.340,00\"},{label:\"Contas a pagar\",value:\"− R$ 3.200,00\"}]}} /&gt;</code></pre>"
+      },
+      {
         "id": "mechanism",
         "title": "Mechanism",
         "html": "<div class=\"component-example\" data-component-example=\"Mechanism\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Mechanism } from \"@inteiro/react\";\n&lt;Mechanism rows={[{label:\"Contas fixas\",value:\"R$ 2.900\"},{label:\"Parcela nova\",value:\"R$ 250\"}]} total={{label:\"Previsto\",value:\"R$ 3.150\"}} note=\"Não inclui viagens.\" /&gt;</code></pre>"
@@ -245,7 +260,7 @@ export const libraryPages = [
       {
         "id": "datatable",
         "title": "DataTable",
-        "html": "<div class=\"component-example\" data-component-example=\"DataTable\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DataTable } from \"@inteiro/react\";\n&lt;DataTable caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\"}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"}]} /&gt;</code></pre>"
+        "html": "<div class=\"component-example\" data-component-example=\"DataTable\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DataTable } from \"@inteiro/react\";\n&lt;DataTable title=\"Projetos\" caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\",items:12}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"},{key:\"items\",label:\"Itens\"}]} selection={{selected,onChange:setSelected}} bulkActions={&lt;Button variant=\"secondary\"&gt;Arquivar&lt;/Button&gt;} status=\"ready\" /&gt;</code></pre>"
       },
       {
         "id": "chart",

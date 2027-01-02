@@ -40,7 +40,7 @@ export const RECIPES: Recipe[] = [
     id: "button-danger",
     title: "Botão danger",
     sourceSection: "Componentes / Buttons",
-    when: "Ação destrutiva. Excluir, romper.",
+    when: "Só na confirmação, no botão que executa a exclusão. Fora dela, a ação que abre a confirmação é secondary ou ghost.",
     tokens: ["color.action.danger.background", "color.status.danger"],
     steps: ["Nomear o objeto.", "Listar consequências.", "Cancelar + Excluir concreto."],
     good: "Excluir “projeto-x”? Remove também os três ambientes. [Cancelar] [Excluir projeto]",

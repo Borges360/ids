@@ -22,6 +22,7 @@ import { Button } from "@inteiro/react";
 | variant | não | `"text" \| "primary" \| "commit" \| "danger" \| "secondary" \| "ghost" \| "quiet" \| "solid" \| "outline" \| undefined` |
 | size | não | `"sm" \| "md" \| "lg" \| undefined` |
 | loading | não | `boolean \| undefined` |
+| flush | não | `boolean \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -41,6 +42,7 @@ import { IconButton } from "@inteiro/react";
 | variant | não | `"text" \| "primary" \| "commit" \| "danger" \| "secondary" \| "ghost" \| "quiet" \| "solid" \| "outline" \| undefined` |
 | size | não | `"sm" \| "md" \| "lg" \| undefined` |
 | loading | não | `boolean \| undefined` |
+| flush | não | `boolean \| undefined` |
 | label | sim | `string` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
@@ -243,6 +245,44 @@ import { Form } from "@inteiro/react";
 ```
 
 Atributos HTML nativos do elemento correspondente.
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## FormSection
+
+Categoria: forms.
+
+```tsx
+import { FormSection } from "@inteiro/react";
+<FormSection title="Cobrança" description="Aparece na fatura."><TextField label="Valor" /><TextField label="Vencimento" /></FormSection>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| title | sim | `string` |
+| description | não | `string \| undefined` |
+| children | sim | `ReactNode` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## FormFooter
+
+Categoria: forms.
+
+```tsx
+import { FormFooter } from "@inteiro/react";
+<FormFooter dirty={changed}><Button variant="ghost">Descartar</Button><Button type="submit">Salvar</Button></FormFooter>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| dirty | não | `boolean \| undefined` |
+| dirtyLabel | não | `string \| undefined` |
+| children | sim | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -716,6 +756,7 @@ import { Progress } from "@inteiro/react";
 | value | não | `number \| undefined` |
 | max | não | `number \| undefined` |
 | label | sim | `string` |
+| severity | não | `"danger" \| "warning" \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -852,6 +893,29 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## Kpi
+
+Categoria: data.
+
+```tsx
+import { Kpi } from "@inteiro/react";
+<Kpi emphasis label="Saldo previsto" value="R$ 2.140,00" mechanism={{rows:[{label:"Saldo de hoje",value:"R$ 5.340,00"},{label:"Contas a pagar",value:"− R$ 3.200,00"}]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| value | sim | `ReactNode` |
+| total | não | `ReactNode` |
+| detail | não | `ReactNode` |
+| note | não | `ReactNode` |
+| emphasis | não | `boolean \| undefined` |
+| mechanism | não | `{ rows: MechanismRow[]; total?: MechanismRow \| undefined; label?: string \| undefined; note?: string \| undefined; defaultOpen?: boolean \| undefined; } \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## Mechanism
 
 Categoria: data.
@@ -903,7 +967,7 @@ Categoria: data.
 
 ```tsx
 import { DataTable } from "@inteiro/react";
-<DataTable caption="Projetos" rows={[{id:"1",name:"Inteiro"}]} rowKey="id" columns={[{key:"name",label:"Nome"}]} />
+<DataTable title="Projetos" caption="Projetos" rows={[{id:"1",name:"Inteiro",items:12}]} rowKey="id" columns={[{key:"name",label:"Nome"},{key:"items",label:"Itens"}]} selection={{selected,onChange:setSelected}} bulkActions={<Button variant="secondary">Arquivar</Button>} status="ready" />
 ```
 
 | Prop | Obrigatória | Tipo |
@@ -916,6 +980,16 @@ import { DataTable } from "@inteiro/react";
 | searchLabel | não | `string \| undefined` |
 | emptyMessage | não | `string \| undefined` |
 | paginationLabels | não | `{ label?: string \| undefined; previousLabel?: string \| undefined; nextLabel?: string \| undefined; } \| undefined` |
+| title | não | `string \| undefined` |
+| description | não | `string \| undefined` |
+| toolbar | não | `ReactNode` |
+| selection | não | `{ selected: string[]; onChange: (keys: string[]) => void; } \| undefined` |
+| bulkActions | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| status | não | `"loading" \| "ready" \| "failed" \| undefined` |
+| failureCause | não | `string \| undefined` |
+| onRetry | não | `(() => void) \| undefined` |
+| labels | não | `Partial<{ selectAll: string; bulkActions: string; selectRow: (name: string) => string; selected: (n: number) => ReactNode; clearSelection: string; noMatch: (query: string) => string; clearSearch: string; loading: string; failed: string; retry: string; }> \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -1076,6 +1150,9 @@ import { LineChart } from "@inteiro/react/charts";
 
 | Prop | Obrigatória | Tipo |
 |---|---|---|
+| forecastFrom | não | `string \| number \| undefined` |
+| nowLabel | não | `string \| undefined` |
+| step | não | `boolean \| undefined` |
 | series | sim | `ChartSeries[]` |
 | xType | não | `XType \| undefined` |
 | formatX | não | `((x: string \| number) => string) \| undefined` |

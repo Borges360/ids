@@ -71,7 +71,7 @@ describe("Mechanism", () => {
         ],
       }),
     );
-    const cards = Array.from(container.querySelectorAll(".in-grid > *"));
+    const cards = Array.from(container.querySelectorAll(".in-kpis > *"));
     expect(cards).toHaveLength(2);
     expect(cards[0]!.querySelectorAll(".in-mechanism")).toHaveLength(1);
     expect(cards[1]!.querySelector(".in-mechanism")).toBeNull();
