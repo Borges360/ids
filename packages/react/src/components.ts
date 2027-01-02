@@ -101,32 +101,40 @@ function Field({
       : null,
   );
 }
-export type TextFieldProps = ComponentProps<"input"> & FieldMeta;
+export type TextFieldProps = ComponentProps<"input"> &
+  FieldMeta & {
+    /** Ação dentro do campo, no fim da linha. */
+    trailing?: ReactNode;
+  };
 export function TextField({
   label,
   error,
   helpText,
   id: supplied,
   className,
+  trailing,
   ...props
 }: TextFieldProps) {
   const generated = useId();
   const id = supplied ?? generated;
+  const input = h("input", {
+    ...props,
+    id,
+    className: cx("in-input", className),
+    "aria-invalid": !!error,
+    "aria-describedby":
+      [props["aria-describedby"], (error || helpText) && `${id}-message`]
+        .filter(Boolean)
+        .join(" ") || undefined,
+  });
   return h(Field, {
     id,
     label,
     ...(error ? { error } : {}),
     ...(helpText ? { helpText } : {}),
-    children: h("input", {
-      ...props,
-      id,
-      className: cx("in-input", className),
-      "aria-invalid": !!error,
-      "aria-describedby":
-        [props["aria-describedby"], (error || helpText) && `${id}-message`]
-          .filter(Boolean)
-          .join(" ") || undefined,
-    }),
+    children: trailing
+      ? h("div", { className: "in-trailing" }, input, trailing)
+      : input,
   });
 }
 export function Textarea({

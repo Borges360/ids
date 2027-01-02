@@ -85,6 +85,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "Textarea": [
@@ -163,6 +168,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "DatePicker": [
@@ -180,6 +190,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "TimePicker": [
@@ -197,6 +212,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "Checkbox": [
@@ -1073,23 +1093,6 @@
       "type": "ReactNode"
     }
   ],
-  "LoginTemplate": [
-    {
-      "name": "onSubmit",
-      "required": true,
-      "type": "(credentials: { email: string; password: string; }) => Promise<void>"
-    },
-    {
-      "name": "title",
-      "required": false,
-      "type": "string | undefined"
-    },
-    {
-      "name": "error",
-      "required": false,
-      "type": "string | undefined"
-    }
-  ],
   "DashboardTemplate": [
     {
       "name": "title",
@@ -1195,6 +1198,492 @@
       "name": "rows",
       "required": true,
       "type": "{ id: string; name: string; status: string; }[]"
+    }
+  ],
+  "PasswordField": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "helpText",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "autoComplete",
+      "required": true,
+      "type": "\"current-password\" | \"new-password\""
+    },
+    {
+      "name": "requirements",
+      "required": false,
+      "type": "PasswordRequirement[] | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ reveal: string; hide: string; revealName: string; hideName: string; met: string; unmet: string; }> | undefined"
+    }
+  ],
+  "CodeField": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "helpText",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "length",
+      "required": false,
+      "type": "number | undefined"
+    }
+  ],
+  "AccessFrame": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "step",
+      "required": false,
+      "type": "string | boolean | undefined"
+    },
+    {
+      "name": "pending",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "children",
+      "required": false,
+      "type": "ReactNode"
+    }
+  ],
+  "LoginTemplate": [
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { email: string; password: string; remember: boolean; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "defaultEmail",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "forgotHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "signupHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "remember",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "providers",
+      "required": false,
+      "type": "{ id: string; label: string; icon?: ReactNode; onSelect: () => void; }[] | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<LoginLabels> | undefined"
+    },
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    }
+  ],
+  "SignupTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "minLength",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "checkLeak",
+      "required": false,
+      "type": "((password: string) => Promise<boolean>) | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { email: string; password: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loginHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<SignupLabels> | undefined"
+    }
+  ],
+  "NewPasswordTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "minLength",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "checkLeak",
+      "required": false,
+      "type": "((password: string) => Promise<boolean>) | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { password: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loginHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "done",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<NewPasswordLabels> | undefined"
+    }
+  ],
+  "ForgotPasswordTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { email: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loginHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "sentTo",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "resendAfter",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ForgotPasswordLabels> | undefined"
+    }
+  ],
+  "VerifyCodeTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { code: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "length",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "onResend",
+      "required": false,
+      "type": "(() => Promise<void>) | undefined"
+    },
+    {
+      "name": "resendAfter",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<VerifyCodeLabels> | undefined"
     }
   ],
   "DotChart": [

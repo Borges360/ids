@@ -1772,3 +1772,217 @@ body:has(> .in-system) {
   fill: none;
   stroke: var(--in-color-text-secondary);
 }
+
+/* ---- Acesso ---- */
+.in-trailing {
+  position: relative;
+}
+.in-trailing > .in-input {
+  padding-inline-end: 6rem;
+}
+.in-trailing > .in-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  background: none;
+}
+.in-trailing > ::-ms-reveal {
+  display: none;
+}
+.in-requirements {
+  display: grid;
+  gap: var(--in-space-100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--in-color-text-secondary);
+}
+.in-requirements > li {
+  display: flex;
+  align-items: baseline;
+}
+.in-requirements > li::before {
+  content: "";
+  flex: none;
+  inline-size: var(--in-space-200);
+  block-size: var(--in-space-200);
+  margin-inline-end: var(--in-space-200);
+  border: var(--in-border-seam) solid;
+  border-radius: var(--in-radius-full);
+}
+.in-requirements > [data-in-met]::before {
+  color: var(--in-color-status-success);
+  background: currentColor;
+}
+.in-code-field {
+  text-align: center;
+  font-family: var(--in-font-family-machine);
+  font-size: var(--in-type-title-size);
+  letter-spacing: 0.4em;
+}
+.in-access {
+  display: grid;
+  min-block-size: 100dvh;
+  background: var(--in-color-background-canvas);
+  color: var(--in-color-text-primary);
+  font-family: var(--in-font-family-sans);
+  --_seam: var(--in-border-seam) solid var(--in-color-identity-primary);
+}
+.in-access__entry {
+  --_thread: var(--in-space-800);
+  container-type: inline-size;
+  display: grid;
+  grid-template: auto 1fr auto / min(100%, 24rem);
+  justify-content: center;
+  align-items: center;
+  gap: var(--in-space-600);
+  padding: var(--in-space-600);
+  border-inline-start: var(--_seam);
+}
+.in-access__brand {
+  font-size: var(--in-type-title-size);
+  font-weight: var(--in-font-weight-semibold);
+}
+.in-access__form,
+.in-access__form > form,
+.in-access__action {
+  position: relative;
+  display: grid;
+  gap: var(--in-space-400);
+}
+.in-access__form > * {
+  margin: 0;
+}
+.in-access h1,
+.in-access__aside > h2 {
+  outline: 0;
+  font: var(--in-type-heading-h1-typography);
+}
+.in-access__form p {
+  color: var(--in-color-text-secondary);
+}
+.in-access__entry a:not(.in-button),
+.in-access__link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--in-color-identity-primary);
+  font: inherit;
+  line-height: var(--in-space-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.in-access__link:disabled {
+  color: var(--in-color-text-secondary);
+}
+.in-access__form .in-row {
+  justify-content: space-between;
+}
+.in-access__form .in-row > .in-button {
+  flex: 1;
+}
+.in-access__or {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: var(--in-space-300);
+}
+.in-access__or::before,
+.in-access__or::after {
+  content: "";
+  flex: 1;
+  border-block-start: var(--in-border-hairline) solid
+    var(--in-color-border-subtle);
+}
+/* Enquanto entra, o laranja corre: sob o botão no celular, pelo fio nas outras larguras. */
+.in-access__action::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% + var(--in-space-100));
+  inline-size: 100%;
+  block-size: var(--in-border-seam);
+  color: var(--in-color-identity-commit);
+  background: linear-gradient(currentColor 0 0) var(--_from, 0) / 0 no-repeat;
+  transition: background-size var(--in-motion-slow) var(--in-ease-standard);
+}
+[data-in-pending] .in-access__action::before {
+  background-size: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-access__action::before {
+    transition: none;
+  }
+}
+.in-access__aside {
+  display: none;
+}
+@media (min-width: 768px) {
+  .in-access__entry {
+    --_from: 100%;
+    border: 0;
+  }
+  .in-access__form::before,
+  .in-access__action::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(100% + var(--_thread));
+    border-inline-start: var(--_seam);
+  }
+  .in-access__action::before {
+    inset-block-start: 50%;
+    inset-inline-end: 100%;
+    inline-size: var(--_thread);
+    background-color: var(--in-color-identity-primary);
+  }
+  .in-access__action::after {
+    inset-block: calc(50% - 5px) auto;
+    margin-inline: -6px;
+    padding: 4px;
+    border: var(--_seam);
+    border-radius: var(--in-radius-full);
+    background: var(--in-color-background-canvas);
+  }
+  [data-in-pending] .in-access__action::after {
+    border-color: var(--in-color-identity-commit);
+    background: var(--in-color-identity-commit);
+  }
+  [dir="rtl"] .in-access__entry {
+    --_from: 0;
+  }
+}
+@media (min-width: 1024px) {
+  [data-in-aside] {
+    grid-template-columns: 9fr 11fr;
+  }
+  [data-in-aside] > .in-access__entry {
+    --_from: 0;
+    --_thread: calc((100cqi - 100%) / 2 + var(--in-space-600));
+    border-inline-end: var(--_seam);
+  }
+  [dir="rtl"] [data-in-aside] > .in-access__entry {
+    --_from: 100%;
+  }
+  [data-in-aside] .in-access__form::before {
+    content: none;
+  }
+  [data-in-aside] .in-access__action::before {
+    inset-inline: 100% auto;
+  }
+  [data-in-aside] .in-access__action::after {
+    inset-inline: calc(100% + var(--_thread)) auto;
+  }
+  .in-access__aside {
+    display: block;
+    overflow: hidden;
+    padding: var(--in-space-800);
+    background: var(--in-color-background-sunken);
+  }
+  /* A amostra do produto sai da tela pela direita e por baixo. */
+  .in-access__aside > .in-card {
+    min-block-size: 100%;
+    margin-inline-end: calc(-1 * var(--in-space-1000));
+    padding-inline-end: var(--in-space-1000);
+  }
+}

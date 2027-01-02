@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "73 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "80 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -21,6 +21,16 @@ export const libraryPages = [
         "id": "textfield",
         "title": "TextField",
         "html": "<div class=\"component-example\" data-component-example=\"TextField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { TextField } from \"@inteiro/react\";\n&lt;TextField label=\"E-mail\" type=\"email\" error=\"Informe um e-mail válido.\" /&gt;</code></pre>"
+      },
+      {
+        "id": "passwordfield",
+        "title": "PasswordField",
+        "html": "<div class=\"component-example\" data-component-example=\"PasswordField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { PasswordField } from \"@inteiro/react\";\n&lt;PasswordField label=\"Senha\" name=\"password\" autoComplete=\"current-password\" required /&gt;</code></pre>"
+      },
+      {
+        "id": "codefield",
+        "title": "CodeField",
+        "html": "<div class=\"component-example\" data-component-example=\"CodeField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { CodeField } from \"@inteiro/react\";\n&lt;CodeField label=\"Código\" name=\"code\" required /&gt;</code></pre>"
       },
       {
         "id": "textarea",
@@ -340,7 +350,32 @@ export const libraryPages = [
       {
         "id": "logintemplate",
         "title": "LoginTemplate",
-        "html": "<div class=\"component-example\" data-component-example=\"LoginTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { LoginTemplate } from \"@inteiro/react\";\n&lt;LoginTemplate onSubmit={authenticate} /&gt;</code></pre>"
+        "html": "<div class=\"component-example\" data-component-example=\"LoginTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { LoginTemplate } from \"@inteiro/react\";\n&lt;LoginTemplate onSubmit={authenticate} brand=\"Usina\" description=\"Use sua conta da Usina.\" failure={failure} remember forgotHref=\"/esqueci\" /&gt;</code></pre>"
+      },
+      {
+        "id": "signuptemplate",
+        "title": "SignupTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"SignupTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { SignupTemplate } from \"@inteiro/react\";\n&lt;SignupTemplate onSubmit={createAccount} brand=\"Usina\" loginHref=\"/entrar\" /&gt;</code></pre>"
+      },
+      {
+        "id": "forgotpasswordtemplate",
+        "title": "ForgotPasswordTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"ForgotPasswordTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { ForgotPasswordTemplate } from \"@inteiro/react\";\n&lt;ForgotPasswordTemplate onSubmit={sendLink} brand=\"Usina\" loginHref=\"/entrar\" /&gt;</code></pre>"
+      },
+      {
+        "id": "newpasswordtemplate",
+        "title": "NewPasswordTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"NewPasswordTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { NewPasswordTemplate } from \"@inteiro/react\";\n&lt;NewPasswordTemplate onSubmit={savePassword} brand=\"Usina\" email={email} loginHref=\"/entrar\" /&gt;</code></pre>"
+      },
+      {
+        "id": "verifycodetemplate",
+        "title": "VerifyCodeTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"VerifyCodeTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { VerifyCodeTemplate } from \"@inteiro/react\";\n&lt;VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand=\"Usina\" /&gt;</code></pre>"
+      },
+      {
+        "id": "accessframe",
+        "title": "AccessFrame",
+        "html": "<div class=\"component-example\" data-component-example=\"AccessFrame\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { AccessFrame } from \"@inteiro/react\";\n&lt;AccessFrame brand=\"Usina\" title=\"Aceitar convite\" aside={&lt;Card title=\"Projetos\"&gt;12 em andamento&lt;/Card&gt;}&gt;&lt;Button&gt;Aceitar&lt;/Button&gt;&lt;/AccessFrame&gt;</code></pre>"
       },
       {
         "id": "dashboardtemplate",
