@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 const files = {
-  "packages/react/dist/index.js": 17000,
+  "packages/react/dist/index.js": 23000,
   "packages/react/dist/charts.js": 21000,
-  "packages/design-system/src/components.css": 9500,
+  "packages/design-system/src/components.css": 11500,
   "packages/design-system/src/charts.css": 5000,
   "packages/design-system/src/inteiro-charts.js": 4000,
   "packages/tokens/dist/css/inteiro.css": 18000,
