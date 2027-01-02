@@ -4,6 +4,7 @@ import {
   opcoesDeObjeto,
   pecaDeObjeto,
   temasDeObjeto,
+  tracoAtual,
   type DimensaoDeObjeto,
   type Objeto,
   type OpcoesDeObjeto,
@@ -19,6 +20,7 @@ export interface CatalogObject extends Objeto {
   texto?: string;
   valor?: number;
   imagens?: boolean;
+  pessoas?: boolean;
   giro?: number;
   cores: Record<string, string>;
   tracos: TracoDeObjeto[];
@@ -127,7 +129,8 @@ function summary(items: CatalogObject[]) {
 /** Linhas de roteiro que põem um objeto na cena. */
 export const objectSceneCode = (id: string) => codigoDeObjeto(id, undefined, BY_ID.get(id)).cena;
 
-function detail(id: string, options?: OpcoesDeObjeto) {
+function detail(id: string, asked?: OpcoesDeObjeto) {
+  const options = asked?.traco ? { ...asked, traco: tracoAtual(asked.traco) } : asked;
   const item = BY_ID.get(id);
   if (!item) {
     const near = rank(DOCS, subjectWords(id.replace(/^[23]d-/, "")).filter((word) => word.length > 3)).slice(0, 8).map((found) => found.item);
@@ -138,7 +141,8 @@ function detail(id: string, options?: OpcoesDeObjeto) {
       option.em.includes(item.dimensao) &&
       (option.id !== "texto" || item.texto !== undefined) &&
       (option.id !== "valor" || item.valor !== undefined) &&
-      (!option.id.startsWith("imagem") || item.imagens),
+      (!option.id.startsWith("imagem") || item.imagens) &&
+      (!["quem", "expressao", "traje"].includes(option.id) || item.pessoas),
   );
   const unknown = Object.keys(options ?? {}).filter((key) => !usable.some((option) => option.id === key));
   if (unknown.length) return { error: `${id} não aceita: ${unknown.join(", ")}.`, options: usable.map((option) => option.id) };

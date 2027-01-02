@@ -146,24 +146,36 @@ describe("catálogo de objetos 3D e 2D", () => {
     }
   });
 
-  it("o padrão é o traço estúdio, e liso continua valendo como contorno; só o castor nasce no traço INTEIRO", () => {
+  it("o padrão é o traço estúdio, e liso continua valendo como contorno; só o castor nasce no traço castor", () => {
     const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
     for (const o of objetos) {
       const castor = o.tema === "castor" || o.id === "3d-geral-mascote";
-      expect(tracosDoObjeto(o)[0], o.id).toBe(castor ? "inteiro" : "estudio");
+      expect(tracosDoObjeto(o)[0], o.id).toBe(castor ? "castor" : "estudio");
       if (castor) continue;
       if (o.dimensao === "2d") { expect(motor2d.criar(o.id).traco, o.id).toBe("estudio"); expect(limpo(motor2d.criar(o.id, { traco: "contorno" }).svg(2)), o.id).toBe(limpo(motor2d.criar(o.id, { traco: "liso" }).svg(2))); }
       else { const x = motor3d.criar(o.id); expect(x.traco, o.id).toBe("estudio"); x.destruir(); }
     }
   });
 
-  it("todo elemento geral 2D muda com o traço INTEIRO", () => {
+  it("todo elemento geral 2D muda com o traço castor", () => {
     const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
     const iguais = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral").filter((o) => {
-      const a = motor2d.criar(o.id, { traco: "inteiro" }), b = motor2d.criar(o.id);
+      const a = motor2d.criar(o.id, { traco: "castor" }), b = motor2d.criar(o.id);
       return [0.6, 1.4, 2.2, 3, 3.7].every((t) => limpo(a.svg(t)) === limpo(b.svg(t)));
     });
     expect(iguais.map((o) => o.id)).toEqual([]);
+  });
+
+  it("o nome antigo do traço, inteiro, continua valendo e não aparece nas listas", () => {
+    const limpo = (s: string) => s.replace(/in2d-[\w-]+/g, "");
+    for (const o of objetos) {
+      expect(tracosDoObjeto(o), o.id).not.toContain("inteiro");
+      if (o.dimensao === "2d") expect(limpo(motor2d.criar(o.id, { traco: "inteiro" }).svg(1.2)), o.id).toBe(limpo(motor2d.criar(o.id, { traco: "castor" }).svg(1.2)));
+    }
+    for (const id of ["3d-geral-cadeado", "3d-castor-acenar", "3d-geral-mascote"]) { const x = motor3d.criar(id, { traco: "inteiro" }); if (id === "3d-geral-cadeado") expect(x.traco).toBe("castor"); x.destruir(); }
+    const antigo = getObjects({ id: "3d-castor-acenar", options: { traco: "inteiro" } }) as any;
+    expect(antigo.error).toBeUndefined();
+    expect(antigo.codigo.pagina).toBe((getObjects({ id: "3d-castor-acenar", options: { traco: "castor" } }) as any).codigo.pagina);
   });
 
   it("as animações do castor voltam ao começo sem salto e só usam acessórios que existem", () => {
@@ -178,11 +190,11 @@ describe("catálogo de objetos 3D e 2D", () => {
   });
 
   it("sem fundo, o acabamento de tela cheia fica recortado ao que o item pinta", () => {
-    const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id, { traco: "inteiro" }).k.cheio);
+    const cheios = objetos.filter((o) => o.dimensao === "2d" && o.tema === "geral" && motor2d.criar(o.id, { traco: "castor" }).k.cheio);
     expect(cheios.length).toBeGreaterThan(15);
     for (const o of cheios) {
-      expect(motor2d.criar(o.id, { traco: "inteiro", fundo: false }).svg(2), o.id).toMatch(/<g mask="url\(#in2d-t[^"]*\)">/);
-      expect(motor2d.criar(o.id, { traco: "inteiro" }).svg(2), o.id).not.toContain("mask-type");
+      expect(motor2d.criar(o.id, { traco: "castor", fundo: false }).svg(2), o.id).toMatch(/<g mask="url\(#in2d-t[^"]*\)">/);
+      expect(motor2d.criar(o.id, { traco: "castor" }).svg(2), o.id).not.toContain("mask-type");
     }
   });
 

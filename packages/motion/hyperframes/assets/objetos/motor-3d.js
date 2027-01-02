@@ -99,8 +99,8 @@
     k.usadas = usadas; k.fonte = FONTE; k.lixo = lixo; k.textos = textos; return k;
   }
 
-  /** Traço de cada item: o pedido ou o padrão. Todos nascem no estúdio; só o castor nasce no traço INTEIRO. "liso" é o nome antigo de "contorno". */
-  const qualTraco = (id, op) => { const v = op.traco === "liso" ? "contorno" : op.traco || (id === "3d-geral-mascote" ? "inteiro" : "estudio"); if (v !== "estudio" && v !== "contorno" && !g.InteiroTraco3D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: estudio, contorno, ${g.InteiroTraco3D.nomes.join(", ")}.`); return v; };
+  /** Traço de cada item: o pedido ou o padrão. Todos nascem no estúdio; só o castor nasce no traço castor. "liso" e "inteiro" são os nomes antigos de "contorno" e "castor". */
+  const qualTraco = (id, op) => { const v = op.traco === "liso" ? "contorno" : op.traco === "inteiro" ? "castor" : op.traco || (id === "3d-geral-mascote" ? "castor" : "estudio"); if (v !== "estudio" && v !== "contorno" && !g.InteiroTraco3D.nomes.includes(v)) throw erro(`o traço "${v}" não existe. Opções: estudio, contorno, ${g.InteiroTraco3D.nomes.join(", ")}.`); return v; };
   /** Cria um objeto. opcoes: tema, traco, cores, texto, valor, giro, inclinacao, aproximar, velocidade. */
   function criar(id, opcoes) {
     const def = registro[id]; if (!def) throw erro(`"${id}" não existe. Consulte InteiroObjetos3D.ids().`);

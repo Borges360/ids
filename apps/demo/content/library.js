@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "67 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "80 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -21,6 +21,16 @@ export const libraryPages = [
         "id": "textfield",
         "title": "TextField",
         "html": "<div class=\"component-example\" data-component-example=\"TextField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { TextField } from \"@inteiro/react\";\n&lt;TextField label=\"E-mail\" type=\"email\" error=\"Informe um e-mail válido.\" /&gt;</code></pre>"
+      },
+      {
+        "id": "passwordfield",
+        "title": "PasswordField",
+        "html": "<div class=\"component-example\" data-component-example=\"PasswordField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { PasswordField } from \"@inteiro/react\";\n&lt;PasswordField label=\"Senha\" name=\"password\" autoComplete=\"current-password\" required /&gt;</code></pre>"
+      },
+      {
+        "id": "codefield",
+        "title": "CodeField",
+        "html": "<div class=\"component-example\" data-component-example=\"CodeField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { CodeField } from \"@inteiro/react\";\n&lt;CodeField label=\"Código\" name=\"code\" required /&gt;</code></pre>"
       },
       {
         "id": "textarea",
@@ -71,6 +81,16 @@ export const libraryPages = [
         "id": "form",
         "title": "Form",
         "html": "<div class=\"component-example\" data-component-example=\"Form\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Form } from \"@inteiro/react\";\n&lt;Form onSubmit={save}&gt;&lt;TextField label=\"Nome\" required /&gt;&lt;Button type=\"submit\"&gt;Salvar&lt;/Button&gt;&lt;/Form&gt;</code></pre>"
+      },
+      {
+        "id": "formsection",
+        "title": "FormSection",
+        "html": "<div class=\"component-example\" data-component-example=\"FormSection\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { FormSection } from \"@inteiro/react\";\n&lt;FormSection title=\"Cobrança\" description=\"Aparece na fatura.\"&gt;&lt;TextField label=\"Valor\" /&gt;&lt;TextField label=\"Vencimento\" /&gt;&lt;/FormSection&gt;</code></pre>"
+      },
+      {
+        "id": "formfooter",
+        "title": "FormFooter",
+        "html": "<div class=\"component-example\" data-component-example=\"FormFooter\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { FormFooter } from \"@inteiro/react\";\n&lt;FormFooter dirty={changed}&gt;&lt;Button variant=\"ghost\"&gt;Descartar&lt;/Button&gt;&lt;Button type=\"submit\"&gt;Salvar&lt;/Button&gt;&lt;/FormFooter&gt;</code></pre>"
       },
       {
         "id": "inlineedit",
@@ -188,6 +208,11 @@ export const libraryPages = [
         "html": "<div class=\"component-example\" data-component-example=\"Toast\"></div><p>feedback · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Toast } from \"@inteiro/react\";\n&lt;Toast title=\"Alterações salvas\" severity=\"success\" /&gt;</code></pre>"
       },
       {
+        "id": "failure",
+        "title": "Failure",
+        "html": "<div class=\"component-example\" data-component-example=\"Failure\"></div><p>feedback · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Failure } from \"@inteiro/react\";\n&lt;Failure title=\"Não foi possível salvar.\" cause=\"A conexão foi interrompida antes da confirmação.\" attempts={2} draft=\"saved\" onRetry={salvar} onExport={baixar} supportCode=\"SV-1043\" /&gt;</code></pre>"
+      },
+      {
         "id": "progress",
         "title": "Progress",
         "html": "<div class=\"component-example\" data-component-example=\"Progress\"></div><p>feedback · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Progress } from \"@inteiro/react\";\n&lt;Progress label=\"Upload\" value={40} /&gt;</code></pre>"
@@ -228,9 +253,24 @@ export const libraryPages = [
         "html": "<div class=\"component-example\" data-component-example=\"Pagination\"></div><p>navigation · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Pagination } from \"@inteiro/react\";\n&lt;Pagination page={1} pageCount={4} onPageChange={setPage} /&gt;</code></pre>"
       },
       {
+        "id": "kpi",
+        "title": "Kpi",
+        "html": "<div class=\"component-example\" data-component-example=\"Kpi\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Kpi } from \"@inteiro/react\";\n&lt;Kpi emphasis label=\"Saldo previsto\" value=\"R$ 2.140,00\" mechanism={{rows:[{label:\"Saldo de hoje\",value:\"R$ 5.340,00\"},{label:\"Contas a pagar\",value:\"− R$ 3.200,00\"}]}} /&gt;</code></pre>"
+      },
+      {
+        "id": "mechanism",
+        "title": "Mechanism",
+        "html": "<div class=\"component-example\" data-component-example=\"Mechanism\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Mechanism } from \"@inteiro/react\";\n&lt;Mechanism rows={[{label:\"Contas fixas\",value:\"R$ 2.900\"},{label:\"Parcela nova\",value:\"R$ 250\"}]} total={{label:\"Previsto\",value:\"R$ 3.150\"}} note=\"Não inclui viagens.\" /&gt;</code></pre>"
+      },
+      {
+        "id": "reading",
+        "title": "Reading",
+        "html": "<div class=\"component-example\" data-component-example=\"Reading\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Reading } from \"@inteiro/react\";\n&lt;Reading conclusion=\"A causa provável é o último deploy.\" sources={{agree:2,total:3}} previous={{conclusion:\"A suspeita era a rede\",changed:\"Chegou o log do deploy\"}} unknown=\"Se o banco ficou lento\" onDisagree={contestar} /&gt;</code></pre>"
+      },
+      {
         "id": "datatable",
         "title": "DataTable",
-        "html": "<div class=\"component-example\" data-component-example=\"DataTable\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DataTable } from \"@inteiro/react\";\n&lt;DataTable caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\"}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"}]} /&gt;</code></pre>"
+        "html": "<div class=\"component-example\" data-component-example=\"DataTable\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DataTable } from \"@inteiro/react\";\n&lt;DataTable title=\"Projetos\" caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\",items:12}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"},{key:\"items\",label:\"Itens\"}]} selection={{selected,onChange:setSelected}} bulkActions={&lt;Button variant=\"secondary\"&gt;Arquivar&lt;/Button&gt;} status=\"ready\" /&gt;</code></pre>"
       },
       {
         "id": "chart",
@@ -310,12 +350,37 @@ export const libraryPages = [
       {
         "id": "logintemplate",
         "title": "LoginTemplate",
-        "html": "<div class=\"component-example\" data-component-example=\"LoginTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { LoginTemplate } from \"@inteiro/react\";\n&lt;LoginTemplate onSubmit={authenticate} /&gt;</code></pre>"
+        "html": "<div class=\"component-example\" data-component-example=\"LoginTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { LoginTemplate } from \"@inteiro/react\";\n&lt;LoginTemplate onSubmit={authenticate} brand=\"Usina\" description=\"Use sua conta da Usina.\" failure={failure} remember forgotHref=\"/esqueci\" /&gt;</code></pre>"
+      },
+      {
+        "id": "signuptemplate",
+        "title": "SignupTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"SignupTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { SignupTemplate } from \"@inteiro/react\";\n&lt;SignupTemplate onSubmit={createAccount} brand=\"Usina\" loginHref=\"/entrar\" /&gt;</code></pre>"
+      },
+      {
+        "id": "forgotpasswordtemplate",
+        "title": "ForgotPasswordTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"ForgotPasswordTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { ForgotPasswordTemplate } from \"@inteiro/react\";\n&lt;ForgotPasswordTemplate onSubmit={sendLink} brand=\"Usina\" loginHref=\"/entrar\" /&gt;</code></pre>"
+      },
+      {
+        "id": "newpasswordtemplate",
+        "title": "NewPasswordTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"NewPasswordTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { NewPasswordTemplate } from \"@inteiro/react\";\n&lt;NewPasswordTemplate onSubmit={savePassword} brand=\"Usina\" email={email} loginHref=\"/entrar\" /&gt;</code></pre>"
+      },
+      {
+        "id": "verifycodetemplate",
+        "title": "VerifyCodeTemplate",
+        "html": "<div class=\"component-example\" data-component-example=\"VerifyCodeTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { VerifyCodeTemplate } from \"@inteiro/react\";\n&lt;VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand=\"Usina\" /&gt;</code></pre>"
+      },
+      {
+        "id": "accessframe",
+        "title": "AccessFrame",
+        "html": "<div class=\"component-example\" data-component-example=\"AccessFrame\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { AccessFrame } from \"@inteiro/react\";\n&lt;AccessFrame brand=\"Usina\" title=\"Aceitar convite\" aside={&lt;Card title=\"Projetos\"&gt;12 em andamento&lt;/Card&gt;}&gt;&lt;Button&gt;Aceitar&lt;/Button&gt;&lt;/AccessFrame&gt;</code></pre>"
       },
       {
         "id": "dashboardtemplate",
         "title": "DashboardTemplate",
-        "html": "<div class=\"component-example\" data-component-example=\"DashboardTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DashboardTemplate } from \"@inteiro/react\";\n&lt;DashboardTemplate title=\"Operação\" metrics={[{label:\"Entregas\",value:\"12\"}]} data={[{label:\"Hoje\",value:12}]} /&gt;</code></pre>"
+        "html": "<div class=\"component-example\" data-component-example=\"DashboardTemplate\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DashboardTemplate } from \"@inteiro/react\";\n&lt;DashboardTemplate title=\"Operação\" metrics={[{label:\"Latência p95\",value:\"18 ms\",mechanism:[{label:\"Comparado com\",value:\"20,5 ms nas 24h anteriores\"}]},{label:\"Fila\",value:\"0\"}]} data={[{label:\"Hoje\",value:12}]} /&gt;</code></pre>"
       },
       {
         "id": "masterdetailtemplate",

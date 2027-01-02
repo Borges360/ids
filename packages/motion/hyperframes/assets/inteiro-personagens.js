@@ -1,4 +1,4 @@
-// INTEIRO Motion — personagens. As pessoas são o elenco fixo de objetos/elenco.js, da cintura para cima;
+// INTEIRO Motion — personagens. As pessoas são o elenco de objetos/elenco.js, da cintura para cima;
 // corpo inteiro só na jornada. O robô é desenhado aqui, no mesmo quadro. Fala é legenda; balão é só pensamento.
 (function () {
   "use strict";
@@ -10,7 +10,7 @@
   // Valores antigos das variáveis continuam valendo.
   const QUEM = { a: "lia", b: "cida", c: "bia", d: "davi" };
   const ROUPA = { violeta: "principal", menta: "apoio", azul: "azul", ambar: "destaque", neutro: "metal" };
-  const HUMOR = { neutra: "neutro", feliz: "orgulho", preocupada: "medo" };
+  const HUMOR = { neutra: "neutro", feliz: "alegria", preocupada: "medo" };
   const GESTO = { parado: "repouso", falar: "mostrar" };
   const humor = (x) => HUMOR[x] || x || "neutro";
   function elenco(peca) {
@@ -25,7 +25,7 @@
     const r = (a, b, w, h, rx, f, o = "") => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="${rx}" fill="${f}"${o}/>`, t = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const ALVO = { apontar: [566, 520], mostrar: [528, 590], recusar: [500, 540], pensar: [370, 500], acenar: [540, 440], comemorar: [520, 330], segurar: [430, 640], cobrir: [340, 380] }, ambos = g === "comemorar" || g === "recusar" || g === "cobrir";
     const braco = (l, ativo) => { const X = (v) => (l < 0 ? 600 - v : v), a = ativo && ALVO[g] ? ALVO[g] : null, m = a ? [mistura(500, a[0], kg), mistura(880, a[1], kg)] : [500, 880], d = `M${X(440)} ${590 + resp}L${X(a ? mistura(506, 526, kg) : 506)} ${a ? mistura(660, 690, kg) : 660}L${n1(X(m[0]))} ${n1(m[1])}`; return t(d, C.forte, 62) + t(d, C.neutro, 40) + `<circle cx="${n1(X(m[0]))}" cy="${n1(m[1])}" r="40" fill="${C.forte}"/>`; };
-    const pisca = e.vida && (e.vida + 1.3) % 3 < 0.14, feliz = x === "orgulho" || x === "alivio", triste = x === "tristeza" || x === "medo" || x === "raiva", ry = pisca ? 4 : (x === "surpresa" ? 32 : feliz ? 12 : 25), fala = e.fala || 0;
+    const pisca = e.vida && (e.vida + 1.3) % 3 < 0.14, feliz = x === "orgulho" || x === "alegria" || x === "alivio", triste = x === "tristeza" || x === "medo" || x === "raiva", ry = pisca ? 4 : (x === "surpresa" ? 32 : feliz ? 12 : 25), fala = e.fala || 0;
     const boca = x === "surpresa" ? `<ellipse cx="300" cy="352" rx="18" ry="${n1(22 * k)}" fill="${cor}"/>` : fala > 0.05 ? r(266, 340, 68, n1(10 + fala * 34), 14, cor) : t(`M262 ${triste ? 362 : 346}Q300 ${triste ? 330 : feliz ? 384 : 362} 338 ${triste ? 362 : 346}`, cor, 12);
     return r(270, 440, 60, 110, 8, C.neutro) + r(150, 520 + resp, 300, 240 - resp, 60, C.elevado, ` stroke="${C.forte}" stroke-width="10"`) + `<circle cx="300" cy="${640 + resp}" r="34" fill="${cor}"/>`
       + `<g transform="translate(0 ${n1(resp * 0.5)}) rotate(${x === "duvida" ? -7 * k : 0} 300 450)">${t("M300 186V130", C.forte, 14)}<circle cx="300" cy="118" r="24" fill="${cor}"/>${r(140, 180, 320, 270, 70, C.forte)}${r(174, 214, 252, 202, 44, C.rebaixado)}${[244, 356].map((a) => `<ellipse cx="${a}" cy="288" rx="22" ry="${ry}" fill="${cor}"/>`).join("")}${boca}</g>`
@@ -39,7 +39,7 @@
     const no = el("svg", { x: n1(x), y: n1(y), width: n1(w), height: n1(h), viewBox: `0 0 600 ${o.inteiro ? 1500 : 760}`, overflow: "visible" }, pai), uid = `${pai.ownerSVGElement ? "f" : "s"}-${String(k.peca).replace(/\W/g, "")}-${id}-${Math.round(x)}-${Math.round(k.at * 100)}`;
     // Da cintura para baixo a figura se desfaz no cenário: corte reto flutuando parece recorte mal feito.
     const g = el("g", {}, no); if (!o.inteiro) { const d = el("defs", {}, no), G = el("linearGradient", { id: `${uid}-some`, gradientUnits: "userSpaceOnUse", x1: 0, y1: 610, x2: 0, y2: 765 }, d); el("stop", { offset: 0, "stop-color": k.C.claro }, G); el("stop", { offset: 1, "stop-color": k.C.claro, "stop-opacity": 0 }, G); el("rect", { x: -300, y: -300, width: 1200, height: 1300, fill: `url(#${uid}-some)` }, el("mask", { id: `${uid}-cintura`, maskUnits: "userSpaceOnUse", x: -300, y: -300, width: 1200, height: 1300 }, d)); g.setAttribute("mask", `url(#${uid}-cintura)`); }
-    return { no, w, h, posar(e) { g.innerHTML = id === "robo" ? robo(k.C, e) : E.desenhar(id, { id: uid, roupa: ROUPA[o.cor], corpo: o.inteiro ? "inteiro" : "meio", ...e }); } };
+    return { no, w, h, posar(e) { g.innerHTML = id === "robo" ? robo(k.C, e) : E.desenhar(id, { id: uid, roupa: ROUPA[o.cor], traje: o.traje, corpo: o.inteiro ? "inteiro" : "meio", ...e }); } };
   }
 
   /** Estado de uma ação no instante t: sai do neutro e do repouso e chega à expressão e ao gesto. */
@@ -47,7 +47,8 @@
     const g = GESTO[acao] || acao || "repouso", e = { vida: t + 0.01, antes: "neutro", expressao: humor(expr), k: trecho(t, 0.4, 0.5), gestoAntes: "repouso", gesto: g, kg: trecho(t, 0.6, 0.55), lado: v, olhar: [0, 0] };
     if (acao === "apontar" || acao === "mostrar") e.olhar = [v * e.kg, 0];
     if (acao === "pensar") e.olhar = [v * 0.6 * e.kg, -0.9 * e.kg];
-    if (acao === "comemorar") e.expressao = "orgulho";
+    if (acao === "comemorar") e.expressao = "alegria";
+    if (acao === "segurar") e.olhar = [v * 0.5 * e.kg, 0.5 * e.kg];
     if (acao === "falar") e.fala = boca(t, 9) * e.kg;
     return e;
   }
@@ -76,7 +77,7 @@
     const y1 = a.y + a.h - 10, cabe = o.fala && !lat ? a.h * (V ? 0.74 : 0.72) : a.h * (V ? 0.76 : 0.94), w = Math.min((cabe * 600) / 760, a.w), H = (w * 760) / 600;
     const leg = o.fala && !lat ? legenda(k, o.fala, a.x + a.w / 2, y1 - 12, a.w) : null, base = leg ? y1 - leg.h - 40 : y1;
     const x = V || o.lado === "centro" ? a.x + (a.w - w) / 2 : o.lado === "direita" ? a.x + a.w - w : a.x;
-    chao(k, x, x + w, base, k.at); const fora = el("g", {}, k.p.svg), fig = figura(k, fora, o.variante, x, base - H, w, { cor: o.cor }); M.assentar(k.tl, fora, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => fig.posar(pose(o.acao, t, o.expressao, v)));
+    chao(k, x, x + w, base, k.at); const fora = el("g", {}, k.p.svg), fig = figura(k, fora, o.variante, x, base - H, w, { cor: o.cor, traje: o.traje }); M.assentar(k.tl, fora, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => fig.posar({ ...pose(o.acao, t, o.expressao, v), segura: o.objeto }));
     if (o.acao === "pensar") { const r = w * 0.17; M.assentar(k.tl, pensamento(k, o.pensamento || "duvida", limitar(x + w / 2 + v * w * 0.4, a.x + r * 1.3, a.x + a.w - r * 1.3), base - H + r * 0.6, r), k.at + 0.9); }
     if (!o.fala) return k.at + 1.2;
     if (leg) { k.p.svg.appendChild(leg.g); return M.assentar(k.tl, leg.g, k.at + 1); }
@@ -87,18 +88,18 @@
     const a = k.p.area, V = k.p.vertical, fs = String(o.falas).replace(/\\n/g, "\n").split("\n").map((s) => s.trim()).filter(Boolean).map((s) => ({ d: s[0] === ">", s: s[0] === ">" ? s.slice(1).trim() : s })); if (!fs.length || fs.length > 4 || fs.some((f) => f.s.length > 80)) throw erro(k.peca, "use de 1 a 4 falas com até 80 letras cada.");
     const y1 = a.y + a.h - 10, base = y1 - a.h * (V ? 0.24 : 0.28), w = Math.min(a.w * (V ? 0.58 : 0.44), ((base - a.y) * 600) / 760), H = (w * 760) / 600, xs = [a.x, a.x + a.w - w], r = Number(o.ritmo) || 2.6, t0 = 1;
     // No vertical a dupla sobe para o meio do quadro, onde o olho está.
-    const pe = V ? Math.min(base, a.y + (a.h + H) / 2) : base; chao(k, a.x, a.x + a.w, pe, k.at);
+    const pe = V ? Math.min(base, a.y + (a.h * 0.86 + H) / 2) : base; chao(k, a.x, a.x + a.w, pe, k.at);
     const bs = [[o.quemA, o.corA], [o.quemB, o.corB]].map(([q, c], i) => { const f = el("g", {}, k.p.svg), b = figura(k, f, q, xs[i], pe - H, w, { cor: c }); M.assentar(k.tl, f, k.at + 0.1 + i * 0.15, { distance: 24 }); return b; });
     quadro(k.tl, k.at, k.dur, (t) => bs.forEach((b, i) => { const n = Math.floor((t - t0) / r), f = t >= t0 ? fs[n] : null, fala = f && f.d === (i === 1), u = t - t0 - n * r, v = i ? -1 : 1, q = fala ? trecho(u, 0, 0.35) * (1 - trecho(u, r - 0.6, 0.35)) : 0;
       b.posar({ vida: t + i * 1.4 + 0.01, antes: "neutro", expressao: fala ? "orgulho" : "neutro", k: fala ? q : 1, gestoAntes: "repouso", gesto: "mostrar", kg: q, lado: v, olhar: [v * 0.8, 0], fala: fala && u < r - 0.7 ? boca(u, i + 2) : 0 });
       b.no.setAttribute("opacity", n1(f && !fala ? 0.72 : 1)); }));
-    let t = k.at + t0; fs.forEach((f, i) => { const { g } = legenda(k, f.s, a.x + a.w / 2, Math.min(y1 - 12, pe + a.h * 0.22), a.w); M.assentar(k.tl, g, t); if (i < fs.length - 1) M.sair(k.tl, g, t + r - 0.25); t += r; }); return t;
+    let t = k.at + t0; fs.forEach((f, i) => { const L = legenda(k, f.s, a.x + a.w / 2, 0, a.w), g = el("g", {}, k.p.svg); L.g.setAttribute("transform", `translate(0 ${n1(Math.min(y1 - 12, pe + 36 + L.h))})`); g.appendChild(L.g); M.assentar(k.tl, g, t); if (i < fs.length - 1) M.sair(k.tl, g, t + r - 0.25); t += r; }); return t;
   });
 
   registrar("personagem-mesa", (k, o) => {
     const a = k.p.area, V = k.p.vertical, C = k.C, avisos = o.avisos ? lista(o.avisos, { peca: k.peca, nome: "avisos", max: 4, letras: 30 }) : [];
     const y1 = a.y + a.h - 10, w = Math.min(V ? a.w * 0.92 : a.w * 0.52, (a.h * (V ? 0.62 : 0.94) * 600) / 760), H = (w * 760) / 600, x = V ? a.x + (a.w - w) / 2 : a.x, e = w / 600;
-    const f = el("g", {}, k.p.svg), fig = figura(k, f, o.variante, x, y1 - H, w, { cor: o.cor });
+    const f = el("g", {}, k.p.svg), fig = figura(k, f, o.variante, x, y1 - H, w, { cor: o.cor, traje: o.traje });
     // A mesa corta a figura na cintura; o computador fica de costas para quem assiste.
     const pos = el("g", { transform: `translate(${n1(x + w / 2)} ${n1(y1)}) scale(${e.toFixed(3)})` }, f);
     el("rect", { x: -340, y: -64, width: 680, height: 30, rx: 12, fill: C.forte }, pos); el("rect", { x: -310, y: -34, width: 620, height: 34, fill: C.painel }, pos);
@@ -110,7 +111,7 @@
 
   registrar("personagem-jornada", (k, o) => {
     const b = cabecalho(k, o), s = lista(o.etapas, { peca: k.peca, nome: "etapas", min: 2, max: 4, letras: 20 }), n = s.length, V = k.p.vertical, f = Math.min(...s.map((x) => caber(x, k.p.tipo.body, b.w / n - 16, 1, k.peca).f)), y = b.y + b.h - f * 3, H = Math.min(b.h - f * 3.4, V ? 950 : 800), w = (H * 600) / 1500, xs = s.map((_, i) => b.x + (b.w * (i + 0.5)) / n);
-    chao(k, b.x, b.x + b.w, y, k.at + 0.2); const g = el("g", {}, k.p.svg), pos = el("g", {}, g), fig = figura(k, pos, o.variante, -w / 2, -H * 0.985, w, { cor: o.cor, inteiro: true }), ini = Math.max(0.8, b.fim - k.at), passo = Math.max(1.1, (k.dur - ini - 0.9) / n), anda = Math.min(passo * 0.72, 1.6), x0 = b.x + w * 0.2;
+    chao(k, b.x, b.x + b.w, y, k.at + 0.2); const g = el("g", {}, k.p.svg), pos = el("g", {}, g), fig = figura(k, pos, o.variante, -w / 2, -H * 0.985, w, { cor: o.cor, traje: o.traje, inteiro: true }), ini = Math.max(0.8, b.fim - k.at), passo = Math.max(1.1, (k.dur - ini - 0.9) / n), anda = Math.min(passo * 0.72, 1.6), x0 = b.x + w * 0.2;
     aparecer(k.tl, g, k.at + ini - 0.3, 0.3); const X = (t) => { const i = Math.floor(t / passo); if (t < 0) return x0; if (i >= n) return xs[n - 1]; return mistura(i ? xs[i - 1] : x0, xs[i], trecho(t - i * passo, 0, anda, (z) => z * z * (3 - 2 * z))); };
     quadro(k.tl, k.at, k.dur, (t) => { const u = t - ini, x = X(u), i = Math.floor(u / passo), l = u - i * passo, m = u >= 0 && i < n ? limitar(Math.min(l / 0.2, (anda - l) / 0.25), 0, 1) : 0, fimT = u - passo * (n - 1) - anda, sobe = m * Math.abs(sen(t * 9)) * H * 0.008; pos.setAttribute("transform", `translate(${n1(x)} ${n1(y - sobe)})`); fig.posar(fimT > 0 ? pose("comemorar", fimT + 0.5, "orgulho", 1) : { vida: t + 0.01, expressao: "orgulho", antes: "neutro", k: 0.6, anda: m > 0.05 ? t * 9 : undefined, olhar: [0.8 * m, 0] }); });
     let fim = b.fim; s.forEach((r, i) => { const h = el("g", {}, k.p.svg), t = k.at + ini + i * passo + anda * 0.85; el("circle", { cx: xs[i], cy: y, r: 13, fill: k.C.escolha, stroke: k.C.fundo, "stroke-width": 5 }, h); txt(h, xs[i], y + f * 1.9, r, { f, a: "middle", p: 600 }); fim = M.assentar(k.tl, h, t); }); return fim;

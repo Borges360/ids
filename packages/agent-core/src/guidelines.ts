@@ -27,22 +27,50 @@ export const GUIDELINES: Guideline[] = [
   },
   {
     id: "principles",
-    title: "Cinco leis visuais",
+    title: "Oito leis",
     sourceSection: "Identidade, linguagem visual e personalidade",
     body: "INTEIRO não tenta resolver tensão eliminando um dos lados. Ele cria estrutura suficiente para que os dois existam.",
     rules: [
       "A estrutura deve ser silenciosa.",
-      "A personalidade deve aparecer em pontos de decisão — não em gradients, glow, glassmorphism ou vinte microinterações.",
+      "A personalidade deve aparecer em pontos de decisão e de cuidado — não em gradients, glow, glassmorphism ou vinte microinterações.",
       "Densidade é permitida; desordem não.",
       "A assimetria só existe quando comunica tensão.",
-      "O sistema nunca deve performar inteligência."
+      "O sistema nunca deve performar inteligência.",
+      "O mecanismo pode ser aberto: um número calculado ou uma conclusão do sistema pode mostrar de onde veio.",
+      "A emoção acompanha o fato: a reação vem depois dele e na mesma medida.",
+      "O humor alivia, nunca diminui: leve, raro e fora de erro, exclusão, dinheiro e espera."
     ],
     avoid: [
+      "Tratar um traço de ilustração como identidade do INTEIRO, ou exigir ilustração de um projeto.",
       "Frases rebuscadas só para parecer profundo.",
       "Terminal fake.",
       "Hexadecimal como decoração.",
       "Jargão técnico onde uma palavra simples serve."
     ]
+  },
+  {
+    id: "manifesto",
+    title: "Manifesto",
+    sourceSection: "Identidade / manifesto",
+    body: "Inteiro não é quem resolveu os próprios conflitos. É quem construiu um lugar onde eles conseguem conviver. Defendo o que acredito e deixo a porta aberta para mudar. Vou fundo, e volto para explicar. Construo para usar, não para me esconder na obra. Erro, conserto e sigo. E sei a hora de parar.",
+    rules: [],
+    avoid: []
+  },
+  {
+    id: "practices",
+    title: "Práticas sugeridas",
+    sourceSection: "Catálogo / práticas",
+    body: "Ideias que combinam com a identidade. São sugestões: cada produto decide se e como usa.",
+    rules: [
+      "Dizer sem culpar (Autenticidade × Vínculo): Diga a verdade e o próximo passo, sem apontar a pessoa: “O arquivo passa de 10 MB. Envie um menor.”, e não “Você enviou um arquivo inválido”.",
+      "Mostrar a revisão (Convicção × Revisão): Diga o que mudou uma conclusão e o que falta saber. Veja Reading.",
+      "Oferecer outra saída (Autonomia × Amparo): Quando a falha se repete, diga o que houve com o texto da pessoa. Veja Failure.",
+      "Dizer que acabou (Excelência × Presença): Quando não há mais nada a fazer, diga isso e pare: “Tudo revisado às 14:10. Nada espera você.” Sem sugerir outra tarefa.",
+      "Deixar desfazer (Justiça × Graça): Quando a ação tem volta, faça e ofereça desfazer, em vez de pedir confirmação. Quando não tem, confirme antes.",
+      "Abrir o mecanismo (Profundidade × Clareza): Deixe a conta de um número a um clique. Veja Mechanism.",
+      "Partir de um uso real (Construir × Praticar): Antes de criar um componente, mostre a tela de um produto que precisa dele. Depois, use-o nela."
+    ],
+    avoid: []
   },
   {
     id: "seam",

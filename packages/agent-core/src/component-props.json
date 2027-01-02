@@ -36,6 +36,11 @@
       "name": "loading",
       "required": false,
       "type": "boolean | undefined"
+    },
+    {
+      "name": "flush",
+      "required": false,
+      "type": "boolean | undefined"
     }
   ],
   "IconButton": [
@@ -51,6 +56,11 @@
     },
     {
       "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "flush",
       "required": false,
       "type": "boolean | undefined"
     },
@@ -75,6 +85,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "Textarea": [
@@ -153,6 +168,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "DatePicker": [
@@ -170,6 +190,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "TimePicker": [
@@ -187,6 +212,11 @@
       "name": "helpText",
       "required": false,
       "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
     }
   ],
   "Checkbox": [
@@ -211,6 +241,40 @@
     }
   ],
   "Form": [],
+  "FormSection": [
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "children",
+      "required": true,
+      "type": "ReactNode"
+    }
+  ],
+  "FormFooter": [
+    {
+      "name": "dirty",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "dirtyLabel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "children",
+      "required": true,
+      "type": "ReactNode"
+    }
+  ],
   "Card": [
     {
       "name": "title",
@@ -226,6 +290,43 @@
       "name": "image",
       "required": false,
       "type": "{ src: string; alt: string; } | undefined"
+    }
+  ],
+  "Kpi": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "required": true,
+      "type": "ReactNode"
+    },
+    {
+      "name": "total",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "detail",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "emphasis",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "mechanism",
+      "required": false,
+      "type": "{ rows: MechanismRow[]; total?: MechanismRow | undefined; label?: string | undefined; note?: string | undefined; defaultOpen?: boolean | undefined; } | undefined"
     }
   ],
   "CardHeader": [
@@ -567,6 +668,56 @@
       "name": "paginationLabels",
       "required": false,
       "type": "{ label?: string | undefined; previousLabel?: string | undefined; nextLabel?: string | undefined; } | undefined"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "toolbar",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "selection",
+      "required": false,
+      "type": "{ selected: string[]; onChange: (keys: string[]) => void; } | undefined"
+    },
+    {
+      "name": "bulkActions",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "\"loading\" | \"ready\" | \"failed\" | undefined"
+    },
+    {
+      "name": "failureCause",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onRetry",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ selectAll: string; bulkActions: string; selectRow: (name: string) => string; selected: (n: number) => ReactNode; clearSelection: string; noMatch: (query: string) => string; clearSearch: string; loading: string; failed: string; retry: string; }> | undefined"
     }
   ],
   "List": [
@@ -597,6 +748,11 @@
       "name": "label",
       "required": true,
       "type": "string"
+    },
+    {
+      "name": "severity",
+      "required": false,
+      "type": "\"danger\" | \"warning\" | undefined"
     }
   ],
   "Spinner": [
@@ -776,6 +932,123 @@
       "type": "string | undefined"
     }
   ],
+  "Mechanism": [
+    {
+      "name": "rows",
+      "required": true,
+      "type": "MechanismRow[]"
+    },
+    {
+      "name": "total",
+      "required": false,
+      "type": "MechanismRow | undefined"
+    },
+    {
+      "name": "label",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "required": false,
+      "type": "boolean | undefined"
+    }
+  ],
+  "confidenceFrom": [],
+  "Reading": [
+    {
+      "name": "conclusion",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "sources",
+      "required": true,
+      "type": "{ agree: number; total: number; }"
+    },
+    {
+      "name": "level",
+      "required": false,
+      "type": "Confidence | undefined"
+    },
+    {
+      "name": "previous",
+      "required": false,
+      "type": "{ conclusion: string; changed: string; } | undefined"
+    },
+    {
+      "name": "unknown",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "actions",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "onDisagree",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "(Partial<Record<\"previous\" | \"changed\" | \"unknown\" | \"disagree\", string>> & { confidence?: ((level: Confidence, agree: number, total: number) => string) | undefined; }) | undefined"
+    }
+  ],
+  "Failure": [
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "cause",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "attempts",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "name": "draft",
+      "required": false,
+      "type": "\"saved\" | \"unsaved\" | undefined"
+    },
+    {
+      "name": "onRetry",
+      "required": true,
+      "type": "() => void"
+    },
+    {
+      "name": "retrying",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "onExport",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ retry: string; export: string; attempts: (n: number) => string; saved: string; unsaved: string; support: string; }> | undefined"
+    }
+  ],
   "PageTemplate": [
     {
       "name": "title",
@@ -820,23 +1093,6 @@
       "type": "ReactNode"
     }
   ],
-  "LoginTemplate": [
-    {
-      "name": "onSubmit",
-      "required": true,
-      "type": "(credentials: { email: string; password: string; }) => Promise<void>"
-    },
-    {
-      "name": "title",
-      "required": false,
-      "type": "string | undefined"
-    },
-    {
-      "name": "error",
-      "required": false,
-      "type": "string | undefined"
-    }
-  ],
   "DashboardTemplate": [
     {
       "name": "title",
@@ -846,12 +1102,27 @@
     {
       "name": "metrics",
       "required": true,
-      "type": "{ label: string; value: string; }[]"
+      "type": "{ label: string; value: string; mechanism?: MechanismRow[] | undefined; }[]"
     },
     {
       "name": "data",
       "required": true,
       "type": "ChartPoint[]"
+    },
+    {
+      "name": "mechanismLabel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "chartTitle",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "chartLabels",
+      "required": false,
+      "type": "{ series: string; value: string; data: string; table?: string | undefined; } | undefined"
     }
   ],
   "MasterDetailTemplate": [
@@ -927,6 +1198,492 @@
       "name": "rows",
       "required": true,
       "type": "{ id: string; name: string; status: string; }[]"
+    }
+  ],
+  "PasswordField": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "helpText",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "autoComplete",
+      "required": true,
+      "type": "\"current-password\" | \"new-password\""
+    },
+    {
+      "name": "requirements",
+      "required": false,
+      "type": "PasswordRequirement[] | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ reveal: string; hide: string; revealName: string; hideName: string; met: string; unmet: string; }> | undefined"
+    }
+  ],
+  "CodeField": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "helpText",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "trailing",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "length",
+      "required": false,
+      "type": "number | undefined"
+    }
+  ],
+  "AccessFrame": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "step",
+      "required": false,
+      "type": "string | boolean | undefined"
+    },
+    {
+      "name": "pending",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "children",
+      "required": false,
+      "type": "ReactNode"
+    }
+  ],
+  "LoginTemplate": [
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { email: string; password: string; remember: boolean; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "defaultEmail",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "forgotHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "signupHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "remember",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "providers",
+      "required": false,
+      "type": "{ id: string; label: string; icon?: ReactNode; onSelect: () => void; }[] | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<LoginLabels> | undefined"
+    },
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    }
+  ],
+  "SignupTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "minLength",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "checkLeak",
+      "required": false,
+      "type": "((password: string) => Promise<boolean>) | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { email: string; password: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loginHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<SignupLabels> | undefined"
+    }
+  ],
+  "NewPasswordTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "minLength",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "checkLeak",
+      "required": false,
+      "type": "((password: string) => Promise<boolean>) | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { password: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loginHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "done",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<NewPasswordLabels> | undefined"
+    }
+  ],
+  "ForgotPasswordTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { email: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "loginHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "sentTo",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "resendAfter",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ForgotPasswordLabels> | undefined"
+    }
+  ],
+  "VerifyCodeTemplate": [
+    {
+      "name": "brand",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "aside",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "failure",
+      "required": false,
+      "type": "LoginFailure | undefined"
+    },
+    {
+      "name": "retryAt",
+      "required": false,
+      "type": "Date | undefined"
+    },
+    {
+      "name": "supportCode",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "required": true,
+      "type": "(data: { code: string; }) => Promise<void>"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "length",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "onResend",
+      "required": false,
+      "type": "(() => Promise<void>) | undefined"
+    },
+    {
+      "name": "resendAfter",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<VerifyCodeLabels> | undefined"
     }
   ],
   "DotChart": [
@@ -1200,6 +1957,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "groups",
       "required": false,
       "type": "ChartGroup[] | undefined"
@@ -1243,11 +2005,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "ScatterChart": [
@@ -1322,6 +2079,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1345,14 +2107,24 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "LineChart": [
+    {
+      "name": "forecastFrom",
+      "required": false,
+      "type": "string | number | undefined"
+    },
+    {
+      "name": "nowLabel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "step",
+      "required": false,
+      "type": "boolean | undefined"
+    },
     {
       "name": "series",
       "required": true,
@@ -1583,6 +2355,11 @@
       "type": "boolean | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1601,11 +2378,6 @@
       "name": "domain",
       "required": false,
       "type": "Domain | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "ChanceBars": [
@@ -1655,6 +2427,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1678,11 +2455,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "IntervalChart": [
@@ -1737,6 +2509,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1765,11 +2542,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "MatrixChart": [
@@ -1829,6 +2601,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1852,11 +2629,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "SampleProgress": [
@@ -1906,6 +2678,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -1929,11 +2706,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ],
   "StageChart": [
@@ -1983,6 +2755,11 @@
       "type": "string | undefined"
     },
     {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<ChartLabels> | undefined"
+    },
+    {
       "name": "description",
       "required": true,
       "type": "string"
@@ -2011,11 +2788,6 @@
       "name": "tableOpen",
       "required": false,
       "type": "boolean | undefined"
-    },
-    {
-      "name": "labels",
-      "required": false,
-      "type": "Partial<ChartLabels> | undefined"
     }
   ]
 }

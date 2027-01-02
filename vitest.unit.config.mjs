@@ -14,6 +14,7 @@ export default defineConfig({
       "tests/library.test.ts",
       "tests/lint.test.ts",
       "tests/react.test.ts",
+      "tests/identity.test.ts",
       "tests/skills.test.ts",
       "tests/p0/cost-accounting.test.ts",
       "tests/p0/contracts.test.ts",

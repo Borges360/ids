@@ -98,9 +98,9 @@ export const nav = [
       { id: "motion/overview", label: "Visão geral" },
       { id: "motion/language", label: "Linguagem" },
       { id: "motion/typography", label: "Tipografia cinética" },
-      { id: "motion/style", label: "Estilo de vídeo" },
       { id: "motion/transitions", label: "Transições" },
       { id: "motion/graphics", label: "Elementos gráficos" },
+      { id: "motion/characters", label: "Personagens" },
       { id: "motion/scene", label: "Catálogo de cena" },
       { id: "motion/production", label: "Produção e entrega" }
     ]

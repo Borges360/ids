@@ -70,6 +70,12 @@ export const examples = {
       <I.IconButton label={t("Indisponível", "Unavailable")} disabled>×</I.IconButton>
     </div>
   ),
+  PasswordField: ({ t }) => (
+    <I.PasswordField label={t("Nova senha", "New password")} autoComplete="new-password"
+      labels={{ reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password"), met: t("atendido", "met"), unmet: t("falta", "missing") }}
+      requirements={[{ label: t("Pelo menos 12 caracteres", "At least 12 characters"), met: false }]} />
+  ),
+  CodeField: ({ t }) => <I.CodeField label={t("Código", "Code")} />,
   TextField: ({ t }) => (
     <div className="in-stack">
       <I.TextField label={t("Nome", "Name")} helpText={t("Como aparece no projeto.", "As shown in the project.")} />
@@ -114,6 +120,25 @@ export const examples = {
         <I.TextField label={t("Nome", "Name")} required />
         <I.Button type="submit">{t("Salvar", "Save")}</I.Button>
         {saved && <I.Alert severity="success" title={t("Alterações salvas", "Changes saved")} />}
+      </I.Form>
+    );
+  },
+  FormSection: ({ t }) => (
+    <I.Form onSubmit={(event) => event.preventDefault()}>
+      <I.FormSection title={t("Cobrança", "Billing")} description={t("Aparece na fatura.", "Shown on the invoice.")}>
+        <I.TextField label={t("Valor (R$)", "Amount (R$)")} defaultValue="0,00" error={t("Informe um valor maior que zero.", "Enter an amount above zero.")} />
+        <I.TextField label={t("Vencimento", "Due date")} defaultValue="15/01/2027" />
+      </I.FormSection>
+    </I.Form>
+  ),
+  FormFooter: ({ t }) => {
+    const [dirty, setDirty] = useState(true);
+    return (
+      <I.Form onSubmit={(event) => { event.preventDefault(); setDirty(false); }}>
+        <I.TextField label={t("Nome", "Name")} defaultValue="Aurora" onChange={() => setDirty(true)} />
+        <I.FormFooter dirty={dirty} dirtyLabel={t("Alterações não salvas", "Unsaved changes")}>
+          <I.Button type="submit">{t("Salvar", "Save")}</I.Button>
+        </I.FormFooter>
       </I.Form>
     );
   },
@@ -246,8 +271,18 @@ export const examples = {
     const [page, setPage] = useState(1);
     return <I.Pagination page={page} pageCount={4} onPageChange={setPage} />;
   },
-  DataTable: ({ t }) => (
-    <I.DataTable caption={t("Projetos", "Projects")} rowKey="id"
+  DataTable: ({ t }) => {
+    const [selected, setSelected] = useState(["2"]);
+    return (
+    <I.DataTable caption={t("Projetos", "Projects")} title={t("Projetos", "Projects")} rowKey="id"
+      searchLabel={t("Buscar", "Search")} emptyMessage={t("Nenhum resultado", "No results")}
+      selection={{ selected, onChange: setSelected }}
+      bulkActions={<I.Button variant="secondary">{t("Arquivar", "Archive")}</I.Button>}
+      footer={<><span>{t("Total", "Total")}</span><span>43</span></>}
+      labels={t({}, {
+        selectAll: "Select all on this page", selectRow: (name) => `Select ${name}`, bulkActions: "Actions for the selection",
+        selected: (n) => <strong>{n} selected</strong>, clearSelection: "Clear", noMatch: (q) => `Nothing for “${q}”`, clearSearch: "Clear search",
+      })}
       rows={[
         { id: "1", name: "Inteiro", owner: "Ana", items: 12 },
         { id: "2", name: "Aurora", owner: "Rui", items: 4 },
@@ -258,7 +293,8 @@ export const examples = {
         { key: "owner", label: t("Responsável", "Owner") },
         { key: "items", label: t("Itens", "Items") },
       ]} />
-  ),
+    );
+  },
   Chart: ({ t }) => (
     <I.Chart title={t("Entregas", "Deliveries")} kind="bar" data={[
       { label: t("Outubro", "October"), value: 12 },
@@ -275,12 +311,101 @@ export const examples = {
       { href: "#exemplo-10", label: t("Projetos", "Projects") },
     ]}><p>{t("Conteúdo da área de trabalho.", "Workspace content.")}</p></I.AppShell>
   ),
-  LoginTemplate: ({ t }) => <I.LoginTemplate title={t("Entrar", "Sign in")} onSubmit={async () => {}} />,
+  LoginTemplate: ({ t }) => (
+    <I.LoginTemplate title={t("Entrar", "Sign in")} brand="Inteiro" description={t("Use sua conta.", "Use your account.")} remember forgotHref="#exemplo-login" onSubmit={async () => {}}
+      labels={{ email: t("E-mail", "Email"), password: t("Senha", "Password"), remember: t("Manter conectado", "Keep me signed in"), forgot: t("Esqueci a senha", "Forgot password"), pending: t("Entrando…", "Signing in…"), passwordField: { reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password") } }} />
+  ),
+  SignupTemplate: ({ t }) => (
+    <I.SignupTemplate title={t("Criar conta", "Create account")} brand="Inteiro" onSubmit={async () => {}}
+      labels={{ email: t("E-mail", "Email"), password: t("Crie uma senha", "Create a password"), submit: t("Criar conta", "Create account"), pending: t("Criando…", "Creating…"), unmet: t("A senha ainda não atende aos requisitos.", "The password does not meet the requirements yet."), length: (n) => t(`Pelo menos ${n} caracteres`, `At least ${n} characters`), passwordField: { reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password"), met: t("atendido", "met"), unmet: t("falta", "missing") } }} />
+  ),
+  ForgotPasswordTemplate: ({ t }) => (
+    <I.ForgotPasswordTemplate title={t("Esqueci a senha", "Forgot password")} description={t("Enviaremos um link para criar outra.", "We will send a link to create a new one.")} brand="Inteiro" loginHref="#exemplo-login" onSubmit={async () => {}}
+      labels={{ email: t("E-mail", "Email"), submit: t("Enviar link", "Send link"), pending: t("Enviando…", "Sending…"), back: t("Voltar para entrar", "Back to sign in"), sentTitle: t("Confira seu e-mail", "Check your email"), sentText: (email) => t(`Se houver uma conta com ${email}, o link chega em alguns minutos.`, `If there is an account for ${email}, the link arrives in a few minutes.`), resend: t("Enviar de novo", "Send again"), resendIn: (time) => t(`Enviar de novo em ${time}`, `Send again in ${time}`), other: t("Usar outro e-mail", "Use another email") }} />
+  ),
+  NewPasswordTemplate: ({ t }) => (
+    <I.NewPasswordTemplate title={t("Criar nova senha", "Create new password")} description={t("As outras sessões serão encerradas.", "Other sessions will be signed out.")} brand="Inteiro" onSubmit={async () => {}}
+      labels={{ password: t("Nova senha", "New password"), submit: t("Salvar senha", "Save password"), pending: t("Salvando…", "Saving…"), unmet: t("A senha ainda não atende aos requisitos.", "The password does not meet the requirements yet."), length: (n) => t(`Pelo menos ${n} caracteres`, `At least ${n} characters`), doneTitle: t("Senha alterada", "Password changed"), doneText: t("Entre com a nova senha para continuar.", "Sign in with the new password to continue."), passwordField: { reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password"), met: t("atendido", "met"), unmet: t("falta", "missing") } }} />
+  ),
+  VerifyCodeTemplate: ({ t }) => (
+    <I.VerifyCodeTemplate title={t("Digite o código", "Enter the code")} description={t("Enviamos seis números para o seu e-mail.", "We sent six digits to your email.")} brand="Inteiro" onSubmit={async () => {}} onResend={async () => {}}
+      labels={{ code: t("Código", "Code"), submit: t("Confirmar", "Confirm"), pending: t("Confirmando…", "Confirming…"), resend: t("Enviar outro código", "Send another code"), resendIn: (time) => t(`Enviar outro código em ${time}`, `Send another code in ${time}`) }} />
+  ),
+  AccessFrame: ({ t }) => (
+    <I.AccessFrame brand="Inteiro" title={t("Aceitar convite", "Accept invitation")} description={t("Você foi convidado para o projeto Portal.", "You were invited to the Portal project.")}><I.Button>{t("Aceitar", "Accept")}</I.Button></I.AccessFrame>
+  ),
   DashboardTemplate: ({ t }) => (
-    <I.DashboardTemplate title={t("Operação", "Operations")}
-      metrics={[{ label: t("Entregas", "Deliveries"), value: "12" }, { label: t("Falhas", "Failures"), value: "0" }]}
+    <I.DashboardTemplate title={t("Operação", "Operations")} mechanismLabel={t("Como foi calculado", "How it was calculated")} chartTitle={t("Evolução", "Trend")}
+      chartLabels={{ series: t("Série", "Series"), value: t("Valor", "Value"), data: t("dados", "data"), table: t("Ver os números", "See the numbers") }}
+      metrics={[
+        { label: t("Latência p95", "p95 latency"), value: "18 ms", mechanism: [
+          { label: t("Comparado com", "Compared with"), value: t("20,5 ms nas 24h anteriores", "20.5 ms in the previous 24h") },
+          { label: t("Fonte", "Source"), value: t("Prometheus, a cada 1 min", "Prometheus, every 1 min") },
+        ] },
+        { label: t("Fila", "Queue"), value: "0" },
+      ]}
       data={[{ label: t("Ontem", "Yesterday"), value: 8 }, { label: t("Hoje", "Today"), value: 12 }]} />
   ),
+  Kpi: ({ t }) => (
+    <I.Kpi emphasis label={t("Saldo previsto para 31/01", "Expected balance on Jan 31")} value={t("R$ 2.140,00", "R$ 2,140.00")}
+      detail={<I.Badge severity="success">{t("R$ 640,00 acima de dezembro", "R$ 640.00 above December")}</I.Badge>}
+      mechanism={{
+        label: t("Como foi calculado", "How it was calculated"),
+        rows: [
+          { label: t("Saldo de hoje", "Balance today"), value: t("R$ 5.340,00", "R$ 5,340.00") },
+          { label: t("Contas a pagar", "Bills due"), value: t("− R$ 3.200,00", "− R$ 3,200.00") },
+        ],
+      }} />
+  ),
+  Mechanism: ({ t }) => (
+    <div className="in-kpi">
+      <span className="in-kpi__label">{t("Saldo previsto para 31/01", "Expected balance on Jan 31")}</span>
+      <p className="in-kpi__value">{t("R$ 2.140,00", "R$ 2,140.00")}</p>
+      <I.Mechanism label={t("Como foi calculado", "How it was calculated")}
+        rows={[
+          { label: t("Saldo de hoje", "Balance today"), value: t("R$ 5.340,00", "R$ 5,340.00") },
+          { label: t("Contas a pagar até 31/01", "Bills due by Jan 31"), value: t("− R$ 2.740,00", "− R$ 2,740.00") },
+          { label: t("Mercado e transporte previstos", "Expected groceries and transport"), value: t("− R$ 460,00", "− R$ 460.00") },
+        ]}
+        total={{ label: t("Saldo previsto", "Expected balance"), value: t("R$ 2.140,00", "R$ 2,140.00") }}
+        note={t("Só entram contas já cadastradas.", "Only bills already registered are included.")} />
+    </div>
+  ),
+  Reading: ({ t }) => (
+    <I.Reading conclusion={t("A causa provável é o último deploy.", "The likely cause is the last deploy.")}
+      sources={{ agree: 2, total: 3 }}
+      previous={{ conclusion: t("A suspeita era a rede", "The network was the suspect"), changed: t("Chegou o log do deploy", "The deploy log arrived") }}
+      unknown={t("Se o banco ficou lento", "Whether the database slowed down")}
+      actions={<I.Button variant="secondary">{t("Ver as fontes", "See the sources")}</I.Button>}
+      onDisagree={() => {}}
+      labels={t({}, {
+        previous: "Before", changed: "What changed", unknown: "Still unknown", disagree: "Disagree",
+        confidence: (level, agree, total) => `${{ low: "Low", medium: "Medium", high: "High" }[level]} confidence: ${agree} of ${total} ${total === 1 ? "source" : "sources"}`,
+      })} />
+  ),
+  // Prática sugerida, não componente: aparece só na página de princípios.
+  Undo: ({ t }) => {
+    const [archived, setArchived] = useState(true);
+    return (
+      <I.Alert severity={archived ? "success" : "info"} title={archived ? t("Rascunho arquivado.", "Draft archived.") : t("O rascunho voltou para a lista.", "The draft is back in the list.")}>
+        <I.Button variant="secondary" onClick={() => setArchived(!archived)}>{archived ? t("Desfazer", "Undo") : t("Arquivar", "Archive")}</I.Button>
+      </I.Alert>
+    );
+  },
+  Failure: ({ t }) => {
+    const [attempts, setAttempts] = useState(1);
+    return (
+      <I.Failure title={t("Não foi possível salvar.", "Could not save.")}
+        cause={t("A conexão foi interrompida antes da confirmação.", "The connection was interrupted before confirmation.")}
+        attempts={attempts} draft="saved" supportCode="SV-1043"
+        onRetry={() => setAttempts(attempts + 1)} onExport={() => {}}
+        labels={t({}, {
+          retry: "Try again", export: "Download a copy", attempts: (n) => `${n} attempts so far.`,
+          saved: "Your text is saved in this browser.", unsaved: "Your text is not saved yet. Do not close this page.",
+          support: "If it continues, give this code to support:",
+        })} />
+    );
+  },
   MasterDetailTemplate: ({ t }) => (
     <I.MasterDetailTemplate title={t("Projetos", "Projects")} list={<I.List items={["Inteiro", "Aurora"]} />}
       detail={<I.Card title="Inteiro">{t("Detalhes do item escolhido.", "Details of the selected item.")}</I.Card>} />

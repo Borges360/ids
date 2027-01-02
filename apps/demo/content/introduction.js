@@ -15,9 +15,14 @@ export const introductionPages = [
         html: `
           <blockquote class="manifesto in-voice-signal">Não eliminar a tensão. Dar forma a ela.</blockquote>
           <p>INTEIRO não é uma personalidade artificialmente perfeita, nem uma marca que precisa parecer profunda. É a infraestrutura visual de alguém que pensa de modo estruturado, questiona premissas e reconhece conflito sem dissolver a estrutura.</p>
-          <p>O repositório transforma o documento mestre em artefatos instaláveis: tokens DTCG 2025.10, CSS, CLI, API para agentes, MCP e recipes. O IDS está na versão <span class="in-voice-machine">1.2.0</span>; o catálogo de tokens passa a <span class="in-voice-machine">1.1.0</span>. Os pacotes são instalados pelo monorepo ou por tarball local.</p>
+          <p>O repositório transforma o documento mestre em artefatos instaláveis: tokens DTCG 2025.10, CSS, CLI, API para agentes, MCP e recipes. Os pacotes são instalados pelo monorepo ou por tarball local.</p>
           ${reflection("<p>Inteiro não é não ter partes em conflito. É conseguir fazê-las pertencer ao mesmo sistema.</p>")}
         `
+      },
+      {
+        id: "manifesto",
+        title: "Manifesto",
+        html: `${reflection("<p>Inteiro não é quem resolveu os próprios conflitos. É quem construiu um lugar onde eles conseguem conviver. Defendo o que acredito e deixo a porta aberta para mudar. Vou fundo, e volto para explicar. Construo para usar, não para me esconder na obra. Erro, conserto e sigo. E sei a hora de parar.</p>")}`
       },
       {
         id: "por-que",
@@ -39,8 +44,8 @@ export const introductionPages = [
         title: "Para quem",
         html: `
           <p>Para quem implementa interfaces desta identidade: desenvolvedores, designers e agentes de IA que precisam decidir sem descaracterizar o sistema.</p>
-          <p>Não é um kit de marketing, um dashboard administrativo nem uma biblioteca React completa. O produto declarável hoje é um contrato: tokens, CSS e recipes em <span class="in-voice-machine">@inteiro/agent-core</span>.</p>
-          ${commitNote("<p>Use INTEIRO quando a interface precisa distinguir escolha, compromisso com o mundo e interpretação. Não use quando o produto pede outra personalidade, outro idioma visual ou uma suíte de componentes que este repositório ainda não implementa.</p>")}
+          <p>Não é um kit de marketing, nem um dashboard administrativo pronto. É um catálogo de tokens, CSS, componentes React, templates, peças de vídeo e práticas, que cada produto usa como precisar.</p>
+          ${commitNote("<p>Use INTEIRO quando a interface precisa distinguir escolha, compromisso com o mundo e interpretação. Não use quando o produto pede outra personalidade, outro idioma visual ou componentes que o catálogo não tem.</p>")}
         `
       },
       {
@@ -50,9 +55,8 @@ export const introductionPages = [
           <ul>
             <li>Não há pacote npm público. A instalação é local ou por tarball.</li>
             <li>A biblioteca React inclui Button, TextField, Dialog, tabelas, gráficos e templates. Consulte a Biblioteca React e o Storybook.</li>
-            <li>Classes CSS publicadas: botão, campo, card, badge, vozes e agrupamentos.</li>
-            <li>Dialog, tabela, navegação, empty state e loading são recipes — especificação com passos, sem classe <span class="in-voice-machine">.in-*</span> própria.</li>
-            <li>IconButton, Textarea, Select, Checkbox, Radio, Switch, Tabs, Toast, Tooltip, Popover, Drawer, Pagination e similares não existem no catálogo. Não devem ser inventados como se já fizessem parte do sistema.</li>
+            <li>As classes CSS e os componentes React seguem o mesmo contrato. A lista atual está na <a href="#/components/library">Biblioteca React</a>.</li>
+            <li>Componente que não está no catálogo não deve ser apresentado como parte do sistema.</li>
           </ul>
           <p>O mapa completo está no <a href="#/components/catalog">catálogo</a>.</p>
         `
@@ -84,14 +88,14 @@ export const introductionPages = [
   page({
     id: "introduction/principles",
     title: "Princípios",
-    lede: "Cinco leis aprovadas no documento mestre. Cada uma com consequência, exemplo e contraexemplo. As tensões do brief de documentação estão registradas como leitura proposta, não como substituição.",
+    lede: "Oito leis, sete tensões e uma prática sugerida para cada tensão. Cada lei tem consequência, exemplo e contraexemplo.",
     keywords: ["princípios", "leis", "tensão", "costura", "densidade", "assimetría"],
     status: "misto",
     source: "deep-research-report.md · docs/BRAND.md",
     sections: [
       {
         id: "leis",
-        title: "As cinco leis",
+        title: "As oito leis",
         html: `
           <p>O princípio central aprovado: INTEIRO não resolve tensão eliminando um dos lados. Cria estrutura suficiente para que os dois existam.</p>
           <article class="principle">
@@ -104,9 +108,9 @@ export const introductionPages = [
             )}
           </article>
           <article class="principle">
-            <h3 id="pontos-de-decisao">A personalidade aparece em pontos de decisão</h3>
+            <h3 id="pontos-de-decisao">A personalidade aparece em pontos de decisão e de cuidado</h3>
             <p><strong>Definição.</strong> Violeta e laranja marcam escolha e compromisso. O resto permanece neutro.</p>
-            <p><strong>Consequência.</strong> Um primary por contexto. Commit só quando a ação sai para o mundo.</p>
+            <p><strong>Consequência.</strong> Um primary por contexto. Commit só quando a ação sai para o mundo. No erro e na dúvida, o cuidado aparece no texto e na saída oferecida, não em mais cor.</p>
             ${doDont(
               "<p><button class=\"in-button in-button--primary\" type=\"button\">Salvar rascunho</button> <button class=\"in-button in-button--commit\" type=\"button\">Publicar</button></p>",
               "<p>Quatro botões violet, ou um gráfico inteiro laranja “porque é a marca”.</p>"
@@ -139,26 +143,80 @@ export const introductionPages = [
               "<p>Oops! Algo deu errado.</p>"
             )}
           </article>
+          <article class="principle">
+            <h3 id="mecanismo-aberto">O mecanismo pode ser aberto</h3>
+            <p><strong>Definição.</strong> Um número calculado ou uma conclusão do sistema pode mostrar de onde veio.</p>
+            <p><strong>Consequência.</strong> O valor vem primeiro. A conta fica a um clique e só aparece quando o dado existe.</p>
+            ${doDont(
+              "<p>“18 ms”, com “Como foi calculado” logo abaixo.</p>",
+              "<p>“Calculado por IA”, sem dizer com quais dados.</p>"
+            )}
+          </article>
+          <article class="principle">
+            <h3 id="emocao-e-fato">A emoção acompanha o fato</h3>
+            <p><strong>Definição.</strong> A reação vem depois do fato e na mesma medida.</p>
+            <p><strong>Consequência.</strong> O sucesso só aparece depois da confirmação. Um detalhe recebe uma linha; um marco pode receber destaque.</p>
+            ${doDont(
+              "<p>“Publicado às 15:10”, depois que o servidor confirma.</p>",
+              "<p>“Tudo certo!” enquanto ainda está publicando.</p>"
+            )}
+          </article>
+          <article class="principle">
+            <h3 id="humor">O humor alivia, nunca diminui</h3>
+            <p><strong>Definição.</strong> O humor é leve, raro e nunca acontece às custas de alguém.</p>
+            <p><strong>Consequência.</strong> Cabe em boas-vindas, estado vazio e peças de expressão. Fica fora de erro, exclusão, dinheiro e espera. A informação continua completa sem a graça.</p>
+            ${doDont(
+              "<p>“Nenhum rascunho ainda. A página em branco está se achando.” e o botão “Criar rascunho”.</p>",
+              "<p>“Ops, você quebrou alguma coisa!”</p>"
+            )}
+          </article>
+        `
+      },
+      {
+        id: "sem-traco-proprio",
+        title: "O INTEIRO não tem um traço próprio",
+        html: `
+          <p>A identidade está no layout, na cor, na tipografia, na Costura e no texto. Nenhum estilo de desenho faz parte dela, e nenhum projeto é obrigado a usar ilustração.</p>
+          <p>Cada projeto escolhe se usa imagem e em que estilo. Os traços do kit de vídeo são opções daquele kit.</p>
+        `
+      },
+      {
+        id: "praticas",
+        title: "Práticas sugeridas",
+        html: `
+          <p>Ideias que combinam com a identidade, uma para cada tensão. São sugestões: cada produto decide se e como usa.</p>
+          <ul>
+            <li><strong>Dizer sem culpar.</strong> Diga a verdade e o próximo passo, sem apontar a pessoa: “O arquivo passa de 10 MB. Envie um menor.”, e não “Você enviou um arquivo inválido”.</li>
+            <li><strong>Mostrar a revisão.</strong> Diga o que mudou uma conclusão e o que falta saber. Veja <a href="#/components/library/reading">Reading</a>.</li>
+            <li><strong>Oferecer outra saída.</strong> Quando a falha se repete, diga o que houve com o texto da pessoa. Veja <a href="#/components/library/failure">Failure</a>.</li>
+            <li><strong>Dizer que acabou.</strong> Quando não há mais nada a fazer, diga isso e pare: “Tudo revisado às 14:10. Nada espera você.” Sem sugerir outra tarefa.</li>
+            <li><strong>Deixar desfazer.</strong> Quando a ação tem volta, faça e ofereça desfazer, em vez de pedir confirmação. Quando não tem, confirme antes.</li>
+            <li><strong>Abrir o mecanismo.</strong> Deixe a conta de um número a um clique. Veja <a href="#/components/library/mechanism">Mechanism</a>.</li>
+            <li><strong>Partir de um uso real.</strong> Antes de criar um componente, mostre a tela de um produto que precisa dele. Depois, use-o nela.</li>
+          </ul>
+          <h3 id="exemplo-desfazer">Exemplo: deixar desfazer</h3>
+          <div class="component-example" data-component-example="Undo"></div>
         `
       },
       {
         id: "tensoes-propostas",
-        title: "Tensões do brief — leitura proposta",
+        title: "As sete tensões",
         html: `
-          <p>Um brief de documentação listou cinco tensões (Autenticidade × Pertencimento, Convicção × Abertura, Controle × Vulnerabilidade, Excelência × Sustentabilidade, Justiça × Pragmatismo) e pediu que orientassem a composição. Elas não substituem as leis do documento mestre. A leitura abaixo é <strong>proposta</strong> e depende de aprovação do Identity Owner.</p>
+          <p>As tensões dizem de quem é esta identidade. Nenhum lado vence: o sistema dá forma aos dois.</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Tensão proposta</th><th>Tradução já suportada pelas leis</th></tr></thead>
+              <thead><tr><th>Tensão</th><th>O que quer dizer</th><th>Prática sugerida</th></tr></thead>
               <tbody>
-                <tr><td>Autenticidade × Pertencimento</td><td>Costura: corte próprio dentro de uma grelha compartilhada.</td></tr>
-                <tr><td>Convicção × Abertura</td><td>Violeta decide; a Costura de reflexão guarda a ressalva.</td></tr>
-                <tr><td>Controle × Vulnerabilidade</td><td>Voz machine para o fato; voz human para a interpretação.</td></tr>
-                <tr><td>Excelência × Sustentabilidade</td><td>Escala fechada de tokens. Sem um efeito novo por tela.</td></tr>
-                <tr><td>Justiça × Pragmatismo</td><td>Princípio com recipe aplicável, não só manifesto.</td></tr>
+                <tr><td>Autenticidade × Vínculo</td><td>Dizer a verdade sem ferir a relação.</td><td>Dizer sem culpar</td></tr>
+                <tr><td>Convicção × Revisão</td><td>Sustentar uma posição e mudar quando o dado muda.</td><td>Mostrar a revisão</td></tr>
+                <tr><td>Autonomia × Amparo</td><td>Conseguir sozinho, sem ficar sozinho.</td><td>Oferecer outra saída</td></tr>
+                <tr><td>Excelência × Presença</td><td>Fazer bem e saber a hora de parar.</td><td>Dizer que acabou</td></tr>
+                <tr><td>Justiça × Graça</td><td>Ter regra e permitir recomeçar.</td><td>Deixar desfazer</td></tr>
+                <tr><td>Profundidade × Clareza</td><td>Ir fundo e voltar para explicar.</td><td>Abrir o mecanismo</td></tr>
+                <tr><td>Construir × Praticar</td><td>Fazer a ferramenta e de fato usá-la.</td><td>Partir de um uso real</td></tr>
               </tbody>
             </table>
           </div>
-          ${reflection("<p>Enquanto essa leitura não for aprovada, exemplos desta documentação demonstram as cinco leis — não uma paleta ou tipografia alternativas.</p>")}
         `
       }
     ]

@@ -28,13 +28,18 @@ A evolução P0 adiciona contratos versionados, 41 padrões portáteis, lint por
 
 Atmosfera: neutro quente sobre dark. Obsidian e Warm Frost. O preto absoluto fica de fora.
 
-## Cinco leis
+## Oito leis
 
 1. **A estrutura é silenciosa.** Grade, alinhamento e escala não chamam atenção para si.
-2. **A personalidade aparece na decisão.** Violeta e laranja marcam escolha e compromisso. O resto permanece neutro.
+2. **A personalidade aparece na decisão e no cuidado.** Violeta e laranja marcam escolha e compromisso. No erro, o cuidado está no texto e na saída oferecida.
 3. **Densidade é permitida. Desordem, não.** `focus` aproxima a informação. Não esconde dado para a tela parecer calma.
 4. **A assimetria comunica tensão.** A Costura entra em reflexão, conflito, mudança de interpretação ou troca de contexto. Em RTL ela continua no início lógico.
 5. **O sistema não performa inteligência.** O texto diz o que aconteceu, por quê se souber, e o que fazer.
+6. **O mecanismo pode ser aberto.** Um número calculado pode mostrar de onde veio.
+7. **A emoção acompanha o fato.** A reação vem depois dele e na mesma medida.
+8. **O humor alivia, nunca diminui.** Leve, raro e fora de erro, exclusão, dinheiro e espera.
+
+O INTEIRO não tem um traço de ilustração próprio, e nenhum projeto é obrigado a usar ilustração.
 
 ## Começar
 
@@ -53,7 +58,7 @@ A demonstração abre em `http://127.0.0.1:4173/`. Temas light e dark, densidade
 
 ### Num projeto
 
-Os quatro tarballs entram no mesmo `npm install`. A dependência cruzada é `1.2.0`.
+Os quatro tarballs entram no mesmo `npm install`. Use os quatro da mesma versão.
 
 ```bash
 mkdir -p artifacts
@@ -65,10 +70,10 @@ npm pack -w @inteiro/design-system --pack-destination artifacts
 
 ```bash
 npm install \
-  ../IDS/artifacts/inteiro-tokens-1.2.0.tgz \
-  ../IDS/artifacts/inteiro-agent-core-1.2.0.tgz \
-  ../IDS/artifacts/inteiro-cli-1.2.0.tgz \
-  ../IDS/artifacts/inteiro-design-system-1.2.0.tgz
+  ../IDS/artifacts/inteiro-tokens-*.tgz \
+  ../IDS/artifacts/inteiro-agent-core-*.tgz \
+  ../IDS/artifacts/inteiro-cli-*.tgz \
+  ../IDS/artifacts/inteiro-design-system-*.tgz
 
 npx inteiro init --yes
 npx inteiro doctor

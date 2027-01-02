@@ -14,7 +14,7 @@
   ],
   "resumo": "Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-12-23",
+  "atualizadaEm": "2027-01-01",
   "ocorrencias": [
     {
       "projeto": "revisor",
@@ -40,6 +40,40 @@
       "importancia": 4,
       "relevancia": 5,
       "provisorio": "public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)"
+    },
+    {
+      "projeto": "reelpost",
+      "rotas": [
+        "/painel/publicacoes/nova",
+        "/painel/publicacoes"
+      ],
+      "usos": 3,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "templates/publicacao-nova.html e publicacao.html; painel.css estiliza ::file-selector-button"
+    },
+    {
+      "projeto": "interview",
+      "rotas": [
+        "/interviews/documents"
+      ],
+      "usos": 2,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "src/app/interviews/documents/documents-form.tsx; src/components/study/study-page-editor.tsx"
+    },
+    {
+      "projeto": "trader",
+      "rotas": [
+        "/ (Dados)"
+      ],
+      "usos": 7,
+      "importancia": 4,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "frontend/src: CoverageFileRepair, DataImports, DataLibrary, ReferenceDataWorkspace, SourceFileImport e TaskMeasurement"
     }
   ],
   "release": null

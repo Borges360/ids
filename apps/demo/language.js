@@ -134,7 +134,7 @@ const itemLabels = Object.freeze({
     "motion/overview": "Overview",
     "motion/language": "Language",
     "motion/typography": "Kinetic typography",
-    "motion/style": "Video style",
+    "motion/characters": "Characters",
     "motion/transitions": "Transitions",
     "motion/graphics": "Graphic elements",
     "motion/scene": "Scene catalog",
@@ -161,9 +161,9 @@ const englishPages = Object.freeze({
     "Kinetic typography",
     "Recursive animates what no other brand font could: the voice moves from machine to rational to human without changing family.",
   ],
-  "motion/style": [
-    "Video style",
-    "Type you can read on a phone, scenery with light, objects with volume and gestures that show what the line says. Every picture on this page comes from the kit itself.",
+  "motion/characters": [
+    "Characters",
+    "Twenty people of different ages, bodies and looks, to give a face to whoever asks, decides or uses. Flat color, no outline: the light cuts each person into two halves.",
   ],
   "motion/transitions": [
     "Transitions",
@@ -211,7 +211,7 @@ const englishPages = Object.freeze({
   ],
   "introduction/principles": [
     "Principles",
-    "Five laws approved in the master document. Each has a consequence, example and counterexample. The documentation brief's tensions are a proposed reading, not a replacement.",
+    "Eight laws, seven tensions and one suggested practice for each tension. Each law has a consequence, example and counterexample.",
   ],
   "start/setup": [
     "Installation and use",
@@ -247,7 +247,7 @@ const englishPages = Object.freeze({
   ],
   "foundations/tokens": [
     "Tokens",
-    "338 tokens in version 1.1.0. Primitive, semantic and component levels. DTCG 2025.10 exchange. CSS prefix --in-.",
+    "338 tokens. Primitive, semantic and component levels. DTCG 2025.10 exchange. CSS prefix --in-.",
   ],
   "foundations/themes": [
     "Themes and density",
@@ -255,27 +255,27 @@ const englishPages = Object.freeze({
   ],
   "components/catalog": [
     "Catalog",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/button": [
     "Button",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/input": [
     "Forms",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/card": [
     "Cards and panels",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/badge": [
     "Badges and identity",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/specified": [
     "Composition and interaction",
-    "Library implemented in @inteiro/react 1.2.0, with shared CSS and a typed API.",
+    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
   ],
   "components/library": [
     "React library",
@@ -291,7 +291,7 @@ const englishPages = Object.freeze({
   ],
   "patterns/feedback": [
     "Feedback, failure and disclosure",
-    "Errors, empty states, waiting and destructive actions have text. The interface does not celebrate or hide consequences.",
+    "Errors, empty states, waiting and destructive actions have text. The interface reacts after the fact and does not hide consequences.",
   ],
   "practice/identity": [
     "Identity in practice",

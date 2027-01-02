@@ -15,7 +15,7 @@ for (const theme of ["dark", "light", "contrast-dark", "contrast-light"])
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
       ).toBe(true);
-      const bounds = await page.locator(".in-grid").evaluate((el) => {
+      const bounds = await page.locator(".in-kpis").evaluate((el) => {
         const rect = el.getBoundingClientRect();
         return Array.from(el.children).every((child) => {
           const box = child.getBoundingClientRect();

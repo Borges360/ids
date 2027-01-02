@@ -14,7 +14,7 @@
   ],
   "resumo": "Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-12-23",
+  "atualizadaEm": "2027-01-01",
   "ocorrencias": [
     {
       "projeto": "revisor",
@@ -72,6 +72,28 @@
       "relevancia": 4,
       "registradaEm": "2026-11-29",
       "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, #main com role=main alternado pelo JS) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
+    },
+    {
+      "projeto": "reelpost",
+      "rotas": [
+        "/painel"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2027-01-01",
+      "provisorio": "templates/base.html (.in-app-shell.casca, .in-app-sidebar.lateral)"
+    },
+    {
+      "projeto": "trader",
+      "rotas": [
+        "/"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2027-01-01",
+      "provisorio": "frontend/src/App.tsx (.app-shell, .sidebar, .sidebar-bottom)"
     }
   ],
   "release": null

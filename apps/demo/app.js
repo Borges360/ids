@@ -258,7 +258,6 @@ function refreshLocaleChrome() {
     const contrastState = contrast && { fg: contrast.querySelector('[name="fg"]').value, bg: contrast.querySelector('[name="bg"]').value };
     const checkedRows = [...article.querySelectorAll('.ex-table input[type="checkbox"]')].map((input) => input.checked);
     const feedback = page.id === "patterns/feedback" ? {
-      retry: Boolean(article.querySelector('[data-retry-status]')?.textContent),
       created: Boolean(article.querySelector('[data-create-env]')?.disabled),
       confirmation: article.querySelector('[data-confirm-status]')?.dataset.result,
       disclosure: Boolean(article.querySelector('details.disclosure')?.open),
@@ -272,6 +271,7 @@ function refreshLocaleChrome() {
     const objetoFields = [...article.querySelectorAll(".obj-filtros input, .obj-filtros select")].map((field) => field.value);
     renderPage(page, group);
     buildToc();
+    focusWideTables();
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindCena(article);
     bindObjetos(article, activeLocale);
@@ -290,7 +290,6 @@ function refreshLocaleChrome() {
     article.querySelectorAll('.ex-table input[type="checkbox"]').forEach((input, index) => { input.checked = checkedRows[index] ?? false; });
     if (feedback) {
       bindConfirm();
-      if (feedback.retry) article.querySelector('[data-retry-status]').textContent = demoFeedbackText('retry');
       if (feedback.created) {
         article.querySelector('[data-create-env]').disabled = true;
         article.querySelector('[data-env-status]').textContent = demoFeedbackText('created');
@@ -363,6 +362,19 @@ function refreshLocaleChrome() {
   if (searchInput.value.trim()) runSearch();
 }
 
+// Em janela estreita o índice fica acima do texto: começa fechado para o conteúdo vir primeiro.
+const wideToc = window.matchMedia("(min-width: 1181px)");
+wideToc.addEventListener("change", () => toc.querySelector(".toc-panel")?.toggleAttribute("open", wideToc.matches));
+
+// Tabela que rola para o lado precisa receber foco pelo teclado.
+function focusWideTables() {
+  article.querySelectorAll(".table-wrap").forEach((wrap) => {
+    if (wrap.scrollWidth > wrap.clientWidth) wrap.tabIndex = 0;
+    else wrap.removeAttribute("tabindex");
+  });
+}
+window.addEventListener("resize", focusWideTables);
+
 function buildToc() {
   const heads = [...article.querySelectorAll("h2, h3")].filter((head) => head.id);
   if (heads.length < 2) {
@@ -372,7 +384,7 @@ function buildToc() {
   }
   toc.hidden = false;
   const route = parseHash();
-  toc.innerHTML = `<details class="toc-panel" open><summary class="kicker">${esc(demoText(activeLocale, "onThisPage"))}</summary><ol>${heads
+  toc.innerHTML = `<details class="toc-panel"${wideToc.matches ? " open" : ""}><summary class="kicker">${esc(demoText(activeLocale, "onThisPage"))}</summary><ol>${heads
     .map(
       (head) =>
         `<li class="${head.tagName === "H3" ? "toc-sub" : ""}"><a href="#/${route.page}/${head.id}">${esc(head.textContent ?? "")}</a></li>`
@@ -692,10 +704,6 @@ function bindConfirm() {
       dialog._return?.focus();
     });
   }
-  article.querySelector("[data-retry]")?.addEventListener("click", (event) => {
-    const status = event.currentTarget.parentElement.querySelector("[data-retry-status]");
-    status.textContent = demoFeedbackText("retry");
-  });
   article.querySelector("[data-create-env]")?.addEventListener("click", (event) => {
     const status = article.querySelector("[data-env-status]");
     status.textContent = demoFeedbackText("created");
@@ -705,8 +713,8 @@ function bindConfirm() {
 
 function demoFeedbackText(key) {
   const messages = {
-    en: { confirmed: '“project-x” marked deleted in this demonstration. No files were removed.', cancelled: 'Deletion cancelled.', retry: 'Another attempt was recorded here. There is no remote connection to retry.', created: 'Environment “local” created in this demonstration.' },
-    "pt-BR": { confirmed: '“projeto-x” marcado como excluído nesta demonstração. Nenhum arquivo foi removido.', cancelled: 'Exclusão cancelada.', retry: 'Nova tentativa registrada aqui. Não há conexão remota para repetir.', created: 'Ambiente “local” criado nesta demonstração.' },
+    en: { confirmed: '“project-x” marked deleted in this demonstration. No files were removed.', cancelled: 'Deletion cancelled.', created: 'Environment “local” created in this demonstration.' },
+    "pt-BR": { confirmed: '“projeto-x” marcado como excluído nesta demonstração. Nenhum arquivo foi removido.', cancelled: 'Exclusão cancelada.', created: 'Ambiente “local” criado nesta demonstração.' },
   };
   return messages[activeLocale]?.[key] ?? messages.en[key];
 }
@@ -763,6 +771,7 @@ function show(route, { focusTitle = false } = {}) {
   renderCrumbs(page, group);
   renderPage(page, group);
   buildToc();
+  focusWideTables();
   bindPlaygrounds();
   bindMotion();
   bindCena(article);

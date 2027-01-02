@@ -6,7 +6,7 @@
 
   /** "principal:<cor>; apoio:<cor>" → { principal, apoio }. */
   const cores = (s, peca) => Object.fromEntries(String(s || "").split(";").map((p) => p.trim()).filter(Boolean).map((p) => { const i = p.indexOf(":"); if (i < 1) throw erro(peca, `cor "${p}" fora do formato papel:cor.`); return [p.slice(0, i).trim(), p.slice(i + 1).trim()]; }));
-  const opcoes = (o, peca) => ({ tema: o.tema, traco: o.traco || undefined, texto: o.texto, valor: o.valor, velocidade: o.velocidade, fundo: o.fundo, giro: o.giro, inclinacao: o.inclinacao, aproximar: o.aproximar, imagemA: o.imagemA, imagemB: o.imagemB, cores: cores(o.cores, peca) });
+  const opcoes = (o, peca) => ({ tema: o.tema, traco: o.traco || undefined, texto: o.texto, valor: o.valor, velocidade: o.velocidade, fundo: o.fundo, giro: o.giro, inclinacao: o.inclinacao, aproximar: o.aproximar, imagemA: o.imagemA, imagemB: o.imagemB, quem: o.quem, expressao: o.expressao, traje: o.traje, cores: cores(o.cores, peca) });
   const motor = (d, k, o) => { if (!String(o.objeto).startsWith(d)) throw erro(k.peca, `"${o.objeto}" não é um item ${d.slice(0, 2).toUpperCase()} do catálogo.`); return motorDoObjeto(o.objeto, k.peca); };
   const instante = (t, x, o) => (o.repetir && !x.continuo ? t % x.duracao : t);
 
