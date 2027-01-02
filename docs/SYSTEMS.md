@@ -77,6 +77,8 @@ O servidor calcula as posições; as fórmulas e o arquivo de casos estão em [G
 | Casca com menu lateral e gaveta no celular | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
 | Navegação | `in-nav-group`, `in-nav-item` com `aria-current="page"` |
 | Título da página e do painel | `in-page-head`, `in-panel-head`, `in-eyebrow` |
+| Indicadores em React | `Kpi`; só um por tela com `emphasis` |
+| Formulário em React | `Form`, com `FormSection` para grupos e `FormFooter` para o rodapé |
 | Indicadores | `in-kpis`, `in-kpi`, `in-delta` com `data-in-trend="good"` ou `"bad"` |
 | Formulário em colunas alinhadas | `in-form-grid`, `in-form-foot`, `in-fieldset` |
 | Filtros acima da tabela | `in-toolbar` |

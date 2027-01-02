@@ -12,13 +12,13 @@ import {
   Card,
   Chart,
   DataTable,
-  Grid,
+  Kpi,
   Navigation,
   TextField,
   type ChartPoint,
   type NavItem,
 } from "./components.ts";
-import { Mechanism, type MechanismRow } from "./identity.ts";
+import { type MechanismRow } from "./identity.ts";
 
 const ShellContext = createContext(false);
 export function PageTemplate({
@@ -172,16 +172,17 @@ export function DashboardTemplate({
       "div",
       { className: "in-stack" },
       h(
-        Grid,
-        null,
+        "div",
+        { className: "in-kpis" },
         metrics.map((m) =>
-          h(
-            Card,
-            { key: m.label, title: m.label },
-            h("p", { className: "in-voice-machine" }, m.value),
-            m.mechanism &&
-              h(Mechanism, { rows: m.mechanism, label: mechanismLabel }),
-          ),
+          h(Kpi, {
+            key: m.label,
+            label: m.label,
+            value: m.value,
+            ...(m.mechanism && {
+              mechanism: { rows: m.mechanism, label: mechanismLabel },
+            }),
+          }),
         ),
       ),
       h(Chart, {

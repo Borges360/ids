@@ -1,5 +1,9 @@
 import {
+  Children,
+  createContext,
   createElement as h,
+  isValidElement,
+  useContext,
   useEffect,
   useId,
   useRef,
@@ -9,6 +13,7 @@ import {
   type FormEvent,
   type SyntheticEvent,
 } from "react";
+import { Failure, Mechanism } from "./identity.ts";
 
 const cx = (...names: (string | undefined | false)[]) =>
   names.filter(Boolean).join(" ");
@@ -25,11 +30,14 @@ export type ButtonProps = ComponentProps<"button"> & {
     | "text";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
+  /** Botão sem fundo alinha o texto, e não a caixa, ao que vem acima. */
+  flush?: boolean;
 };
 export function Button({
   variant = "primary",
   size = "md",
   loading,
+  flush,
   disabled,
   className,
   children,
@@ -47,6 +55,7 @@ export function Button({
         "in-button",
         `in-button--${variant in variants ? variants[variant as keyof typeof variants] : variant}`,
         `in-button--${size}`,
+        flush && "in-button--flush",
         className,
       ),
     },
@@ -220,10 +229,91 @@ export function Radio(props: ChoiceProps) {
 export function Switch(props: ChoiceProps) {
   return h(Choice, { ...props, type: "checkbox", role: "switch" });
 }
-export function Form({ children, ...props }: ComponentProps<"form">) {
+/** Dentro do `Form`, `Grid` vira a grade que alinha rótulo, campo e mensagem. */
+const FormContext = createContext(false);
+const isAction = (child: unknown) =>
+  isValidElement(child) &&
+  (child.type === Button || child.type === IconButton || child.type === "button");
+/** Campos em até dois por linha e botões no rodapé, sem classe extra. */
+export function Form({ children, className, ...props }: ComponentProps<"form">) {
+  // Botões seguidos ficam juntos; só o último grupo é o rodapé do formulário.
+  const parts: (ReactNode | ReactNode[])[] = [];
+  let last = -1;
+  for (const child of Children.toArray(children)) {
+    const previous = parts.at(-1);
+    if (!isAction(child)) {
+      parts.push(child);
+      if (isValidElement(child) && child.type === FormFooter) last = Infinity;
+    } else if (Array.isArray(previous)) previous.push(child);
+    else {
+      parts.push([child]);
+      if (last !== Infinity) last = parts.length - 1;
+    }
+  }
   return h(
     "form",
-    { ...props, className: cx("in-stack", props.className) },
+    { ...props, className: cx("in-form in-form-grid", className) },
+    h(
+      FormContext.Provider,
+      { value: true },
+      parts.map((part, i) =>
+        Array.isArray(part)
+          ? h(
+              "div",
+              {
+                key: `acoes-${(part[0] as { key: string }).key}`,
+                className: i === last ? "in-form-foot" : "in-row",
+              },
+              part,
+            )
+          : part,
+      ),
+    ),
+  );
+}
+/** Grupo de campos com nome e explicação. Use dentro de `Form`. */
+export function FormSection({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  return h(
+    "div",
+    {
+      className: "in-form-section",
+      role: "group",
+      "aria-labelledby": id,
+      "aria-describedby": description ? `${id}-d` : undefined,
+    },
+    h(
+      "div",
+      null,
+      h("strong", { id }, title),
+      description && h("p", { id: `${id}-d` }, description),
+    ),
+    h("div", { className: "in-form-grid" }, children),
+  );
+}
+/** Rodapé do formulário. `dirty` avisa que há alterações não salvas. */
+export function FormFooter({
+  dirty = false,
+  dirtyLabel = "Alterações não salvas",
+  children,
+}: {
+  dirty?: boolean;
+  /** Texto do aviso em outro idioma. */
+  dirtyLabel?: string;
+  children: ReactNode;
+}) {
+  return h(
+    "div",
+    { className: "in-form-foot" },
+    h("span", { role: "status" }, dirty && dirtyLabel),
     children,
   );
 }
@@ -250,6 +340,55 @@ export function Card({
   );
 }
 export const Panel = Card;
+/** Um número que a pessoa acompanha. Só um por tela com `emphasis`. */
+export function Kpi({
+  label,
+  value,
+  total,
+  detail,
+  note,
+  emphasis,
+  mechanism,
+  children,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "title"> & {
+  label: string;
+  value: ReactNode;
+  /** Complemento ao lado do valor, como “de R$ 1.600”. */
+  total?: ReactNode;
+  /** Comparação ou situação, no alto. Costuma ser um `Badge`. */
+  detail?: ReactNode;
+  note?: ReactNode;
+  /** A informação principal da tela. */
+  emphasis?: boolean;
+  /** A conta por trás do valor. Só em valor calculado, previsto ou comparado. */
+  mechanism?: ComponentProps<typeof Mechanism>;
+}) {
+  return h(
+    "div",
+    {
+      ...props,
+      className: cx("in-kpi", className),
+      "data-in-emphasis": emphasis ? "" : undefined,
+    } as ComponentProps<"div">,
+    h(
+      "div",
+      { className: "in-kpi__label" },
+      h("span", null, label),
+      detail,
+    ),
+    h(
+      "p",
+      { className: "in-kpi__value" },
+      h("span", { className: "in-kpi__number" }, value),
+      total && h("span", { className: "in-kpi__total" }, " ", total),
+    ),
+    children,
+    mechanism && h(Mechanism, mechanism),
+    note && h("p", { className: "in-kpi__note" }, note),
+  );
+}
 export function CardHeader({ title }: { title: string }) {
   return h("header", null, h("h2", null, title));
 }
@@ -736,7 +875,30 @@ export interface DataColumn<T> {
   key: keyof T & string;
   label: string;
   render?: (row: T) => ReactNode;
+  /** Número, dinheiro e porcentagem vão para a direita por padrão. */
+  align?: "start" | "end";
 }
+const AMOUNT =
+  /^[-−+]?\s*(?:(?:[A-Z]{1,3}\$|[$€£¥])\s*[-−]?\s*\d[\d.,\s]*|\d[\d.,\s]*%)$/;
+const isAmount = (value: unknown) =>
+  typeof value === "number" ||
+  typeof value === "bigint" ||
+  (typeof value === "string" && AMOUNT.test(value.trim()));
+const DATA_LABELS = {
+  selectAll: "Selecionar todos desta página",
+  bulkActions: "Ações para os selecionados",
+  selectRow: (name: string) => `Selecionar ${name}`,
+  selected: (n: number): ReactNode =>
+    h("strong", null, n === 1 ? "1 selecionado" : `${n} selecionados`),
+  clearSelection: "Limpar",
+  noMatch: (query: string) => `Nada com “${query}”`,
+  clearSearch: "Limpar busca",
+  loading: "Carregando registros",
+  failed: "Não foi possível carregar os registros.",
+  retry: "Tentar novamente",
+};
+/** Textos da tabela. Troque para outro idioma. */
+export type DataTableLabels = typeof DATA_LABELS;
 export interface SortState<K> {
   key: K;
   ascending: boolean;
@@ -836,6 +998,16 @@ export function DataTable<T extends Record<string, unknown>>({
   searchLabel = "Pesquisar registros",
   emptyMessage = "Nenhum resultado",
   paginationLabels = {},
+  title,
+  description,
+  toolbar,
+  selection,
+  bulkActions,
+  footer,
+  status = "ready",
+  failureCause,
+  onRetry,
+  labels,
 }: {
   rows: T[];
   columns: DataColumn<T>[];
@@ -849,7 +1021,25 @@ export function DataTable<T extends Record<string, unknown>>({
     previousLabel?: string;
     nextLabel?: string;
   };
+  /** Com título, a tabela vira um painel. */
+  title?: string;
+  description?: string;
+  /** Filtros e ações, ao lado da busca. */
+  toolbar?: ReactNode;
+  /** Chaves escolhidas, na forma de `String(row[rowKey])`. */
+  selection?: { selected: string[]; onChange: (keys: string[]) => void };
+  /** Ações para o que foi escolhido. Aparecem só quando há seleção. */
+  bulkActions?: ReactNode;
+  /** Última linha. Dois elementos ficam um em cada ponta. */
+  footer?: ReactNode;
+  status?: "ready" | "loading" | "failed";
+  /** Por que não carregou. Omita quando não souber. */
+  failureCause?: string;
+  onRetry?: () => void;
+  labels?: Partial<DataTableLabels>;
 }) {
+  const text = { ...DATA_LABELS, ...labels };
+  const all = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const limit = Math.max(1, Math.floor(pageSize) || 10);
@@ -866,17 +1056,111 @@ export function DataTable<T extends Record<string, unknown>>({
   } = useSort(filtered, (row, key: keyof T & string) => row[key]);
   const count = Math.max(1, Math.ceil(filtered.length / limit));
   const current = Math.min(page, count);
-  return h(
-    "div",
-    { className: "in-stack" },
-    h(Search, {
-      label: searchLabel,
-      value: query,
-      onChange: (e) => {
-        setQuery(e.target.value);
-        setPage(1);
-      },
-    }),
+  const visible = ordered.slice((current - 1) * limit, current * limit);
+  const search = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+  const alignOf = (col: DataColumn<T>) => {
+    if (col.align) return col.align === "end" ? "end" : undefined;
+    const values = rows
+      .map((row) => row[col.key])
+      .filter((v) => v !== null && v !== undefined && v !== "");
+    return values.length && values.every(isAmount) ? "end" : undefined;
+  };
+  const aligned = columns.map((col) => ({ "data-in-align": alignOf(col) }));
+  const keyOf = (row: T) => String(row[rowKey]);
+  const chosen = new Set(selection?.selected);
+  const shown = visible.map(keyOf);
+  const picked = shown.filter((key) => chosen.has(key)).length;
+  const toggle = (keys: string[], on: boolean) =>
+    selection?.onChange(
+      on
+        ? [...new Set([...selection.selected, ...keys])]
+        : selection.selected.filter((key) => !keys.includes(key)),
+    );
+  const width = columns.length + (selection ? 1 : 0);
+  const field = title
+    ? h(
+        "span",
+        { className: "in-search" },
+        h(
+          "svg",
+          { viewBox: "0 0 16 16", "aria-hidden": true },
+          h("path", { d: "M10.5 10.5 14 14M12 7A5 5 0 1 1 2 7a5 5 0 0 1 10 0Z" }),
+        ),
+        h("input", {
+          type: "search",
+          className: "in-input",
+          "aria-label": searchLabel,
+          placeholder: searchLabel,
+          value: query,
+          onChange: (e: { target: HTMLInputElement }) => search(e.target.value),
+        }),
+      )
+    : h(Search, {
+        label: searchLabel,
+        value: query,
+        onChange: (e) => search(e.target.value),
+      });
+  const head =
+    title &&
+    h(
+      "div",
+      { className: "in-panel-head" },
+      h(
+        "div",
+        null,
+        h("h2", null, title),
+        description && h("p", null, description),
+      ),
+      h("div", { className: "in-row" }, field, toolbar),
+    );
+  const frame = (...content: ReactNode[]) =>
+    h(
+      "div",
+      { className: title ? "in-data-panel" : "in-stack" },
+      head || field,
+      !title && toolbar && h("div", { className: "in-row" }, toolbar),
+      ...content,
+    );
+  if (status === "failed")
+    return frame(
+      onRetry
+        ? h(Failure, {
+            title: text.failed,
+            ...(failureCause ? { cause: failureCause } : {}),
+            attempts: 1,
+            onRetry,
+            labels: { retry: text.retry },
+          })
+        : h(Alert, { severity: "danger", title: text.failed }, failureCause),
+    );
+  return frame(
+    selection && selection.selected.length
+      ? h(
+          "div",
+          {
+            className: "in-bulk-bar",
+            role: "group",
+            "aria-label": text.bulkActions,
+          },
+          h("span", { role: "status" }, text.selected(selection.selected.length)),
+          bulkActions,
+          h(
+            Button,
+            {
+              variant: "ghost",
+              onClick: () => {
+                // A barra some com o botão; o foco volta para a tabela.
+                all.current?.focus();
+                selection.onChange([]);
+              },
+            },
+            text.clearSelection,
+          ),
+        )
+      : null,
     h(
       "div",
       {
@@ -888,17 +1172,34 @@ export function DataTable<T extends Record<string, unknown>>({
       h(
         "table",
         { className: "in-table" },
-        h("caption", null, caption),
+        h("caption", title ? { className: "in-sr-only" } : null, caption),
         h(
           "thead",
           null,
           h(
             "tr",
             null,
-            columns.map((col) =>
+            selection &&
+              h(
+                "th",
+                { scope: "col" },
+                h("input", {
+                  type: "checkbox",
+                  "aria-label": text.selectAll,
+                  checked: picked > 0 && picked === shown.length,
+                  disabled: status === "loading" || !shown.length,
+                  ref: (node: HTMLInputElement | null) => {
+                    all.current = node;
+                    if (node)
+                      node.indeterminate = picked > 0 && picked < shown.length;
+                  },
+                  onChange: () => toggle(shown, picked < shown.length),
+                }),
+              ),
+            columns.map((col, i) =>
               h(
                 SortHeader,
-                { key: col.key, ...sortProps(col.key) },
+                { key: col.key, ...aligned[i], ...sortProps(col.key) },
                 col.label,
               ),
             ),
@@ -907,34 +1208,107 @@ export function DataTable<T extends Record<string, unknown>>({
         h(
           "tbody",
           null,
-          filtered.length
-            ? ordered
-                .slice((current - 1) * limit, current * limit)
-                .map((row) =>
-                  h(
+          status === "loading"
+            ? [0, 1, 2, 3].map((i) =>
+                h(
+                  "tr",
+                  { key: i },
+                  selection && h("td", null),
+                  columns.map((col, j) =>
+                    h(
+                      "td",
+                      { key: col.key },
+                      !i && !j
+                        ? h(Skeleton, { label: text.loading })
+                        : (!j || j === columns.length - 1) &&
+                            h("div", {
+                              className: "in-skeleton",
+                              "aria-hidden": true,
+                            }),
+                    ),
+                  ),
+                ),
+              )
+            : filtered.length
+              ? visible.map((row) => {
+                  const key = keyOf(row);
+                  const on = chosen.has(key);
+                  return h(
                     "tr",
-                    { key: String(row[rowKey]) },
-                    columns.map((col) =>
+                    { key, "aria-selected": selection ? on : undefined },
+                    selection &&
                       h(
                         "td",
-                        { key: col.key },
+                        null,
+                        h("input", {
+                          type: "checkbox",
+                          "aria-label": text.selectRow(
+                            String(row[columns[0]?.key ?? rowKey] ?? key),
+                          ),
+                          checked: on,
+                          onChange: () => toggle([key], !on),
+                        }),
+                      ),
+                    columns.map((col, i) =>
+                      h(
+                        "td",
+                        { key: col.key, ...aligned[i] },
                         col.render
                           ? col.render(row)
                           : String(row[col.key] ?? ""),
                       ),
                     ),
+                  );
+                })
+              : h(
+                  "tr",
+                  null,
+                  h(
+                    "td",
+                    { colSpan: width },
+                    query
+                      ? h(
+                          "div",
+                          { className: "in-empty" },
+                          h("strong", null, text.noMatch(query)),
+                          h("p", null, emptyMessage),
+                          h(
+                            Button,
+                            { variant: "secondary", onClick: () => search("") },
+                            text.clearSearch,
+                          ),
+                        )
+                      : emptyMessage,
                   ),
-                )
-            : h("tr", null, h("td", { colSpan: columns.length }, emptyMessage)),
+                ),
         ),
+        footer &&
+          status === "ready" &&
+          filtered.length > 0 &&
+          h(
+            "tfoot",
+            null,
+            h(
+              "tr",
+              null,
+              selection && h("td", null),
+              h(
+                "td",
+                { colSpan: columns.length },
+                h("div", { className: "in-table__total" }, footer),
+              ),
+            ),
+          ),
       ),
     ),
-    h(Pagination, {
-      ...paginationLabels,
-      page: current,
-      pageCount: count,
-      onPageChange: setPage,
-    }),
+    status === "ready" && count > 1
+      ? h(Pagination, {
+          ...paginationLabels,
+          page: current,
+          pageCount: count,
+          onPageChange: setPage,
+        })
+      : null,
   );
 }
 export function List({ items, label }: { items: ReactNode[]; label?: string }) {
@@ -945,16 +1319,20 @@ export function List({ items, label }: { items: ReactNode[]; label?: string }) {
   );
 }
 export function Grid({ children, className, ...props }: ComponentProps<"div">) {
-  return h("div", { ...props, className: cx("in-grid", className) }, children);
+  const grid = useContext(FormContext) ? "in-form-grid" : "in-grid";
+  return h("div", { ...props, className: cx(grid, className) }, children);
 }
 export function Progress({
   value,
   max = 100,
   label,
+  severity,
 }: {
   value?: number;
   max?: number;
   label: string;
+  /** Cor da barra quando o limite está perto ou passou. */
+  severity?: "warning" | "danger";
 }) {
   return h(
     "label",
@@ -962,6 +1340,7 @@ export function Progress({
     label,
     h("progress", {
       className: "in-progress",
+      "data-in-severity": severity,
       max,
       ...(value === undefined
         ? {}

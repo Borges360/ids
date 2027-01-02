@@ -36,6 +36,11 @@
       "name": "loading",
       "required": false,
       "type": "boolean | undefined"
+    },
+    {
+      "name": "flush",
+      "required": false,
+      "type": "boolean | undefined"
     }
   ],
   "IconButton": [
@@ -51,6 +56,11 @@
     },
     {
       "name": "loading",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "flush",
       "required": false,
       "type": "boolean | undefined"
     },
@@ -211,6 +221,40 @@
     }
   ],
   "Form": [],
+  "FormSection": [
+    {
+      "name": "title",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "children",
+      "required": true,
+      "type": "ReactNode"
+    }
+  ],
+  "FormFooter": [
+    {
+      "name": "dirty",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "dirtyLabel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "children",
+      "required": true,
+      "type": "ReactNode"
+    }
+  ],
   "Card": [
     {
       "name": "title",
@@ -226,6 +270,43 @@
       "name": "image",
       "required": false,
       "type": "{ src: string; alt: string; } | undefined"
+    }
+  ],
+  "Kpi": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "required": true,
+      "type": "ReactNode"
+    },
+    {
+      "name": "total",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "detail",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "note",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "emphasis",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "mechanism",
+      "required": false,
+      "type": "{ rows: MechanismRow[]; total?: MechanismRow | undefined; label?: string | undefined; note?: string | undefined; defaultOpen?: boolean | undefined; } | undefined"
     }
   ],
   "CardHeader": [
@@ -567,6 +648,56 @@
       "name": "paginationLabels",
       "required": false,
       "type": "{ label?: string | undefined; previousLabel?: string | undefined; nextLabel?: string | undefined; } | undefined"
+    },
+    {
+      "name": "title",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "toolbar",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "selection",
+      "required": false,
+      "type": "{ selected: string[]; onChange: (keys: string[]) => void; } | undefined"
+    },
+    {
+      "name": "bulkActions",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "\"loading\" | \"ready\" | \"failed\" | undefined"
+    },
+    {
+      "name": "failureCause",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onRetry",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ selectAll: string; bulkActions: string; selectRow: (name: string) => string; selected: (n: number) => ReactNode; clearSelection: string; noMatch: (query: string) => string; clearSearch: string; loading: string; failed: string; retry: string; }> | undefined"
     }
   ],
   "List": [
@@ -597,6 +728,11 @@
       "name": "label",
       "required": true,
       "type": "string"
+    },
+    {
+      "name": "severity",
+      "required": false,
+      "type": "\"danger\" | \"warning\" | undefined"
     }
   ],
   "Spinner": [
@@ -1485,6 +1621,21 @@
     }
   ],
   "LineChart": [
+    {
+      "name": "forecastFrom",
+      "required": false,
+      "type": "string | number | undefined"
+    },
+    {
+      "name": "nowLabel",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "step",
+      "required": false,
+      "type": "boolean | undefined"
+    },
     {
       "name": "series",
       "required": true,
