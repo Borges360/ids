@@ -1,0 +1,41 @@
+/* Galeria de cenários: o que a cena vive, o palco, as escolhas e o mural. */
+.docs-body:has([data-cenarios]) { --doc-largura: var(--in-layout-content-wide); }
+.cen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--in-space-400); }
+.cen > h3, .cen > p { margin: 0; }
+.cen-estados, .cen-filtro { display: flex; flex-wrap: wrap; gap: var(--in-space-200); }
+.cen-estados button, .cen-filtro button { display: inline-flex; align-items: center; gap: var(--in-space-200); min-block-size: 2.75rem; padding-inline: var(--in-space-400); border: var(--in-border-hairline) solid var(--in-color-border-interactive); border-radius: var(--in-radius-sm); background: transparent; color: var(--in-color-text-secondary); font: inherit; font-size: var(--in-type-label-size); cursor: pointer; }
+.cen-estados button:hover, .cen-filtro button:hover, .cen-cartao:hover { border-color: var(--in-color-border-strong); color: var(--in-color-text-primary); }
+.cen-estados [aria-pressed="true"], .cen-filtro [aria-pressed="true"], .cen-cartao[aria-pressed="true"] { border-color: var(--in-color-identity-primary); box-shadow: inset 0 0 0 1px var(--in-color-identity-primary); color: var(--in-color-text-primary); }
+/* Cada estado tem o seu sinal: duas metades e o que acontece entre elas. */
+.cen-estados i { --c: var(--in-color-identity-primary); position: relative; inline-size: 1.125rem; block-size: 1rem; }
+.cen-estados i::before, .cen-estados i::after { content: ""; position: absolute; inset-block: 0; inline-size: 50%; background: var(--in-color-text-tertiary); }
+.cen-estados i::before { inset-inline-start: 0; }
+.cen-estados i::after { inset-inline-end: 0; opacity: 0.45; border-inline-start: 2px solid var(--c); }
+.cen-estados [data-cen-estado="inteiro"] i::after, .cen-estados [data-cen-estado="resolucao"] i::after { opacity: 1; }
+.cen-estados [data-cen-estado="inteiro"] i::after { border: 0; }
+.cen-estados [data-cen-estado="ruptura"] i { --c: var(--in-color-status-danger, #f26d78); }
+.cen-estados [data-cen-estado="ruptura"] i::after { transform: translate(2px, 4px); opacity: 1; }
+.cen-estados [data-cen-estado="decisao"] i { --c: var(--in-color-identity-commit); }
+.cen-estados [data-cen-estado="decisao"] i::before { inline-size: 32%; opacity: 0.45; }
+.cen-estados [data-cen-estado="decisao"] i::after { inline-size: 68%; opacity: 1; }
+.cen-estados [data-cen-estado="resolucao"] i { --c: var(--in-color-status-success, #46c6a8); }
+.cen-motivo.cen-motivo { color: var(--in-color-text-secondary); min-block-size: 1.5em; }
+.cen-palco { position: relative; inline-size: 100%; margin-inline: auto; overflow: hidden; border-radius: var(--in-radius-md); background: var(--in-color-background-sunken); aspect-ratio: 16 / 9; }
+.cen-palco[data-em-pe] { inline-size: min(100%, 24rem); }
+.cen-frente { position: absolute; }
+.cen-frente--pessoa { inset: auto 0 0; display: grid; place-items: end center; }
+.cen-frente--pessoa svg { inline-size: 560px; block-size: 620px; }
+.cen-frente--texto { inset-inline: 10%; inset-block-start: 50%; transform: translateY(-50%); color: #f4f0e8; font-size: 64px; font-weight: 600; line-height: 1.1; text-align: center; text-wrap: balance; text-shadow: 0 0 1px #14121c; }
+.cen-linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--in-space-300); }
+.cen-nome.cen-nome { display: grid; margin: 0; }
+.cen-nome span { color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
+.cen-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--in-space-300); }
+.cen-campos [hidden] { display: none; }
+.cen-campos input[type="range"] { inline-size: 100%; min-block-size: 2.75rem; accent-color: var(--in-color-identity-primary); }
+.cen-mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--in-space-300); }
+.cen-cartao { display: grid; align-content: start; padding: 0; overflow: hidden; border: var(--in-border-hairline) solid var(--in-color-border-subtle); border-radius: var(--in-radius-md); background: var(--in-color-background-surface); color: var(--in-color-text-primary); font: inherit; text-align: start; cursor: pointer; }
+.cen-cartao[hidden] { display: none; }
+.cen-mini { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--in-color-background-sunken); }
+.cen-cartao b { padding: var(--in-space-200) var(--in-space-300) 0; font-size: var(--in-type-label-size); font-weight: var(--in-font-weight-medium); }
+.cen-cartao small { padding: 0 var(--in-space-300) var(--in-space-300); color: var(--in-color-text-secondary); font-size: var(--in-type-caption-size); }
+@media (max-width: 40rem) { .cen-mural { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cen-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

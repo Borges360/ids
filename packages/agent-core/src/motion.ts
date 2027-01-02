@@ -25,6 +25,7 @@ import {
   voices,
 } from "@inteiro/motion";
 import { OBJECT_COUNTS, objectSceneCode, objectsFor } from "./objects.ts";
+import { cenarios } from "@inteiro/motion/cenarios";
 import { findScenes, sceneByName, sceneScripts, sceneStart } from "./scene.ts";
 import { fold, matchesAll } from "./search.ts";
 import { codigoDoExemplo, itensDaCena } from "@inteiro/motion/cena";
@@ -111,7 +112,7 @@ export const MOTION_SCENE = {
   choose: "Comece por um modelo se a história for conhecida; senão, combine mecanismos. Peças simples só para o que faltar. Tudo vale em 2D e 3D. As partes de um mecanismo têm nome próprio (\"porta.batente\") e aceitam seta, câmera, mover e realcar.",
   functions: [
     { name: "modelo", signature: "modelo(nome, dados, { momento: quando })", does: "Monta uma cena pronta com os seus dados, na horizontal ou na vertical. O momento sem marco se distribui pela cena." },
-    { name: "cenario", signature: "cenario(\"estudio\" | \"bancada\" | \"sala-de-maquinas\" | \"grade-tecnica\" | \"papel\" | \"palco\", { cor?, intensidade? })", does: "Escolher onde a cena acontece, com luz e profundidade. Sem chamar, é o estudio. papel é claro e troca o texto para tinta. Chame antes das peças." },
+    { name: "cenario", signature: "cenario(id, { estado?, lados?, costura?, animacao?, paleta?, claro?, giro?, intensidade? })", does: "Escolher onde a cena acontece, entre os lugares de sets. O padrão é estudio, sem divisão. estado diz o que a cena vive: tensao, ruptura, decisao ou resolucao, com a Costura entre os dois lados; com tempo, \"tensao@0; ruptura@3\". lados: luz, dia-e-noite, cor-e-traco ou traco. costura: inclinada, reta, degraus ou perfil (de um rosto). animacao: viva, calma ou parada. Os ids 3d- aceitam giro e pedem vendor/three.min.js e inteiro-cenarios-3d.js. Use o estado quando a frase o pede, nunca como enfeite. Chame antes das peças." },
     { name: "impacto", signature: "impacto(ids, quando, { dur? })", does: "Dar peso à palavra ou ao número principal: vem de 2,5 vezes o tamanho, freia, e a luz responde." },
     { name: "transformar", signature: "transformar(de, para, quando, { dur? })", does: "Mostrar que uma coisa virou outra: a nova nasce no lugar e no tamanho da antiga." },
     { name: "montar", signature: "montar(ids, quando, { dur? })", does: "Explicar do que algo é feito: as partes chegam em ordem." },
@@ -157,12 +158,13 @@ export const MOTION_SCENE = {
   ],
   withObjects: [
     "Objeto e cena são uma coisa só. Mecanismos e modelos aceitam objetos: { \"nome do item\": \"3d-geral-celular\" }; o nome é o mesmo escrito na cena. Nome que não existe vira erro com a lista dos aceitos.",
-    "Todo modelo aceita quem: \"castor-apontar\", um personagem ao lado. caixa e bloco aceitam objeto.",
+    "Todo modelo aceita quem: \"3d-geral-pessoa-generica\", um personagem ao lado. caixa e bloco aceitam objeto.",
     "Os 3d- servem aos dois palcos; os 2d- só ao palco 2D, ou com fixo: true no 3D. Sem prefixo, o id segue o palco.",
     "cor, em qualquer peça, é um dos nomes de colors na seção scene (escolha, ok, perigo, alerta, info, neutro…), nunca hexadecimal.",
     "O objeto colocado num item é a parte \"<cena>.<item>.objeto\": use tocar(parte, \"f1:palavra\") para ele agir na palavra falada.",
     "Carregue os scripts dos objetos usados antes de inteiro-cena-3d.js: sceneStart.scripts traz a lista na ordem, e inteiro_get_objects com o id traz os arquivos de outro objeto.",
   ],
+  sets: cenarios.map((c) => ({ id: c.id, name: c.nome.pt, when: c.serve.pt })),
   catalog: itensDaCena.map((x) => ({ id: x.item, name: x.nome.pt, does: x.descricao.pt, when: x.quando })),
   catalogNote: "Busque pelo assunto da narração, com quantas palavras quiser: voltam os itens que o contam, os objetos que o mostram e um roteiro que roda. Busque pelo id para receber tudo de um item. npx inteiro motion add <id> --id <nome> --out <pasta> --inserir cria a composição; --palco 3d e --assunto 2 escolhem o palco e o exemplo.",
 } as const;

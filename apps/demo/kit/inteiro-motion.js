@@ -49,8 +49,11 @@
   var dur = T.duration;
 
   /** Valor resolvido de um token de cor (ex.: "color-identity-primary"). GSAP interpola hex, não var(). */
+  // Numa página com tema próprio, o kit lê as cores dele de um elemento com a classe in-mo-kit-cores, e não da raiz.
+  let fonteDasCores = null;
+  function coresDe(no) { fonteDasCores = no || null; }
   function cor(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue("--in-" + name).trim();
+    return getComputedStyle(fonteDasCores && fonteDasCores.isConnected ? fonteDasCores : document.documentElement).getPropertyValue("--in-" + name).trim();
   }
 
   function opt(options, key, fallback) {
@@ -231,7 +234,7 @@
     ease: ease,
     dur: dur,
     bezier: bezier,
-    cor: cor,
+    cor: cor, coresDe,
     costurar: costurar,
     assentar: assentar,
     impacto: impacto,

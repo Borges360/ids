@@ -5789,6 +5789,44 @@
           ]
         },
         {
+          "id": "tracos",
+          "type": "string",
+          "label": "Outros traços (vazio = os da pessoa): pele:escura; cabelo:cobre; penteado:coque; oculos:redondo",
+          "default": "",
+          "maxLength": 120
+        },
+        {
+          "id": "outro",
+          "type": "string",
+          "label": "Outro lado da mesma pessoa (vazio = um lado só): expressao:alegria; traje:blazer; quem:cida",
+          "default": "",
+          "maxLength": 120
+        },
+        {
+          "id": "costura",
+          "type": "enum",
+          "label": "O que a linha entre os lados conta",
+          "default": "escolha",
+          "options": [
+            {
+              "value": "escolha",
+              "label": "Tensão"
+            },
+            {
+              "value": "perigo",
+              "label": "Ruptura"
+            },
+            {
+              "value": "real",
+              "label": "Decisão"
+            },
+            {
+              "value": "ok",
+              "label": "Resolução"
+            }
+          ]
+        },
+        {
           "id": "fundo",
           "type": "boolean",
           "label": "Com cenário atrás (desligue para sobrepor a um vídeo)",

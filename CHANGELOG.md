@@ -4,6 +4,11 @@
 
 ### Mudanças de negócio
 
+- Cenários para vídeo: de 6 para 65 lugares, 50 desenhados e 15 em 3D. Cada um pode ficar animado, calmo ou parado, no escuro ou no claro, deitado ou em pé.
+- Um cenário passa a contar o que a cena vive. A Costura divide o lugar em dois lados e mostra tensão, ruptura, decisão ou resolução, com hora marcada. Os lados podem ser luz e sombra, dia e noite ou cor e traço.
+- Personagens com dois lados: uma expressão, uma roupa ou até outra pessoa em cada metade do rosto.
+- Dá para criar pessoas fora do elenco, trocando pele, cabelo, penteado, óculos e brinco. Vale no desenho e em 3D.
+- O catálogo de cena deixa de usar o castor nos exemplos. Ele continua na seção Castor.
 - Nova casca para sistemas, pronta para usar: barra lateral com grupos, espaço de trabalho, ação principal e conta. No celular, ela vira um menu que abre por cima da página.
 - Navegação em dois níveis: abas para trocar de página e um seletor menor para trocar a vista, com aparências diferentes.
 - Campo para escolher arquivo, um ou vários, com o nome do que foi escolhido.
@@ -13,6 +18,9 @@
 
 ### Mudanças de experiência
 
+- Na página Personagens, um estúdio interativo entra no lugar das nove fotos: a pessoa fica viva, e cada escolha muda o desenho e o código para copiar.
+- No Catálogo de cena, cenários, gestos e objetos principais tocam ao vivo, com o código de cada um. As 26 fotos saíram.
+- Peças, gráficos e mecanismos da cena ganham o visual da casa: superfície neutra, borda fina, canto pequeno e cor só onde há motivo. Saíram brilho, relevo e degradê.
 - Em tela média, a barra lateral pode mostrar só os ícones. O nome de cada item continua no leitor de tela.
 - Quando as abas não cabem, as que sobram vão para “Mais”, e a atual continua à vista.
 - No celular, o calendário vira uma lista por dia, sem os dias vazios.
@@ -23,6 +31,11 @@
 
 ### Mudanças técnicas
 
+- `InteiroCenarios.criar` e `cena.cenario` aceitam `estado`, `lados`, `costura`, `paleta`, `animacao`, `claro`, `giro` e `sinal`. Sem opções, o lugar fica inteiro. Os seis nomes antigos continuam valendo, com desenho novo. `destruir()` devolve a memória da placa de vídeo.
+- Novos arquivos do kit: `inteiro-cenarios-planos.js`, `-mundos.js`, `-historias.js` e, para os `3d-`, `inteiro-cenarios-3d.js`. Quem monta a página à mão inclui os três primeiros depois de `inteiro-cenarios.js`. A linha de comando e o MCP já os listam.
+- `@inteiro/motion/cenarios` traz a lista dos lugares e dos estados. O MCP a devolve em `scene.sets`.
+- `InteiroElenco.desenhar` aceita `pele`, `cabelo`, `penteado`, `oculos`, `brinco`, `outro`, `costura` e `solta`. O texto `bia; penteado:coque` vale também no `quem` dos objetos 3D. A composição `personagem` ganha `tracos`, `outro` e `costura`.
+- `InteiroMotion.coresDe(no)` lê as cores do kit de um elemento, para páginas com tema próprio.
 - React: novos `SystemShell`, `SectionNav`, `FileField`, `MonthCalendar` e `ThemeChoice`. Nenhuma peça existente muda de API.
 - `@inteiro/design-system/html`: os componentes de `@inteiro/react` como funções que devolvem HTML, geradas do mesmo código (`npm run generate:html`, `check:html`). O `inteiro vendor` entrega `inteiro-html.js`.
 - `inteiro.js` liga o comportamento das peças fora do React e avisa por eventos `in-*`.

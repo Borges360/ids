@@ -151,6 +151,7 @@
         V.ro = forma(`M${x0 - 4} 170H${x1 + 4}V262Q300 222 ${x0 - 4} 262Z`, t(funda(pele, 0.5))) + forma("M272 404Q300 396 328 404Q332 430 300 444Q268 430 272 404Z", b); V.bi = bigode;
         V.ci = forma("M300 100C408 100 424 212 422 312C420 420 380 486 300 492C220 486 180 420 178 312C176 212 192 100 300 100ZM300 190C234 190 214 244 214 306C216 380 256 440 300 444C344 440 384 380 386 306C386 244 366 190 300 190Z", P, ' fill-rule="evenodd"') + forma("M300 190C234 190 214 244 214 306C198 232 230 160 300 160S402 232 386 306C386 244 366 190 300 190Z", Ps) + forma("M198 246Q206 150 286 120Q232 166 222 240Z", Pl); break;
     }
+    if (p.imberbe) { V.bi = ""; if (/^(lado|crespo|curto)$/.test(p.penteado)) V.ro = ""; }
     return V;
   }
 
@@ -204,17 +205,39 @@
   const objetos = Object.freeze(Object.keys(MAO));
   const marca = (x) => { let z = 7; for (const c of JSON.stringify(x)) z = (z * 31 + c.charCodeAt(0)) >>> 0; return z.toString(36); };
 
+  /** Traços que se trocam para criar outra pessoa a partir de uma do elenco. */
+  const tracos = Object.freeze({ pele: Object.freeze(Object.keys(T.pele)), cabelo: Object.freeze(Object.keys(T.cabelo)), penteado: Object.freeze([...new Set(Object.values(pessoas).map((p) => p.penteado))]), oculos: Object.freeze(["sem", "redondo", "quadrado"]), brinco: Object.freeze(["sem", "ponto", "argola"]) });
+  const COR_DA_COSTURA = { escolha: "principal", perigo: "perigo", real: "destaque", ok: "apoio" };
+
+  /** Uma pessoa com dois lados: à esquerda vale e; à direita, e.outro. A linha é a mesma que já divide o rosto, e a cor dela diz o que os lados vivem. */
+  const emPares = (v) => Object.fromEntries(String(v).split(";").map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.indexOf(":"); if (i < 1) throw new Error(`INTEIRO Elenco: esperava "nome:valor" e recebeu "${x}".`); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }));
+  function metades(quem, { outro, costura = "escolha", solta = 0, ...e }) {
+    if (!COR_DA_COSTURA[costura]) throw new Error(`INTEIRO Elenco: a costura "${costura}" não existe. Opções: ${Object.keys(COR_DA_COSTURA).join(", ")}.`);
+    if (!(solta >= 0 && solta <= 1)) throw new Error(`INTEIRO Elenco: solta vai de 0 a 1 e recebeu ${solta}.`);
+    const { quem: par = quem, ...b } = typeof outro === "string" ? emPares(outro) : outro, id = e.id || `el-${quem}-${marca([quem, e, outro])}`, fim = e.corpo === "inteiro" ? 1500 : 760, L = desenhar(quem, { ...e, so: "linha" }), meio = (s, k) => `<g clip-path="url(#${id}-${k})">${s}</g>`, dx = solta * 30, dy = solta * 44, fio = `<path d="${L.linha}" transform="${L.gira}" stroke-width="3.6"/><path d="M300 ${n(L.pe)}V${fim}"/>`, cor = paleta("noite")[COR_DA_COSTURA[costura]] || T.violeta;
+    const direita = `<path d="${L.linha}L300 1000H1200V-400H316Z" transform="${L.gira}"/><path d="M300 ${n(L.pe - 2)}H1200V1700H300Z"/>`, esquerda = `<path d="${L.linha}L300 1000H-600V-400H316Z" transform="${L.gira}"/><path d="M300 ${n(L.pe - 2)}H-600V1700H300Z"/>`;
+    const tinta = `<g fill="none" stroke="${cor}" stroke-width="5" stroke-linejoin="round">`;
+    return `<clipPath id="${id}-A">${esquerda}</clipPath><clipPath id="${id}-B">${direita}</clipPath>${meio(desenhar(quem, { ...e, id: `${id}a` }), "A")}${solta ? `${tinta}${fio}</g>` : ""}<g${solta ? ` transform="translate(${n(dx)} ${n(dy)})"` : ""}>${meio(desenhar(par, { ...e, segura: undefined, ...b, id: `${id}b` }), "B")}${tinta}${fio}</g></g>`;
+  }
+
   /** Conteúdo SVG de uma pessoa do elenco no quadro 600 × 760 (ou 600 × 1500 de corpo inteiro). */
   function desenhar(quem, e = {}) {
-    const p = pessoas[quem];
-    if (!p) throw new Error(`INTEIRO Elenco: "${quem}" não existe. Opções: ${nomes.join(", ")}.`);
+    // "bia; penteado:coque; pele:escura" é a Bia com outros traços. Vale também no quem dos objetos 3D.
+    if (/;/.test(quem)) { const i = quem.indexOf(";"), nome = quem.slice(0, i).trim(), t = emPares(quem.slice(i + 1)), errado = Object.keys(t).find((c) => !(c in tracos)); if (errado) throw new Error(`INTEIRO Elenco: o traço "${errado}" não existe. Opções: ${Object.keys(tracos).join(", ")}.`); return desenhar(nome, { ...t, ...Object.fromEntries(Object.entries(e).filter(([, v]) => v !== undefined)) }); }
+    const base = pessoas[quem];
+    if (!base) throw new Error(`INTEIRO Elenco: "${quem}" não existe. Opções: ${nomes.join(", ")}.`);
+    if (e.outro && !e.so) return metades(quem, e);
+    const novos = Object.keys(tracos).filter((t) => e[t]), p = novos.length ? { ...base, ...Object.fromEntries(novos.map((t) => [t, e[t] === "sem" ? undefined : e[t]])) } : base;
+    // O corte vem sem a barba de quem o usa no elenco; para ter barba, o penteado é "barba".
+    if (e.penteado && e.penteado !== base.penteado && e.penteado !== "barba" && !/^(barba|lado|crespo|curto|calvo)$/.test(base.penteado)) p.imberbe = true;
+    for (const t of novos) if (!tracos[t].includes(e[t])) throw new Error(`INTEIRO Elenco: ${t} "${e[t]}" não existe. Opções: ${tracos[t].join(", ")}.`);
     const traje = e.traje && e.traje !== "proprio" ? e.traje : p.traje;
     if (traje !== "capuz" && !trajes.includes(traje)) throw new Error(`INTEIRO Elenco: traje "${traje}" não existe. Opções: ${trajes.join(", ")}.`);
     if (e.segura && !/</.test(e.segura) && !MAO[e.segura]) throw new Error(`INTEIRO Elenco: o objeto "${e.segura}" não cabe na mão. Opções: ${objetos.join(", ")}.`);
     const id = e.id || `el-${quem}-${marca(e)}`, vida = e.vida || 0, inteiro = e.corpo === "inteiro", rosto = (x) => ROSTOS[x || "neutro"] || ROSTOS.neutro, A = rosto(e.antes || e.expressao), Z = rosto(e.expressao), k = lim(e.k === undefined ? 1 : e.k), F = Object.fromEntries(Object.keys(Z).map((c) => [c, mv(A[c], Z[c], k)]));
     const [w, mx, qx] = p.rosto, pele = T.pele[p.pele], h = T.cabelo[p.cabelo], tom = (c) => T.roupa[c] || (/^#/.test(c) && c) || mistura(paleta("noite")[c] || T.cinza, T.cinza, 0.5), c = traje === "jaleco" ? mistura(T.papel, T.cinza, 0.12) : tom(e.roupa || p.tom || p.roupa), pano = tom(p.pano || "principal"), blusa = tom(traje === "jaleco" ? (p.traje === "jaleco" ? p.roupa : "azul") : p.blusa || "papel"), B = Math.round(p.porte * 1.08);
     const resp = Math.sin(vida * 1.9) * 3.5, fase = (vida + nomes.indexOf(quem) * 0.7) % 3.4, pisca = vida && fase < 0.16 ? Math.sin((fase / 0.16) * Math.PI) : 0, omb = F.omb[0] + resp * 0.6, olhar = e.olhar || [0, 0], aberto = F.o[0] * (1 - pisca), fx = olhar[0] * 8, fy = F.fy[0] * 0.8 + olhar[1] * 5;
-    const crianca = p.idade < 12, cob = p.penteado === "veu" || p.penteado === "capuz", zoom = inteiro ? 1.24 : 1.3, pelo = p.penteado === "barba" || p.penteado === "lado" || p.penteado === "crespo";
+    const crianca = p.idade < 12, cob = p.penteado === "veu" || p.penteado === "capuz", zoom = inteiro ? 1.24 : 1.3, pelo = !p.imberbe && (p.penteado === "barba" || p.penteado === "lado" || p.penteado === "crespo");
     const cabeca = (s) => (s ? `<g transform="translate(0 ${n(F.cy[0] + resp * 0.5)}) rotate(${n(F.inc[0])} 300 470) translate(300 ${inteiro ? 456 : crianca ? 462 : 458}) scale(${zoom}) translate(-300 -440)">${s}</g>` : "");
     const OY = crianca ? 300 : 291, DX = 44, gr = (crianca ? 1.16 : 1.06) * (p.olhos || 1), BY = crianca ? 374 : 381, nz = p.nariz || 0;
     // A luz desce pela testa, contorna o nariz e a boca, e acompanha o olhar.
@@ -244,6 +267,8 @@
       if (e.so === "contorno") return orelha + forma(FACE, pl) + V.ci;
       return orelha + forma(FACE, pl) + recorte(`${id}-f${t.k}`, FACE, queda + (p.penteado === "curto" || p.penteado === "capuz" ? V.ro : "")) + (p.penteado === "curto" || p.penteado === "capuz" ? "" : V.ro) + mexe(sinais) + mexe(olho(-1) + olho(1)) + mexe(boca) + (V.bi ? mexe(`<g transform="translate(0 ${n(Math.min(0, tt - 408) * 0.3)})">${V.bi}</g>`) : "") + brinco + V.ci + mexe(sobr(-1, F.s[0], F.s[1]) + sobr(1, F.s[2], F.s[3]), 0.7) + mexe(oc) + gota(300 + w - 12, 236, F.su[0]) + gota(lx(-1) - 6 + fx, OY + 46 + fy, F.la[0]);
     };
+    // Para a pessoa de dois lados: a linha da luz, da testa ao pescoço, e como a cabeça a põe no quadro.
+    if (e.so === "linha") { const y = inteiro ? 456 : crianca ? 462 : 458; return { linha: linha.replace(/V900H800V20Z$/, "").replace(/^M\S+ 20C/, (m) => m.replace(" 20C", " 132C")), gira: `translate(0 ${n(F.cy[0] + resp * 0.5)}) rotate(${n(F.inc[0])} 300 470) translate(300 ${y}) scale(${zoom}) translate(-300 -440)`, pe: y + 30 * zoom + F.cy[0] + resp * 0.5 }; }
     // Para as pessoas em 3D: as mesmas pinturas, sem a linha da luz, que lá nasce do volume. Cada camada vem em [luz, sombra].
     if (e.so === "camadas") {
       const par = (f) => [f(LUZ), f(SOMBRA)], baixo = traje === "jardineira" || p.saia ? c : ["blazer", "suspensorio", "camisa", "cardigan", "jaqueta"].includes(traje) ? T.calca : T.brim;
@@ -274,5 +299,5 @@
     return tras + pernas + tronco + barra + lenco + peca("pe") + cab + (inteiro ? bracos : `<clipPath id="${id}-q"><rect x="-300" y="-300" width="1200" height="1060"/></clipPath><g clip-path="url(#${id}-q)">${bracos}</g>`);
   }
 
-  g.InteiroElenco = Object.freeze({ sombra: noEscuro, funda, clara, nomes, pessoas, expressoes, gestos, trajes, objetos, desenhar, quadro: Object.freeze({ w: 600, h: 760 }), inteiro: Object.freeze({ w: 600, h: 1500 }) });
+  g.InteiroElenco = Object.freeze({ sombra: noEscuro, funda, clara, nomes, pessoas, expressoes, gestos, trajes, objetos, tracos, desenhar, quadro: Object.freeze({ w: 600, h: 760 }), inteiro: Object.freeze({ w: 600, h: 1500 }) });
 })(typeof window === "undefined" ? globalThis : window);

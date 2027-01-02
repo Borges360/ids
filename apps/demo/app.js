@@ -2,7 +2,9 @@ import { catalogErrors, movedComponent, nav, pageById, pages } from "./content/i
 import { englishSections, localizedSections } from "./content/english.js";
 import { IDS_VERSION } from "./version.js";
 import { bindCena } from "./cena.js";
+import { bindCenarios } from "./cenarios.js";
 import { bindObjetos } from "./objetos.js";
+import { bindPersonagens } from "./personagens.js";
 import { buscaObjetos, nomeNoEndereco, temaDaPagina } from "./content/objetos.js";
 import {
   demoGroupLabel,
@@ -318,6 +320,8 @@ function refreshLocaleChrome() {
     focusWideTables();
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindCena(article);
+    bindCenarios(article, activeLocale);
+    bindPersonagens(article, activeLocale);
     bindObjetos(article, activeLocale);
     void bindComponents();
     if (filterValue !== undefined) {
@@ -829,6 +833,8 @@ function show(route, { focusTitle = false } = {}) {
   bindPlaygrounds();
   bindMotion();
   bindCena(article);
+  bindCenarios(article, activeLocale);
+  bindPersonagens(article, activeLocale);
   const openObjeto = bindObjetos(article, activeLocale);
   void bindComponents(route.anchor);
   bindContrast();

@@ -1,5 +1,6 @@
 // Catálogo de cena: monta a prévia só do que está na tela e a desmonta ao sair. Cada prévia 3D usa um contexto WebGL, que o navegador limita.
 import { codigoDoExemplo, itensDaCena } from "./content/cena-catalogo.js";
+import { itensAoVivo } from "./content/cena-gestos.js";
 
 let observador = null;
 
@@ -10,7 +11,7 @@ export function bindCena(article) {
   if (!cartoes.length) return;
   const visiveis = new Set();
   const monta = (cartao) => {
-    const palco = cartao.querySelector("[data-cena-palco]"), assunto = cartao.querySelector("[data-cena-assunto]")?.value ?? "0", dimensao = cartao.querySelector("[data-cena-dimensao]").value;
+    const palco = cartao.querySelector("[data-cena-palco]"), assunto = cartao.querySelector("[data-cena-assunto]")?.value ?? "0", dimensao = cartao.querySelector("[data-cena-dimensao]")?.value ?? "2d";
     const quadro = document.createElement("iframe");
     quadro.className = "in-mo-cena";
     quadro.tabIndex = -1;
@@ -27,10 +28,10 @@ export function bindCena(article) {
     }
   });
   for (const cartao of cartoes) {
-    const item = itensDaCena.find((x) => x.item === cartao.dataset.cenaItem);
+    const item = [...itensDaCena, ...itensAoVivo].find((x) => x.item === cartao.dataset.cenaItem);
     observador.observe(cartao.querySelector(".in-mo-stage"));
     cartao.addEventListener("change", (evento) => {
-      if (evento.target.matches("[data-cena-assunto]")) cartao.querySelector("details code").textContent = codigoDoExemplo(item.exemplos[Number(evento.target.value)]);
+      if (evento.target.matches("[data-cena-assunto]")) { const exemplo = item.exemplos[Number(evento.target.value)]; cartao.querySelector("details code").textContent = exemplo.roteiro ?? codigoDoExemplo(exemplo); }
       if (evento.target.matches("select") && visiveis.has(cartao)) monta(cartao);
     });
   }

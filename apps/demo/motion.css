@@ -343,3 +343,39 @@
 .in-mo-foto { margin: 0 0 var(--in-space-16, 16px); }
 .in-mo-foto img { display: block; max-width: 100%; max-height: 720px; height: auto; border-radius: 8px; }
 .in-mo-foto figcaption { margin-top: 6px; font-size: 0.875rem; color: var(--in-color-text-tertiary); }
+
+/* Cores do kit de vídeo num elemento só: a galeria de cenários as lê sem depender do tema da página. */
+.in-mo-kit-cores {
+  --in-color-neutral-050: #faf8f4;
+  --in-color-neutral-100: #f4f1ea;
+  --in-color-neutral-200: #e7e2da;
+  --in-color-neutral-300: #d0c9c2;
+  --in-color-background-canvas: #111218;
+  --in-color-background-surface: #191b23;
+  --in-color-background-raised: #22252f;
+  --in-color-background-sunken: #0d0e13;
+  --in-color-text-primary: #dfdcd6;
+  --in-color-text-secondary: #aba7b5;
+  --in-color-text-tertiary: #918d99;
+  --in-color-text-inverse: #16141a;
+  --in-color-border-subtle: #2c2e39;
+  --in-color-border-interactive: #706e7e;
+  --in-color-border-strong: #8e8b9a;
+  --in-color-identity-primary: #a78bfa;
+  --in-color-identity-primary-hover: #c5b4ff;
+  --in-color-identity-commit: #ff9a56;
+  --in-color-identity-commit-hover: #ffb27f;
+  --in-color-identity-subtle: #241f45;
+  --in-color-status-success: #4fd1b5;
+  --in-color-status-warning: #f2c66d;
+  --in-color-status-danger: #ff6b7a;
+  --in-color-status-info: #72a7ff;
+  --in-color-dataviz-categorical-01: #a78bfa;
+  --in-color-dataviz-categorical-02: #ff9a56;
+  --in-color-dataviz-categorical-03: #72a7ff;
+  --in-color-dataviz-categorical-04: #4fd1b5;
+  --in-color-dataviz-categorical-05: #ff6b7a;
+  --in-color-dataviz-categorical-06: #f2c66d;
+  --in-color-dataviz-categorical-07: #e58ce8;
+  --in-color-dataviz-categorical-08: #b9b4c5;
+}

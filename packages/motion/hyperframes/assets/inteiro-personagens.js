@@ -39,7 +39,7 @@
     const no = el("svg", { x: n1(x), y: n1(y), width: n1(w), height: n1(h), viewBox: `0 0 600 ${o.inteiro ? 1500 : 760}`, overflow: "visible" }, pai), uid = `${pai.ownerSVGElement ? "f" : "s"}-${String(k.peca).replace(/\W/g, "")}-${id}-${Math.round(x)}-${Math.round(k.at * 100)}`;
     // Da cintura para baixo a figura se desfaz no cenário: corte reto flutuando parece recorte mal feito.
     const g = el("g", {}, no); if (!o.inteiro) { const d = el("defs", {}, no), G = el("linearGradient", { id: `${uid}-some`, gradientUnits: "userSpaceOnUse", x1: 0, y1: 610, x2: 0, y2: 765 }, d); el("stop", { offset: 0, "stop-color": k.C.claro }, G); el("stop", { offset: 1, "stop-color": k.C.claro, "stop-opacity": 0 }, G); el("rect", { x: -300, y: -300, width: 1200, height: 1300, fill: `url(#${uid}-some)` }, el("mask", { id: `${uid}-cintura`, maskUnits: "userSpaceOnUse", x: -300, y: -300, width: 1200, height: 1300 }, d)); g.setAttribute("mask", `url(#${uid}-cintura)`); }
-    return { no, w, h, posar(e) { g.innerHTML = id === "robo" ? robo(k.C, e) : E.desenhar(id, { id: uid, roupa: ROUPA[o.cor], traje: o.traje, corpo: o.inteiro ? "inteiro" : "meio", ...e }); } };
+    return { no, w, h, posar(e) { g.innerHTML = id === "robo" ? robo(k.C, e) : E.desenhar(o.tracos ? `${id}; ${o.tracos}` : id, { id: uid, roupa: ROUPA[o.cor], traje: o.traje, ...(o.outro ? { outro: o.outro, costura: o.costura || "escolha", solta: o.costura === "perigo" ? 0.6 : 0 } : {}), corpo: o.inteiro ? "inteiro" : "meio", ...e }); } };
   }
 
   /** Estado de uma ação no instante t: sai do neutro e do repouso e chega à expressão e ao gesto. */
@@ -77,7 +77,7 @@
     const y1 = a.y + a.h - 10, cabe = o.fala && !lat ? a.h * (V ? 0.74 : 0.72) : a.h * (V ? 0.76 : 0.94), w = Math.min((cabe * 600) / 760, a.w), H = (w * 760) / 600;
     const leg = o.fala && !lat ? legenda(k, o.fala, a.x + a.w / 2, y1 - 12, a.w) : null, base = leg ? y1 - leg.h - 40 : y1;
     const x = V || o.lado === "centro" ? a.x + (a.w - w) / 2 : o.lado === "direita" ? a.x + a.w - w : a.x;
-    chao(k, x, x + w, base, k.at); const fora = el("g", {}, k.p.svg), fig = figura(k, fora, o.variante, x, base - H, w, { cor: o.cor, traje: o.traje }); M.assentar(k.tl, fora, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => fig.posar({ ...pose(o.acao, t, o.expressao, v), segura: o.objeto }));
+    chao(k, x, x + w, base, k.at); const fora = el("g", {}, k.p.svg), fig = figura(k, fora, o.variante, x, base - H, w, { cor: o.cor, traje: o.traje, tracos: o.tracos, outro: o.outro, costura: o.costura }); M.assentar(k.tl, fora, k.at + 0.1, { distance: 24 }); quadro(k.tl, k.at, k.dur, (t) => fig.posar({ ...pose(o.acao, t, o.expressao, v), segura: o.objeto }));
     if (o.acao === "pensar") { const r = w * 0.17; M.assentar(k.tl, pensamento(k, o.pensamento || "duvida", limitar(x + w / 2 + v * w * 0.4, a.x + r * 1.3, a.x + a.w - r * 1.3), base - H + r * 0.6, r), k.at + 0.9); }
     if (!o.fala) return k.at + 1.2;
     if (leg) { k.p.svg.appendChild(leg.g); return M.assentar(k.tl, leg.g, k.at + 1); }

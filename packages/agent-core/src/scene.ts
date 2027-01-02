@@ -1,5 +1,6 @@
 // Cena contínua para agentes: do assunto da narração ao modelo ou mecanismo que o conta, com os objetos que entram nele.
 import { codigoDoExemplo, itensDaCena, objetosDoCodigo, type ExemploDeCena, type ItemDoCatalogoDeCena } from "@inteiro/motion/cena";
+import { usaCenario3d } from "@inteiro/motion/cenarios";
 import { arquivosDaCena } from "@inteiro/motion/pecas";
 import { fold, haystack, matchesWord, rank, subjectWords, type Ranked } from "./search.ts";
 
@@ -23,9 +24,9 @@ export function findScenes(query: string, limit = 8): Ranked<ItemDoCatalogoDeCen
   return found.filter(({ score }) => score >= best * 0.35).slice(0, limit);
 }
 
-const BASE = ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js"];
+const BASE = ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js", "inteiro-cenarios-planos.js", "inteiro-cenarios-mundos.js", "inteiro-cenarios-historias.js"];
 /** Scripts do kit, na ordem, para um roteiro nos dois palcos. Os desenhos dos objetos citados entram na lista. */
-export const sceneScripts = (code: string) => Object.fromEntries((["2d", "3d"] as const).map((dimensao) => [dimensao, [...BASE, ...arquivosDaCena({ dimensao, objetos: objetosDoCodigo(code, dimensao) })]]));
+export const sceneScripts = (code: string) => Object.fromEntries((["2d", "3d"] as const).map((dimensao) => [dimensao, [...BASE, ...arquivosDaCena({ dimensao, objetos: objetosDoCodigo(code, dimensao), cenario3d: usaCenario3d(code) })]]));
 
 /** O exemplo mais próximo do assunto, com preferência pelo que já usa objetos. */
 function closest(item: ItemDoCatalogoDeCena, words: string[]): { example: ExemploDeCena; index: number } {

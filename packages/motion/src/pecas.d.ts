@@ -39,6 +39,6 @@ export declare const categorias: ReadonlyArray<{ id: string; nome: string; descr
 export declare const pecas: ReadonlyArray<Peca>;
 export declare const arquivos: ReadonlyArray<string>;
 export declare const cenasContinuas: ReadonlyArray<CenaContinua>;
-export declare function arquivosDaCena(cena?: { dimensao?: "2d" | "3d"; objetos?: string[] }): string[];
+export declare function arquivosDaCena(cena?: { dimensao?: "2d" | "3d"; objetos?: string[]; cenario3d?: boolean }): string[];
 export declare function composicaoHtml(peca: Peca, id?: string): string;
 export declare function indiceHtml(cenas: CenaDeVideo[], formato?: { width: number; height: number }): string;
