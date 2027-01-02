@@ -1613,6 +1613,12 @@ body:has(> .in-system) {
 .in-data-panel .in-skeleton {
   min-block-size: var(--in-space-400);
 }
+/* Sem vazio ao lado da coluna de apoio. */
+@media (max-width: 1279px) {
+  .in-grid > [data-in-span="8"] + :last-child {
+    grid-column: 1 / -1;
+  }
+}
 /* No máximo dois campos por linha. */
 .in-form,
 .in-form .in-form-grid {
