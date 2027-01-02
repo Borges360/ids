@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "calendario-de-mes",
+  "titulo": "Calendário de mês com itens",
+  "tipo": "componente",
+  "categoria": "data",
+  "sinonimos": [
+    "month calendar",
+    "agenda do mês",
+    "grade de mês",
+    "calendário editorial"
+  ],
+  "resumo": "Grade de mês com itens por dia, que vira lista por dia no celular.",
+  "ocorrencias": [
+    {
+      "projeto": "reelpost",
+      "rotas": [
+        "/painel/calendario"
+      ],
+      "usos": 1,
+      "importancia": 4,
+      "relevancia": 3,
+      "registradaEm": "2027-01-01",
+      "provisorio": "templates/calendario.html e calendario-lista.html"
+    }
+  ],
+  "status": "aberta",
+  "criadaEm": "2027-01-01",
+  "atualizadaEm": "2027-01-01",
+  "release": null
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "navegacao-em-dois-niveis",
+  "titulo": "Navegação em dois níveis dentro da página",
+  "tipo": "variante",
+  "categoria": "navigation",
+  "sinonimos": [
+    "subnavegação",
+    "abas aninhadas",
+    "tabs e segmented control",
+    "seções da página"
+  ],
+  "resumo": "Dois níveis de navegação com aparências diferentes: o primeiro troca de página, o segundo troca a vista dentro dela.",
+  "ocorrencias": [
+    {
+      "projeto": "trader",
+      "rotas": [
+        "/ (Dados)",
+        "/ (Experimentos)"
+      ],
+      "usos": 3,
+      "importancia": 4,
+      "relevancia": 4,
+      "registradaEm": "2027-01-01",
+      "provisorio": "frontend/src/App.tsx, DataWorkspace.tsx e DataCatalog.tsx (botões secundários com aria-pressed)"
+    }
+  ],
+  "status": "aberta",
+  "criadaEm": "2027-01-01",
+  "atualizadaEm": "2027-01-01",
+  "release": null
+}
