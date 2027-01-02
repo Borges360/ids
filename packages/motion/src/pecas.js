@@ -179,7 +179,7 @@ const doCatalogo = (exemplo) => [texto("objeto", "Id do catálogo", exemplo, 80)
   texto("cores", "Cores: papel:cor; papel:cor", ""), sim("fundo", "Fundo do tema (desligue para sobrepor)", true), num("velocidade", "Velocidade", 1, 0.1, 5), sim("repetir", "Repetir até o fim da cena", false), texto("imagemA", "Imagem A (transições)", ""), texto("imagemB", "Imagem B (transições)", "")];
 const objetosDoCatalogo = [
   { id: "objeto-3d", segundos: 4, descricao: "Um objeto 3D do catálogo, animado.", quando: "Mostrar uma coisa: peça, ferramenta, símbolo ou cenário.", limites: "Um objeto por cena; para usar outro, copie a composição com outro id.",
-    variaveis: [...doCatalogo("3d-geral-lampada"), opcional("giro", "Giro em graus"), opcional("inclinacao", "Altura da câmera em graus"), num("aproximar", "Aproximação", 1, 0.2, 5)] },
+    variaveis: [...doCatalogo("3d-geral-lampada"), opcional("giro", "Giro em graus"), opcional("inclinacao", "Altura da câmera em graus"), num("aproximar", "Aproximação", 1, 0.2, 5), opcional("quem", "Pessoa do elenco"), opcional("expressao", "Expressão da pessoa"), opcional("traje", "Roupa da pessoa")] },
   { id: "elemento-2d", segundos: 4, descricao: "Um elemento 2D do catálogo, animado.", quando: "Texto, gráfico, esquema ou marcação em estilo plano.", limites: "Um elemento por cena; para usar outro, copie a composição com outro id.",
     variaveis: doCatalogo("2d-geral-titulo-cinetico") },
 ];

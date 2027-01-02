@@ -31,6 +31,10 @@ export interface OpcoesDeObjeto {
   proporcao?: number;
   imagemA?: string;
   imagemB?: string;
+  /** Em objeto 3D com pessoa: id do elenco, expressão e roupa da pessoa principal. */
+  quem?: string;
+  expressao?: string;
+  traje?: string;
 }
 export interface CodigoDeObjeto {
   /** Linhas para o roteiro de uma cena contínua: o objeto aparece e age na hora marcada. */
@@ -61,7 +65,7 @@ export declare function tracosDoObjeto(objeto: Pick<Objeto, "id" | "dimensao" | 
 /** Nome atual de um traço, para quem ainda usa o antigo. */
 export declare function tracoAtual(nome: TracoDeObjeto): TracoDeObjeto;
 /** Padrões de um item, como estão em objetos.catalog.json. */
-export interface PadroesDeObjeto { texto?: string; valor?: number; giro?: number; cores?: Record<string, string>; imagens?: boolean; /** completo: modelo com três níveis de detalhe. simples: forma básica, com a mesma luz. */ detalhe?: "completo" | "simples"; /** Partes com nome: aceitam rotular, medir, mergulhar, separar e seta, como "placa.chip". */ partes?: string[] }
+export interface PadroesDeObjeto { texto?: string; valor?: number; giro?: number; cores?: Record<string, string>; imagens?: boolean; /** Tem pessoa do elenco: aceita quem, expressao e traje. */ pessoas?: boolean; /** completo: modelo com três níveis de detalhe. simples: forma básica, com a mesma luz. */ detalhe?: "completo" | "simples"; /** Partes com nome: aceitam rotular, medir, mergulhar, separar e seta, como "placa.chip". */ partes?: string[] }
 export declare function parametrosDoObjeto(id: string, opcoes?: OpcoesDeObjeto, padroes?: PadroesDeObjeto): Array<[nome: string, valor: unknown, nota: string]>;
 export declare const opcoesDeObjeto: ReadonlyArray<{ id: keyof OpcoesDeObjeto; tipo: string; em: DimensaoDeObjeto[]; para: string }>;
 export declare const pecaDeObjeto: Readonly<Record<DimensaoDeObjeto, string>>;

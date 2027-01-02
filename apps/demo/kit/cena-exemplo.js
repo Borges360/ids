@@ -66,7 +66,7 @@ cena.camera("tudo", 12.4);
 // Vídeo longo sai com .srt e sem legenda na imagem; o vertical leva a legenda falada.
 if (cena.vertical) cena.legenda();
 } },
-  "3d": { segundos: 14, arquivos: ["inteiro-fala.js","inteiro-cena.js","inteiro-cena-partes.js","inteiro-mecanismos.js","inteiro-cena-graficos.js","inteiro-modelos.js","vendor/three.min.js","objetos/paleta.js","objetos/elenco.js","objetos/mapas.js","objetos/traco-3d.js","objetos/motor-3d.js","objetos/modelos-3d.js","objetos/modelos-tema-3d.js","objetos/principais-3d.js","objetos/3d-geral.js","inteiro-cena-3d.js"], narracao() {
+  "3d": { segundos: 14, arquivos: ["inteiro-fala.js","inteiro-cena.js","inteiro-cena-partes.js","inteiro-mecanismos.js","inteiro-cena-graficos.js","inteiro-modelos.js","vendor/three.min.js","objetos/paleta.js","objetos/elenco.js","objetos/mapas.js","objetos/traco-3d.js","objetos/motor-3d.js","objetos/gente-3d.js","objetos/modelos-3d.js","objetos/modelos-tema-3d.js","objetos/principais-3d.js","objetos/3d-geral.js","inteiro-cena-3d.js"], narracao() {
 const cues = [
   { id: "f1", texto: "O aplicativo pede um dado ao banco.", inicio: 0.6, fim: 3.2 },
   { id: "f2", texto: "O banco confere a chave e responde.", inicio: 3.7, fim: 6.4 },

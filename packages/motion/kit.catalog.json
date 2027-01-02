@@ -761,6 +761,7 @@
         "objetos/mapas.js",
         "objetos/traco-3d.js",
         "objetos/motor-3d.js",
+        "objetos/gente-3d.js",
         "objetos/modelos-3d.js",
         "objetos/modelos-tema-3d.js",
         "objetos/principais-3d.js",
@@ -825,6 +826,7 @@
         "objetos/mapas.js",
         "objetos/traco-3d.js",
         "objetos/motor-3d.js",
+        "objetos/gente-3d.js",
         "objetos/modelos-3d.js",
         "objetos/modelos-tema-3d.js",
         "objetos/principais-3d.js",
@@ -4326,6 +4328,24 @@
           "default": 1,
           "min": 0.2,
           "max": 5
+        },
+        {
+          "id": "quem",
+          "type": "string",
+          "label": "Pessoa do elenco (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "expressao",
+          "type": "string",
+          "label": "Expressão da pessoa (vazio = padrão do objeto)",
+          "default": ""
+        },
+        {
+          "id": "traje",
+          "type": "string",
+          "label": "Roupa da pessoa (vazio = padrão do objeto)",
+          "default": ""
         }
       ]
     },
