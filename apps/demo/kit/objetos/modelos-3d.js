@@ -22,6 +22,9 @@
       /** Livro aberto, deitado e inclinado para a câmera. */ aberto: (x, y, z, p, c = "principal") => { const q = k.g(x, y, z, p); q.rotation.x = -0.95; q.capa = k.b(4.7, 3, 0.1, c, 0, 0, -0.14, q); [-1, 1].forEach((s) => { const f = k.b(2.2, 2.75, 0.2, "branco", s * 1.13, 0, 0.02, q); f.rotation.y = -s * 0.07; k.linhas(7, 1.6, 2.1, s * 1.13, 0, 0.18, q, "metal"); }); q.vira = k.g(0, 0, 0.18, q); k.b(2.15, 2.7, 0.03, "branco", 1.1, 0, 0, q.vira, 0.03); k.linhas(7, 1.6, 2.1, 1.13, 0, 0.055, q.vira, "metal"); return q; },
       balao: (w, h, c, x, y, z, p, lado = -1) => { const q = k.g(x, y, z, p); q.corpo = m.placa(w, h, 0.3, c, 0, 0, 0, q, 0.32); q.ponta = k.e([[-0.28, 0.12], [0.34, 0.12], [-0.34 * -lado, -0.62]], 0.24, c, lado * w * 0.26, -h / 2, 0, q); k.pl(0.52, 0.12, c, lado * w * 0.26 + 0.03, -h / 2 + 0.04, 0.17, q); return q; },
       pessoa: (x, y, z, p, o) => {
+        // quem, expressao e traje pedidos de fora valem para a primeira pessoa do objeto, a principal. expressao e traje existem no traço estudio.
+        o = { ...o }; if (!k.temPessoa) ["quem", "expressao", "traje"].forEach((c) => { if (k.op[c]) o[c] = k.op[c]; }); k.temPessoa = true;
+        if (k.estudio && g.InteiroGente3D) return g.InteiroGente3D(k)(x, y, z, p, o);
         // o.quem: id do elenco (pele, cabelo e roupa dele); sem quem, o primeiro. roupa e cabelo explícitos continuam valendo.
         const E = g.InteiroElenco, id = (o && o.quem) || E.nomes[0], e = E.pessoas[id] || E.pessoas[E.nomes[0]], { gente } = g.InteiroPaleta;
         o = o || {}; const q = k.g(x, y, z, p), pele = o.pele && o.pele !== "papel" ? o.pele : gente.pele[e.pele], roupa = o.roupa || (e.escura ? `${e.roupa}-sombra` : e.roupa), pelo = o.cabelo || gente.cabelo[e.cabelo], alt = o.alt || 1; q.scale.setScalar(alt);

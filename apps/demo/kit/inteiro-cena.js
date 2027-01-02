@@ -311,12 +311,12 @@
         pede(op, id, ["x", "y"]); const e = novo("terminal", id, op, {}), ls = Array.isArray(op.linhas) ? op.linhas : String(op.linhas || "").split("\n"); if (!ls.length || !ls.some(Boolean)) throw erro(`o terminal "${id}" está sem linhas.`);
         e.linhas = ls.map((s) => { const c = "$+!".includes(s[0] || " ") ? s[0] : ""; return { tipo: c, texto: c === "+" ? `✓${s.slice(1)}` : c === "!" ? `✗${s.slice(1)}` : s, opacidade: faixa(op.visivel && op.linhasVisiveis !== false ? 1 : 0) }; }); return id;
       },
-      /** Objeto do catálogo, com relógio próprio. o: x, y, w, h, objeto ("3d-…", "2d-…" ou sem prefixo, que segue o palco), nome (escrito embaixo), t0, parado, tema, texto, valor, giro, inclinacao, aproximar, traco, cores. */
+      /** Objeto do catálogo, com relógio próprio. o: x, y, w, h, objeto ("3d-…", "2d-…" ou sem prefixo, que segue o palco), nome (escrito embaixo), t0, parado, tema, texto, valor, giro, inclinacao, aproximar, traco, cores; em objeto com pessoa: quem, expressao, traje. */
       objeto(id, op) {
         pede(op, id, ["x", "y"]); if (typeof op.objeto !== "string") throw erro(`"${id}" precisa de objeto: o id de um item do catálogo.`); op = { ...op, objeto: /^[23]d-/.test(op.objeto) ? op.objeto : `${dim}-${op.objeto}` };
         if (tresD && op.objeto.startsWith("2d-") && !(op.pai ? op.pai.fixo : op.fixo)) throw erro(`"${op.objeto}" é plano e não entra no mundo 3D. Use um item 3d-… ou fixo: true, que o põe na frente da câmera.`);
         const m = P.motorDoObjeto(op.objeto, `Cena, "${id}"`), e = novo("objeto", id, op, {}); e.motor = m; e.plano = op.objeto.startsWith("2d-");
-        const { w, h } = medida(e), abrir = { tema: op.tema || "noite", texto: op.texto, valor: op.valor, giro: op.giro, inclinacao: op.inclinacao, aproximar: op.aproximar, imagemA: op.imagemA, imagemB: op.imagemB, traco: op.traco, cores: { ...o.cores, ...op.cores }, fundo: false, ...(e.plano ? { proporcao: w / h } : {}) };
+        const { w, h } = medida(e), abrir = { tema: op.tema || "noite", texto: op.texto, valor: op.valor, giro: op.giro, inclinacao: op.inclinacao, aproximar: op.aproximar, imagemA: op.imagemA, imagemB: op.imagemB, quem: op.quem, expressao: op.expressao, traje: op.traje, traco: op.traco, cores: { ...o.cores, ...op.cores }, fundo: false, ...(e.plano ? { proporcao: w / h } : {}) };
         e.montar = () => (e.x3 = m.criar(op.objeto, abrir)); e.montar();
         if (op.nome) { const f = op.f || tipo.caption; api.rotulo(`${id}.nome`, { x: 0, y: h / 2 + f * 0.85, texto: op.nome, f, peso: 600, pai: e, visivel: true, camada: 1 }); } return id;
       },

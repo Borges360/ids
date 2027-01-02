@@ -25,6 +25,8 @@ const EXPRESSOES = [["neutro", "neutro"], ["alegria", "alegria"], ["orgulho", "o
 const GESTOS = [["acenar", "acenar", "alegria"], ["apontar", "apontar", "orgulho"], ["mostrar", "mostrar", "orgulho"], ["segurar", "segurar", "alegria"], ["pensar", "pensar", "duvida"], ["recusar", "recusar", "raiva"], ["cobrir", "cobrir", "medo"], ["comemorar", "comemorar", "alegria"]];
 const ROUPAS = [["proprio", "a dela"], ["camiseta", "camiseta"], ["listrada", "listrada"], ["camisa", "camisa"], ["cardigan", "cardigã"], ["sueter", "suéter"], ["moletom", "moletom"], ["blazer", "blazer"], ["jaqueta", "jaqueta"], ["jaleco", "jaleco"], ["suspensorio", "suspensório"], ["jardineira", "jardineira"]];
 const pessoa = (q, estado = {}, legenda = q[0].toUpperCase() + q.slice(1), H = estado.corpo === "inteiro" ? 1500 : 760) => { return { W: 600, H, legenda, codigo: `InteiroCenarios.criar(no, { nome: "estudio", largura: W, altura: H }); const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 600 ${H}"); s.style.cssText = "position:absolute;inset:0"; no.append(s); s.innerHTML = InteiroElenco.desenhar("${q}", ${JSON.stringify({ vida: 1, ...estado })});` }; };
+/** A mesma pessoa com volume. recorte: o pedaço do quadro que aparece; o padrão é o rosto. */
+const pessoa3d = (quem, op = {}, { legenda = quem[0].toUpperCase() + quem.slice(1), H = 600, t = 0.25, recorte = [0.33, 0.08, 0.34, 0.34], inclinacao = 7 } = {}) => ({ W: 600, H, legenda, codigo: `InteiroCenarios.criar(no, { nome: "estudio", largura: W, altura: H }); const s = document.createElement("canvas"); s.width = W; s.height = H; s.style.cssText = "position:absolute;inset:0"; no.append(s); const o = InteiroObjetos3D.criar("3d-geral-pessoa-generica", ${JSON.stringify({ quem, tema: "noite", fundo: false, giro: -18, ...op })}); InteiroObjetos3D.pintar(s, o, ${t}, { inclinacao: ${inclinacao}${recorte ? `, recorte: ${JSON.stringify(recorte)}, proporcao: 1` : ""} }); o.destruir();` });
 const folhas = {
   "niveis-em-pe": { cols: 1, w: 540, itens: [niveis(1080, 1920)] },
   "niveis-deitado": { cols: 1, w: 960, itens: [niveis(1920, 1080)] },
@@ -46,6 +48,9 @@ const folhas = {
   "personagem-objetos": { cols: 4, w: 300, itens: [["celular", "celular"], ["livro", "livro"], ["lampada", "lâmpada"], ["cafe", "café"], ["chave", "chave"], ["moeda", "moeda"], ["lupa", "lupa"], ["caixa", "caixa"]].map(([segura, legenda], i) => pessoa(["yuki", "jonas", "bia", "cida", "davi", "otto", "sofia", "igor"][i], { gesto: "segurar", segura, lado: 1, olhar: [0.5, 0.5], expressao: "orgulho" }, legenda)) },
   "personagem-roupas": { cols: 6, w: 200, itens: ROUPAS.map(([traje, legenda]) => pessoa("lia", { traje, expressao: "orgulho", roupa: ["proprio", "moletom"].includes(traje) ? undefined : "principal" }, legenda)) },
   "personagem-corpo": { cols: 8, w: 150, itens: ["luiz", "amina", "igor", "nara", "jonas", "iara", "teca", "rafa"].map((q, i) => pessoa(q, { corpo: "inteiro", expressao: "orgulho", anda: i % 2 ? 1.1 : undefined })) },
+  "personagem-3d": { cols: 5, w: 240, itens: PESSOAS.map((q) => pessoa3d(q, { expressao: q === "raul" ? "neutro" : "orgulho" })) },
+  "personagem-3d-giro": { cols: 5, w: 240, itens: [["de frente", 0], ["virado", -45], ["de perfil", -90], ["por trás", -135], ["de costas", 180]].map(([legenda, giro]) => pessoa3d("luiz", { giro, expressao: "neutro" }, { legenda, H: 750, recorte: [0.3, 0.08, 0.4, 0.5] })) },
+  "personagem-3d-corpo": { cols: 5, w: 240, itens: ["bia", "luiz", "amina", "teca", "zeca"].map((q, i) => pessoa3d(q, { expressao: "orgulho", ...(i === 1 ? { traje: "blazer" } : {}) }, { H: 900, recorte: null, inclinacao: 9 })) },
 };
 function niveis(W, H) {
   const T = H > W ? [["impacto", "83 °C", 0.2], ["titulo", "Calor demais", 0.36], ["rotulo", "Ventoinha", 0.47], ["nota", "medido em laboratório", 0.55], ["legenda", "o chip esquenta", 0.72]] : [["impacto", "83 °C", 0.3], ["titulo", "Calor demais", 0.55], ["rotulo", "Ventoinha", 0.72], ["nota", "medido em laboratório", 0.85]];
@@ -63,7 +68,7 @@ const navegador = await chromium.launch(), page = await navegador.newPage();
 let falhou = false;
 try {
   await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-  for (const f of new Set(["inteiro-motion.tokens.js", ...arquivos, ...arquivosDaCena({ dimensao: "2d", objetos: [...modelos, "3d-geral-chave"] })])) await page.addScriptTag({ url: `/${f}` });
+  for (const f of new Set(["inteiro-motion.tokens.js", ...arquivos, ...arquivosDaCena({ dimensao: "2d", objetos: [...modelos, "3d-geral-chave", "3d-geral-pessoa-generica"] })])) await page.addScriptTag({ url: `/${f}` });
   await page.evaluate(async () => { await document.fonts.load("900 40px Recursive"); await document.fonts.ready; });
   for (const [nome, { cols = 5, w = 288, itens }] of Object.entries(folhas)) {
     if (!nome.includes(filtro)) continue;

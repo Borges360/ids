@@ -9,6 +9,7 @@ const modulos = {
   "objetos/mapas.js": () => import("../hyperframes/assets/objetos/mapas.js"),
   "objetos/traco-3d.js": () => import("../hyperframes/assets/objetos/traco-3d.js"),
   "objetos/motor-3d.js": () => import("../hyperframes/assets/objetos/motor-3d.js"),
+  "objetos/gente-3d.js": () => import("../hyperframes/assets/objetos/gente-3d.js"),
   "objetos/modelos-3d.js": () => import("../hyperframes/assets/objetos/modelos-3d.js"),
   "objetos/modelos-tema-3d.js": () => import("../hyperframes/assets/objetos/modelos-tema-3d.js"),
   "objetos/principais-3d.js": () => import("../hyperframes/assets/objetos/principais-3d.js"),

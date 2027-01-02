@@ -21,8 +21,11 @@ const OPCOES_EN = {
   proporcao: "Width divided by height: 16/9, 1, 9/16. The default is 4/3.",
   imagemA: "Image of the first scene, in transitions.",
   imagemB: "Image of the second scene, in transitions.",
+  quem: "In objects with a person, picks who appears: luiz, bia, amina… With several people, it applies to the main one.",
+  expressao: "In objects with a person, sets the face: neutro, alegria, orgulho, alivio, duvida, surpresa, medo, raiva or tristeza. Works in the estudio style.",
+  traje: "In objects with a person, changes the outfit: camiseta, blazer, jaleco… Works in the estudio style.",
 };
-const TIPOS_EN = { texto: "text", "número": "number", graus: "degrees", "endereço": "URL", "verdadeiro | falso": "true | false", "objeto { papel: cor }": "object { role: color }" };
+const TIPOS_EN = { "pessoa do elenco": "cast member", "expressão do elenco": "cast expression", "roupa do elenco": "cast outfit", texto: "text", "número": "number", graus: "degrees", "endereço": "URL", "verdadeiro | falso": "true | false", "objeto { papel: cor }": "object { role: color }" };
 const code = (value) => `<span class="in-voice-machine">${esc(value)}</span>`;
 
 const bloco = (t, titulo, fonte) =>

@@ -267,7 +267,7 @@ function objetosCatalogJson() {
     const { texto, valor, imagens } = x.k.padroes, papel = globalThis.InteiroPaleta.temas.papel;
     // Só entram as cores que o desenho pediu à paleta: é a lista do que vale a pena trocar.
     const cores = Object.fromEntries([...(x.k.usadas ?? [])].filter((c) => !["contorno", "tinta", "papel", "branco", "fundo"].includes(c)).sort().map((c) => [c, papel[c]]));
-    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, ...(o.dimensao === "3d" ? { detalhe: x.k.modelo || o.tema === "castor" ? "completo" : "simples", ...(Object.keys(x.k.partes ?? {}).length ? { partes: Object.keys(x.k.partes) } : {}) } : {}), tracos: tracosDoObjeto(o) };
+    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(x.k.temPessoa ? { pessoas: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, ...(o.dimensao === "3d" ? { detalhe: x.k.modelo || o.tema === "castor" ? "completo" : "simples", ...(Object.keys(x.k.partes ?? {}).length ? { partes: Object.keys(x.k.partes) } : {}) } : {}), tracos: tracosDoObjeto(o) };
     x.destruir();
     return `    ${JSON.stringify(linha)}`;
   });
@@ -292,7 +292,7 @@ export { arquivos, montar };
 `;
 const elementoKit = lf(await readFile(join(assetsDir, "inteiro-elemento.js"), "utf8"));
 const PADROES = objetosCatalogJson(), exemplosSource = `// Gerado por scripts/generate-motion.mjs. Não editar. Padrões reais dos itens que as páginas "Como usar" mostram.
-export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).objetos.filter((o) => o.tema === "castor" || ["3d-tecnologia-pente-de-memoria", "2d-geral-barras-verticais"].includes(o.id)).map(({ id, texto, valor, giro, cores, imagens }) => [id, { texto, valor, giro, cores, imagens }])), null, 2)};
+export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).objetos.filter((o) => o.tema === "castor" || ["3d-tecnologia-pente-de-memoria", "2d-geral-barras-verticais"].includes(o.id)).map(({ id, texto, valor, giro, cores, imagens, pessoas }) => [id, { texto, valor, giro, cores, imagens, pessoas }])), null, 2)};
 `;
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
