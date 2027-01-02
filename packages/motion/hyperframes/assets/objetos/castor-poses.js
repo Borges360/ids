@@ -3,7 +3,7 @@
 (function (raiz) {
 'use strict';
 var TRACOS = {
-  inteiro:  { n: 0, nome: 'Inteiro',  texto: 'Um só traço, do exato ao solto.' },
+  castor:   { n: 0, nome: 'Castor',   texto: 'Um só traço, do exato ao solto.' },
   linha:    { n: 1, nome: 'Linha',    texto: 'Precisão: o complexo dito do jeito mais simples.' },
   nanquim:  { n: 2, nome: 'Nanquim',  texto: 'Convicção: preto firme.' },
   esboco:   { n: 3, nome: 'Esboço',   texto: 'Abertura: a linha que aceita ser refeita.' },
@@ -13,6 +13,8 @@ var TRACOS = {
   pontos:   { n: 7, nome: 'Pontos',   texto: 'Cuidado com cada detalhe.' },
   aquarela: { n: 8, nome: 'Aquarela', texto: 'Calor: a cor passa da borda.' }
 };
+/** "inteiro" é o nome antigo do traço "castor" e continua valendo. Sem nome, vale o traço castor. */
+function qualTraco(n) { return !n || n === 'inteiro' ? 'castor' : n; }
 
 // ---------------------------------------------------------------- curvas
 function lim(x) { return Math.min(1, Math.max(0, x)); }
@@ -77,5 +79,5 @@ var ANIMACOES = {
 function pose(nome, t) { var a = ANIMACOES[nome], p; if (!a) throw new Error('INTEIRO Castor: a animação "' + nome + '" não existe. Opções: ' + Object.keys(ANIMACOES).join(', ') + '.'); p = base(); a.f(((t % a.dur) + a.dur) % a.dur, p); return p; }
 /** Abertura dos olhos no instante t: 1 aberto, 0.1 fechado. */
 function piscada(t) { var b = t % 4.2; return 1 - (suave(3.9, 3.97, b) - suave(4.02, 4.12, b)) * .9; }
-raiz.InteiroCastorPoses = Object.freeze({ TRACOS: TRACOS, ANIMACOES: ANIMACOES, ADERECOS: {}, pose: pose, piscada: piscada, lim: lim, suave: suave, janela: janela });
+raiz.InteiroCastorPoses = Object.freeze({ TRACOS: TRACOS, qualTraco: qualTraco, ANIMACOES: ANIMACOES, ADERECOS: {}, pose: pose, piscada: piscada, lim: lim, suave: suave, janela: janela });
 })(typeof window === "undefined" ? globalThis : window);

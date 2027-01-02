@@ -2,9 +2,7 @@ import {
   createElement as h,
   createContext,
   useContext,
-  useState,
   type ReactNode,
-  type FormEvent,
 } from "react";
 import {
   Alert,
@@ -12,12 +10,12 @@ import {
   Card,
   Chart,
   DataTable,
-  Grid,
+  Kpi,
   Navigation,
-  TextField,
   type ChartPoint,
   type NavItem,
 } from "./components.ts";
+import { type MechanismRow } from "./identity.ts";
 
 const ShellContext = createContext(false);
 export function PageTemplate({
@@ -87,73 +85,24 @@ export function AppShell({
     h("footer", null, footer),
   );
 }
-export function LoginTemplate({
-  onSubmit,
-  title = "Entrar",
-  error,
-}: {
-  onSubmit: (credentials: { email: string; password: string }) => Promise<void>;
-  title?: string;
-  error?: string;
-}) {
-  const [pending, setPending] = useState(false);
-  const [failure, setFailure] = useState("");
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    setPending(true);
-    setFailure("");
-    try {
-      await onSubmit({
-        email: String(data.get("email")),
-        password: String(data.get("password")),
-      });
-    } catch {
-      setFailure(
-        "Não foi possível entrar. Verifique os dados e tente novamente.",
-      );
-    } finally {
-      setPending(false);
-    }
-  }
-  return h(
-    "main",
-    { className: "in-login" },
-    h(
-      Card,
-      { title },
-      h(
-        "form",
-        { className: "in-stack", onSubmit: submit },
-        (error || failure) &&
-          h(Alert, { severity: "danger", title: error || failure }),
-        h(TextField, {
-          name: "email",
-          label: "E-mail",
-          type: "email",
-          autoComplete: "username",
-          required: true,
-        }),
-        h(TextField, {
-          name: "password",
-          label: "Senha",
-          type: "password",
-          autoComplete: "current-password",
-          required: true,
-        }),
-        h(Button, { type: "submit", loading: pending }, title),
-      ),
-    ),
-  );
-}
 export function DashboardTemplate({
   title,
   metrics,
   data,
+  mechanismLabel,
+  chartTitle = "Evolução",
+  chartLabels,
 }: {
   title: string;
-  metrics: { label: string; value: string }[];
+  /** `mechanism` abre a conta do valor. Só em valor calculado, previsto ou comparado. */
+  metrics: { label: string; value: string; mechanism?: MechanismRow[] }[];
   data: ChartPoint[];
+  /** Texto do gatilho em outro idioma. Sem ele, vale “Como foi calculado”. */
+  mechanismLabel?: string | undefined;
+  /** Título do gráfico em outro idioma. */
+  chartTitle?: string;
+  /** Textos da tabela do gráfico em outro idioma. */
+  chartLabels?: Parameters<typeof Chart>[0]["labels"];
 }) {
   return h(PageTemplate, {
     title,
@@ -161,17 +110,24 @@ export function DashboardTemplate({
       "div",
       { className: "in-stack" },
       h(
-        Grid,
-        null,
+        "div",
+        { className: "in-kpis" },
         metrics.map((m) =>
-          h(
-            Card,
-            { key: m.label, title: m.label },
-            h("p", { className: "in-voice-machine" }, m.value),
-          ),
+          h(Kpi, {
+            key: m.label,
+            label: m.label,
+            value: m.value,
+            ...(m.mechanism && {
+              mechanism: { rows: m.mechanism, label: mechanismLabel },
+            }),
+          }),
         ),
       ),
-      h(Chart, { title: "Evolução", data }),
+      h(Chart, {
+        title: chartTitle,
+        data,
+        ...(chartLabels && { labels: chartLabels }),
+      }),
     ),
   });
 }

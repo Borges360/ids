@@ -4,7 +4,7 @@
 // O 3D usa só a base, porque a luz da cena cria os demais. O 2D e os personagens usam os três.
 (function (g) {
   "use strict";
-  const { temas, tons, castor, gente } = __CORES__;
+  const { temas, tons, castor, gente, recorte } = __CORES__;
   const base = temas.papel, PAPEIS = Object.keys(base);
   const mistura = (a, b, k) => { const n = (h) => parseInt(h.slice(1, 7), 16), A = n(a), B = n(b); return `#${[16, 8, 0].map((s) => Math.round(((A >> s) & 255) * (1 - k) + ((B >> s) & 255) * k).toString(16).padStart(2, "0")).join("")}`; };
   /** Os três tons de uma cor qualquer, com a mesma receita dos papéis. */
@@ -24,5 +24,5 @@
     osc: (t, per = 1, f = 0) => Math.sin((t / per + f) * Math.PI * 2), m: (a, b, e) => a + (b - a) * e,
     ac: (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); },
   };
-  g.InteiroPaleta = Object.freeze({ temas, castor, gente, paleta, tresTons, mistura, tempo, papeis: PAPEIS });
+  g.InteiroPaleta = Object.freeze({ temas, castor, gente, recorte, paleta, tresTons, mistura, tempo, papeis: PAPEIS });
 })(typeof window === "undefined" ? globalThis : window);

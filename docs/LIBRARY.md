@@ -22,6 +22,7 @@ import { Button } from "@inteiro/react";
 | variant | não | `"text" \| "primary" \| "commit" \| "danger" \| "secondary" \| "ghost" \| "quiet" \| "solid" \| "outline" \| undefined` |
 | size | não | `"sm" \| "md" \| "lg" \| undefined` |
 | loading | não | `boolean \| undefined` |
+| flush | não | `boolean \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -41,6 +42,7 @@ import { IconButton } from "@inteiro/react";
 | variant | não | `"text" \| "primary" \| "commit" \| "danger" \| "secondary" \| "ghost" \| "quiet" \| "solid" \| "outline" \| undefined` |
 | size | não | `"sm" \| "md" \| "lg" \| undefined` |
 | loading | não | `boolean \| undefined` |
+| flush | não | `boolean \| undefined` |
 | label | sim | `string` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
@@ -61,6 +63,51 @@ import { TextField } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## PasswordField
+
+Categoria: forms.
+
+```tsx
+import { PasswordField } from "@inteiro/react";
+<PasswordField label="Senha" name="password" autoComplete="current-password" required />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| error | não | `string \| undefined` |
+| helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
+| autoComplete | sim | `"current-password" \| "new-password"` |
+| requirements | não | `PasswordRequirement[] \| undefined` |
+| labels | não | `Partial<{ reveal: string; hide: string; revealName: string; hideName: string; met: string; unmet: string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## CodeField
+
+Categoria: forms.
+
+```tsx
+import { CodeField } from "@inteiro/react";
+<CodeField label="Código" name="code" required />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| error | não | `string \| undefined` |
+| helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
+| length | não | `number \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -139,6 +186,7 @@ import { Search } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -209,6 +257,7 @@ import { DatePicker } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -228,6 +277,7 @@ import { TimePicker } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -243,6 +293,44 @@ import { Form } from "@inteiro/react";
 ```
 
 Atributos HTML nativos do elemento correspondente.
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## FormSection
+
+Categoria: forms.
+
+```tsx
+import { FormSection } from "@inteiro/react";
+<FormSection title="Cobrança" description="Aparece na fatura."><TextField label="Valor" /><TextField label="Vencimento" /></FormSection>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| title | sim | `string` |
+| description | não | `string \| undefined` |
+| children | sim | `ReactNode` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## FormFooter
+
+Categoria: forms.
+
+```tsx
+import { FormFooter } from "@inteiro/react";
+<FormFooter dirty={changed}><Button variant="ghost">Descartar</Button><Button type="submit">Salvar</Button></FormFooter>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| dirty | não | `boolean \| undefined` |
+| dirtyLabel | não | `string \| undefined` |
+| children | sim | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -677,6 +765,31 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## Failure
+
+Categoria: feedback.
+
+```tsx
+import { Failure } from "@inteiro/react";
+<Failure title="Não foi possível salvar." cause="A conexão foi interrompida antes da confirmação." attempts={2} draft="saved" onRetry={salvar} onExport={baixar} supportCode="SV-1043" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| title | sim | `string` |
+| cause | não | `string \| undefined` |
+| attempts | sim | `number` |
+| draft | não | `"saved" \| "unsaved" \| undefined` |
+| onRetry | sim | `() => void` |
+| retrying | não | `boolean \| undefined` |
+| onExport | não | `(() => void) \| undefined` |
+| supportCode | não | `string \| undefined` |
+| labels | não | `Partial<{ retry: string; export: string; attempts: (n: number) => string; saved: string; unsaved: string; support: string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## Progress
 
 Categoria: feedback.
@@ -691,6 +804,7 @@ import { Progress } from "@inteiro/react";
 | value | não | `number \| undefined` |
 | max | não | `number \| undefined` |
 | label | sim | `string` |
+| severity | não | `"danger" \| "warning" \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -827,13 +941,81 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## Kpi
+
+Categoria: data.
+
+```tsx
+import { Kpi } from "@inteiro/react";
+<Kpi emphasis label="Saldo previsto" value="R$ 2.140,00" mechanism={{rows:[{label:"Saldo de hoje",value:"R$ 5.340,00"},{label:"Contas a pagar",value:"− R$ 3.200,00"}]}} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| value | sim | `ReactNode` |
+| total | não | `ReactNode` |
+| detail | não | `ReactNode` |
+| note | não | `ReactNode` |
+| emphasis | não | `boolean \| undefined` |
+| mechanism | não | `{ rows: MechanismRow[]; total?: MechanismRow \| undefined; label?: string \| undefined; note?: string \| undefined; defaultOpen?: boolean \| undefined; } \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## Mechanism
+
+Categoria: data.
+
+```tsx
+import { Mechanism } from "@inteiro/react";
+<Mechanism rows={[{label:"Contas fixas",value:"R$ 2.900"},{label:"Parcela nova",value:"R$ 250"}]} total={{label:"Previsto",value:"R$ 3.150"}} note="Não inclui viagens." />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| rows | sim | `MechanismRow[]` |
+| total | não | `MechanismRow \| undefined` |
+| label | não | `string \| undefined` |
+| note | não | `string \| undefined` |
+| defaultOpen | não | `boolean \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## Reading
+
+Categoria: data.
+
+```tsx
+import { Reading } from "@inteiro/react";
+<Reading conclusion="A causa provável é o último deploy." sources={{agree:2,total:3}} previous={{conclusion:"A suspeita era a rede",changed:"Chegou o log do deploy"}} unknown="Se o banco ficou lento" onDisagree={contestar} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| conclusion | sim | `string` |
+| sources | sim | `{ agree: number; total: number; }` |
+| level | não | `Confidence \| undefined` |
+| previous | não | `{ conclusion: string; changed: string; } \| undefined` |
+| unknown | não | `string \| undefined` |
+| actions | não | `ReactNode` |
+| onDisagree | não | `(() => void) \| undefined` |
+| labels | não | `(Partial<Record<"previous" \| "changed" \| "unknown" \| "disagree", string>> & { confidence?: ((level: Confidence, agree: number, total: number) => string) \| undefined; }) \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## DataTable
 
 Categoria: data.
 
 ```tsx
 import { DataTable } from "@inteiro/react";
-<DataTable caption="Projetos" rows={[{id:"1",name:"Inteiro"}]} rowKey="id" columns={[{key:"name",label:"Nome"}]} />
+<DataTable title="Projetos" caption="Projetos" rows={[{id:"1",name:"Inteiro",items:12}]} rowKey="id" columns={[{key:"name",label:"Nome"},{key:"items",label:"Itens"}]} selection={{selected,onChange:setSelected}} bulkActions={<Button variant="secondary">Arquivar</Button>} status="ready" />
 ```
 
 | Prop | Obrigatória | Tipo |
@@ -846,6 +1028,16 @@ import { DataTable } from "@inteiro/react";
 | searchLabel | não | `string \| undefined` |
 | emptyMessage | não | `string \| undefined` |
 | paginationLabels | não | `{ label?: string \| undefined; previousLabel?: string \| undefined; nextLabel?: string \| undefined; } \| undefined` |
+| title | não | `string \| undefined` |
+| description | não | `string \| undefined` |
+| toolbar | não | `ReactNode` |
+| selection | não | `{ selected: string[]; onChange: (keys: string[]) => void; } \| undefined` |
+| bulkActions | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| status | não | `"loading" \| "ready" \| "failed" \| undefined` |
+| failureCause | não | `string \| undefined` |
+| onRetry | não | `(() => void) \| undefined` |
+| labels | não | `Partial<{ selectAll: string; bulkActions: string; selectRow: (name: string) => string; selected: (n: number) => ReactNode; clearSelection: string; noMatch: (query: string) => string; clearSearch: string; loading: string; failed: string; retry: string; }> \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -979,13 +1171,13 @@ import { IntervalChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | domain | não | `Domain \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1006,6 +1198,9 @@ import { LineChart } from "@inteiro/react/charts";
 
 | Prop | Obrigatória | Tipo |
 |---|---|---|
+| forecastFrom | não | `string \| number \| undefined` |
+| nowLabel | não | `string \| undefined` |
+| step | não | `boolean \| undefined` |
 | series | sim | `ChartSeries[]` |
 | xType | não | `XType \| undefined` |
 | formatX | não | `((x: string \| number) => string) \| undefined` |
@@ -1056,6 +1251,7 @@ import { EventTimeline } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | groups | não | `ChartGroup[] \| undefined` |
 | minForReference | não | `number \| undefined` |
 | description | sim | `string` |
@@ -1065,7 +1261,6 @@ import { EventTimeline } from "@inteiro/react/charts";
 | domain | não | `Domain \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1135,13 +1330,13 @@ import { StageChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | scale | não | `"log" \| "linear" \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1173,12 +1368,12 @@ import { MatrixChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1208,12 +1403,12 @@ import { ChanceBars } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1243,12 +1438,12 @@ import { SampleProgress } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1283,12 +1478,12 @@ import { ScatterChart } from "@inteiro/react/charts";
 | loading | não | `boolean \| undefined` |
 | error | não | `string \| undefined` |
 | note | não | `string \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | highlight | não | `string \| null \| undefined` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | empty | não | `ChartEmpty \| undefined` |
 | tableOpen | não | `boolean \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1315,11 +1510,11 @@ import { Sparkline } from "@inteiro/react/charts";
 | title | sim | `string` |
 | id | não | `string \| undefined` |
 | loading | não | `boolean \| undefined` |
+| labels | não | `Partial<ChartLabels> \| undefined` |
 | description | sim | `string` |
 | formatValue | não | `((n: number) => string) \| undefined` |
 | scale | não | `"log" \| "linear" \| undefined` |
 | domain | não | `Domain \| undefined` |
-| labels | não | `Partial<ChartLabels> \| undefined` |
 
 Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.
 
@@ -1371,14 +1566,173 @@ Categoria: templates.
 
 ```tsx
 import { LoginTemplate } from "@inteiro/react";
-<LoginTemplate onSubmit={authenticate} />
+<LoginTemplate onSubmit={authenticate} brand="Usina" description="Use sua conta da Usina." failure={failure} remember forgotHref="/esqueci" />
 ```
 
 | Prop | Obrigatória | Tipo |
 |---|---|---|
-| onSubmit | sim | `(credentials: { email: string; password: string; }) => Promise<void>` |
+| onSubmit | sim | `(data: { email: string; password: string; remember: boolean; }) => Promise<void>` |
 | title | não | `string \| undefined` |
+| defaultEmail | não | `string \| undefined` |
+| forgotHref | não | `string \| undefined` |
+| signupHref | não | `string \| undefined` |
+| remember | não | `boolean \| undefined` |
+| providers | não | `{ id: string; label: string; icon?: ReactNode; onSelect: () => void; }[] \| undefined` |
+| labels | não | `Partial<LoginLabels> \| undefined` |
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
 | error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## SignupTemplate
+
+Categoria: templates.
+
+```tsx
+import { SignupTemplate } from "@inteiro/react";
+<SignupTemplate onSubmit={createAccount} brand="Usina" loginHref="/entrar" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| minLength | não | `number \| undefined` |
+| checkLeak | não | `((password: string) => Promise<boolean>) \| undefined` |
+| onSubmit | sim | `(data: { email: string; password: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| loginHref | não | `string \| undefined` |
+| labels | não | `Partial<SignupLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## ForgotPasswordTemplate
+
+Categoria: templates.
+
+```tsx
+import { ForgotPasswordTemplate } from "@inteiro/react";
+<ForgotPasswordTemplate onSubmit={sendLink} brand="Usina" loginHref="/entrar" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| onSubmit | sim | `(data: { email: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| loginHref | não | `string \| undefined` |
+| sentTo | não | `string \| undefined` |
+| resendAfter | não | `number \| undefined` |
+| labels | não | `Partial<ForgotPasswordLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## NewPasswordTemplate
+
+Categoria: templates.
+
+```tsx
+import { NewPasswordTemplate } from "@inteiro/react";
+<NewPasswordTemplate onSubmit={savePassword} brand="Usina" email={email} loginHref="/entrar" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| minLength | não | `number \| undefined` |
+| checkLeak | não | `((password: string) => Promise<boolean>) \| undefined` |
+| onSubmit | sim | `(data: { password: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| email | não | `string \| undefined` |
+| loginHref | não | `string \| undefined` |
+| done | não | `boolean \| undefined` |
+| labels | não | `Partial<NewPasswordLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## VerifyCodeTemplate
+
+Categoria: templates.
+
+```tsx
+import { VerifyCodeTemplate } from "@inteiro/react";
+<VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand="Usina" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| onSubmit | sim | `(data: { code: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| length | não | `number \| undefined` |
+| onResend | não | `(() => Promise<void>) \| undefined` |
+| resendAfter | não | `number \| undefined` |
+| labels | não | `Partial<VerifyCodeLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## AccessFrame
+
+Categoria: templates.
+
+```tsx
+import { AccessFrame } from "@inteiro/react";
+<AccessFrame brand="Usina" title="Aceitar convite" aside={<Card title="Projetos">12 em andamento</Card>}><Button>Aceitar</Button></AccessFrame>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| title | sim | `string` |
+| step | não | `string \| boolean \| undefined` |
+| pending | não | `boolean \| undefined` |
+| children | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -1390,14 +1744,17 @@ Categoria: templates.
 
 ```tsx
 import { DashboardTemplate } from "@inteiro/react";
-<DashboardTemplate title="Operação" metrics={[{label:"Entregas",value:"12"}]} data={[{label:"Hoje",value:12}]} />
+<DashboardTemplate title="Operação" metrics={[{label:"Latência p95",value:"18 ms",mechanism:[{label:"Comparado com",value:"20,5 ms nas 24h anteriores"}]},{label:"Fila",value:"0"}]} data={[{label:"Hoje",value:12}]} />
 ```
 
 | Prop | Obrigatória | Tipo |
 |---|---|---|
 | title | sim | `string` |
-| metrics | sim | `{ label: string; value: string; }[]` |
+| metrics | sim | `{ label: string; value: string; mechanism?: MechanismRow[] \| undefined; }[]` |
 | data | sim | `ChartPoint[]` |
+| mechanismLabel | não | `string \| undefined` |
+| chartTitle | não | `string \| undefined` |
+| chartLabels | não | `{ series: string; value: string; data: string; table?: string \| undefined; } \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 

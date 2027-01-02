@@ -16,7 +16,7 @@
   ],
   "resumo": "Lista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-12-23",
+  "atualizadaEm": "2027-01-01",
   "ocorrencias": [
     {
       "projeto": "revisor",
@@ -58,6 +58,21 @@
       "relevancia": 5,
       "registradaEm": "2026-11-29",
       "provisorio": "ui/app.css (.profile-grid dl, .ai-billing-panel dl, .ai-activity-grid, .admin-ai-keys)"
+    },
+    {
+      "projeto": "reelpost",
+      "rotas": [
+        "/painel",
+        "/painel/blocos",
+        "/painel/pesos",
+        "/painel/qualidade",
+        "/painel/experimentos"
+      ],
+      "usos": 7,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "sete templates montam a faixa com .in-kpis e .in-kpi"
     }
   ],
   "release": null

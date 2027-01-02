@@ -137,7 +137,7 @@ export const patternPages = [
   page({
     id: "patterns/feedback",
     title: "Feedback, falha e revelação",
-    lede: "Erro, vazio, espera e destruição têm texto. A interface não celebra e não esconde a consequência.",
+    lede: "Erro, vazio, espera e destruição têm texto. A interface reage depois do fato e não esconde a consequência.",
     keywords: ["erro", "empty", "loading", "dialog", "disclosure", "destrutivo"],
     status: "especificado",
     source: "recipes feedback-*, empty-state, loading, dialog",
@@ -146,13 +146,8 @@ export const patternPages = [
         id: "erro",
         title: "Erro e recuperação",
         html: `
-          <article class="in-card" data-kind="reflection">
-            <p class="kicker">Falha</p>
-            <p>Não foi possível salvar.<br />A conexão foi interrompida antes da confirmação.</p>
-            <button class="in-button in-button--secondary" type="button" data-retry>Tentar novamente</button>
-            <p class="in-voice-machine" data-retry-status role="status"></p>
-          </article>
-          <p>Tentar novamente é secondary: a pessoa já escolheu salvar. O botão registra a tentativa nesta página; não há rede para repetir. Recuperação diz o que foi refeito e o que continua pendente.</p>
+          <div class="component-example" data-component-example="Failure"></div>
+          <p>Use Tentar novamente para ver a segunda falha: a tela diz o que houve com o texto e oferece outra saída. Tentar novamente continua à frente enquanto o texto está guardado. Se não estiver, guardar uma cópia vem primeiro. Não há rede para repetir nesta página.</p>
         `
       },
       {
@@ -236,8 +231,11 @@ export const practicePages = [
             <li>Densidade sem desordem — números em machine, leitura em rational.</li>
             <li>Assimetria com significado — uma Costura, não um mosaico.</li>
             <li>Sem performance de inteligência — frases curtas e verificáveis.</li>
+            <li>Mecanismo aberto — a conta a um clique.</li>
+            <li>Emoção depois do fato — sucesso só após a confirmação.</li>
+            <li>Humor que alivia — no estado vazio, nunca no erro.</li>
           </ul>
-          <p>A leitura das cinco tensões do brief está em <a href="#/introduction/principles/tensoes-propostas">Princípios</a>, marcada como proposta.</p>
+          <p>As sete tensões estão em <a href="#/introduction/principles/tensoes-propostas">Princípios</a>.</p>
         `
       },
       {

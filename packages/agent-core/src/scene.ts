@@ -23,7 +23,7 @@ export function findScenes(query: string, limit = 8): Ranked<ItemDoCatalogoDeCen
   return found.filter(({ score }) => score >= best * 0.35).slice(0, limit);
 }
 
-const BASE = ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js"];
+const BASE = ["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js"];
 /** Scripts do kit, na ordem, para um roteiro nos dois palcos. Os desenhos dos objetos citados entram na lista. */
 export const sceneScripts = (code: string) => Object.fromEntries((["2d", "3d"] as const).map((dimensao) => [dimensao, [...BASE, ...arquivosDaCena({ dimensao, objetos: objetosDoCodigo(code, dimensao) })]]));
 

@@ -43,9 +43,18 @@ Em 320px o botão mantém 44px e o input encolhe (min-inline-size 0).
 | --- | --- | --- | --- |
 | revisor | /entrar/, /cadastro/, /redefinir-senha/, /admin/ | 5 | `web/components/PasswordField.tsx` (comentário `inteiro-demand: campo-senha-revelar`) |
 | saude-financeira | /entrar | 2 | `public/entrar.html + public/js/entrar.js (.password, [data-toggle])` (comentário `inteiro-demand: campo-senha-revelar`) |
+| lume | / | 11 | nenhuma: ui/app.js usa campo de senha sem a ação de mostrar |
+| reelpost | /login | 1 | nenhuma: templates/login.html usa campo de senha sem a ação de mostrar |
+| interview | /login | 1 | nenhuma: src/app/login/login-form.tsx usa campo de senha sem a ação de mostrar |
 
 ### saude-financeira
 Entrar e Criar conta: botão Mostrar/Ocultar (`aria-controls` no campo) ao lado do `in-input`.
+
+### lume, reelpost e interview
+Não refizeram a peça: as telas não oferecem mostrar a senha. Entram aqui porque a receita `in-password` já existe no CSS e não chegou a eles.
+
+### Posição do botão
+No revisor e no saude-financeira o botão fica fora do campo e o deixa mais curto que os demais. Proposta: botão dentro do campo, para a largura continuar igual à dos outros.
 
 ## Alternativas avaliadas
 TextField type=password não tem a ação; IconButton ao lado exige montar a composição em cada tela.

@@ -17,6 +17,8 @@ const groups: Record<string, string[]> = {
   actions: ["Button", "IconButton"],
   forms: [
     "TextField",
+    "PasswordField",
+    "CodeField",
     "Textarea",
     "Select",
     "MultiSelect",
@@ -27,6 +29,8 @@ const groups: Record<string, string[]> = {
     "DatePicker",
     "TimePicker",
     "Form",
+    "FormSection",
+    "FormFooter",
     "InlineEdit",
   ],
   display: [
@@ -47,9 +51,20 @@ const groups: Record<string, string[]> = {
     "Grid",
   ],
   overlays: ["Dialog", "Drawer", "Tooltip", "Popover"],
-  feedback: ["Alert", "Banner", "Toast", "Progress", "Spinner", "Skeleton"],
+  feedback: [
+    "Alert",
+    "Banner",
+    "Toast",
+    "Failure",
+    "Progress",
+    "Spinner",
+    "Skeleton",
+  ],
   navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
   data: [
+    "Kpi",
+    "Mechanism",
+    "Reading",
     "DataTable",
     "Chart",
     "DotChart",
@@ -69,6 +84,11 @@ const groups: Record<string, string[]> = {
     "PageTemplate",
     "AppShell",
     "LoginTemplate",
+    "SignupTemplate",
+    "ForgotPasswordTemplate",
+    "NewPasswordTemplate",
+    "VerifyCodeTemplate",
+    "AccessFrame",
     "DashboardTemplate",
     "MasterDetailTemplate",
     "SettingsTemplate",
@@ -164,14 +184,21 @@ const examples: Record<string, string> = {
   Drawer:
     '<Drawer open={open} onClose={() => setOpen(false)} title="Filtros">Conteúdo</Drawer>',
   Tabs: '<Tabs label="Projeto" items={[{id:"overview",label:"Visão geral",content:<p>Resumo</p>}]} />',
+  Kpi: '<Kpi emphasis label="Saldo previsto" value="R$ 2.140,00" mechanism={{rows:[{label:"Saldo de hoje",value:"R$ 5.340,00"},{label:"Contas a pagar",value:"− R$ 3.200,00"}]}} />',
+  Mechanism:
+    '<Mechanism rows={[{label:"Contas fixas",value:"R$ 2.900"},{label:"Parcela nova",value:"R$ 250"}]} total={{label:"Previsto",value:"R$ 3.150"}} note="Não inclui viagens." />',
   DataTable:
-    '<DataTable caption="Projetos" rows={[{id:"1",name:"Inteiro"}]} rowKey="id" columns={[{key:"name",label:"Nome"}]} />',
+    '<DataTable title="Projetos" caption="Projetos" rows={[{id:"1",name:"Inteiro",items:12}]} rowKey="id" columns={[{key:"name",label:"Nome"},{key:"items",label:"Itens"}]} selection={{selected,onChange:setSelected}} bulkActions={<Button variant="secondary">Arquivar</Button>} status="ready" />',
   Chart:
     '<Chart title="Entregas" kind="bar" data={[{label:"Outubro",value:12}]} />',
   Alert:
     '<Alert title="Não foi possível salvar" severity="danger">Verifique a conexão.</Alert>',
   Banner: '<Banner title="Manutenção programada" />',
   Toast: '<Toast title="Alterações salvas" severity="success" />',
+  Reading:
+    '<Reading conclusion="A causa provável é o último deploy." sources={{agree:2,total:3}} previous={{conclusion:"A suspeita era a rede",changed:"Chegou o log do deploy"}} unknown="Se o banco ficou lento" onDisagree={contestar} />',
+  Failure:
+    '<Failure title="Não foi possível salvar." cause="A conexão foi interrompida antes da confirmação." attempts={2} draft="saved" onRetry={salvar} onExport={baixar} supportCode="SV-1043" />',
   Avatar: '<Avatar name="Luiz Borges" />',
   AvatarGroup: '<AvatarGroup><Avatar name="Luiz Borges" /></AvatarGroup>',
   Badge: '<Badge severity="success">Concluído</Badge>',
@@ -197,14 +224,32 @@ const examples: Record<string, string> = {
   List: '<List items={["Primeiro", "Segundo"]} />',
   Grid: '<Grid><Card title="Métrica">12</Card></Grid>',
   Form: '<Form onSubmit={save}><TextField label="Nome" required /><Button type="submit">Salvar</Button></Form>',
+  FormSection:
+    '<FormSection title="Cobrança" description="Aparece na fatura."><TextField label="Valor" /><TextField label="Vencimento" /></FormSection>',
+  FormFooter:
+    '<FormFooter dirty={changed}><Button variant="ghost">Descartar</Button><Button type="submit">Salvar</Button></FormFooter>',
   InlineEdit: '<InlineEdit label="Nome" value={name} onSave={setName} />',
   PageTemplate:
     '<PageTemplate title="Projeto"><Card>Conteúdo</Card></PageTemplate>',
   AppShell:
     '<AppShell title="Inteiro" navigation={[{href:"/",label:"Início"}]}><h1>Projeto</h1></AppShell>',
-  LoginTemplate: "<LoginTemplate onSubmit={authenticate} />",
+  PasswordField:
+    '<PasswordField label="Senha" name="password" autoComplete="current-password" required />',
+  CodeField: '<CodeField label="Código" name="code" required />',
+  LoginTemplate:
+    '<LoginTemplate onSubmit={authenticate} brand="Usina" description="Use sua conta da Usina." failure={failure} remember forgotHref="/esqueci" />',
+  SignupTemplate:
+    '<SignupTemplate onSubmit={createAccount} brand="Usina" loginHref="/entrar" />',
+  ForgotPasswordTemplate:
+    '<ForgotPasswordTemplate onSubmit={sendLink} brand="Usina" loginHref="/entrar" />',
+  NewPasswordTemplate:
+    '<NewPasswordTemplate onSubmit={savePassword} brand="Usina" email={email} loginHref="/entrar" />',
+  VerifyCodeTemplate:
+    '<VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand="Usina" />',
+  AccessFrame:
+    '<AccessFrame brand="Usina" title="Aceitar convite" aside={<Card title="Projetos">12 em andamento</Card>}><Button>Aceitar</Button></AccessFrame>',
   DashboardTemplate:
-    '<DashboardTemplate title="Operação" metrics={[{label:"Entregas",value:"12"}]} data={[{label:"Hoje",value:12}]} />',
+    '<DashboardTemplate title="Operação" metrics={[{label:"Latência p95",value:"18 ms",mechanism:[{label:"Comparado com",value:"20,5 ms nas 24h anteriores"}]},{label:"Fila",value:"0"}]} data={[{label:"Hoje",value:12}]} />',
   MasterDetailTemplate:
     '<MasterDetailTemplate title="Projetos" list={<List items={["Inteiro"]} />} detail={<Card>Detalhes</Card>} />',
   SettingsTemplate:
