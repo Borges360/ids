@@ -68,13 +68,14 @@ window.__timelines["minha-cena"] = InteiroCena.compor("#minha-cena-palco", { dim
 
 ### Estilo da cena
 
-- **Cenário**: `cena.cenario("bancada")`. Há `estudio` (o padrão), `bancada`, `sala-de-maquinas`, `grade-tecnica`, `papel` e `palco`. Nas composições prontas, é a variável `cenario`.
+- **Cenário**: `cena.cenario("farol")`, entre 65 lugares: 50 desenhados e 15 em 3D (`3d-…`, que pedem `vendor/three.min.js` e `inteiro-cenarios-3d.js`). O padrão é `estudio`, inteiro. `estado` diz o que a cena vive: `tensao`, `ruptura`, `decisao` ou `resolucao`, com a Costura entre os dois lados; com tempo, `"tensao@0; ruptura@3; resolucao@6"`. `lados`: `luz`, `dia-e-noite`, `cor-e-traco` ou `traco`. `costura`: `inclinada`, `reta`, `degraus` ou `perfil`. `animacao`: `viva`, `calma` ou `parada`. `paleta`: `inteiro` ou `colorida`. Divida o lugar quando a frase pede, nunca como enfeite. Nas composições prontas, a variável `cenario` escolhe entre os seis clássicos.
+- **Pessoas**: `InteiroElenco.desenhar("bia; penteado:coque; pele:escura", { expressao: "duvida", outro: { expressao: "alegria" }, costura: "real" })`. Os traços criam alguém fora do elenco, em 2D e em 3D (`quem`). `outro` é o segundo lado da mesma pessoa, ou outra pessoa; `solta` (0 a 1) afasta os dois. Na composição `personagem`, use `tracos`, `outro` e `costura`.
 - **Texto**: cinco níveis (`impacto`, `titulo`, `legenda`, `rotulo`, `nota`) com faixa de tamanho. A letra ocupa a largura livre dentro da faixa e nunca encolhe abaixo dela: o que não cabe aparece como erro no quadro, com o que fazer. Em pé, ficha, terminal e código têm até 3 linhas.
 - **Gestos de impacto**: `impacto` (o que a pessoa precisa guardar), `transformar` (uma coisa vira outra), `montar` e `desmontar`, `empurrar` (o novo toma o lugar do antigo), `mergulhar` (ir para dentro), `separar`, `juntar`, `cortar` e `fechar` (como é por dentro).
 - **Partes do objeto**: nos modelos `completo`, `"placa.chip"` é um alvo como outro qualquer. `esconder(["placa.carcaca"], t)` tira a parte da frente e mostra o que há atrás; `mostrar` a devolve. `inteiro motion show <id>` lista as partes.
 - **Peças de explicação**: `rotular`, `medir`, `fluir`, `escala` e `multidao`. O medidor exige o valor: ele não inventa número.
 
-`cena-placa-de-video.html` é um short inteiro feito só com estas peças. As fotos quadro a quadro estão na documentação, em **Motion, Catálogo de cena**, e são refeitas com `npm run motion:fotos`.
+`cena-placa-de-video.html` é um short inteiro feito só com estas peças. Os gestos tocam ao vivo na documentação, em **Motion, Catálogo de cena**, com o código de cada um.
 
 ### Catálogo de cena
 
@@ -106,7 +107,7 @@ O catálogo de objetos foi feito para entrar nas cenas. Os itens `3d-` servem ao
 ```js
 // Num modelo ou mecanismo: o nome do item, como está escrito na cena, e o id do objeto. quem põe um personagem ao lado.
 cena.modelo("ataque-e-defesa", {
-  alvo: "Conta", ataque: "senha roubada", defesa: "código", quem: "castor-apontar",
+  alvo: "Conta", ataque: "senha roubada", defesa: "código", quem: "3d-geral-pessoa-generica",
   objetos: { Conta: "3d-seguranca-cofre-de-banco", "senha roubada": "3d-seguranca-anzol-com-envelope" },
 }, { defesa: "f2:código" });
 

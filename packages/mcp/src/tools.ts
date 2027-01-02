@@ -193,7 +193,7 @@ export const MCP_TOOLS = [
             proporcao: { type: "number" },
             imagemA: { type: "string", maxLength: 400 },
             imagemB: { type: "string", maxLength: 400 },
-            quem: { type: "string", maxLength: 40 },
+            quem: { type: "string", maxLength: 120 },
             expressao: { type: "string", maxLength: 40 },
             traje: { type: "string", maxLength: 40 },
           },

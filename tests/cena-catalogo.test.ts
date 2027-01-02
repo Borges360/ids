@@ -56,8 +56,9 @@ describe("busca por assunto", () => {
     ["a água evapora, vira nuvem, chove e volta para o rio", "modelo-ciclo", "3d-ambiente-rio"],
     ["fila de espera no banco", "mecanismo-fila", "3d-geral-ampulheta"],
     ["golpista liga dizendo ser do banco, mas a aprovação no celular barra o acesso à conta", "modelo-ataque-e-defesa", "3d-seguranca-capuz-anonimo"],
-    ["login", "mecanismo-porta", "3d-seguranca-cracha"], ["cadeado", "mecanismo-porta", "3d-geral-cadeado"], ["segurança", "modelo-ataque-e-defesa", "3d-seguranca-escudo-digital"], ["castor", "modelo-passo-a-passo", "3d-castor-apontar"],
+    ["login", "mecanismo-porta", "3d-seguranca-cracha"], ["cadeado", "mecanismo-porta", "3d-geral-cadeado"], ["segurança", "modelo-ataque-e-defesa", "3d-seguranca-escudo-digital"],
   ])("%s traz a cena e os objetos juntos", (fala, item, objeto) => { expect(ids(fala)).toContain(item); expect(desenhos(fala)).toContain(objeto); });
+  it("castor traz só os objetos dele: nenhuma cena pronta o usa", () => { expect(ids("castor")).toEqual([]); expect(desenhos("castor")).toContain("3d-castor-apontar"); });
   it("as cores listadas são exatamente as que a cena aceita", () => {
     const c = nova(1200, 675), opcoes = /Opções: (.*) e serie-1/.exec(erro(() => c.caixa("x", { x: 1, y: 1, cor: "nada" })))![1]!.split(", ");
     expect(MOTION_SCENE.colors).toEqual([...opcoes, "serie-1", "serie-2", "serie-3", "serie-4", "serie-5"]);

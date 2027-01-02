@@ -54,7 +54,7 @@ export const opcoesDeObjeto = Object.freeze([
   { id: "proporcao", tipo: "número", em: ["2d"], para: "Largura dividida pela altura: 16/9, 1, 9/16. O padrão é 4/3." },
   { id: "imagemA", tipo: "endereço", em: ["3d", "2d"], para: "Imagem da primeira cena, nas transições." },
   { id: "imagemB", tipo: "endereço", em: ["3d", "2d"], para: "Imagem da segunda cena, nas transições." },
-  { id: "quem", tipo: "pessoa do elenco", em: ["3d"], para: "Em objeto com pessoa, escolhe quem aparece: luiz, bia, amina… Com várias pessoas, vale para a principal." },
+  { id: "quem", tipo: "pessoa do elenco", em: ["3d"], para: "Em objeto com pessoa, escolhe quem aparece: luiz, bia, amina… Com várias pessoas, vale para a principal. Aceita outros traços: bia; pele:escura; penteado:coque; cabelo:cobre; oculos:redondo." },
   { id: "expressao", tipo: "expressão do elenco", em: ["3d"], para: "Em objeto com pessoa, fixa o rosto: neutro, alegria, orgulho, alivio, duvida, surpresa, medo, raiva ou tristeza. Vale no traço estudio." },
   { id: "traje", tipo: "roupa do elenco", em: ["3d"], para: "Em objeto com pessoa, troca a roupa: camiseta, blazer, jaleco… Vale no traço estudio." },
 ]);

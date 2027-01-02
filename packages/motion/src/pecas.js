@@ -2,6 +2,7 @@
 // o catálogo servido aos agentes (kit.catalog.json) e a página Biblioteca da documentação.
 // O desenho de cada peça mora em hyperframes/assets/inteiro-<categoria>.js, registrado com o mesmo id.
 
+import { arquivosDoCenario3d } from "./cenarios.js";
 import { arquivosDeObjeto, arquivosDoObjeto } from "./objetos.js";
 
 export const categorias = Object.freeze([
@@ -98,7 +99,7 @@ const traje = opcao("traje", "Roupa", "proprio", [["proprio", "Do personagem"], 
 const corRoupa = (id, label, padrao) => opcao(id, label, padrao, [["propria", "Do personagem"], ["violeta", "Violeta"], ["menta", "Menta"], ["azul", "Azul"], ["ambar", "Âmbar"], ["neutro", "Neutro"]]);
 const personagens = [
   { id: "personagem", segundos: 6, descricao: "Uma pessoa do elenco (da cintura para cima) ou o robô, com ação, expressão e fala em legenda.", quando: "Dar rosto a quem usa, pergunta ou decide.", limites: "Fala de até 90 letras. Balão só na ação pensar.",
-    variaveis: [opcao("variante", "Quem", "bia", variantes), opcao("acao", "Ação", "acenar", acoes), opcao("expressao", "Expressão", "alegria", expressoes), traje, corRoupa("cor", "Cor da roupa", "propria"), texto("fala", "Fala em legenda (vazio = sem fala)", "Oi! Vamos ver como isso funciona.", 90), opcao("lado", "Posição", "esquerda", [["esquerda", "Esquerda"], ["centro", "Centro"], ["direita", "Direita"]]), opcao("pensamento", "Figura no balão (ação pensar)", "duvida", [["duvida", "Dúvida"], ["ideia", "Ideia"], ["alerta", "Alerta"], ["coracao", "Coração"]]), opcao("objeto", "Objeto na mão (ação segurar)", "celular", [["celular", "Celular"], ["livro", "Livro"], ["lampada", "Lâmpada"], ["cafe", "Café"], ["chave", "Chave"], ["moeda", "Moeda"], ["lupa", "Lupa"], ["caixa", "Caixa"]]), fundo, cenario] },
+    variaveis: [opcao("variante", "Quem", "bia", variantes), opcao("acao", "Ação", "acenar", acoes), opcao("expressao", "Expressão", "alegria", expressoes), traje, corRoupa("cor", "Cor da roupa", "propria"), texto("fala", "Fala em legenda (vazio = sem fala)", "Oi! Vamos ver como isso funciona.", 90), opcao("lado", "Posição", "esquerda", [["esquerda", "Esquerda"], ["centro", "Centro"], ["direita", "Direita"]]), opcao("pensamento", "Figura no balão (ação pensar)", "duvida", [["duvida", "Dúvida"], ["ideia", "Ideia"], ["alerta", "Alerta"], ["coracao", "Coração"]]), opcao("objeto", "Objeto na mão (ação segurar)", "celular", [["celular", "Celular"], ["livro", "Livro"], ["lampada", "Lâmpada"], ["cafe", "Café"], ["chave", "Chave"], ["moeda", "Moeda"], ["lupa", "Lupa"], ["caixa", "Caixa"]]), texto("tracos", "Outros traços (vazio = os da pessoa): pele:escura; cabelo:cobre; penteado:coque; oculos:redondo", "", 120), texto("outro", "Outro lado da mesma pessoa (vazio = um lado só): expressao:alegria; traje:blazer; quem:cida", "", 120), opcao("costura", "O que a linha entre os lados conta", "escolha", [["escolha", "Tensão"], ["perigo", "Ruptura"], ["real", "Decisão"], ["ok", "Resolução"]]), fundo, cenario] },
   { id: "personagem-dialogo", segundos: 9, descricao: "Duas figuras conversam; quem fala gesticula, a outra escuta e a fala vira legenda.", quando: "Pergunta e resposta com cara de gente.", limites: "1 a 4 falas de até 80 letras.",
     variaveis: [opcao("quemA", "Quem está à esquerda", "cida", variantes), opcao("quemB", "Quem está à direita", "robo", variantes), corRoupa("corA", "Cor da esquerda", "propria"), corRoupa("corB", "Cor da direita", "propria"), texto("falas", "Falas (\\n separa; > = direita)", "Você lembra do que combinamos?\n> Lembro. Está na memória do projeto.\nEntão pode continuar."), num("ritmo", "Segundos por fala", 2.6, 1, 12), fundo, cenario] },
   { id: "personagem-mesa", segundos: 6, descricao: "Uma figura trabalha no computador, com o resultado ao lado.", quando: "Cena de trabalho, estudo ou programação.", limites: "Até 4 avisos de até 30 letras.",
@@ -189,8 +190,9 @@ export const pecas = Object.freeze([
     .flatMap(([categoria, itens]) => itens.map((p) => ({ categoria, ...p }))),
 ]);
 
+const arquivosDeCenario = ["inteiro-cenarios.js", "inteiro-cenarios-planos.js", "inteiro-cenarios-mundos.js", "inteiro-cenarios-historias.js"];
 /** Arquivos do runtime, na ordem de carga. */
-export const arquivos = Object.freeze(["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js", ...[...new Set(pecas.map((p) => p.categoria))].map((c) => `inteiro-${c}.js`)]);
+export const arquivos = Object.freeze(["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", ...arquivosDeCenario, ...[...new Set(pecas.map((p) => p.categoria))].map((c) => `inteiro-${c}.js`)]);
 
 /**
  * Exemplos de cena contínua. O desenho é código, e não variáveis: copie a composição com outro id e reescreva a cena.
@@ -212,10 +214,10 @@ export const cenasContinuas = Object.freeze([
 ]);
 
 const doTema = (id, dimensao) => { const inteiro = /^[23]d-/.test(id) ? id : `${dimensao}-${id}`, [d, tema] = inteiro.split("-"); return arquivosDoObjeto({ id: inteiro, dimensao: d, tema }); };
-/** Arquivos que uma cena contínua carrega além dos de `arquivos`, na ordem. O palco 3D pede o motor 3D mesmo sem objetos. */
-export function arquivosDaCena({ dimensao = "2d", objetos = [] } = {}) {
+/** Arquivos que uma cena contínua carrega além dos de `arquivos`, na ordem. O palco 3D pede o motor 3D mesmo sem objetos, e um cenário 3d- pede o Three.js. */
+export function arquivosDaCena({ dimensao = "2d", objetos = [], cenario3d = false } = {}) {
   const motor = dimensao === "3d" ? arquivosDeObjeto["3d"].filter((a) => !/objetos\/(3d-|castor)/.test(a)) : [];
-  return ["inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-partes.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", ...new Set([...motor, ...objetos.flatMap((id) => doTema(id, dimensao))]), ...(dimensao === "3d" ? ["inteiro-cena-3d.js"] : [])];
+  return ["inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-partes.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", ...new Set([...motor, ...objetos.flatMap((id) => doTema(id, dimensao)), ...(cenario3d ? arquivosDoCenario3d : [])]), ...(dimensao === "3d" ? ["inteiro-cena-3d.js"] : [])];
 }
 
 const attr = (valor) => JSON.stringify(valor).replaceAll("&", "&amp;").replaceAll("'", "&#39;");

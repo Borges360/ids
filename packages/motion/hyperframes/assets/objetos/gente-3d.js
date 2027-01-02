@@ -63,7 +63,7 @@
     // A cor escolhida em `cores` entra como foi pedida; sem ela, vale a do elenco, apagada para combinar com a pele.
     const pedida = (papel) => { k.usadas.add(papel); return k.op.cores && k.op.cores[papel] ? k.C[papel] : undefined; }, troca = pedida(o.roupa || "principal") || o.roupa;
     if (fixa && !E.expressoes.includes(fixa)) throw new Error(`INTEIRO Gente 3D: a expressão "${fixa}" não existe. Opções: ${E.expressoes.join(", ")}.`);
-    const ver = (e) => E.desenhar(quem, { so: "camadas", id: "g", roupa: troca, traje: o.traje, ...e }), A = ver({}), { B, w, mx, qx, cor } = A, p = o.oculos ? { ...A.p, oculos: o.oculos } : A.p, q = k.g(x, y, z, pai), novo = () => ({ centro: { value: 0 }, eixo: { value: new T.Vector3(1, 0, 0) }, escala: { value: o.alt || 1 } }), luzes = { corpo: novo(), cab: novo() }, v3 = new T.Vector3(), eX = new T.Vector3(), eZ = new T.Vector3(); q.scale.setScalar(o.alt || 1);
+    const ver = (e) => E.desenhar(quem, { so: "camadas", id: "g", roupa: troca, traje: o.traje, oculos: o.oculos, ...e }), A = ver({}), { B, w, mx, qx, cor } = A, p = A.p, q = k.g(x, y, z, pai), novo = () => ({ centro: { value: 0 }, eixo: { value: new T.Vector3(1, 0, 0) }, escala: { value: o.alt || 1 } }), luzes = { corpo: novo(), cab: novo() }, v3 = new T.Vector3(), eX = new T.Vector3(), eZ = new T.Vector3(); q.scale.setScalar(o.alt || 1);
     const naCabeca = (P) => { while (P && P !== q) { if (P === q.cab) return true; P = P.parent; } return false; };
     // De frente, a linha da luz fica no meio do rosto e do peito, como no desenho. De costas, volta a ser a luz da esquerda de quem olha.
     const alinha = (cab) => { const L = cab ? luzes.cab : luzes.corpo; return (_r, _c, cam) => { const no = cab ? q.cab : q.corpo, V = cam.matrixWorldInverse; eX.setFromMatrixColumn(no.matrixWorld, 0).transformDirection(V); eZ.setFromMatrixColumn(no.matrixWorld, 2).transformDirection(V); L.eixo.value.set(1, 0, 0).lerp(eX, 0.9 * suave(eZ.z, 0.1, 0.6)).normalize(); L.centro.value = v3.setFromMatrixPosition(q.matrixWorld).applyMatrix4(V).x; }; };
@@ -77,7 +77,7 @@
 
     // ---------- Cabeça ----------
     q.pernas = []; q.corpo = k.g(0, 1.35, 0, q); q.cab = k.g(0, 1.45, 0, q.corpo);
-    const TOPO = 166, FIM = qx + 2, barba = /barba|lado|crespo|curto/.test(p.penteado), borda = perfil([...bez([[0, TOPO], [w * 0.62, TOPO], [w, 206], [w, 262]], 24), [w - 1, 320], ...bez([[w - 2, 320], [w - 5, 362], [mx + 26, qx - 20], [mx, qx - 6]], 16).slice(1), ...bez([[mx, qx - 6], [mx * 0.5, FIM], [0, FIM]], 8).slice(1)].map(([a, b]) => [b, a]).filter((v, i, L) => !i || v[0] > L[i - 1][0]));
+    const TOPO = 166, FIM = qx + 2, barba = !p.imberbe && /barba|lado|crespo|curto/.test(p.penteado), borda = perfil([...bez([[0, TOPO], [w * 0.62, TOPO], [w, 206], [w, 262]], 24), [w - 1, 320], ...bez([[w - 2, 320], [w - 5, 362], [mx + 26, qx - 20], [mx, qx - 6]], 16).slice(1), ...bez([[mx, qx - 6], [mx * 0.5, FIM], [0, FIM]], 8).slice(1)].map(([a, b]) => [b, a]).filter((v, i, L) => !i || v[0] > L[i - 1][0]));
     // A linha da luz do desenho: desce pela testa, contorna o nariz e a boca. Entra como desvio da normal, então acompanha a cabeça quando ela vira.
     const nz = A.nz, linha = perfil([[120, 0], [200, 7], [236, 9], [272, 2], [342, 23 + nz], [350, 20 + nz], [354, 3], [366, 6], [400, 3], [416, 8], [450, 0]]);
     const nariz = (x0, y0) => { const s = lim((y0 - 276) / (342 - 276)); return y0 < 276 || y0 > 356 ? 0 : (y0 > 342 ? 1 - (y0 - 342) / 14 : s) * (34 + nz) * Math.exp(-((x0 / (9 + 7 * s)) ** 2)); };
@@ -148,7 +148,7 @@
     /** Qualquer expressão do elenco: neutro, alegria, duvida, surpresa, alivio, medo, raiva, tristeza, orgulho. */
     q.expressao = (e) => { if (!fixa && e !== ex) { ex = e; pinta(); } return q; }; q.humor = (h) => q.expressao(h < 0 ? "tristeza" : h > 0 ? "orgulho" : "neutro");
     q.anda = (t, e = 1) => { const a = sen(t * 7) * 0.5 * e; q.pernas[0].rotation.x = a; q.pernas[1].rotation.x = -a; q.bracos[0].rotation.x = -a * 0.8; q.bracos[1].rotation.x = a * 0.8; };
-    q.vive = (t) => { q.corpo.scale.y = 1 + sen(t * 2.2) * 0.008; const f = (t + E.nomes.indexOf(quem) * 0.7) % 3.4, v = f < 0.16 ? Math.round(t * 30) / 30 + 1e-3 : 0; if (v !== vida) { vida = v; pinta(); } };
+    q.vive = (t) => { q.corpo.scale.y = 1 + sen(t * 2.2) * 0.008; const f = (t + E.nomes.indexOf(quem.split(";")[0].trim()) * 0.7) % 3.4, v = f < 0.16 ? Math.round(t * 30) / 30 + 1e-3 : 0; if (v !== vida) { vida = v; pinta(); } };
     pinta(); return q;
   };
 })(typeof window === "undefined" ? globalThis : window);

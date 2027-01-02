@@ -14,6 +14,7 @@
 //   apps/demo/content/motion-data.js   cópia de packages/motion/src/video-motion.js
 //   apps/demo/content/objetos-data.js  cópia de packages/motion/src/objetos.js
 //   apps/demo/content/objetos-itens.js cópia de packages/motion/src/objetos-itens.js
+//   apps/demo/content/cenarios-data.js cópia de packages/motion/src/cenarios.js
 //   apps/demo/kit/                     motores e desenhos dos objetos, mais a cópia fixada do Three.js
 //   apps/demo/kit/cena.html, cena-exemplo.js e apps/demo/content/cena-exemplo.js  prévia e código da cena contínua, tirados das composições de exemplo
 //   apps/demo/motion.css               video-tokens.css + packages/motion/css/specimens.css
@@ -221,7 +222,7 @@ async function kitCatalogJson() {
 const motionSource = await readFile(join(root, "packages/motion/src/video-motion.js"), "utf8");
 const specimensSource = await readFile(join(root, "packages/motion/css/specimens.css"), "utf8");
 const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/video-motion.js. Não editar.\n${motionSource.replace(/\r\n/g, "\n")}`;
-const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}`;
+const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}` + `\n/* Cores do kit de vídeo num elemento só: a galeria de cenários as lê sem depender do tema da página. */\n.in-mo-kit-cores {\n${[...brandCss().matchAll(/^ +--in-(?:ref-)?color-[^\n]+/gm)].map(([l]) => l).join("\n")}\n}\n`;
 
 const lf = (text) => text.replace(/\r\n/g, "\n");
 // Paleta dos objetos: os papéis saem do catálogo de tokens; só o castor e as pessoas têm cor própria.
@@ -297,7 +298,7 @@ export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).o
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 
 // 8. Cena contínua no site: a prévia roda o roteiro das próprias composições de exemplo, sem GSAP.
-const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-partes.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", "inteiro-cena-3d.js"];
+const cenaArquivos = ["inteiro-motion.js", "inteiro-pecas.js", "inteiro-cenarios.js", "inteiro-cenarios-planos.js", "inteiro-cenarios-mundos.js", "inteiro-cenarios-historias.js", "inteiro-cenarios-3d.js", "inteiro-fala.js", "inteiro-cena.js", "inteiro-cena-partes.js", "inteiro-mecanismos.js", "inteiro-cena-graficos.js", "inteiro-modelos.js", "inteiro-cena-3d.js"];
 const cenaFontes = await Promise.all(cenaArquivos.map(async (file) => [file, lf(await readFile(join(assetsDir, file), "utf8"))]));
 const cenaPartes = await Promise.all(cenasContinuas.filter((c) => c.id.startsWith("cena-continua")).map(async (cena) => {
   const html = lf(await readFile(join(root, `packages/motion/hyperframes/compositions/${cena.id}.html`), "utf8"));
@@ -329,6 +330,7 @@ const outputs = [
   ["apps/demo/kit/cena.html", cenaPagina],
   ["apps/demo/content/cena-exemplo.js", cenaConteudo],
   ["apps/demo/content/cena-catalogo.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/mecanismos.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/mecanismos.js"), "utf8"))}`],
+  ["apps/demo/content/cenarios-data.js", `// Gerado por scripts/generate-motion.mjs a partir de packages/motion/src/cenarios.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/cenarios.js"), "utf8"))}`],
   ["packages/motion/src/elemento.js", elementoSource],
   [`packages/motion/hyperframes/assets/${paletaPath}`, kitSource.get(paletaPath)],
   ["apps/demo/kit/inteiro-brand.css", brandCss().replaceAll('url("fonts/', 'url("/packages/composition/fonts/')], // o site já serve a fonte daqui,

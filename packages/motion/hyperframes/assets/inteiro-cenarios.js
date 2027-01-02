@@ -94,22 +94,72 @@
 
   /**
    * Cria o cenário dentro de um nó, atrás do que houver nele. o: nome (estudio), cor (nome de cor do catálogo), intensidade (0 a 1), largura, altura.
+   * estado: o que a cena vive. inteiro (padrão: sem divisão), tensao (dois lados, costura violeta; é o que vale quando só se pede lados ou costura), ruptura (os lados se soltam), decisao (a luz atravessa) ou resolucao (os lados se encaixam).
+   *   Com tempo, o fundo conta a história: "tensao@0; ruptura@3; resolucao@6".
+   * lados: o que há de cada lado. luz (padrão: claridade e sombra), dia-e-noite, cor-e-traco ou traco (o lugar inteiro em linha).
+   * costura: por onde passa a divisão. reta, inclinada (padrão), degraus ou perfil (o contorno de um rosto).
+   * sinal: a cor do que importa (escolha, perigo, real, ok, info ou alerta). Sem ela, vale a cor do estado.
+   * paleta: inteiro (padrão: neutros, violeta e uma cor de sinal) ou colorida (cada coisa com a sua cor).
+   * animacao: viva (padrão), calma (menos da metade da velocidade) ou parada (um quadro fixo, que nem a câmera move). momento: o segundo em que o cenário começa ou, na parada, o que fica.
    * Devolve { pintar({ t, x, y, zoom, giro, pulso }), claro, chao }: x e y são quanto a câmera saiu do centro, em px; pulso, de 0 a 1, é a luz do impacto.
    */
+  const ANIMACAO = { viva: 1, calma: 0.45, parada: 0 }, PALETAS = ["inteiro", "colorida"], LADOS = ["luz", "dia-e-noite", "cor-e-traco", "traco"], PASSAGEM = 0.9;
+  // x: onde a costura fica; e e d: sombra em cada lado; solta: quanto o lado direito escorrega; vao: abertura; linha: espessura.
+  const ESTADOS = {
+    inteiro: { x: 0.5, e: 0, d: 0, solta: 0, vao: 0, linha: 0, cor: "escolha" }, tensao: { x: 0.5, e: 0, d: 1, solta: 0, vao: 0, linha: 1, cor: "escolha" },
+    ruptura: { x: 0.5, e: 0, d: 1, solta: 0.075, vao: 0.016, linha: 1, cor: "perigo" }, decisao: { x: 0.36, e: 1, d: 0, solta: 0, vao: 0, linha: 1.7, cor: "real" }, resolucao: { x: 0.5, e: 0, d: 0, solta: 0, vao: 0, linha: 0.7, cor: "ok" },
+  };
+  // Cada traçado é uma lista de [desvio, altura]: o desvio é medido na altura do quadro, para o rosto não esticar.
+  const curva = (ps, n = 8) => ps.slice(0, -1).flatMap((p, i) => { const a = ps[Math.max(0, i - 1)], b = ps[i + 1], c = ps[Math.min(ps.length - 1, i + 2)]; return Array.from({ length: n }, (_, j) => { const t = j / n, f = (q) => 0.5 * (2 * p[q] + (b[q] - a[q]) * t + (2 * a[q] - 5 * p[q] + 4 * b[q] - c[q]) * t * t + (3 * p[q] - a[q] - 3 * b[q] + c[q]) * t * t * t); return [f(0), f(1)]; }); }).concat([ps[ps.length - 1]]);
+  const COSTURAS = {
+    reta: [[0, -0.2], [0, 1.2]], inclinada: [[0.15, -0.2], [-0.15, 1.2]], degraus: [[0.12, -0.2], [0.12, 0.24], [0.04, 0.24], [0.04, 0.5], [-0.04, 0.5], [-0.04, 0.76], [-0.12, 0.76], [-0.12, 1.2]],
+    perfil: curva([[0.02, -0.2], [0.02, 0.02], [-0.015, 0.16], [-0.02, 0.28], [-0.03, 0.36], [0, 0.44], [0.055, 0.535], [0.045, 0.565], [0.002, 0.58], [0.006, 0.6], [0.032, 0.628], [0.014, 0.65], [0.03, 0.676], [0.006, 0.705], [0, 0.73], [0.022, 0.78], [0.006, 0.845], [-0.07, 0.9], [-0.1, 1], [-0.1, 1.2]]),
+  };
+  /** As cores de um lugar. Na paleta da casa quase tudo é neutro: a luz é osso, o violeta vem apagado e só o sinal tem cor cheia. */
+  function tintas(paleta, sinal) {
+    const n = P.cores(false); if (paleta === "colorida") return n;
+    const q = n.neutro, frio = mix(mix(q, n.texto, 0.14), n.escolha, 0.1); return { ...n, perigo: n[sinal], parede: mix(q, n.real, 0.14), alerta: mix(n.texto, n.alerta, 0.2), ok: mix(mix(q, n.ok, 0.12), n.fundo, 0.12), info: mix(frio, n.fundo, 0.1), real: mix(q, n.real, 0.24), escolha: mix(q, n.escolha, 0.42) };
+  }
+  /** "tensao@0; ruptura@3" ou [["tensao", 0], …] vira lista de { ...estado, em }. */
+  function roteiro(v) {
+    const l = Array.isArray(v) ? v : String(v || "inteiro").split(";").map((x) => x.trim()).filter(Boolean).map((x) => x.split("@"));
+    return l.map(([n, em], i) => { const nome = String(n).trim(), E = ESTADOS[nome], t = em === undefined ? 0 : Number(em); if (!E) throw erro(`o estado "${nome}" não existe. Opções: ${Object.keys(ESTADOS).join(", ")}.`); if (!(t >= 0) || (i && em === undefined)) throw erro(`o estado "${nome}" precisa do segundo em que começa, como ${nome}@3.`); return { ...E, nome, em: t }; }).sort((a, b) => a.em - b.em);
+  }
+  const escolha = (v, padrao, lista, oque) => { const x = v || padrao; if (!lista.includes(x)) throw erro(`${oque} "${x}" não existe. Opções: ${lista.join(", ")}.`); return x; };
+
   function criar(no, o) {
     o = o || {}; const nome = o.nome || "estudio", L = LUGARES[nome]; if (!L) throw erro(`o cenário "${nome}" não existe. Opções: ${Object.keys(LUGARES).join(", ")}.`);
+    const anima = escolha(o.animacao, "viva", Object.keys(ANIMACAO), "a animação"), ritmo = ANIMACAO[anima], momento = o.momento === undefined ? 2 : Number(o.momento); if (!(momento >= 0)) throw erro(`momento é um tempo em segundos e recebeu ${o.momento}.`);
     const k = o.intensidade === undefined ? 1 : Number(o.intensidade); if (!(k >= 0 && k <= 1)) throw erro(`intensidade vai de 0 a 1 e recebeu ${o.intensidade}.`);
-    const W = o.largura || no.clientWidth, H = o.altura || no.clientHeight, C = P.cores(Boolean(L.claro)), n = o.cor || L.cor; if (typeof C[n] !== "string") throw erro(`a cor "${n}" não existe.`);
+    const W = o.largura || no.clientWidth, H = o.altura || no.clientHeight, claro = Boolean(L.claro || (L.plano && o.claro)), C = P.cores(claro), n = o.cor || L.cor; if (typeof C[n] !== "string") throw erro(`a cor "${n}" não existe.`);
+    const E = roteiro(!L.plano ? "inteiro" : o.estado || ((o.lados && o.lados !== "traco") || o.costura ? "tensao" : "inteiro")), lados = escolha(o.lados, "luz", LADOS, "a opção de lados"), traco = COSTURAS[escolha(o.costura, "inclinada", Object.keys(COSTURAS), "a costura")], paleta = escolha(o.paleta, "inteiro", PALETAS, "a paleta");
     const raiz = P.caixa({ position: "absolute", left: "0", top: "0", width: `${W}px`, height: `${H}px`, overflow: "hidden", background: C.fundo, pointerEvents: "none" }); raiz.dataset.inCenario = nome; no.insertBefore(raiz, no.firstChild);
-    const u = Math.min(W, H) / 1080, cor = C[n], camadas = L.monta({ no: raiz, W, H, u, C, cor, k: 0.35 + 0.65 * k });
+    const u = Math.min(W, H) / 1080, sinal = o.sinal ? escolha(o.sinal, "", ["escolha", "perigo", "real", "ok", "info", "alerta"], "o sinal") : new Set(E.map((e) => e.cor)).size === 1 ? E[0].cor : "escolha", tons = tintas(paleta, sinal), cache = new Map(), poe = (c, s) => { if (cache.get(c) !== s) { cache.set(c, s); c.style.transform = s; } };
+    const lado = (versao) => { const q = P.caixa({ position: "absolute", inset: "0", overflow: "hidden" }, raiz), c = P.cores(versao.claro); q.style.background = c.fundo; return { q, camadas: L.monta({ no: q, W, H, u, C: c, cor: c[n], nomeDaCor: n, tons, traco: versao.traco, k: 0.35 + 0.65 * k, giro: Number(o.giro) || 0 }) }; };
+    const divide = lados === "dia-e-noite" || lados === "cor-e-traco", A = lado({ claro: lados === "dia-e-noite" ? true : claro, traco: lados === "traco" }), abre = E.some((e) => e.solta || e.vao); let B = null;
+    if (divide) B = lado({ claro: lados === "dia-e-noite" ? false : claro, traco: lados === "cor-e-traco" });
+    else if (abre) { B = { q: P.caixa({ position: "absolute", inset: "0", overflow: "hidden" }, raiz), copias: [] }; A.camadas.forEach((c) => { const d = document.createElement("canvas"); d.width = c.c.width; d.height = c.c.height; d.getContext("2d").drawImage(c.c, 0, 0); B.q.appendChild(d); B.copias.push([c, d]); }); }
+    if (B) B.q.style.transformOrigin = "50% 100%";
+    // A sombra de um lado vai para o violeta, como no rosto das pessoas do elenco.
+    const sombra = (pai) => P.caixa({ position: "absolute", inset: "0", opacity: "0", mixBlendMode: "multiply", background: claro ? mix(mix(P.cores(true).fundo, P.cores(false).escolha, 0.35), P.cores(false).tinta, 0.1) : mix(mix(P.cores(true).fundo, P.cores(false).escolha, 0.55), P.cores(false).tinta, 0.33) }, pai), sE = sombra(A.q), sD = sombra(B ? B.q : raiz);
+    const fio = document.createElementNS("http://www.w3.org/2000/svg", "svg"); fio.setAttribute("viewBox", `0 0 ${W} ${H}`); fio.style.cssText = "position:absolute;inset:0;width:100%;height:100%;overflow:visible"; const fios = [0, 1].map(() => { const l = document.createElementNS("http://www.w3.org/2000/svg", "polyline"); l.setAttribute("fill", "none"); l.setAttribute("stroke-linejoin", "miter"); fio.appendChild(l); return l; }); raiz.appendChild(fio);
     // A luz do impacto soma sobre as camadas, sem clarear o texto, que fica na frente do cenário.
-    const clarao = P.caixa({ position: "absolute", inset: "0", opacity: "0", mixBlendMode: L.claro ? "multiply" : "screen", background: `radial-gradient(ellipse at 50% 46%, ${alfa(cor, L.claro ? 0.3 : 0.42)}, ${alfa(cor, 0)} 68%)` }, raiz), cache = new Map(), poe = (c, s) => { if (cache.get(c) !== s) { cache.set(c, s); c.style.transform = s; } };
+    const clarao = P.caixa({ position: "absolute", inset: "0", opacity: "0", mixBlendMode: claro ? "multiply" : "screen", background: L.plano ? alfa(C[n], 0.14) : `radial-gradient(ellipse at 50% 46%, ${alfa(C[n], claro ? 0.3 : 0.42)}, ${alfa(C[n], 0)} 68%)` }, raiz);
+    let antes = "";
+    function costura(t) {
+      let i = 0; while (i < E.length - 1 && t >= E[i + 1].em) i++; const para = E[i], de = E[Math.max(0, i - 1)], v = i ? limitar((t - para.em) / PASSAGEM, 0, 1) : 1, f = para.nome === "ruptura" ? 1 - (1 - v) ** 4 : v * v * (3 - 2 * v), m = (c) => de[c] + (para[c] - de[c]) * f, S = { x: m("x"), e: m("e"), d: m("d"), solta: m("solta"), vao: m("vao"), linha: m("linha"), cor: mix(C[de.cor], C[para.cor], f) };
+      const chave = JSON.stringify(S); if (chave === antes) return; antes = chave; const meio = S.vao * W * 0.5, borda = (s) => traco.map(([dx, y]) => [S.x * W + dx * H + s * meio, y * H]), esq = borda(-1), dir = borda(1), pol = (ps, x) => `polygon(${[...ps, [x, 1.2 * H], [x, -0.2 * H]].map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(",")})`, desce = S.solta * H, cresce = 1 + S.solta, volta = (ps) => ps.map(([x, y]) => [W / 2 + (x - W / 2) / cresce, H + (y - H) / cresce]); // o lado solto cresce o que desce, para não abrir vazio no topo
+      const corta = divide || S.solta > 0.0005 || S.vao > 0.0005; if (B) { A.q.style.clipPath = corta ? pol(esq, -W) : "none"; B.q.style.clipPath = corta ? pol(volta(dir), 2 * W) : "inset(0 0 0 100%)"; B.q.style.transform = `translateY(${desce.toFixed(2)}px) scale(${cresce.toFixed(5)})`; if (!divide) { sE.style.clipPath = pol(esq, -W); sD.style.clipPath = "none"; } } else { sE.style.clipPath = pol(esq, -W); sD.style.clipPath = pol(dir, 2 * W); }
+      const forca = divide ? 0 : 1; sE.style.opacity = (S.e * forca).toFixed(3); sD.style.opacity = (S.d * forca).toFixed(3); fios.forEach((l, j) => { const ps = j ? dir.map(([x, y]) => [x, y + desce]) : esq; l.setAttribute("points", ps.map((q) => q.map((a) => a.toFixed(1)).join(",")).join(" ")); l.setAttribute("stroke", S.cor); l.setAttribute("stroke-width", (S.linha * 7 * u).toFixed(2)); l.style.display = S.linha < 0.01 || (j && !(S.vao > 0.0005)) ? "none" : ""; });
+    }
     const pintar = (s) => {
-      s = s || {}; const t = s.t || 0, zoom = s.zoom || 1, gi = (s.giro || 0) / 40;
-      camadas.forEach((c) => { const lim = (v, m) => limitar(v, -m, m), e = 1 + (Math.min(zoom, 4) - 1) * 0.16 * c.perto + 0.012 * c.perto * Math.sin(t * 0.37 + c.perto * 5), dx = lim((-(s.x || 0) * 0.12 - gi * W * 0.06) * c.perto + Math.sin(t * 0.23 + 1) * 5 * u * c.perto, W * FOLGA * 0.9), dy = lim(-(s.y || 0) * 0.1 * c.perto, H * FOLGA * 0.9); poe(c.c, `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) scale(${Math.max(1, e).toFixed(4)})`); });
-      if (camadas.vive) camadas.vive(t); clarao.style.opacity = limitar(s.pulso || 0, 0, 1).toFixed(3);
+      s = ritmo ? s || {} : { pulso: s && s.pulso }; const t = momento + (s.t || 0) * ritmo, zoom = s.zoom || 1, gi = (s.giro || 0) / 40;
+      [A, B].forEach((X) => { if (!X || !X.camadas) return; X.camadas.forEach((c) => { const lim = (v, m) => limitar(v, -m, m), e = 1 + (Math.min(zoom, 4) - 1) * 0.16 * c.perto + 0.012 * c.perto * Math.sin(t * 0.37 + c.perto * 5), dx = lim((-(s.x || 0) * 0.12 - gi * W * 0.06) * c.perto + Math.sin(t * 0.23 + 1) * 5 * u * c.perto, W * FOLGA * 0.9), dy = lim(-(s.y || 0) * 0.1 * c.perto, H * FOLGA * 0.9); poe(c.c, `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) scale(${Math.max(1, e).toFixed(4)})`); }); if (X.camadas.vive) X.camadas.vive(t); if (X.camadas.olha) X.camadas.olha(t, s); });
+      costura(E.length > 1 && ritmo ? s.t || 0 : E.length > 1 ? momento : 0);
+      if (B && B.copias && B.q.style.clipPath !== "inset(0px 0px 0px 100%)") B.copias.forEach(([c, d]) => { if (d.style.cssText !== c.c.style.cssText) d.style.cssText = c.c.style.cssText; if (c.muda) { const q = d.getContext("2d"); q.clearRect(0, 0, d.width, d.height); q.drawImage(c.c, 0, 0); } });
+      clarao.style.opacity = limitar(s.pulso || 0, 0, 1).toFixed(3);
     };
-    pintar({ t: 0 }); return { nome, raiz, pintar, claro: Boolean(L.claro), chao: L.chao, cor: n };
+    pintar({ t: 0 }); return { nome, raiz, pintar, claro, chao: L.chao, cor: n, animacao: anima, /** Tira o cenário da página e devolve a memória da placa de vídeo. */ destruir() { raiz.remove(); [A, B].forEach((X) => X && X.camadas && X.camadas.solta && X.camadas.solta()); } };
   }
   /** Descrição para o catálogo: para que serve e como é a luz. */
   const sobre = { estudio: ["Padrão, qualquer assunto", "Halo violeta atrás do objeto"], bancada: ["Objeto físico, livro, aparelho", "Lateral quente, fundo desfocado"], "sala-de-maquinas": ["Servidor, rede, infraestrutura", "Fria, com pontos de luz ao fundo"], "grade-tecnica": ["Diagrama, medida, arquitetura", "Brilho no horizonte"], papel: ["Literatura, história, documento", "Clara e difusa, com texto em tinta escura"], palco: ["Revelação, disputa, conclusão", "Foco de cima"] };
@@ -119,5 +169,7 @@
     const c = criar(no, o), e = { t: 0 }; tl.fromTo(e, { t: 0 }, { t: o.segundos, duration: o.segundos, ease: "none", onUpdate: () => c.pintar({ t: e.t }) }, 0); c.pintar({ t: 0 }); return c;
   }
 
-  g.InteiroCenarios = Object.freeze({ criar, compor, nomes: Object.keys(LUGARES), claro: (n) => Boolean((LUGARES[n] || {}).claro), existe: (n) => n in LUGARES, sobre });
+  /** Acrescenta um lugar: { chao, cor, monta } e, no catálogo, grupo e serve. */
+  const definir = (nome, l) => { if (LUGARES[nome] && LUGARES[nome].plano) throw erro(`o cenário "${nome}" já existe.`); LUGARES[nome] = l; if (l.serve) sobre[nome] = [l.serve, "Plana, sem luz própria", l.grupo]; };
+  g.InteiroCenarios = Object.freeze({ criar, compor, definir, animacoes: Object.keys(ANIMACAO), estados: Object.keys(ESTADOS), lados: LADOS, costuras: Object.keys(COSTURAS), paletas: PALETAS, oficina: { camada, mix, alfa }, get nomes() { return Object.keys(LUGARES); }, claro: (n) => Boolean((LUGARES[n] || {}).claro), plano: (n) => Boolean((LUGARES[n] || {}).plano), existe: (n) => n in LUGARES, sobre });
 })(window);

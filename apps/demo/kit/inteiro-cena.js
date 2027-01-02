@@ -70,7 +70,7 @@
   }
 
   // ---------- Peças: medida e validação de cada tipo ----------
-  const TIPOS_DE_SETA = { poder: { cor: "escolha", alcance: 1, grossura: 1 }, pedido: { cor: "escolha", alcance: 1, grossura: 0.8 }, recusa: { cor: "perigo", alcance: 0.8, grossura: 1, tracejada: true } };
+  const TIPOS_DE_SETA = { poder: { cor: "forte", alcance: 1, grossura: 1 }, pedido: { cor: "escolha", alcance: 1, grossura: 0.8 }, recusa: { cor: "perigo", alcance: 0.8, grossura: 1, tracejada: true } };
   const SINAIS = { certo: "ok", errado: "perigo", recusa: "perigo", duvida: "alerta" }, LADOS = { cima: [0, -1], baixo: [0, 1], esquerda: [-1, 0], direita: [1, 0] };
   /** Nome de parte a partir de um texto: "válido até" → "valido-ate". */
   const nomeDe = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -133,13 +133,13 @@
     o = o || {}; const W = o.largura || 1920, H = o.altura || 1080, vertical = H > W * 1.05, tipo = { ...(vertical ? T0.type.portrait : T0.type.landscape), vertical }, fala = o.fala || null, dim = o.dimensao || "2d", tresD = dim === "3d", els = new Map(), rad = Math.PI / 180;
     const cam = { x: faixa(W / 2), y: faixa(H / 2), zoom: faixa(1), giro: faixa(0), inclinacao: faixa(0) };
     const sb = T0.safeBox.portrait, area = vertical ? { x: ((sb.left + sb.right) / 2) * W, y: ((sb.top + sb.bottom) / 2) * H, w: (sb.right - sb.left) * W, h: (sb.bottom - sb.top) * H } : { x: W / 2, y: H / 2, w: W, h: H };
-    let fim = 0, fundo = 0, legendas = null, claro = false, lugar = { nome: "estudio" };
+    let fim = 0, fundo = 0, legendas = null, claro = false, lugar = { nome: "liso" }; // liso: só a cor do fundo; os cenários entram quando alguém pede
     const pulsos = [];
     /** A luz responde ao impacto. Mais de três por segundo seria clarão demais: o que passa disso não acende. */
     const acende = (at) => { if (pulsos.filter((p) => Math.abs(p - at) < 1).length < T0.safety.maxFlashesPerSecond) pulsos.push(at); return at; };
     const luzEm = (t) => Math.max(0, ...pulsos.map((p) => P.pulsoEm(t - p)));
     /** Superfície sem cor própria é violeta escuro, não cinza. */
-    const corDe = (e, n) => cor((n === "neutro" || n === "borda") && ["caixa", "ficha", "bloco", "terminal"].includes(e.tipo || e) ? "superficie" : n);
+    const corDe = (e, n) => cor((n === "neutro" || n === "borda") && ["caixa", "ficha", "bloco", "terminal", "setor", "malha"].includes(e.tipo || e) ? "elevado" : n);
 
     /** Instante de uma referência: segundos ou uma palavra da narração ("frase:palavra"). */
     function quando(ref) {
@@ -186,7 +186,7 @@
       Object.entries(campos || {}).forEach(([n, v]) => { e.campos[n] = { vs: [v === undefined ? "" : String(v)], trocas: [] }; });
       els.set(id, e); return e;
     }
-    const PADRAO = { ponto: "escolha", barra: "escolha", caixa: "escolha", ficha: "superficie", terminal: "superficie", bloco: "superficie", tracado: "escolha", setor: "escolha", malha: "escolha" };
+    const PADRAO = { ponto: "escolha", barra: "escolha", caixa: "elevado", ficha: "elevado", terminal: "elevado", bloco: "elevado", tracado: "escolha", setor: "escolha", malha: "escolha" };
     const medida = (e) => { if (!e.m) e.m = MEDIDA[e.tipo](e, e.o, tipo); return e.m; };
     const visivel = (e, t, antes) => valor(e.opacidade, t, antes);
 
@@ -279,10 +279,10 @@
       /** Maior aproximação que a câmera alcança, para o desenho em canvas nascer com resolução de sobra. */
       zoomMaximo: () => Math.max(1, ...cam.zoom.segs.map((s) => valor(cam.zoom, s.at + s.dur))),
 
-      /** Onde a cena acontece: estudio, bancada, sala-de-maquinas, grade-tecnica, papel ou palco. o: cor (da luz), intensidade (0 a 1). Chame antes das peças. */
+      /** Onde a cena acontece: um dos 65 lugares. o: estado (inteiro, tensao, ruptura, decisao, resolucao, ou "tensao@0; ruptura@3"), lados (luz, dia-e-noite, cor-e-traco, traco), costura (inclinada, reta, degraus, perfil), animacao (viva, calma, parada), paleta (inteiro, colorida), claro, giro (só nos 3d-), intensidade (0 a 1). Chame antes das peças. */
       cenario(nome, op) {
-        const Q = g.InteiroCenarios; if (!Q) throw erro("carregue assets/inteiro-cenarios.js, logo depois de inteiro-pecas.js, para usar cenários."); if (!Q.existe(nome)) throw erro(`o cenário "${nome}" não existe. Opções: ${Q.nomes.join(", ")}.`);
-        if (Q.claro(nome) !== claro && els.size) throw erro(`chame cena.cenario("${nome}") antes de criar as peças: ele troca a cor do texto.`); claro = Q.claro(nome); lugar = { ...op, nome }; return nome;
+        const Q = g.InteiroCenarios; if (!Q) throw erro("carregue assets/inteiro-cenarios.js, logo depois de inteiro-pecas.js, para usar cenários."); if (/^3d-/.test(nome) && !Q.existe(nome)) throw erro(`o cenário "${nome}" é em 3D: carregue assets/vendor/three.min.js e assets/inteiro-cenarios-3d.js depois dos outros cenários.`); if (!Q.existe(nome)) throw erro(`o cenário "${nome}" não existe. Opções: ${Q.nomes.join(", ")}.`);
+        const dia = Q.claro(nome) || Boolean(op && op.claro && Q.plano(nome)); if (dia !== claro && els.size) throw erro(`chame cena.cenario("${nome}") antes de criar as peças: ele troca a cor do texto.`); claro = dia; lugar = { ...op, nome }; return nome;
       },
       // ---------- Peças ----------
       /** Caixa com moldura. o: x, y, w, h, titulo, texto, cor (da moldura), f, z, fixo, visivel, camada, objeto (figura do catálogo, que vira a parte "<id>.objeto"). */
@@ -298,7 +298,7 @@
         op = { tipo: "poder", ...op }; if (!TIPOS_DE_SETA[op.tipo]) throw erro(`o tipo de seta "${op.tipo}" não existe. Use ${Object.keys(TIPOS_DE_SETA).join(", ")}.`);
         if (op.de === undefined || op.ate === undefined) throw erro(`a seta "${id}" precisa de "de" e "ate": o nome de um elemento ou [x, y].`);
         [op.de, op.ate].forEach((r) => (Array.isArray(r) ? v3(r) : achar(r))); (op.pontos || []).forEach(v3);
-        const e = novo("seta", id, { ...op, cor: op.cor || TIPOS_DE_SETA[op.tipo].cor }, { texto: op.texto }); const k = TIPOS_DE_SETA[op.tipo]; e.grossura = op.largura || Math.round((vertical ? 16 : 11) * k.grossura); e.tracejado = op.tracejada || (k.tracejada && op.tracejada !== false) ? [e.grossura * 1.7, e.grossura * 1.9] : null; return id;
+        const e = novo("seta", id, { ...op, cor: op.cor || TIPOS_DE_SETA[op.tipo].cor }, { texto: op.texto }); const k = TIPOS_DE_SETA[op.tipo]; e.grossura = op.largura || Math.round((vertical ? 8 : 5) * Math.max(0.9, k.grossura)); e.tracejado = op.tracejada || (k.tracejada && op.tracejada !== false) ? [e.grossura * 1.7, e.grossura * 1.9] : null; return id;
       },
       /** Sinal de certo, errado, recusa ou duvida: cor, forma e símbolo juntos. Desenha-se ao aparecer. o: x, y, tipo, tam. */
       sinal(id, op) { pede(op, id, ["x", "y"]); const t = op.tipo || "certo"; if (!SINAIS[t]) throw erro(`o sinal "${t}" não existe. Use ${Object.keys(SINAIS).join(", ")}.`); novo("sinal", id, op, { tipo: t }); return id; },
@@ -526,79 +526,79 @@
     const q = (a, k) => `${f2(k * Math.sin((a * Math.PI) / 180))} ${f2(-k * Math.cos((a * Math.PI) / 180))}`, G = ate - de > 180 ? 1 : 0; return `M${q(de, r)}A${r} ${r} 0 ${G} 1 ${q(ate, r)}${r0 ? `L${q(ate, r0)}A${r0} ${r0} 0 ${G} 0 ${q(de, r0)}` : "L0 0"}Z`;
   }
   let uid = 0;
-  /** A luz que toda superfície recebe, igual para todas: clara em cima, escura embaixo, com um fio de brilho na borda de cima. */
-  function brilho(q, C) {
-    const n = ++uid, d = el("defs", {}, q), grad = (id, ps, redondo) => { const l = el(redondo ? "radialGradient" : "linearGradient", redondo ? { id, cx: 0.36, cy: 0.3, r: 0.78 } : { id, x1: 0, y1: 0, x2: 0, y2: 1 }, d); ps.forEach(([o, c, a]) => el("stop", { offset: o, "stop-color": c, "stop-opacity": a }, l)); return `url(#${id})`; };
-    return { face: grad(`in-face-${n}`, [[0, C.claro, 0.36], [0.45, C.claro, 0.05], [0.6, C.tinta, 0], [1, C.tinta, 0.26]]), fio: grad(`in-fio-${n}`, [[0, C.claro, 0.85], [0.3, C.claro, 0.16], [1, C.claro, 0]]), bola: grad(`in-bola-${n}`, [[0, C.claro, 0.7], [0.4, C.claro, 0.08], [0.62, C.tinta, 0], [1, C.tinta, 0.42]], true) };
-  }
   /** Cor da peça no instante: o realce a leva para a cor dele. */
-  const corViva = (s) => tom(s.cor, s.corRealce, 0.82 * s.realce);
+  const corViva = (s) => tom(s.cor, s.corRealce, s.realce);
   const moldura = (s) => ({ cor: tom(s.cor, s.corRealce, s.realce), l: f2(3 + 2 * s.realce) });
   /** Espessura da peça, em px: o lado que aparece embaixo. */
   const espessura = (h) => limitar(h * 0.07, 4, 16);
   const escuro = (c) => P.tons(c).sombra, alfa = (c, a) => c.slice(0, 7) + Math.round(limitar(a, 0, 1) * 255).toString(16).padStart(2, "0");
-  /** Superfície cheia, com espessura, brilho e sombra. Devolve pinta(w, h, raio, cor, realce, corDoRealce). fina: sem espessura nem sombra, para trilhos e faixas. */
-  function superficie(q, C, fina, dentro) {
-    const no = q.ownerSVGElement ? q.ownerSVGElement.parentNode : q.parentNode, caida = fina ? null : P.caixa({ position: "absolute", left: "50%", top: "50%" }), L = brilho(q, C); if (caida) no.insertBefore(caida, no.firstChild);
-    const lado = fina ? null : el("rect", { fill: "none" }, q), anel = el("rect", { fill: "none", stroke: "none", "stroke-width": 7, opacity: 0 }, q), corpo = el("rect", { fill: "none" }, q), luz = el("rect", { fill: L.face }, q), fio = fina ? null : el("rect", { fill: "none", stroke: L.fio, "stroke-width": 3 }, q);
-    const caixa = (x, w, h, dx, dy, r, folga) => { poe(x, "x", f2(-w / 2 - folga + dx)); poe(x, "y", f2(-h / 2 - folga + dy)); poe(x, "width", f2(Math.max(0, w + 2 * folga))); poe(x, "height", f2(Math.max(0, h + 2 * folga))); poe(x, "rx", f2(Math.max(0, Math.min(r + folga, w / 2 + folga, h / 2 + folga)))); };
-    return (w, h, r, c, realce, corRealce) => {
-      const some = w < 0.5 || h < 0.5, e = espessura(h), ht = h, sobe = dentro && !fina ? e : 0; [lado, anel, corpo, luz, fio].forEach((x) => x && poe(x, "visibility", some ? "hidden" : "visible")); if (caida) estilo(caida, "visibility", some ? "hidden" : "inherit"); if (some) { [lado, anel, corpo, luz, fio].forEach((x) => x && caixa(x, 0, 0, 0, 0, 0, 0)); [lado, corpo].forEach((x) => x && poe(x, "fill", "none")); poe(anel, "stroke", "none"); poe(anel, "opacity", "0"); return; }
-      caixa(corpo, w, h - sobe, 0, -sobe / 2, r, 0); caixa(luz, w, h - sobe, 0, -sobe / 2, r, 0); poe(corpo, "fill", c); caixa(anel, w, ht + (fina || sobe ? 0 : e), 0, fina || sobe ? 0 : e / 2, r, 5); poe(anel, "stroke", tom(corRealce, C.claro, 0.35)); poe(anel, "opacity", f2(realce));
-      if (lado) { caixa(lado, w, h, 0, sobe ? 0 : e, r, 0); poe(lado, "fill", escuro(c)); if (w > 8 && h > 8) caixa(fio, w, h - sobe, 0, -sobe / 2, r, -1.5); else { poe(fio, "visibility", "hidden"); caixa(fio, 0, 0, 0, 0, 0, 0); } estilo(caida, "width", `${f2(w)}px`); estilo(caida, "height", `${f2(h)}px`); estilo(caida, "margin", `${f2(-h / 2)}px 0 0 ${f2(-w / 2)}px`); estilo(caida, "borderRadius", `${f2(Math.min(r, h / 2))}px`); estilo(caida, "boxShadow", `0 ${f2(e * 2.2)}px ${f2(e * 3.4)}px ${alfa(C.tinta, 0.5)}${realce > 0.01 ? `, 0 0 ${f2(44 * realce)}px ${alfa(corRealce, 0.75 * realce)}` : ""}`); }
+  /** Pele de uma peça: superfície neutra com borda fina. A cor só aparece quando diz algo: tinge o fundo de leve e vai para a borda. */
+  const neutra = (c, C) => c === C.elevado || c === C.superficie || c === C.neutro || c === C.borda;
+  const pele = (c, C) => (neutra(c, C) ? { fundo: C.elevado, borda: P.mescla(C.borda, C.neutro, 0.45) } : { fundo: P.mescla(C.painel, c, 0.16), borda: P.mescla(C.painel, c, 0.85) });
+  /** Superfície plana. Devolve pinta(w, h, raio, { fundo, borda }, realce, corDoRealce). fina: sem borda, para trilhos e faixas. */
+  function superficie(q, C, fina) {
+    const B = 2.5, r0 = el("rect", { fill: "none", "stroke-width": B }, q);
+    return (w, h, r, p, realce, corRealce) => {
+      const some = w < 0.5 || h < 0.5, l = fina ? 0 : B + 1.5 * realce, d = l / 2; poe(r0, "visibility", some ? "hidden" : "visible"); if (some) return;
+      poe(r0, "x", f2(-w / 2 + d)); poe(r0, "y", f2(-h / 2 + d)); poe(r0, "width", f2(Math.max(0, w - l))); poe(r0, "height", f2(Math.max(0, h - l))); poe(r0, "rx", f2(Math.max(0, Math.min(Math.min(w, h) / 2, r) - d)));
+      poe(r0, "fill", p.fundo); poe(r0, "stroke", fina ? "none" : tom(p.borda, corRealce || p.borda, realce)); poe(r0, "stroke-width", f2(l));
     };
   }
+  const brilho = () => ({});
   /** Grupo cujo texto tem contorno na cor do fundo: fica legível em cima de qualquer cenário. */
   const contornado = (q, C, f) => el("g", { stroke: C.fundo, "stroke-width": f2(f * 0.16), "stroke-opacity": 0.82, "stroke-linejoin": "round", style: "paint-order:stroke" }, q);
   /** Cor de uma peça apagada: a própria cor, no escuro. */
-  const apagada = (c, C) => P.mescla(C.painel, c, 0.34);
+  /** Quanto de cor uma peça mostra. Dado de gráfico usa a cor cheia; o resto só se tinge, e o texto continua legível. */
+  const tinta = (v, nivel, C, dado) => (neutra(v, C) ? C.elevado : P.mescla(C.elevado, v, limitar(dado ? nivel * 1.45 : nivel * 0.42, 0, 1)));
+  /** Canto do INTEIRO: pequeno e igual em tudo. Só fica redondo o que já nasce círculo. */
+  const raio = (m) => (m.w && m.r * 2 >= Math.min(m.w, m.h) ? m.r : Math.min(m.r, 12));
   const DESENHO = {
     caixa(e, m, q, C) {
-      const sup = superficie(q, C), ti = m.titulo && versoes(q, m.titulo, { x: m.titulo.x, p: 800 }), te = m.texto && versoes(q, m.texto, { x: m.texto.x, p: 600 });
-      return (s) => { const c = corViva(s), t = sobre(c); sup(m.w, m.h, m.r, c, s.realce, s.corRealce); if (ti) ti(s.campos.titulo, t); if (te) te(s.campos.texto, t); };
+      const sup = superficie(q, C), ti = m.titulo && versoes(q, m.titulo, { x: m.titulo.x, p: 600 }), te = m.texto && versoes(q, m.texto, { x: m.texto.x, p: 400 });
+      return (s) => { sup(m.w, m.h, raio(m), pele(corViva(s), C), s.realce, s.corRealce); if (ti) ti(s.campos.titulo, C.texto); if (te) te(s.campos.texto, C.texto2); };
     },
-    ficha(e, m, q, C) { const sup = superficie(q, C), te = versoes(q, { f: m.f, y: -m.f * 0.625, alto: m.f * 1.25, vs: e.campos.texto.vs.map((s) => [s]) }, { p: 800, v: e.o.mono ? "machine" : "rational" }); return (s) => { const c = corViva(s); sup(m.w, m.h, m.r, c, s.realce, s.corRealce); te(s.campos.texto, sobre(c)); }; },
+    ficha(e, m, q, C) { const sup = superficie(q, C), te = versoes(q, { f: m.f, y: -m.f * 0.625, alto: m.f * 1.25, vs: e.campos.texto.vs.map((s) => [s]) }, { p: 600, v: e.o.mono ? "machine" : "rational" }); return (s) => { sup(m.w, m.h, Math.min(m.r, 12), pele(corViva(s), C), s.realce, s.corRealce); te(s.campos.texto, C.texto); }; },
     rotulo(e, m, q, C) { const te = versoes(contornado(q, C, m.f), { f: m.f, y: -m.h / 2, alto: m.h, vs: m.vs }, { p: e.o.peso || 600, v: e.o.voz, ...ALINHA[e.o.alinha] && { a: ALINHA[e.o.alinha][0], x: (ALINHA[e.o.alinha][1] * m.w) / 2 } }); return (s) => te(s.campos.texto, tom(s.cor, s.corRealce, s.realce)); },
-    vazio(e, m, q, C) { const anel = el("rect", { fill: "none", stroke: "none", "stroke-width": 7, opacity: 0 }, q); return (s) => { const w = s.w === undefined ? m.w : s.w, h = s.h === undefined ? m.h : s.h; poe(anel, "x", f2(-w / 2 - 6)); poe(anel, "y", f2(-h / 2 - 6)); poe(anel, "width", f2(w + 12)); poe(anel, "height", f2(h + 12)); poe(anel, "rx", f2(m.r + 6)); poe(anel, "stroke", tom(s.corRealce, C.claro, 0.25)); poe(anel, "opacity", f2(s.realce)); }; },
+    vazio(e, m, q, C) { const anel = el("rect", { fill: "none", stroke: "none", "stroke-width": 4, opacity: 0 }, q); return (s) => { const w = s.w === undefined ? m.w : s.w, h = s.h === undefined ? m.h : s.h; poe(anel, "x", f2(-w / 2 - 6)); poe(anel, "y", f2(-h / 2 - 6)); poe(anel, "width", f2(w + 12)); poe(anel, "height", f2(h + 12)); poe(anel, "rx", f2(m.r + 6)); poe(anel, "stroke", s.corRealce); poe(anel, "opacity", f2(s.realce)); }; },
     bloco(e, m, q, C) {
-      const fina = e.o.borda === false, sup = superficie(q, C, fina, true), te = m.texto && versoes(q, m.texto, { x: m.texto.x, p: e.o.peso || 700, v: e.o.mono ? "machine" : "rational" });
-      return (s) => { const v = tom(s.cor, s.corRealce, (fina ? 1 : 0.82) * s.realce), f = tom(fina ? tom(C.painel, v, 0.12) : apagada(v, C), v, Math.max(s.nivel, 0.55 * s.realce)); sup(s.w, s.h, m.r, f, s.realce, s.corRealce); if (te) te(s.campos.texto, sobre(f)); };
+      const fina = e.o.borda === false, sup = superficie(q, C, fina, true), te = m.texto && versoes(q, m.texto, { x: m.texto.x, p: e.o.peso || 600, v: e.o.mono ? "machine" : "rational" }), dado = e.o.chapado === undefined ? e.o.w === 0 || e.o.h === 0 : e.o.chapado;
+      return (s) => { const v = tom(s.cor, s.corRealce, s.realce), f = fina ? tom(tom(C.painel, v, 0.12), v, s.nivel) : tinta(v, Math.max(s.nivel, 0.3 * s.realce), C, dado), b = tom(P.mescla(C.borda, C.neutro, 0.45), v, neutra(v, C) ? 0 : Math.max(0.25, Math.min(1, s.nivel * 2.5))); sup(s.w, s.h, raio(m), { fundo: f, borda: dado ? f : e.o.contorno ? v : b }, s.realce, s.corRealce); if (te) te(s.campos.texto, sobre(f)); };
     },
     tracado(e, m, q, C) {
-      const L = e.o.largura === undefined ? 7 : e.o.largura, area = e.o.base !== undefined || e.o.fecha ? el("path", { stroke: "none" }, q) : null, atr = (w) => ({ fill: "none", "stroke-width": w, "stroke-linecap": e.o.tracejado ? "butt" : "round", "stroke-linejoin": "round", ...(e.o.tracejado ? { "stroke-dasharray": e.o.tracejado.join(" ") } : {}) }), fio = el("path", atr(L), q), luz = L >= 5 && !e.o.tracejado ? el("path", { ...atr(f2(L * 0.3)), stroke: C.claro, "stroke-opacity": 0.5 }, q) : null;
-      return (s) => { const c = caminho(s.pontos.map(v3)), ps = s.traco > 0.001 ? c.entre(0, c.total * s.traco) : [], k = tom(s.cor, s.corRealce, s.realce), d = ps.length > 1 && L !== 0 ? linhaD(ps) + (e.o.fecha && s.traco >= 1 ? "Z" : "") : ""; poe(fio, "stroke", k); poe(fio, "d", d); if (luz) poe(luz, "d", d); if (area) { poe(area, "fill", tom(C.painel, k, 0.42 * s.nivel)); poe(area, "d", ps.length > 1 ? linhaD(e.o.fecha ? ps : [...ps, [ps[ps.length - 1][0], e.o.base], [ps[0][0], e.o.base]]) + "Z" : ""); } };
+      const L = e.o.largura === undefined ? 4 : e.o.largura > 5 ? e.o.largura * 0.6 : e.o.largura * 0.75, area = e.o.base !== undefined || e.o.fecha ? el("path", { stroke: "none" }, q) : null, atr = (w) => ({ fill: "none", "stroke-width": w, "stroke-linecap": e.o.tracejado ? "butt" : "round", "stroke-linejoin": "round", ...(e.o.tracejado ? { "stroke-dasharray": e.o.tracejado.join(" ") } : {}) }), fio = el("path", atr(L), q), luz = null;
+      return (s) => { const c = caminho(s.pontos.map(v3)), ps = s.traco > 0.001 ? c.entre(0, c.total * s.traco) : [], k = tom(s.cor, s.corRealce, s.realce), d = ps.length > 1 && L !== 0 ? linhaD(ps) + (e.o.fecha && s.traco >= 1 ? "Z" : "") : ""; poe(fio, "stroke", k); poe(fio, "d", d); if (luz) poe(luz, "d", d); if (area) { poe(area, "fill", tom(C.fundo, k, 0.3 * s.nivel)); poe(area, "d", ps.length > 1 ? linhaD(e.o.fecha ? ps : [...ps, [ps[ps.length - 1][0], e.o.base], [ps[0][0], e.o.base]]) + "Z" : ""); } };
     },
-    setor(e, m, q, C) { const L = brilho(q, C), p = el("path", { "stroke-linejoin": "round" }, q), luz = el("path", { fill: L.face }, q); return (s) => { const d = arcoD(e.o.r, e.o.r0 || 0, s.de, s.ate), k = tom(s.cor, s.corRealce, s.realce), f = tom(apagada(k, C), k, s.nivel); poe(p, "d", d); poe(luz, "d", d); poe(p, "fill", f); poe(p, "stroke", escuro(f)); poe(p, "stroke-width", 5); }; },
+    setor(e, m, q, C) { const p = el("path", { "stroke-linejoin": "round" }, q); return (s) => { const d = arcoD(e.o.r, e.o.r0 || 0, s.de, s.ate), k = tom(s.cor, s.corRealce, s.realce), f = s.nivel > 0.5 ? tinta(k, s.nivel, C, true) : tinta(k, s.nivel * 2.1, C); poe(p, "d", d); poe(p, "fill", f); poe(p, "stroke", C.fundo); poe(p, "stroke-width", 5); }; },
     malha(e, m, q, C) {
-      const L = brilho(q, C), nos = e.celulas.map((c, i) => { const x = (i % e.o.cols) * (m.cw + m.g) - m.w / 2, y = Math.floor(i / e.o.cols) * (m.ch + m.g) - m.h / 2, z = el("g", {}, q), caixa = { x, y, width: m.cw, height: m.ch, rx: Math.min(e.o.r === undefined ? 8 : e.o.r, m.cw / 2) }, r = el("rect", caixa, z); el("rect", { ...caixa, fill: L.face }, z); return { z, r, te: c.texto.vs.some(Boolean) && versoes(z, { f: m.f, y: y + m.ch / 2 - m.f * 0.625, alto: m.f * 1.25, vs: c.texto.vs.map((s) => [s]) }, { x: x + m.cw / 2, p: 700, v: e.o.mono ? "machine" : "rational" }) }; });
-      return (s) => nos.forEach((n, i) => { const c = s.celulas[i], f = tom(apagada(c.cor, C), c.cor, c.nivel); poe(n.z, "opacity", f2(c.opacidade)); poe(n.r, "fill", f); if (n.te) n.te(c.texto, sobre(f)); });
+      const nos = e.celulas.map((c, i) => { const x = (i % e.o.cols) * (m.cw + m.g) - m.w / 2, y = Math.floor(i / e.o.cols) * (m.ch + m.g) - m.h / 2, z = el("g", {}, q), caixa = { x, y, width: m.cw, height: m.ch, rx: Math.min(e.o.r === undefined ? 8 : e.o.r, m.cw / 2) }, r = el("rect", { ...caixa, "stroke-width": 2 }, z); return { z, r, te: c.texto.vs.some(Boolean) && versoes(z, { f: m.f, y: y + m.ch / 2 - m.f * 0.625, alto: m.f * 1.25, vs: c.texto.vs.map((s) => [s]) }, { x: x + m.cw / 2, p: 600, v: e.o.mono ? "machine" : "rational" }) }; });
+      return (s) => nos.forEach((n, i) => { const c = s.celulas[i], f = e.o.chapado ? tom(C.elevado, c.cor, c.nivel) : tinta(c.cor, c.nivel, C); poe(n.z, "opacity", f2(c.opacidade)); poe(n.r, "fill", f); poe(n.r, "stroke", tom(P.mescla(C.borda, C.neutro, 0.3), c.cor, neutra(c.cor, C) || e.o.chapado ? 0 : Math.min(1, c.nivel * 2))); if (n.te) n.te(c.texto, sobre(P.mescla(C.fundo, f, c.opacidade))); });
     },
-    ponto(e, m, q, C) { const L = brilho(q, C), luz = el("circle", { r: m.r * 1.9, opacity: 0.28 }, q), c = el("circle", { r: m.r }, q); el("circle", { r: m.r, fill: L.bola }, q); return (s) => { const b = tom(s.cor, s.corRealce, s.realce); poe(luz, "fill", b); poe(c, "fill", b); }; },
+    ponto(e, m, q, C) { const c = el("circle", { r: m.r, stroke: C.fundo, "stroke-width": f2(Math.max(3, m.r * 0.35)) }, q); return (s) => poe(c, "fill", tom(s.cor, s.corRealce, s.realce)); },
     /** Cada sinal tem cor, forma e símbolo próprios: disco com visto, quadrado com X, octógono com barra, losango com interrogação. */
     sinal(e, m, q, C) {
-      const R = m.w / 2, L = brilho(q, C), u = R * 0.42, poli = (n, r, a0) => `${linhaD(Array.from({ length: n }, (_, i) => { const a = a0 + (i * 2 * Math.PI) / n; return [r * Math.cos(a), r * Math.sin(a)]; }))}Z`, arco = Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (1.02 + (i / 14) * 1.25); return [u * 0.62 * Math.cos(a), -u * 0.42 + u * 0.62 * Math.sin(a)]; });
+      const R = m.w / 2 * 0.86, u = R * 0.42, poli = (n, r, a0) => `${linhaD(Array.from({ length: n }, (_, i) => { const a = a0 + (i * 2 * Math.PI) / n; return [r * Math.cos(a), r * Math.sin(a)]; }))}Z`, arco = Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (1.02 + (i / 14) * 1.25); return [u * 0.62 * Math.cos(a), -u * 0.42 + u * 0.62 * Math.sin(a)]; });
       const FORMA = { certo: [poli(40, R * 0.94, 0), [[[-u, u * 0.1], [-u * 0.25, u * 0.8], [u * 1.05, -u * 0.75]]]], errado: [poli(4, R * 1.16, Math.PI / 4), [[[-u * 0.8, -u * 0.8], [u * 0.8, u * 0.8]], [[u * 0.8, -u * 0.8], [-u * 0.8, u * 0.8]]]], recusa: [poli(8, R * 0.98, Math.PI / 8), [[[-u * 1.1, 0], [u * 1.1, 0]]]], duvida: [poli(4, R * 1.05, 0), [[...arco, [0, u * 0.42]], [[0, u * 1.02], [0.1, u * 1.04]]]] };
-      const faz = Object.entries(SINAIS).map(([n, c]) => { const k = cor(c), z = el("g", {}, q), [d, ps] = FORMA[n], f = { d, "stroke-linejoin": "round", "stroke-width": f2(R * 0.16) }; el("path", { ...f, fill: escuro(k), stroke: escuro(k), transform: `translate(0 ${f2(R * 0.13)})` }, z); el("path", { ...f, fill: k, stroke: k }, z); el("path", { d, fill: L.face }, z); return { n, z, ps: ps.map((p) => [caminho(p.map(v3)), el("path", { fill: "none", stroke: sobre(k), "stroke-width": f2(R * 0.22), "stroke-linecap": "round", "stroke-linejoin": "round" }, z)]) }; });
+      const faz = Object.entries(SINAIS).map(([n, c]) => { const k = cor(c), z = el("g", {}, q), [d, ps] = FORMA[n], f = { d, "stroke-linejoin": "round", "stroke-width": f2(Math.max(3, R * 0.12)) }; el("path", { ...f, fill: P.mescla(C.fundo, k, 0.18), stroke: k }, z); return { n, z, ps: ps.map((p) => [caminho(p.map(v3)), el("path", { fill: "none", stroke: k, "stroke-width": f2(Math.max(3.5, R * 0.17)), "stroke-linecap": "round", "stroke-linejoin": "round" }, z)]) }; });
       return (s) => { const v = e.campos.tipo.vs[s.campos.tipo.i]; faz.forEach((x) => { poe(x.z, "opacity", x.n === v ? f2(s.campos.tipo.a * limitar(s.traco * 5, 0, 1)) : 0); if (x.n === v) { poe(x.z, "transform", `scale(${f2(0.55 + 0.45 * freada(s.traco * 2.2))})`); x.ps.forEach(([c, no], i) => { const k = limitar((s.traco * 1.3 - 0.3) * x.ps.length - i, 0, 1); poe(no, "d", k > 0.01 ? linhaD(c.entre(0, c.total * k)) : ""); }); } }); };
     },
-    contador(e, m, q, C) { const fmt = formato(e), y = e.o.rotulo ? -m.fr * 0.7 : 0, z = contornado(q, C, m.f * 0.7), n = P.txt(z, 0, y + m.f * 0.35, "", { f: m.f, a: "middle", p: 1000 }); if (e.o.rotulo) P.txt(z, 0, m.h / 2 - m.fr * 0.3, e.o.rotulo, { f: m.fr, a: "middle", cor: C.texto2, p: 600 }); return (s) => { const v = fmt(s.valor); if (n.textContent !== v) n.textContent = v; poe(n, "fill", tom(s.cor, s.corRealce, s.realce)); }; },
+    contador(e, m, q, C) { const fmt = formato(e), y = e.o.rotulo ? -m.fr * 0.7 : 0, z = contornado(q, C, m.f * 0.7), n = P.txt(z, 0, y + m.f * 0.35, "", { f: m.f, a: "middle", p: 600, v: "machine" }); if (e.o.rotulo) P.txt(z, 0, m.h / 2 - m.fr * 0.3, e.o.rotulo, { f: m.fr, a: "middle", cor: C.texto2, p: 600 }); return (s) => { const v = fmt(s.valor); if (n.textContent !== v) n.textContent = v; poe(n, "fill", tom(s.cor, s.corRealce, s.realce)); }; },
     barra(e, m, q, C) {
       const fmt = formato(e), y = -m.h / 2, r = Math.min(m.h / 2, 14), fundo = superficie(q, C, true), g1 = el("g", {}, q), cheia = superficie(g1, C, true), z = contornado(q, C, m.f);
-      if (e.o.rotulo) P.txt(z, -m.w / 2, y - m.f * 0.45, e.o.rotulo, { f: m.f, cor: C.texto2, p: 600 }); const n = e.o.numero === false ? null : P.txt(z, m.w / 2, y - m.f * 0.45, "", { f: m.f, a: "end", p: 800 });
-      return (s) => { const w = (m.w * limitar(s.valor, 0, e.o.max)) / e.o.max; fundo(m.w, m.h, r, C.superficie, 0, C.texto); poe(g1, "transform", `translate(${f2((w - m.w) / 2)} 0)`); cheia(w, m.h, r, tom(s.cor, s.corRealce, s.realce), 0, C.texto); if (n) { const v = fmt(s.valor); if (n.textContent !== v) n.textContent = v; } };
+      if (e.o.rotulo) P.txt(z, -m.w / 2, y - m.f * 0.45, e.o.rotulo, { f: m.f, cor: C.texto2, p: 600 }); const n = e.o.numero === false ? null : P.txt(z, m.w / 2, y - m.f * 0.45, "", { f: m.f, a: "end", p: 600, v: "machine" });
+      return (s) => { const w = (m.w * limitar(s.valor, 0, e.o.max)) / e.o.max; fundo(m.w, m.h, r, { fundo: C.elevado }, 0); poe(g1, "transform", `translate(${f2((w - m.w) / 2)} 0)`); cheia(w, m.h, r, { fundo: tom(s.cor, s.corRealce, s.realce) }, 0); if (n) { const v = fmt(s.valor); if (n.textContent !== v) n.textContent = v; } };
     },
     terminal(e, m, q, C) {
-      const x = -m.w / 2, y = -m.h / 2, sup = superficie(q, C); el("rect", { x: x + 10, y: y + m.barra, width: m.w - 20, height: m.h - m.barra - 10, rx: 8, fill: C.fundo }, q); [C.perigo, C.alerta, C.ok].forEach((c, i) => el("circle", { cx: x + m.w - 30 - i * 26, cy: y + m.barra / 2, r: 8, fill: c }, q)); P.txt(q, x + 28, y + m.barra / 2 + m.fn * 0.35, e.o.nome || "terminal", { f: m.fn, v: "machine", cor: sobre(C.superficie) });
+      const x = -m.w / 2, y = -m.h / 2, sup = superficie(q, C); el("rect", { x: x + 10, y: y + m.barra, width: m.w - 20, height: m.h - m.barra - 10, rx: 8, fill: C.fundo }, q); P.txt(q, x + 28, y + m.barra / 2 + m.fn * 0.35, e.o.nome || "terminal", { f: m.fn, v: "machine", cor: C.texto2 });
       const ls = e.linhas.map((l, i) => { const c = CORES_DO_TERMINAL(l.tipo, C), no = P.txt(q, x + 28, y + m.barra + 14 + m.f + i * m.passo, undefined, { f: m.f, v: "machine", cor: c }); el("tspan", { fill: l.tipo === "$" ? C.escolha : c }, no, l.texto[0] || ""); el("tspan", {}, no, l.texto.slice(1)); return no; });
-      return (s) => { sup(m.w, m.h, 16, tom(s.cor, s.corRealce, 0.5 * s.realce), s.realce, s.corRealce); ls.forEach((no, i) => poe(no, "opacity", f2(s.linhas[i]))); };
+      return (s) => { sup(m.w, m.h, 12, pele(s.cor, C), s.realce, s.corRealce); ls.forEach((no, i) => poe(no, "opacity", f2(s.linhas[i]))); };
     },
     seta(e, m, q, C) {
       const G = e.grossura, traco = (w, mais) => el("path", { fill: "none", "stroke-width": f2(w), "stroke-linecap": e.tracejado ? "butt" : "round", "stroke-linejoin": "round", ...(e.tracejado ? { "stroke-dasharray": e.tracejado.map(f2).join(" ") } : {}), ...mais }, q);
-      const sombra = traco(G, { stroke: C.tinta, "stroke-opacity": 0.38, transform: `translate(0 ${f2(G * 0.55)})` }), lado = traco(G, { transform: `translate(0 ${f2(G * 0.28)})` }), fio = traco(G), luz = traco(G * 0.28, { stroke: C.claro, "stroke-opacity": 0.5, transform: `translate(0 ${f2(-G * 0.2)})` }), base = el("path", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(0 ${f2(G * 0.28)})` }, q), ponta = el("path", { "stroke-linecap": "round", "stroke-linejoin": "round" }, q);
-      const vs = e.campos.texto.vs, tem = vs.some(Boolean), et = tem ? el("g", {}, q) : null, w = tem ? Math.max(...vs.map((s) => largura(s, m.f))) * 1.05 : 0, te = tem ? versoes(contornado(et, C, m.f), { f: m.f, y: -m.f * 0.625, alto: m.f * 1.25, vs: vs.map((s) => [s]) }, { cor: C.texto, p: 700 }) : null;
+      const fio = traco(G), ponta = el("path", { "stroke-linecap": "round", "stroke-linejoin": "round" }, q);
+      const vs = e.campos.texto.vs, tem = vs.some(Boolean), et = tem ? el("g", {}, q) : null, w = tem ? Math.max(...vs.map((s) => largura(s, m.f))) * 1.05 : 0, te = tem ? versoes(contornado(et, C, m.f), { f: m.f, y: -m.f * 0.625, alto: m.f * 1.25, vs: vs.map((s) => [s]) }, { cor: C.texto, p: 500 }) : null;
       return (s) => {
-        const c = s.percurso, d = c.total * s.traco, k = tom(s.cor, s.corRealce, s.realce), p = pontaDaSeta(e, c, s.traco), cheia = e.o.tipo !== "recusa", D1 = d > 1 ? linhaD(c.entre(0, Math.max(0.5, d - p.recuo))) : "", D2 = p.tracos.map((t) => linhaD(t) + (cheia ? "Z" : "")).join(""), es = escuro(k);
-        [sombra, lado, fio, luz].forEach((x) => poe(x, "d", D1)); poe(fio, "stroke", k); poe(lado, "stroke", es); [[ponta, k], [base, es]].forEach(([x, z]) => { poe(x, "d", D2); poe(x, "stroke", z); poe(x, "fill", cheia ? z : "none"); poe(x, "stroke-width", f2(cheia ? G * 0.4 : G)); });
+        const c = s.percurso, d = c.total * s.traco, k = tom(s.cor, s.corRealce, s.realce), p = pontaDaSeta(e, c, s.traco), cheia = e.o.tipo !== "recusa", D1 = d > 1 ? linhaD(c.entre(0, Math.max(0.5, d - p.recuo))) : "", D2 = p.tracos.map((t) => linhaD(t) + (cheia ? "Z" : "")).join("");
+        poe(fio, "d", D1); poe(fio, "stroke", k); [[ponta, k]].forEach(([x, z]) => { poe(x, "d", D2); poe(x, "stroke", z); poe(x, "fill", cheia ? z : "none"); poe(x, "stroke-width", f2(cheia ? G * 0.4 : G)); });
         if (te) { const q2 = c.em(c.total / 2), l = ladoDoTexto(e, q2); poe(et, "transform", `translate(${f2(q2.p[0] + l[0] * (w / 2 + G + 12))} ${f2(q2.p[1] + l[1] * (m.f * 0.75 + G))})`); poe(et, "opacity", f2(limitar((s.traco - 0.45) / 0.3, 0, 1))); te(s.campos.texto); }
       };
     },
@@ -611,7 +611,7 @@
     const d = c.total * traco; if (d < 2) return { recuo: 0, tracos: [] };
     const { p, dir } = c.em(d), a = Math.atan2(dir[1], dir[0]), em = (r, g1) => [p[0] + r * Math.cos(a + g1), p[1] + r * Math.sin(a + g1), p[2]];
     if (e.o.tipo === "recusa") { const k = 1.7 * e.grossura * limitar((traco - 0.8) / 0.2, 0, 1); return { recuo: 0, tracos: k > 1 ? [[em(k, Math.PI / 4), em(-k, Math.PI / 4)], [em(k, -Math.PI / 4), em(-k, -Math.PI / 4)]] : [] }; }
-    const t = Math.min(e.grossura * 2.7, d); return { recuo: t * 0.8, tracos: [[em(-t, 0.56), p, em(-t, -0.56)]] };
+    const t = Math.min(e.grossura * 3.6, d); return { recuo: t * 0.8, tracos: [[em(-t, 0.56), p, em(-t, -0.56)]] };
   }
   /** Do fundo para a frente: pela camada e pela ordem de escrita, com as partes de um mecanismo sempre juntas. Só o que tem desenho. */
   function ordenados(r, fixo) {
@@ -686,7 +686,7 @@
         if (!mundo) { // o palco nasce no primeiro quadro, quando a cena inteira já foi escrita
           [...ordenados(r, false), ...ordenados(r, true)].forEach(({ pai: p }) => { if (p && p.usado && !p.opacidade.v0 && !p.opacidade.segs.length) throw erro(`"${p.id}" recebeu "${p.usado}", mas nunca aparece. Chame cena.mostrar("${p.id}", quando) antes.`); });
           r.elementos.forEach((e) => { if (e.mec) e.mec.c.conferirFiguras(); });
-          const raiz = P.caixa({ position: "absolute", left: "0", top: "0", width: `${largura}px`, height: `${altura}px`, overflow: "hidden", ...(o.fundo === false ? {} : { background: P.cores().fundo }) }, no); if (o.fundo !== false && g.InteiroCenarios) lugar = g.InteiroCenarios.criar(raiz, { ...r.lugar, largura, altura }); if (getComputedStyle(no).position === "static") no.style.position = "relative";
+          const raiz = P.caixa({ position: "absolute", left: "0", top: "0", width: `${largura}px`, height: `${altura}px`, overflow: "hidden", ...(o.fundo === false ? {} : { background: P.cores().fundo }) }, no); if (o.fundo !== false && r.lugar.nome !== "liso" && g.InteiroCenarios) lugar = g.InteiroCenarios.criar(raiz, { ...r.lugar, largura, altura }); if (getComputedStyle(no).position === "static") no.style.position = "relative";
           mundo = palcos[dim](r, raiz, () => quadro(agora)); topo = frente(r, raiz);
         }
         quadro(t);
@@ -713,6 +713,6 @@
     /** Acrescenta um comando à cena, e o tipo de elemento que ele desenha: nome, fabrica(ferramentas) → função, { tipo: { medida, desenho } }. */
     comando: (nome, fabrica, tipos) => { EXTRAS[nome] = fabrica; Object.entries(tipos || {}).forEach(([n, t]) => { MEDIDA[n] = TIPOS.medida[n] = t.medida; TIPOS.desenho[n] = t.desenho; }); },
     /** Usado por inteiro-cena-3d.js: acrescenta um palco e reaproveita o que é igual nos dois. */
-    palco: (nome, fabrica) => { palcos[nome] = fabrica; }, util: Object.freeze({ erro, cor, tom, rgb, caminho, pontaDaSeta, ladoDoTexto, moldura, SINAIS, CORES_DO_TERMINAL, valor, zoomDe, ordenados, sobre, corViva, apagada, espessura, escuro, alfa, freada, superficie, brilho, contornado, versoes, poe, estilo, f2, linhaD, TIPOS }),
+    palco: (nome, fabrica) => { palcos[nome] = fabrica; }, util: Object.freeze({ erro, cor, tom, rgb, caminho, pontaDaSeta, ladoDoTexto, moldura, SINAIS, CORES_DO_TERMINAL, valor, zoomDe, ordenados, sobre, corViva, tinta, escuro, alfa, freada, superficie, pele, neutra, brilho, contornado, versoes, poe, estilo, f2, linhaD, TIPOS }),
   });
 })(typeof window === "undefined" ? globalThis : window);

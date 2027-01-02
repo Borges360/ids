@@ -668,9 +668,9 @@ const comObjetos = {
     cena.fazer("aparelhos", "conferir", 2, { intervalo: 1 });
   }],
   fila: ["Quem chega primeiro, com objetos", "First come, first served, with objects", 9, (cena) => {
-    cena.fila("balcao", { x: 600, y: 337, lugares: 4, nome: "espera", nomeDaVaga: "balcão", objetos: { castor: "castor-acenar", robô: "3d-geral-robo", Ana: "3d-geral-pessoa-generica" } });
+    cena.fila("balcao", { x: 600, y: 337, lugares: 4, nome: "espera", nomeDaVaga: "balcão", objetos: { Celular: "3d-geral-celular", Robô: "3d-geral-robo", Ana: "3d-geral-pessoa-generica" } });
     cena.mostrar("balcao", 0.2);
-    ["castor", "robô", "Ana"].forEach((quem, i) => cena.fazer("balcao", "chegar", 1 + i * 0.7, { quem }));
+    ["Celular", "Robô", "Ana"].forEach((quem, i) => cena.fazer("balcao", "chegar", 1 + i * 0.7, { quem }));
     cena.fazer("balcao", "atender", 3.6);
     cena.fazer("balcao", "sair", 5.4);
     cena.fazer("balcao", "atender", 6);
@@ -714,23 +714,23 @@ const comObjetos = {
   "causa-e-efeito": ["Um golpe em três passos, com objetos", "A scam in three steps, with objects", 10, (cena) => {
     cena.modelo("causa-e-efeito", { titulo: "Onde vale a pena agir", elos: ["E-mail falso", "Senha digitada", "Conta invadida"], corte: 1, conclusao: "Desconfiar evita o resto", objetos: { "E-mail falso": "3d-seguranca-anzol-com-envelope", "Senha digitada": "3d-geral-notebook", "Conta invadida": "3d-seguranca-cofre-de-banco" } });
   }],
-  "passo-a-passo": ["Entrar com segurança, com o castor", "Signing in safely, with the beaver", 10, (cena) => {
-    cena.modelo("passo-a-passo", { titulo: "Entrar com segurança", passos: [{ titulo: "Senha", texto: "que só você sabe" }, { titulo: "Código", texto: "no seu celular" }, { titulo: "Conta", texto: "aberta" }], conclusao: "Dois passos, uma conta protegida", quem: "castor-apontar", objetos: { Senha: "3d-geral-chave", Código: "3d-seguranca-celular-com-codigo", Conta: "3d-seguranca-cofre-de-banco" } });
+  "passo-a-passo": ["Entrar com segurança, passo a passo", "Signing in safely, step by step", 10, (cena) => {
+    cena.modelo("passo-a-passo", { titulo: "Entrar com segurança", passos: [{ titulo: "Senha", texto: "que só você sabe" }, { titulo: "Código", texto: "no seu celular" }, { titulo: "Conta", texto: "aberta" }], conclusao: "Dois passos, uma conta protegida", objetos: { Senha: "3d-geral-chave", Código: "3d-seguranca-celular-com-codigo", Conta: "3d-seguranca-cofre-de-banco" } });
   }],
-  "pergunta-e-resposta": ["O castor pergunta", "The beaver asks", 10, (cena) => {
-    cena.modelo("pergunta-e-resposta", { pergunta: "O que protege mais?", opcoes: ["Senha longa", "Senha e código"], certa: 2, conclusao: "Dois fatores valem mais que um", quem: "castor-pensar", objetos: { "Senha longa": "3d-geral-chave", "Senha e código": "3d-seguranca-celular-com-codigo" } });
+  "pergunta-e-resposta": ["O que protege mais?", "What protects more?", 10, (cena) => {
+    cena.modelo("pergunta-e-resposta", { pergunta: "O que protege mais?", opcoes: ["Senha longa", "Senha e código"], certa: 2, conclusao: "Dois fatores valem mais que um", objetos: { "Senha longa": "3d-geral-chave", "Senha e código": "3d-seguranca-celular-com-codigo" } });
   }],
-  "conta-montada": ["O castor faz a conta", "The beaver does the maths", 12, (cena) => {
-    cena.modelo("conta-montada", { titulo: "Quanto o carro gasta", termos: ["consumo", "=", "distância", "÷", "litros"], trocas: [{ termo: "distância", texto: "480 km" }, { termo: "litros", texto: "40 L" }], conclusao: "12 km com um litro", quem: "castor-pensar" });
+  "conta-montada": ["A conta do carro", "The car maths", 12, (cena) => {
+    cena.modelo("conta-montada", { titulo: "Quanto o carro gasta", termos: ["consumo", "=", "distância", "÷", "litros"], trocas: [{ termo: "distância", texto: "480 km" }, { termo: "litros", texto: "40 L" }], conclusao: "12 km com um litro", quem: "3d-geral-pessoa-generica" });
   }],
-  ciclo: ["O castor mostra o ciclo", "The beaver shows the cycle", 11, (cena) => {
-    cena.modelo("ciclo", { titulo: "O caminho da água", etapas: ["evapora", "vira nuvem", "chove", "corre"], conclusao: "E começa de novo", quem: "castor-apontar" });
+  ciclo: ["O caminho da água", "The path of water", 11, (cena) => {
+    cena.modelo("ciclo", { titulo: "O caminho da água", etapas: ["evapora", "vira nuvem", "chove", "corre"], conclusao: "E começa de novo", quem: "3d-geral-pessoa-generica" });
   }],
-  "mito-e-fato": ["Celular carregando, com o castor", "Charging a phone, with the beaver", 10, (cena) => {
-    cena.modelo("mito-e-fato", { mito: "Carregar à noite estraga a bateria", fato: "O aparelho para de puxar carga sozinho", conclusao: "O que desgasta é o calor", quem: "castor-discordar", objetos: { Fato: "geral-celular" } });
+  "mito-e-fato": ["Celular carregando", "Charging a phone", 10, (cena) => {
+    cena.modelo("mito-e-fato", { mito: "Carregar à noite estraga a bateria", fato: "O aparelho para de puxar carga sozinho", conclusao: "O que desgasta é o calor", objetos: { Fato: "geral-celular" } });
   }],
-  "numero-em-contexto": ["O castor aponta o número", "The beaver points at the number", 9, (cena) => {
-    cena.modelo("numero-em-contexto", { titulo: "Para onde vai a água de casa", dados: "Banho:55; Descarga:18; Cozinha:15; Roupa:12", sufixo: "%", destaque: "Banho", conclusao: "Mais da metade sai no chuveiro", quem: "castor-apontar" });
+  "numero-em-contexto": ["A água de casa", "Water at home", 9, (cena) => {
+    cena.modelo("numero-em-contexto", { titulo: "Para onde vai a água de casa", dados: "Banho:55; Descarga:18; Cozinha:15; Roupa:12", sufixo: "%", destaque: "Banho", conclusao: "Mais da metade sai no chuveiro", quem: "3d-geral-pessoa-generica" });
   }],
 };
 
@@ -772,7 +772,7 @@ const ONDE = { porta: "; o de nome da porta fica atrás da folha e só aparece a
 const SEM_ITENS = ["conta-montada", "ciclo", "numero-em-contexto"];
 /** Junta a um item o exemplo com objetos, a opção que os recebe e as palavras de busca. */
 const enriquecer = (x, modelo) => {
-  const e = comObjetos[x.id], opcoes = [x.opcoes, ...(e && !SEM_ITENS.includes(x.id) ? [`objetos ({ nome do item: id do catálogo }${ONDE[x.id] || ""})`] : []), ...(modelo ? ["quem (personagem ao lado: \"castor-apontar\" ou { objeto, nome })"] : [])].join(", ");
+  const e = comObjetos[x.id], opcoes = [x.opcoes, ...(e && !SEM_ITENS.includes(x.id) ? [`objetos ({ nome do item: id do catálogo }${ONDE[x.id] || ""})`] : []), ...(modelo ? ["quem (personagem ao lado: \"3d-geral-pessoa-generica\" ou { objeto, nome })"] : [])].join(", ");
   return { ...x, opcoes, termos: termos[x.id] || "", recebeObjetos: Boolean(e), exemplos: e ? [...x.exemplos, { assunto: { pt: e[0], en: e[1] }, segundos: e[2], montar: e[3], comObjetos: true }] : x.exemplos };
 };
 

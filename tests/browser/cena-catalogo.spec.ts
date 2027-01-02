@@ -1,3 +1,5 @@
+// @ts-expect-error módulo do site, sem tipos
+import { itensAoVivo } from "../../apps/demo/content/cena-gestos.js";
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { codigoDoExemplo, itensDaCena, objetosDoCodigo } from "../../packages/motion/src/mecanismos.js";
@@ -39,7 +41,7 @@ for (const dimensao of ["2d", "3d"] as const) for (let parte = 0; parte < PARTES
         const desenho = await page.evaluate((t) => {
           (window as any).cena.pintar(t);
           const copia = document.querySelector("#palco")!.cloneNode(true) as HTMLElement;
-          copia.querySelectorAll<HTMLElement>("*").forEach((n) => { if (n.style.visibility === "hidden" || n.style.display === "none" || n.getAttribute("opacity") === "0") n.replaceWith("oculto"); });
+          copia.querySelectorAll<HTMLElement>("*").forEach((n) => { if (n.style.visibility === "hidden" || n.getAttribute("visibility") === "hidden" || n.style.display === "none" || n.getAttribute("opacity") === "0") n.replaceWith("oculto"); });
           return copia.innerHTML;
         }, t);
         // No 2D compara o desenho visível: a foto varia em pixels de suavização conforme o navegador reaproveita a pintura. No 3D, a foto.
@@ -64,7 +66,7 @@ test("a página do catálogo monta só o que aparece, e troca de assunto e de pa
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("http://site.test/#/motion/scene");
-  await expect(page.locator(".cena-cartao")).toHaveCount(itensDaCena.length);
+  await expect(page.locator(".cena-cartao")).toHaveCount(itensDaCena.length + itensAoVivo.length);
   const quadros = page.locator("iframe.in-mo-cena"), cartao = page.locator('[data-cena-item="mecanismo-fila"]'), quadro = cartao.locator("iframe"), dentro = quadro.contentFrame();
   await expect.poll(() => quadros.count()).toBeGreaterThan(0);
   await expect(quadro).toHaveCount(0);
