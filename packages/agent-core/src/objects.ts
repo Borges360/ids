@@ -20,6 +20,7 @@ export interface CatalogObject extends Objeto {
   texto?: string;
   valor?: number;
   imagens?: boolean;
+  pessoas?: boolean;
   giro?: number;
   cores: Record<string, string>;
   tracos: TracoDeObjeto[];
@@ -140,7 +141,8 @@ function detail(id: string, asked?: OpcoesDeObjeto) {
       option.em.includes(item.dimensao) &&
       (option.id !== "texto" || item.texto !== undefined) &&
       (option.id !== "valor" || item.valor !== undefined) &&
-      (!option.id.startsWith("imagem") || item.imagens),
+      (!option.id.startsWith("imagem") || item.imagens) &&
+      (!["quem", "expressao", "traje"].includes(option.id) || item.pessoas),
   );
   const unknown = Object.keys(options ?? {}).filter((key) => !usable.some((option) => option.id === key));
   if (unknown.length) return { error: `${id} não aceita: ${unknown.join(", ")}.`, options: usable.map((option) => option.id) };

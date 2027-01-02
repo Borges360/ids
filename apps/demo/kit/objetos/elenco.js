@@ -212,7 +212,7 @@
     if (traje !== "capuz" && !trajes.includes(traje)) throw new Error(`INTEIRO Elenco: traje "${traje}" não existe. Opções: ${trajes.join(", ")}.`);
     if (e.segura && !/</.test(e.segura) && !MAO[e.segura]) throw new Error(`INTEIRO Elenco: o objeto "${e.segura}" não cabe na mão. Opções: ${objetos.join(", ")}.`);
     const id = e.id || `el-${quem}-${marca(e)}`, vida = e.vida || 0, inteiro = e.corpo === "inteiro", rosto = (x) => ROSTOS[x || "neutro"] || ROSTOS.neutro, A = rosto(e.antes || e.expressao), Z = rosto(e.expressao), k = lim(e.k === undefined ? 1 : e.k), F = Object.fromEntries(Object.keys(Z).map((c) => [c, mv(A[c], Z[c], k)]));
-    const [w, mx, qx] = p.rosto, pele = T.pele[p.pele], h = T.cabelo[p.cabelo], tom = (c) => T.roupa[c] || mistura(paleta("noite")[c] || T.cinza, T.cinza, 0.5), c = traje === "jaleco" ? mistura(T.papel, T.cinza, 0.12) : tom(e.roupa || p.tom || p.roupa), pano = tom(p.pano || "principal"), blusa = tom(traje === "jaleco" ? (p.traje === "jaleco" ? p.roupa : "azul") : p.blusa || "papel"), B = Math.round(p.porte * 1.08);
+    const [w, mx, qx] = p.rosto, pele = T.pele[p.pele], h = T.cabelo[p.cabelo], tom = (c) => T.roupa[c] || (/^#/.test(c) && c) || mistura(paleta("noite")[c] || T.cinza, T.cinza, 0.5), c = traje === "jaleco" ? mistura(T.papel, T.cinza, 0.12) : tom(e.roupa || p.tom || p.roupa), pano = tom(p.pano || "principal"), blusa = tom(traje === "jaleco" ? (p.traje === "jaleco" ? p.roupa : "azul") : p.blusa || "papel"), B = Math.round(p.porte * 1.08);
     const resp = Math.sin(vida * 1.9) * 3.5, fase = (vida + nomes.indexOf(quem) * 0.7) % 3.4, pisca = vida && fase < 0.16 ? Math.sin((fase / 0.16) * Math.PI) : 0, omb = F.omb[0] + resp * 0.6, olhar = e.olhar || [0, 0], aberto = F.o[0] * (1 - pisca), fx = olhar[0] * 8, fy = F.fy[0] * 0.8 + olhar[1] * 5;
     const crianca = p.idade < 12, cob = p.penteado === "veu" || p.penteado === "capuz", zoom = inteiro ? 1.24 : 1.3, pelo = p.penteado === "barba" || p.penteado === "lado" || p.penteado === "crespo";
     const cabeca = (s) => (s ? `<g transform="translate(0 ${n(F.cy[0] + resp * 0.5)}) rotate(${n(F.inc[0])} 300 470) translate(300 ${inteiro ? 456 : crianca ? 462 : 458}) scale(${zoom}) translate(-300 -440)">${s}</g>` : "");
@@ -221,14 +221,14 @@
     const X = (v) => n(v + fx), Y0 = (v) => n(v + fy), linha = `M${X(316)} 20C${X(296)} 120 ${X(312)} 236 ${X(303)} ${Y0(272)}L${X(323 + nz)} ${Y0(342)}Q${X(319 + nz)} ${Y0(354)} ${X(303)} ${Y0(353)}L${X(306)} ${Y0(366)}L${X(303)} 400Q${n(311 + fx * 0.5)} 416 300 470V900H800V20Z`;
     const FACE = `M${300 - w} 262C${298 - w} 158 ${302 + w} 158 ${300 + w} 262L${298 + w} 320C${295 + w} 362 ${326 + mx} ${qx - 20} ${300 + mx} ${qx - 6}Q300 ${qx + 8} ${300 - mx} ${qx - 6}C${274 - mx} ${qx - 20} ${305 - w} 362 ${302 - w} 320Z`;
 
-    const face = (t) => {
+    const face = (t, nu) => {
       const V = cabelo(p, t, w, h, pele, pano), pl = t(pele), fundo = t(mistura(pele, T.fundo, 0.32)), tinta = t.escuro ? T.tintaNoite : T.tinta, branco = t.escuro ? T.brancoNoite : T.branco, lx = (l) => 300 + l * DX, cilio = p.cilios && !crianca;
       const olho = (l) => {
         const x = lx(l), a = 22.5 * (p.olhos ? gr * 1.08 : gr), cad = (q) => `M${n(x + l * (a + 1))} ${n(q)}l${l * 7} -6`;
         if (aberto <= 0.18) return traco(F.riso[0] >= 0.3 ? `M${n(x - a)} ${OY + 6}Q${x} ${OY - 20} ${n(x + a)} ${OY + 6}` : `M${n(x - a)} ${OY - 1}Q${x} ${OY + 17} ${n(x + a)} ${OY - 1}`, tinta, 7);
         const gi = F.pal[1] * 0.3, yE = l < 0 ? OY - gi * 0.6 : OY + gi, yD = l < 0 ? OY + gi : OY - gi * 0.6, top = OY - 21 * gr * aberto * (1 - F.pal[0] * 1.5), bot = OY + 17 * gr * (0.45 + 0.55 * aberto), px = x + lim((F.p[0] + olhar[0] * 8) / 12, -1, 1) * 9, py = OY - 1.5 + lim((F.p[1] + olhar[1] * 9) / 14, -1, 1) * 6, r = (F.p[2] < 12 ? 7.6 : 10.2) * gr;
         const cm = `C${n(x - a * 0.5)} ${n(top)} ${n(x + a * 0.5)} ${n(top)} ${n(x + a)} ${n(yD)}`, d = `M${n(x - a)} ${n(yE)}${cm}C${n(x + a * 0.5)} ${n(bot)} ${n(x - a * 0.5)} ${n(bot)} ${n(x - a)} ${n(yE)}Z`;
-        return recorte(`${id}-o${l}${t.k}`, d, forma(d, branco) + bola(px, py, r, tinta) + bola(px + 3.2, py - 3.8, 2.7, branco)) + traco(`M${n(x - a)} ${n(yE)}${cm}` + (cilio ? cad(l < 0 ? yE : yD) : ""), tinta, 6);
+        return recorte(`${id}-o${l}${t.k}`, d, forma(d, branco) + bola(px, py, r, e.iris ? t(e.iris) : tinta) + bola(px + 3.2, py - 3.8, 2.7, branco)) + traco(`M${n(x - a)} ${n(yE)}${cm}` + (cilio ? cad(l < 0 ? yE : yD) : ""), tinta, 6);
       };
       const sobr = (l, dy, giro) => { const x = lx(l), reta = p.sobrancelha ? 4 : 0, y = OY - 33 + reta, f = p.sobrancelha || (p.cilios ? 4.6 : 6.4); return forma(`M${n(x - l * 24)} ${n(y - f)}Q${x} ${n(y - 13 + reta - f)} ${n(x + l * 27)} ${y + 2}Q${x} ${n(y - 9 + f)} ${n(x - l * 24)} ${n(y + f)}Z`, p.cabelo === "grisalho" ? (t.escuro ? T.grisalhoNoite : T.grisalhoDia) : p.cabelo === "loiro" || p.cabelo === "cobre" ? t(funda(h, 0.5)) : tinta, ` transform="translate(0 ${n(dy * 0.72)}) rotate(${n(giro * 0.9)} ${x} ${y})"`); };
       let [bw, cl, cr, tt, bb, r, dentes] = F.b; const fala = lim(e.fala || 0), Y = (v) => BY + (v - 401) * 0.86; bb += fala * 34; bw = (bw - fala * 3) * 0.9; r = Math.max(r, fala * 0.75);
@@ -240,9 +240,16 @@
       const sinais = traco(`M${n(281 - nz)} ${BY - (pelo ? 36 : 29)}q4 7 14 5`, fundo, 5) + (pelo || p.penteado === "curto" || p.penteado === "capuz" ? "" : traco(`M288 ${n(Math.max(Y(bb) + 1, BY + 16))}q12 5 24 0`, fundo, 4.5, ' opacity="0.7"')) + (p.rugas ? traco(`M${lx(-1) - 20} ${OY + 20}q12 8 26 5M${lx(1) + 20} ${OY + 20}q-12 8 -26 5`, fundo, 3.6) : "") + (p.riso && cl < 396 ? traco(`M${lx(-1) - 29} ${OY + 1}l-8 -4M${lx(-1) - 28} ${OY + 9}l-8 4M${lx(1) + 29} ${OY + 1}l8 -4M${lx(1) + 28} ${OY + 9}l8 4`, fundo, 3) : "") + (p.sardas ? [[-58, 326], [-44, 333], [-68, 337], [58, 326], [44, 333], [68, 337]].map(([x, y]) => bola(300 + x, y, 3, fundo)).join("") : "");
       const arm = p.oculos === "redondo" ? t(T.violeta) : tinta, oc = p.oculos === "redondo" || p.oculos === "quadrado" ? [-1, 1].map((l) => (p.oculos === "redondo" ? `<circle cx="${lx(l)}" cy="${OY + 2}" r="35" fill="${branco}" fill-opacity="0.12" stroke="${arm}" stroke-width="5.5"/>` : `<rect x="${lx(l) - 36}" y="${OY - 25}" width="72" height="54" rx="9" fill="${branco}" fill-opacity="0.12" stroke="${arm}" stroke-width="6.5"/>`)).join("") + reto(`M${lx(-1) + 35} ${OY - 4}H${lx(1) - 35}M${lx(-1) - 35} ${OY - 6}H${301 - w}M${lx(1) + 35} ${OY - 6}H${299 + w}`, arm, 6) : "";
       const mexe = (s, q = 1) => `<g transform="translate(${n(fx * q)} ${n(fy * q)})">${s}</g>`, queda = cob || p.penteado === "calvo" ? "" : `<g transform="translate(5 11)">${V.ci.replace(/fill="#[0-9a-f]+"/gi, `fill="${fundo}"`).replace(/stroke="#[0-9a-f]+"/gi, 'stroke="none"').replace(/ opacity="[\d.]+"/g, ' opacity="0"')}</g>`;
+      if (nu) return `<rect x="0" y="0" width="600" height="900" fill="${pl}"/>` + queda + V.ro + mexe(sinais) + mexe(olho(-1) + olho(1)) + mexe(boca) + (V.bi ? mexe(`<g transform="translate(0 ${n(Math.min(0, tt - 408) * 0.3)})">${V.bi}</g>`) : "") + mexe(sobr(-1, F.s[0], F.s[1]) + sobr(1, F.s[2], F.s[3]), 0.7) + gota(300 + w - 22, 236, F.su[0]) + gota(lx(-1) - 6 + fx, OY + 46 + fy, F.la[0]);
       if (e.so === "contorno") return orelha + forma(FACE, pl) + V.ci;
       return orelha + forma(FACE, pl) + recorte(`${id}-f${t.k}`, FACE, queda + (p.penteado === "curto" || p.penteado === "capuz" ? V.ro : "")) + (p.penteado === "curto" || p.penteado === "capuz" ? "" : V.ro) + mexe(sinais) + mexe(olho(-1) + olho(1)) + mexe(boca) + (V.bi ? mexe(`<g transform="translate(0 ${n(Math.min(0, tt - 408) * 0.3)})">${V.bi}</g>`) : "") + brinco + V.ci + mexe(sobr(-1, F.s[0], F.s[1]) + sobr(1, F.s[2], F.s[3]), 0.7) + mexe(oc) + gota(300 + w - 12, 236, F.su[0]) + gota(lx(-1) - 6 + fx, OY + 46 + fy, F.la[0]);
     };
+    // Para as pessoas em 3D: as mesmas pinturas, sem a linha da luz, que lá nasce do volume. Cada camada vem em [luz, sombra].
+    if (e.so === "camadas") {
+      const par = (f) => [f(LUZ), f(SOMBRA)], baixo = traje === "jardineira" || p.saia ? c : ["blazer", "suspensorio", "camisa", "cardigan", "jaqueta"].includes(traje) ? T.calca : T.brim;
+      return { p, B, w, mx, qx, cob, crianca, OY, DX, nz, traje, curta: CURTA[traje], cor: { pele, cabelo: h, pano, roupa: c, manga: traje === "jardineira" ? blusa : c, baixo, tinta: T.tinta, papel: T.papel, grafite: T.grafite, ouro: T.ouro, violeta: T.violeta },
+        rosto: par((t) => face(t, true)), cabelo: par((t) => cabelo(p, t, w, h, pele, pano).ci), roupa: par((t) => `<rect x="0" y="400" width="600" height="600" fill="${t(c)}"/>` + veste(traje, p, c, blusa, t, pele, 930)) };
+    }
     const peca = (qual) => cabeca(duas(`${id}-${qual}`, qual === "pe" ? "M300 20V1000H900V20Z" : linha, (t) => cabelo(p, t, w, h, pele, pano)[qual]));
     const tras = peca("tr"), cab = cabeca(duas(`${id}-l`, linha, face));
     if (e.so) return tras + cab;
@@ -267,5 +274,5 @@
     return tras + pernas + tronco + barra + lenco + peca("pe") + cab + (inteiro ? bracos : `<clipPath id="${id}-q"><rect x="-300" y="-300" width="1200" height="1060"/></clipPath><g clip-path="url(#${id}-q)">${bracos}</g>`);
   }
 
-  g.InteiroElenco = Object.freeze({ nomes, pessoas, expressoes, gestos, trajes, objetos, desenhar, quadro: Object.freeze({ w: 600, h: 760 }), inteiro: Object.freeze({ w: 600, h: 1500 }) });
+  g.InteiroElenco = Object.freeze({ sombra: noEscuro, funda, clara, nomes, pessoas, expressoes, gestos, trajes, objetos, desenhar, quadro: Object.freeze({ w: 600, h: 760 }), inteiro: Object.freeze({ w: 600, h: 1500 }) });
 })(typeof window === "undefined" ? globalThis : window);
