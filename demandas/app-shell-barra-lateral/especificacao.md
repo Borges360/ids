@@ -1,6 +1,6 @@
 # AppShell com barra lateral de altura total e cabeçalho móvel contextual
 
-> Demanda `app-shell-barra-lateral` · tipo: variante · status: aberta
+> Demanda `app-shell-barra-lateral` · tipo: variante · status: planejada
 
 ## Propósito
 Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.
@@ -36,7 +36,7 @@ Menu móvel fechado/aberto (aria-expanded); item atual (aria-current=page, viole
 | avatar | tamanho | avatar.size.md |
 
 ## Acessibilidade
-Um `main`; skip link para ele; `nav` com nome; botão de menu com aria-controls/aria-expanded e nome que muda (Abrir/Fechar menu); Escape fecha e devolve o foco ao botão; alvos ≥ 44px; ordem de foco: marca, menu, contexto, navegação.
+Um `main`; skip link para ele; `nav` com nome; botão "Abrir menu" com aria-controls/aria-expanded e botão "Fechar menu" dentro da gaveta, porque o resto da página fica inerte; Escape fecha e devolve o foco ao botão; alvos ≥ 44px; ordem de foco: marca, menu, contexto, navegação.
 
 ## Responsividade, RTL, tema e densidade
 Desktop: barra 224–248px; tablet (≤ 1100px) estreita; ≤ 760px vira cabeçalho de uma faixa (≤ 64px) sem rolagem horizontal em 320px; propriedades lógicas para RTL; dark/light pelos semânticos.

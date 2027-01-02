@@ -1,8 +1,7 @@
 import { code, doDont, reflection } from "./format.js";
 import { IDS_VERSION } from "../version.js";
-import { componentPages } from "./components.js";
+import { componentEnglishSections } from "./components.js";
 import { foundationPages } from "./foundations.js";
-import { libraryPages } from "./library.js";
 import { terminalEnglishSections } from "./terminal-en.js";
 import { motionEnglishSections } from "./motion.js";
 import { objetoEnglishSections } from "./objetos.js";
@@ -60,140 +59,13 @@ function translatedColor() {
     return { id: section.id, title: ["Semantic roles", "Primitive, semantic, component", "Contrast meter"][index], html };
   });
 }
-// Analysis charts: when to use each one (library page only), example text and accessibility.
-const chartWhen = [
-  ["Como foi cada item, por grupo ou rodada. Poucos grupos e muitos itens. Com muitas opções de nome longo, use StripChart.", "How each item did, by group or round. Few groups and many items. For many options with long names, use StripChart."],
-  ["Qual opção rendeu mais. Muitas opções com nome longo, uma fileira para cada. Mostra o que aconteceu; para saber se a diferença é firme, use IntervalChart.", "Which option performed best. Many options with long names, one row each. It shows what happened; to know whether the difference is firm, use IntervalChart."],
-  ["A diferença é de verdade? Efeito com margem, contra a linha de igual. Recebe os números prontos; não calcula estatística.", "Is the difference real? Effect with its margin, against the equal line. It takes finished numbers and computes no statistics."],
-  ["Como evoluiu. Até 3 séries, ou mais com uma em destaque e as outras neutras. Acima de 4 sem destaque, use SmallMultiples.", "How it evolved. Up to 3 series, or more with one highlighted and the others neutral. Above 4 without a highlight, use SmallMultiples."],
-  ["O que mudou depois de quê. Itens por data, com eventos numerados. Mostra sequência, não causa.", "What changed after what. Items by date, with numbered events. It shows sequence, not cause."],
-  ["O mesmo desenho por grupo, na mesma escala. Use acima de 4 séries. Escala própria (sharedScale={false}) só quando o formato importa mais que a altura.", "The same drawing per group, on the same scale. Use above 4 series. Separate scales (sharedScale={false}) only when shape matters more than height."],
-  ["Em que etapa se perde. Cada etapa tem escala própria e faixa normal ao fundo. Até 6 opções.", "At which stage people drop off. Each stage has its own scale and normal range behind it. Up to 6 options."],
-  ["O que há em cada combinação de duas listas. quantity: quantos itens; coverage: o que falta testar; check: esperado contra obtido. A cor mostra quantidade, nunca resultado.", "What is in each combination of two lists. quantity: how many items; coverage: what is still untested; check: expected against actual. Color shows quantity, never the result."],
-  ["Qual a chance de cada opção, em linguagem comum: 7 em cada 10. Aceita antes e depois. Não use para resultado medido.", "The chance of each option in plain language: 7 in 10. Accepts before and after. Do not use it for measured results."],
-  ["Quanto falta para concluir ou comparar. Casas até 12; acima disso, barra com a meta marcada. Para tarefa em andamento, use Progress.", "How much is left to finish or compare. Slots up to 12; above that, a bar with the target marked. For a running task, use Progress."],
-  ["Dois valores andam juntos? Um ponto por item, com o valor do meio dos dois lados e nome nos quatro cantos.", "Do two values move together? One point per item, with the middle value on both sides and names in the four corners."],
-  ["Para onde vai, dentro de uma célula de tabela ou indicador. Sem eixo, com o último valor escrito. Para ler valores, use LineChart.", "Where it is heading, inside a table cell or indicator. No axis, with the last value written. To read values, use LineChart."],
-  ["Quando usar:", "When to use:"],
-];
-const chartExamples = [
-  ["Um vídeo na rodada 1, com 34 visualizações.", "One video in round 1, with 34 views."],
-  ["Pergunta direta, um vídeo com 34 visualizações.", "Direct question, one video with 34 views."],
-  ["Pergunta direta: 1,4 vez, de 0,7 a 2,6.", "Direct question: 1.4 times, from 0.7 to 2.6."],
-  ["Subiu de 30 para 41.", "Rose from 30 to 41."],
-  ["Subiu de 30 para 84.", "Rose from 30 to 84."],
-  ["Um vídeo antes da legenda maior.", "One video before the larger caption."],
-  ["Um quadro por opção, na mesma escala.", "One panel per option, on the same scale."],
-  ["Pergunta direta: 63% passam do início.", "Direct question: 63% get past the start."],
-  ["Pergunta direta com narradora: 6 vídeos.", "Direct question with female voice: 6 videos."],
-  ["Narradora, 7 em cada 10.", "Female voice, 7 in 10."],
-  ["Pergunta direta: 3 de 5.", "Direct question: 3 of 5."],
-  ["V01: 34 visualizações, 58% assistidos.", "V01: 34 views, 58% watched."],
-  ["Como foi cada vídeo?", "How did each video do?"],
-  ["O que rendeu mais?", "What performed best?"],
-  ["Dá para confiar?", "Can we trust it?"],
-  ["O canal está melhorando?", "Is the channel improving?"],
-  ["O que veio depois da mudança?", "What came after the change?"],
-  ["Como cada opção cresce?", "How does each option grow?"],
-  ["Onde se perde gente?", "Where do people drop off?"],
-  ["O que já foi testado?", "What has been tested?"],
-  ["Em qual opção apostar?", "Which option to bet on?"],
-  ["Quanto falta para comparar?", "How much is left to compare?"],
-  ["Quem apareceu muito foi assistido?", "Did reach bring attention?"],
-  ["Visualizações por rodada", "Views per round"],
-  ["Quanto assistiram (%)", "Watched (%)"],
-  ["Assistiram (%)", "Watched (%)"],
-  ["Passaram do início", "Past the start"],
-  ["Legenda maior", "Larger caption"],
-  ["De 42 para 56", "From 42 to 56"],
-  ["Pergunta direta", "Direct question"],
-  ["Rodada 1", "Round 1"],
-  ["Rodada", "Round"],
-  ["Visualizações", "Views"],
-  ["Vídeos", "Videos"],
-  ["Vídeo", "Video"],
-  ["Abertura", "Opening"],
-  ["Efeito", "Effect"],
-  ["\"De\"", "\"From\""],
-  ["\"Até\"", "\"To\""],
-  ["Canal", "Channel"],
-  ["\"Data\"", "\"Date\""],
-  ["Manhã", "Morning"],
-  ["Noite", "Night"],
-  ["Narradora", "Female voice"],
-  ["Narrador", "Male voice"],
-  ["\"Voz\"", "\"Voice\""],
-  ["Medidos", "Measured"],
-  ["Mínimo", "Minimum"],
-];
-const chartAccess = ["Figura nomeada pelo título, com resumo para leitor de tela e tabela com os mesmos números. Uma parada de Tab: setas, Home e End andam entre as marcas; Enter abre o link; Esc fecha a dica. Grupo pela forma, não pela cor; null é “sem dado”, nunca zero.", "Figure named by its title, with a screen reader summary and a table with the same numbers. One Tab stop: arrows, Home and End move between marks; Enter opens the link; Esc closes the hint. Group by shape, not color; null is “no data”, never zero."];
-const longestFirst = (list) => [...list].sort((a, b) => b[0].length - a[0].length);
-const componentTranslations = {
-  "components/button": [["Revisar", "Review"], ["Favoritar", "Add to favorites"]],
-  "components/card": [["Projeto", "Project"], ["Revisar", "Review"], ["Conteúdo", "Content"], ["Detalhes", "Details"]],
-  "components/badge": [["Concluído", "Complete"]],
-  "components/input": [["Informe um e-mail válido.", "Enter a valid email."], ["Descrição", "Description"], ["Ambiente", "Environment"], ["Produção", "Production"], ["Equipes", "Teams"], ["Pesquisar", "Search"], ["Aceito os termos", "I accept the terms"], ["Receber avisos", "Receive notifications"], ['label="Data"', 'label="Date"'], ["Horário", "Time"], ["Nome", "Name"], ["Salvar", "Save"]],
-  "components/specified": [["Revisar", "Review"], ["Confira as alterações.", "Review the changes."], ["Filtros", "Filters"], ["Conteúdo", "Content"], ["Contexto adicional", "Additional context"], ["Ajuda", "Help"], ["Opções", "Options"], ["Não foi possível salvar", "Could not save"], ["Verifique a conexão.", "Check the connection."], ["Manutenção programada", "Scheduled maintenance"], ["Alterações salvas", "Changes saved"], ["Carregando dados", "Loading data"], ["Início", "Home"], ["Projetos", "Projects"], ["Projeto", "Project"], ["Visão geral", "Overview"], ["Resumo", "Summary"], ["Nome", "Name"], ["Entregas", "Deliveries"], ["Outubro", "October"], ["Operação", "Operations"], ["Hoje", "Today"], ["Detalhes", "Details"], ["Avisos", "Notifications"], ["Ativo", "Active"], ["Crie o primeiro projeto.", "Create the first project."]],
-};
-componentTranslations["components/specified"] = longestFirst([...componentTranslations["components/specified"], ...chartExamples, chartAccess]);
-// The catalog combines all component examples. Longest phrases must be
-// translated first so a shorter label does not split a longer sentence.
-componentTranslations["components/catalog"] = [...new Map([
-  ...Object.values(componentTranslations).flat(),
-  ["Descrição do projeto.", "Project description."],
-  ["Primeiro", "First"], ["Segundo", "Second"], ["Métrica", "Metric"],
-].map(([source, translated]) => [source, [source, translated]])).values()]
-  .sort((a, b) => b[0].length - a[0].length);
-function translatedLibrary() {
-  const page = libraryPages.find((item) => item.id === "components/library");
-  const sourceText = 'Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".';
-  const targetText = 'Use an accessible name and semantic HTML. Visible focus, dynamic text and support for dir="rtl".';
-  const sourceOverlay = 'Dialog e Drawer usam dialog.showModal: foco contido nativo, Escape, restauração de foco. Tooltip abre em foco/hover, fecha por Escape; Popover fecha por Escape ou clique externo.';
-  const targetOverlay = 'Dialog and Drawer use dialog.showModal: native focus containment, Escape and focus restoration. Tooltip opens on focus or hover and closes on Escape; Popover closes on Escape or an outside click.';
-  if (!page || !page.sections.length || page.sections.some((section) => (!section.html.includes(sourceText) && !section.html.includes(sourceOverlay) && !section.html.includes(chartAccess[0])) || !section.html.includes('<pre tabindex="0"><code>'))) return undefined;
-  const combined = page.sections.map((section) => section.html).join("\n");
-  const replacements = longestFirst([...componentTranslations["components/catalog"], ...chartWhen]);
-  if (replacements.some(([source]) => !combined.includes(source))) return undefined;
-  return page.sections.map((section) => {
-    let html = section.html.replaceAll(sourceText, targetText).replaceAll(sourceOverlay, targetOverlay);
-    for (const [source, target] of replacements) html = html.replaceAll(source, target);
-    return { ...section, html };
-  });
-}
-// Generated component pages retain their complete code samples and links.
-// If the source template changes, fall back to Portuguese instead of claiming
-// an incomplete translation as English.
-function translatedComponent(id, replacements) {
-  const page = componentPages.find((item) => item.id === id);
-  if (!page || page.sections.map((item) => item.id).join(",") !== "api,anatomia,playground") return undefined;
-  const common = [
-    ["Componentes:", "Components:"],
-    ["Quatro temas, densidades calm/focus, foco visível e layout lógico para RTL.", "Four themes, calm/focus densities, visible focus and logical layout for RTL."],
-    [" e aliases solid/outline/text; tamanhos sm/md/lg, disabled e loading. Campos: estados de erro, ajuda, disabled e readonly. Navegação usa estados ARIA distintos de foco.", " and aliases solid/outline/text; sm/md/lg sizes, disabled and loading. Fields: error, help, disabled and readonly states. Navigation uses ARIA states distinct from focus."],
-    ["Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".", "Use an accessible name and semantic HTML. Visible focus, dynamic text and support for dir=\"rtl\"."],
-    ["Abrir Storybook", "Open Storybook"],
-    [" para variantes, estados, controles, templates e verificações axe. No desenvolvimento, execute ", " for variants, states, controls, templates and axe checks. In development, run "],
-    [" para abrir na porta 6006.", " to open it on port 6006."],
-    ["Referência completa da biblioteca", "Complete library reference"],
-    ...replacements,
-  ];
-  const combined = page.sections.map((item) => item.html).join("\n");
-  if (common.some(([source]) => !combined.includes(source))) return undefined;
-  return page.sections.map((section, index) => {
-    let html = section.html;
-    for (const [source, translated] of common) html = html.replaceAll(source, translated);
-    html = html.replaceAll('Dialog e Drawer usam dialog.showModal: foco contido nativo, Escape, restauração de foco. Tooltip abre em foco/hover, fecha por Escape; Popover fecha por Escape ou clique externo.', 'Dialog and Drawer use dialog.showModal: native focus containment, Escape and focus restoration. Tooltip opens on focus or hover and closes on Escape; Popover closes on Escape or an outside click.');
-    return { id: section.id, title: ["Examples and code", "Anatomy, variants and states", "Storybook"][index], html };
-  });
-}
 export const englishSections = Object.freeze({
   ...terminalEnglishSections,
   ...motionEnglishSections,
   ...objetoEnglishSections,
   "foundations/color": translatedColor(),
   "foundations/type": translatedTypography(),
-  "components/library": translatedLibrary(),
-  ...Object.fromEntries(Object.entries(componentTranslations).map(([id, replacements]) => [id, translatedComponent(id, replacements)])),
+  ...componentEnglishSections,
   "introduction/overview": [
     { id: "definicao", title: "Definition", html: `
       <blockquote class="manifesto in-voice-signal">Do not eliminate tension. Give it shape.</blockquote>
@@ -207,11 +79,11 @@ export const englishSections = Object.freeze({
       <p>Structure matters more than expression. The interface should become more interesting over time, not more impressive in five seconds.</p>` },
     { id: "para-quem", title: "Who it is for", html: `
       <p>For developers, designers and AI agents implementing interfaces for this identity who need to make decisions without changing the character of the system.</p>
-      <p>It is not a marketing kit or a ready-made admin dashboard. It is a catalog of tokens, CSS, React components, templates, video pieces and practices that each product uses as needed.</p>
+      <p>It is not a marketing kit or a ready-made admin dashboard. It is a catalog of tokens, CSS, components, ready-made screens, video pieces and practices that each product uses as needed.</p>
       <aside class="callout callout--commit"><p class="kicker">Decision</p><p>Use INTEIRO when an interface needs to distinguish choice, commitment to the world and interpretation. Do not use it when a product needs another personality, another visual language or components the catalog does not have.</p></aside>` },
     { id: "limites", title: "Limits", html: `
-      <ul><li>There is no public npm package. Installation is local or from a tarball.</li><li>The React library includes Button, TextField, Dialog, tables, charts and templates. See the React library and Storybook.</li><li>CSS classes and React components follow the same contract. The current list is in the <a href="#/components/library">React library</a>.</li><li>A component that is not in the catalog should not be presented as part of the system.</li></ul>
-      <p>See the complete <a href="#/components/catalog">catalog</a>.</p>` },
+      <ul><li>There is no public npm package. Installation is local or from a tarball.</li><li>Every component exists for HTML, Angular, Vue, Svelte and React, with the same look and behavior. See <a href="#/components/overview/como-usar">how to use it with your technology</a>.</li><li>Native apps, such as Flutter and Swift, receive only the tokens. The terminal has <a href="#/terminal/components">its own components</a>.</li><li>A component that is not in the catalog should not be presented as part of the system.</li></ul>
+      <p>See <a href="#/components/overview">all components</a>.</p>` },
     { id: "ecossistema", title: "Ecosystem", html: `
       <div class="table-wrap"><table><thead><tr><th>Package</th><th>Purpose</th><th>Status</th></tr></thead><tbody>
       <tr><td><code>@inteiro/tokens</code></td><td>DTCG catalog, CSS, JSON, TS, SCSS, Flutter, Swift, Tailwind</td><td>Implemented</td></tr>
@@ -237,7 +109,7 @@ export const englishSections = Object.freeze({
       <article class="principle"><h3 id="emocao-e-fato">Emotion follows the fact</h3><p><strong>Definition.</strong> The reaction comes after the fact and in the same measure.</p><p><strong>Consequence.</strong> Success appears only after confirmation. A detail gets one line; a milestone may get emphasis.</p>${englishPair('<p>“Published at 15:10”, after the server confirms.</p>', '<p>“All set!” while it is still publishing.</p>')}</article>
       <article class="principle"><h3 id="humor">Humor relieves, never belittles</h3><p><strong>Definition.</strong> Humor is light, rare and never at anyone’s expense.</p><p><strong>Consequence.</strong> It fits welcomes, empty states and expressive pieces. It stays out of errors, deletion, money and waiting. The information is complete without the joke.</p>${englishPair('<p>“No drafts yet. The blank page is getting cocky.” and the “Create draft” button.</p>', '<p>“Oops, you broke something!”</p>')}</article>` },
     { id: "sem-traco-proprio", title: "INTEIRO has no drawing style of its own", html: `<p>The identity is in the layout, color, typography, Costura and text. No drawing style is part of it, and no project is required to use illustration.</p><p>Each project chooses whether to use images and in which style. The styles in the video kit are options of that kit.</p>` },
-    { id: "praticas", title: "Suggested practices", html: `<p>Ideas that fit the identity, one for each tension. They are suggestions: each product decides whether and how to use them.</p><ul><li><strong>Say it without blame.</strong> Tell the truth and the next step without pointing at the person: “The file is over 10 MB. Send a smaller one.”, not “You sent an invalid file”.</li><li><strong>Show the revision.</strong> Say what changed a conclusion and what is still unknown. See <a href="#/components/library/reading">Reading</a>.</li><li><strong>Offer another way out.</strong> When a failure repeats, say what happened to the person’s text. See <a href="#/components/library/failure">Failure</a>.</li><li><strong>Say it is done.</strong> When there is nothing left to do, say so and stop: “All reviewed at 14:10. Nothing is waiting for you.” Without suggesting another task.</li><li><strong>Allow undo.</strong> When an action can be reversed, do it and offer undo instead of asking for confirmation. When it cannot, confirm first.</li><li><strong>Open the mechanism.</strong> Keep the calculation behind a number one click away. See <a href="#/components/library/mechanism">Mechanism</a>.</li><li><strong>Start from a real use.</strong> Before creating a component, show a product screen that needs it. Then use it there.</li></ul><h3 id="exemplo-desfazer">Example: allow undo</h3><div class="component-example" data-component-example="Undo"></div>` },
+    { id: "praticas", title: "Suggested practices", html: `<p>Ideas that fit the identity, one for each tension. They are suggestions: each product decides whether and how to use them.</p><ul><li><strong>Say it without blame.</strong> Tell the truth and the next step without pointing at the person: “The file is over 10 MB. Send a smaller one.”, not “You sent an invalid file”.</li><li><strong>Show the revision.</strong> Say what changed a conclusion and what is still unknown. See <a href="#/components/indicators/reading">Reading</a>.</li><li><strong>Offer another way out.</strong> When a failure repeats, say what happened to the person’s text. See <a href="#/components/feedback/failure">Failure</a>.</li><li><strong>Say it is done.</strong> When there is nothing left to do, say so and stop: “All reviewed at 14:10. Nothing is waiting for you.” Without suggesting another task.</li><li><strong>Allow undo.</strong> When an action can be reversed, do it and offer undo instead of asking for confirmation. When it cannot, confirm first.</li><li><strong>Open the mechanism.</strong> Keep the calculation behind a number one click away. See <a href="#/components/indicators/mechanism">Mechanism</a>.</li><li><strong>Start from a real use.</strong> Before creating a component, show a product screen that needs it. Then use it there.</li></ul><h3 id="exemplo-desfazer">Example: allow undo</h3><div class="component-example" data-component-example="Undo"></div>` },
     { id: "tensoes-propostas", title: "The seven tensions", html: `
       <p>The tensions say whose identity this is. Neither side wins: the system gives form to both.</p>
       <div class="table-wrap"><table><thead><tr><th>Tension</th><th>What it means</th><th>Suggested practice</th></tr></thead><tbody><tr><td>Authenticity × Bond</td><td>Tell the truth without hurting the relationship.</td><td>Say it without blame</td></tr><tr><td>Conviction × Revision</td><td>Hold a position and change it when the data changes.</td><td>Show the revision</td></tr><tr><td>Autonomy × Support</td><td>Manage on your own without being left alone.</td><td>Offer another way out</td></tr><tr><td>Excellence × Presence</td><td>Do it well and know when to stop.</td><td>Say it is done</td></tr><tr><td>Justice × Grace</td><td>Have rules and allow a fresh start.</td><td>Allow undo</td></tr><tr><td>Depth × Clarity</td><td>Go deep and come back to explain.</td><td>Open the mechanism</td></tr><tr><td>Building × Practicing</td><td>Make the tool and actually use it.</td><td>Start from a real use</td></tr></tbody></table></div>` }
@@ -251,7 +123,7 @@ npm test`)}<p><code>npm run build</code> generates CSS, DTCG JSON, TypeScript, S
     { id: "consumir", title: "Use tokens and CSS", html: `<p>From another project, reference the workspace or a locally generated tarball. <code>npm install @inteiro/tokens</code> is not currently available from the public registry.</p>${englishCode("bash", `npm install ../IDS/packages/tokens
 # or
 npm install ../IDS/artifacts/inteiro-tokens-*.tgz`)}${englishCode("ts", `import { tokens } from "@inteiro/tokens";`)}${englishCode("css", `@import "@inteiro/tokens/css";
-@import "@inteiro/design-system/css/components";`)}${englishCode("html", `<html data-in-theme="dark" data-in-density="focus">
+@import "@inteiro/design-system/css/components";`)}${englishCode("html", `<html data-in-theme="auto" data-in-density="focus">
   <button class="in-button in-button--primary" type="button">Save draft</button>
   <button class="in-button in-button--commit" type="button">Publish</button>
 </html>`)}` },
@@ -259,18 +131,18 @@ npm install ../IDS/artifacts/inteiro-tokens-*.tgz`)}${englishCode("ts", `import 
 npx inteiro doctor
 npx inteiro tokens search commit
 npx inteiro tokens explain color.identity.commit
-npx inteiro agents install cursor --yes`)}<p><code>init</code> detects React, Next, Vue, Svelte or HTML, writes CSS and appends an INTEIRO block to <code>AGENTS.md</code> without removing existing content. Token skills are generated with <code>npx inteiro skills generate</code> and consulted on demand.</p>` },
-    { id: "react", title: "React", html: `<p>The <code>@inteiro/react</code> package exports a provider, a hook and a partial CSS-variable map. It does not export UI components.</p>${englishCode("tsx", `import { InteiroProvider, useInteiro } from "@inteiro/react";
+npx inteiro agents install cursor --yes`)}<p><code>init</code> detects React, Next, Angular, Vue, Svelte or HTML, writes CSS and appends an INTEIRO block to <code>AGENTS.md</code> without removing existing content. Token skills are generated with <code>npx inteiro skills generate</code> and consulted on demand.</p>` },
+    { id: "react", title: "React", html: `<p>The <code>@inteiro/react</code> package has the same <a href="#/components/overview">components</a> as the other technologies, plus the theme provider and hook.</p>${englishCode("tsx", `import { InteiroProvider, useInteiro } from "@inteiro/react";
 
 export function App() {
   return (
-    <InteiroProvider appearance="dark" density="focus">
+    <InteiroProvider appearance="auto" density="focus">
       <Screen />
     </InteiroProvider>
   );
 }`)}<p><code>appearance</code> accepts <code>dark</code>, <code>light</code>, <code>contrast-dark</code>, <code>contrast-light</code> or <code>auto</code>. The provider defaults to <code>auto</code> and <code>focus</code> density. <code>useInteiro()</code> throws outside the provider. Apply overrides as custom properties on the root element, not raw primitive hex values when the intent is semantic.</p>` },
-    { id: "exemplo-minimo", title: "Minimal example", html: `<p>This page is the example: dark theme, focus density, one primary action and, when an action crosses into the world, a commit. See <a href="#/start/setup/primeira">your first interface</a> below and the <a href="#/components/button">Button</a> playground.</p><div class="in-row"><button class="in-button in-button--primary" type="button">Save draft</button><button class="in-button in-button--commit" type="button">Publish</button></div>` },
-    { id: "primeira", title: "First interface", html: `<ol><li>Set <code>data-in-theme="dark"</code> and <code>data-in-density="focus"</code>. Use <code>calm</code> for editorial pages.</li><li>Use one primary button per context.</li><li>Use commit only for publication, deployment or another external change.</li><li>Use costura only when the information changes interpretation.</li><li>Use <code>color.text.*</code> for text. Opacity does not create hierarchy in active text.</li></ol>` },
+    { id: "exemplo-minimo", title: "Minimal example", html: `<p>This page is the example: dark theme, focus density, one primary action and, when an action crosses into the world, a commit. See <a href="#/start/setup/primeira">your first interface</a> below and the <a href="#/components/actions">Buttons</a> playground.</p><div class="in-row"><button class="in-button in-button--primary" type="button">Save draft</button><button class="in-button in-button--commit" type="button">Publish</button></div>` },
+    { id: "primeira", title: "First interface", html: `<ol><li>Set <code>data-in-theme="auto"</code>, which follows the device, and <code>data-in-density="focus"</code>. Use <code>calm</code> for editorial pages.</li><li>Use one primary button per context.</li><li>Use commit only for publication, deployment or another external change.</li><li>Use costura only when the information changes interpretation.</li><li>Use <code>color.text.*</code> for text. Opacity does not create hierarchy in active text.</li></ol>` },
     { id: "integrar", title: "Integrate into an existing application", html: `<p>Import CSS after the product reset and before local rules. Map old colors to semantic tokens instead of searching and replacing hex values. <code>docs/MIGRATION.md</code> treats <code>#8B5CF6</code> and <code>#FF9138</code> as the generic source system, not the approved palette.</p>${englishCode("bash", "npx inteiro migrate .")}` }
   ],
   "foundations/language": [
@@ -286,7 +158,7 @@ npx inteiro tokens explain color.identity.primary`)}<p>Each token also has a gen
   "resources/guide": [
     { id: "arquivos", title: "Files", html: `<ul><li>Generated DTCG tokens: <code>packages/tokens/dist/json/tokens.json</code></li><li>CSS: <code>packages/tokens/dist/css/inteiro.css</code> and <code>packages/design-system/src/components.css</code></li><li>Measured contrast: <code>packages/tokens/dist/json/contrast.json</code></li><li>Master document: <code>deep-research-report.md</code></li><li>Markdown: <code>docs/GETTING_STARTED.md</code>, <code>ARCHITECTURE.md</code>, <code>TOKENS.md</code>, <code>COMPONENTS.md</code>, <code>BRAND.md</code>, <code>VOICE_AND_TONE.md</code>, <code>ACCESSIBILITY.md</code>, <code>THEMING.md</code>, <code>CONTRIBUTING.md</code>, <code>MIGRATION.md</code></li><li>Token pages: <code>docs/tokens/generated/</code></li><li>Changelog: <code>CHANGELOG.md</code></li><li>There is no Figma file, slide template or example app beyond <code>examples/nextjs</code> and <code>apps/demo</code>.</li></ul><p>To open this documentation, run <code>npm run demo</code> and visit <span class="in-voice-machine">/apps/demo/index.html</span>.</p>` },
     { id: "glossario", title: "Glossary", html: `<dl class="gloss"><dt>Costura</dt><dd>2px <code>border-inline-start</code>. A signature, not decoration.</dd><dt>Primary</dt><dd>A choice action. Semantic violet.</dd><dt>Commit</dt><dd>An action making something real outside the draft. Semantic orange.</dd><dt>Obsidian</dt><dd>Dark canvas <span class="in-voice-machine">#0C0D12</span>.</dd><dt>Warm Frost</dt><dd>Primary dark-theme text <span class="in-voice-machine">#F4F1EA</span>.</dd><dt>Voice</dt><dd>Recursive state through MONO and CASL: rational, human, signal, machine.</dd><dt>Calm / focus</dt><dd>Densities: editorial breathing room or dense operation.</dd><dt>Recipe</dt><dd>An agent-core contract; it may not have a CSS class.</dd><dt>DTCG</dt><dd>Token interchange format, version 2025.10 in this catalog.</dd></dl>` },
-    { id: "faq", title: "FAQ", html: `<h3 id="faq-npm">Is the package on npm?</h3><p>No. Install from the monorepo or a tarball. See <a href="#/start/setup">installation</a>.</p><h3 id="faq-react">Is there a React &lt;Button&gt;?</h3><p>No. Use CSS classes. The React package only provides a provider.</p><h3 id="faq-laranja">Can orange be used as an accent?</h3><p>No. Orange is commit. <code>color.accent</code> is deprecated.</p><h3 id="faq-fonte">Can Recursive be replaced with another family?</h3><p>Not without an identity decision. The brief mentioning Space Grotesk, IBM Plex Mono and Instrument Serif was not adopted.</p><h3 id="faq-componente">Why are there no Tabs?</h3><p>Because nobody specified or implemented them. The catalog says they are absent instead of inventing an API.</p>` },
+    { id: "faq", title: "FAQ", html: `<h3 id="faq-npm">Is the package on npm?</h3><p>No. Install from the monorepo or a tarball. See <a href="#/start/setup">installation</a>.</p><h3 id="faq-react">Are components only for React?</h3><p>No. Every component has the same version for HTML, Angular, Vue, Svelte and React. See <a href="#/components/overview/como-usar">how to use it</a>.</p><h3 id="faq-laranja">Can orange be used as an accent?</h3><p>No. Orange is commit. <code>color.accent</code> is deprecated.</p><h3 id="faq-fonte">Can Recursive be replaced with another family?</h3><p>Not without an identity decision. The brief mentioning Space Grotesk, IBM Plex Mono and Instrument Serif was not adopted.</p><h3 id="faq-componente">What if the component I need does not exist?</h3><p>Open a request following <a href="#/governance/guide">the process</a>. Do not create a lookalike in the product.</p>` },
     { id: "versoes", title: "Documentation versions", html: `<p>This documentation is versioned. Each published version is frozen at <code>/v/&lt;version&gt;/</code> with the tokens, component CSS and content of that version. Use the selector at the bottom of the menu or the links below. Archived pages show a notice banner and receive no fixes.</p><div class="table-wrap"><table><thead><tr><th>Version</th><th>Status</th><th>Documentation</th></tr></thead><tbody data-versions><tr><td><span class="in-voice-machine">${IDS_VERSION}</span></td><td>Current</td><td><a href="/">This page</a>. Packages, tag, release and MCP share one version.</td></tr></tbody></table></div><p>Storybook and fonts are always those of the current version. The version list comes from <a href="/versions.json"><code>/versions.json</code></a>. When the version changes, <code>npm run version</code> archives the previous one from its tag.</p>` },
     { id: "changelog", title: "Changelog", html: `<h3>1.5.0</h3><ul><li>Added — <code>inteiro-conformance</code> and <code>inteiro-demand</code> skills, and the <code>demandas/</code> folder ranked by frequency, importance and relevance.</li><li>Changed — single version: packages, tag, release and the MCP <code>/health</code> show the same number; the 2.0.0-rc.1 numbering was retired.</li></ul><h3>1.3.2 to 1.4.0 (announced as 2.0.0-rc.1)</h3><ul><li>Added — <code>@inteiro/terminal</code> with <code>en</code>/<code>pt-BR</code> messages, <code>standard</code> presentation, double Esc to discard, cancellable action rows and a versioned copy for extensions (<code>vendor:terminal</code>).</li><li>Added — MCP server over HTTP in the site image, and versioned documentation with earlier versions at <code>/v/&lt;version&gt;/</code>.</li><li>Changed — every package now ships with a single version.</li></ul><h3>1.3.2</h3><ul><li>Changed — Terminal documentation reorganised into five pages, in Portuguese and English, showing real projection output.</li><li>Added — Terminal visual foundations and patterns.</li></ul><h3>1.3.1</h3><ul><li>Fixed — the demo image builds in Jenkins again; <code>node-pty</code> is no longer a dependency.</li></ul><h3>1.3.0</h3><ul><li>Added — INTEIRO Terminal 1.0.0: 23 components in 18 families and keyboard and focus contracts.</li></ul><h3>1.1.1</h3><ul><li>Added — MCP route matrix from the supplied inventory, with 320px, 390px, 768px, 1280px and 1440px viewports according to shell and complexity.</li><li>Changed — visual review specifies criteria for natural wrapping, clipping, alignment and consistent scale, recording cause, action, validation and rollback.</li><li>Added — source audit flags CSS rules that may fragment text or hide content; a human capture still determines the visual outcome.</li></ul><h3>1.1.0</h3><ul><li>Added — MCP visual review protocol and recipes for app shell, mobile navigation, profile and step flows.</li><li>Changed — static audit is no longer confused with visual approval; tool failures are returned as MCP errors.</li><li>Accessibility — review at 320px, 390px, 768px and desktop, including focus, targets, safe areas and states.</li></ul><p>Visual review records route, viewport, theme, density, profile, state and commit. Image differences locate changes; a person evaluates intent and harmony.</p>` },
     { id: "conflitos", title: "Conflicts and outstanding decisions", html: `<div class="table-wrap"><table><thead><tr><th>Subject</th><th>Brief or expectation</th><th>Resolution in this documentation</th></tr></thead><tbody><tr><td>Interior, Structure, Identity <span class="in-voice-machine">#8B5CF6</span>, Friction <span class="in-voice-machine">#FF9138</span>, Openness, Distance palette</td><td>Use as identity</td><td><strong>Not adopted.</strong> <code>MIGRATION.md</code> treats these violet and orange hex values as the generic source system. Approved: Obsidian, Warm Frost, violet.400 / violet.600, orange.400 / orange.700.</td></tr><tr><td>Space Grotesk, IBM Plex Mono, Instrument Serif</td><td>Three families</td><td><strong>Proposed, not approved.</strong> Recursive and the four voices remain.</td></tr><tr><td>Brief tensions</td><td>Replace the philosophy</td><td><strong>Approved as seven tensions.</strong> They describe the identity and do not replace the laws. See <a href="#/introduction/principles">Principles</a>.</td></tr><tr><td>Broad React component catalog</td><td>Document API and props playground</td><td><strong>Not invented.</strong> Playgrounds exist only for Button, Input, Card and Badge, which have classes.</td></tr><tr><td>contrast-dark / contrast-light</td><td>Complete official theme</td><td><strong>Implemented as an extension.</strong> The theming document states that the source's high-contrast table was incomplete.</td></tr><tr><td>Ghost hover</td><td>Recipe calls for identity subtle</td><td><strong>Gap.</strong> The class lacks that hover.</td></tr><tr><td>Badge outline, input sm/lg sizes</td><td>Tokens or recipe</td><td><strong>Specified without</strong> a corresponding class.</td></tr><tr><td>Storybook, MDX, Playwright, axe, visual testing</td><td>Mature documentation stack</td><td><strong>Not added.</strong> The repository tests with Vitest. Adding Playwright would be a new tool, not a fix for an existing one.</td></tr><tr><td>Figma and templates</td><td>Design resources</td><td><strong>Absent</strong> from the repository.</td></tr></tbody></table></div>${reflection('<p>Pending approval: explicitly adopt or reject the five brief tensions and any type family beyond Recursive. Until then, the documentation does not implement them as norms.</p>')}` },
@@ -346,7 +218,7 @@ npm run test:contrast`)}<p>The contrast test measures contract pairs; it is not 
     { id: "dashboard", title: "Dashboard", html: `<div class="component-example" data-component-example="DashboardTemplate"></div><p>The complete example is in <a href="#/practice/identity/dashboard">identity in practice</a>. Combine metrics in machine voice, explanatory text in rational voice, Costura only when interpretation changes, one primary action to investigate and a commit action if there is deployment.</p>` }
   ],
   "patterns/forms": [
-    { id: "composicao", title: "Composition", html: `<p>Fields use <a href="#/components/input">Input</a>. Group them with <code>.in-stack</code>. List spacing follows density; spacing inside a field follows the smaller input tokens. Do not invert this relationship.</p><form class="in-stack form-sample" data-demo-form><div class="in-field"><label class="in-field__label" for="proj-name">Project name</label><input class="in-input" id="proj-name" name="name" required autocomplete="off" /><p class="in-field__message">How the project appears in the list.</p></div><div class="in-field"><label class="in-field__label" for="proj-email">Contact email</label><input class="in-input" id="proj-email" name="email" type="email" autocomplete="off" /><p class="in-field__message" data-email-msg>Used only if publishing fails.</p></div><div class="in-row"><button class="in-button in-button--primary" type="submit">Save draft</button><button class="in-button in-button--commit" type="button" data-publish>Publish</button></div><p class="in-voice-machine" data-form-status role="status"></p></form><p>Save validates the name and email and announces the result in the <code>role="status"</code> region. Publish sends nothing to a server: it opens a confirmation that the action leaves the draft, because commit is a boundary. This documentation has no endpoint.</p>${englishPair('<p>One error per field, connected with <code>aria-describedby</code>, plus a summary if there are several.</p>', '<p>A generic “correct the fields” toast without saying which, or a red border without a message.</p>')}` },
+    { id: "composicao", title: "Composition", html: `<p>Fields use the <a href="#/components/forms">form components</a>. Group them with <code>.in-stack</code>. List spacing follows density; spacing inside a field follows the smaller input tokens. Do not invert this relationship.</p><form class="in-stack form-sample" data-demo-form><div class="in-field"><label class="in-field__label" for="proj-name">Project name</label><input class="in-input" id="proj-name" name="name" required autocomplete="off" /><p class="in-field__message">How the project appears in the list.</p></div><div class="in-field"><label class="in-field__label" for="proj-email">Contact email</label><input class="in-input" id="proj-email" name="email" type="email" autocomplete="off" /><p class="in-field__message" data-email-msg>Used only if publishing fails.</p></div><div class="in-row"><button class="in-button in-button--primary" type="submit">Save draft</button><button class="in-button in-button--commit" type="button" data-publish>Publish</button></div><p class="in-voice-machine" data-form-status role="status"></p></form><p>Save validates the name and email and announces the result in the <code>role="status"</code> region. Publish sends nothing to a server: it opens a confirmation that the action leaves the draft, because commit is a boundary. This documentation has no endpoint.</p>${englishPair('<p>One error per field, connected with <code>aria-describedby</code>, plus a summary if there are several.</p>', '<p>A generic “correct the fields” toast without saying which, or a red border without a message.</p>')}` },
     { id: "validacao", title: "Validation", html: `<ul><li>Validate on submission. Do not shout at the first character.</li><li>Keep the entered value.</li><li>Disabled is not the state of a field with an error.</li><li>Readonly is for a hash, ID or confirmed value.</li><li>There is no checkbox group component. If a decision requires one, propose it before inventing its appearance.</li></ul>` }
   ],
   "foundations/motion": [
@@ -372,9 +244,10 @@ npm run test:contrast`)}<p>The contrast test measures contract pairs; it is not 
       <p>Opacity: 0, 0.08, 0.16, 0.24, 0.40, 0.56, 0.72, 0.88, 1. The dark scrim uses 0.72. Active text does not use alpha: use <code>text.secondary</code> or <code>text.tertiary</code>.</p><p>Z-index: base 0, raised 10, sticky 20, dropdown 30, overlay 40, modal 50, toast 60, command 70, debug 100. There is no 999999.</p><div class="elevation-row"><div class="elevation-sample" style="box-shadow:var(--in-elevation-0)">0</div><div class="elevation-sample" style="box-shadow:var(--in-elevation-1)">1</div><div class="elevation-sample" style="box-shadow:var(--in-elevation-2)">2</div><div class="elevation-sample" style="box-shadow:var(--in-elevation-3)">3</div></div>` }
   ],
   "foundations/themes": [
-    { id: "temas", title: "Themes", html: `${englishCode("html", `<html data-in-theme="dark" data-in-density="focus">`)}
+    { id: "temas", title: "Themes", html: `${englishCode("html", `<html data-in-theme="auto" data-in-density="focus">`)}
       <div class="table-wrap"><table><thead><tr><th>Value</th><th>Status</th><th>Role</th></tr></thead><tbody>
-      <tr><td><code>dark</code></td><td>Implemented. Default.</td><td>Primary atmosphere.</td></tr>
+      <tr><td><code>auto</code></td><td>Implemented. Starting point.</td><td>Follows the person's device.</td></tr>
+      <tr><td><code>dark</code></td><td>Implemented. Source.</td><td>Primary atmosphere.</td></tr>
       <tr><td><code>light</code></td><td>Implemented. Source.</td><td>Same semantics, lighter material.</td></tr>
       <tr><td><code>contrast-dark</code></td><td>Implemented as an extension.</td><td><code>docs/THEMING.md</code> notes that the master document mentions high contrast without a complete table. CSS increases text and border contrast.</td></tr>
       <tr><td><code>contrast-light</code></td><td>Implemented as an extension.</td><td>The same on the light theme.</td></tr>
@@ -394,7 +267,7 @@ npm run test:contrast`)}<p>The contrast test measures contract pairs; it is not 
     { id: "tema", title: "Theme does not change", html: `<p>Set <code>data-in-theme</code> on an ancestor, usually <code>html</code>. Values: <code>dark</code>, <code>light</code>, <code>contrast-dark</code>, <code>contrast-light</code>. Without the attribute, <code>prefers-color-scheme: light</code> only adjusts <code>color-scheme</code> when the document defines that fallback; dark remains the primary atmosphere.</p>` },
     { id: "fonte", title: "Recursive does not load", html: `<p>The demo uses Google Fonts. Offline, it falls back to <code>ui-sans-serif</code> / Segoe UI and the <code>MONO</code>/<code>CASL</code> variations are unavailable. This does not authorize replacing the family with Inter, Space Grotesk or Instrument Serif.</p>` },
     { id: "contraste", title: "Contrast check fails", html: `<p>Run <code>npm run test:contrast</code> and <code>npx inteiro tokens validate</code>. Status is never communicated by color alone: the minimum contrast is 3:1 for graphics and 4.5:1 for normal text. Do not fix it by simply changing colors to black <code>#000</code> or white <code>#fff</code>.</p>` },
-    { id: "componente-ausente", title: "Component not found", html: `<p>If the class is not in <code>packages/design-system/src/components.css</code> and there is no recipe in <code>packages/agent-core/src/recipes.ts</code>, the component is not part of the system. Check the <a href="#/components/catalog">catalog</a> before creating one.</p>` }
+    { id: "componente-ausente", title: "Component not found", html: `<p>If the class is not in <code>packages/design-system/src/components.css</code> and there is no recipe in <code>packages/agent-core/src/recipes.ts</code>, the component is not part of the system. Check the <a href="#/components/overview">component list</a> before creating one.</p>` }
   ]
 });
 

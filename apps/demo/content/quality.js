@@ -217,14 +217,14 @@ npm run test:contrast`)}
         html: `
           <h3 id="faq-npm">O pacote está no npm?</h3>
           <p>Não. Instale pelo monorepo ou por tarball. Ver <a href="#/start/setup">instalação</a>.</p>
-          <h3 id="faq-react">Existe &lt;Button&gt; em React?</h3>
-          <p>Não. Use as classes CSS. O pacote React só oferece provider.</p>
+          <h3 id="faq-react">Os componentes são só para React?</h3>
+          <p>Não. Todo componente tem a mesma versão para HTML, Angular, Vue, Svelte e React. Veja <a href="#/components/overview/como-usar">como usar</a>.</p>
           <h3 id="faq-laranja">Posso usar laranja como accent?</h3>
           <p>Não. Laranja é commit. <code>color.accent</code> está depreciado.</p>
           <h3 id="faq-fonte">Posso trocar Recursive por outra família?</h3>
           <p>Não, sem uma decisão de identidade. O brief que cita Space Grotesk, IBM Plex Mono e Instrument Serif não foi adotado.</p>
-          <h3 id="faq-componente">Por que não há Tabs?</h3>
-          <p>Porque ninguém especificou nem implementou. O catálogo diz ausente em vez de desenhar uma API fictícia.</p>
+          <h3 id="faq-componente">E se o componente de que preciso não existe?</h3>
+          <p>Abra um pedido conforme <a href="#/governance/guide">o processo</a>. Não crie um parecido no produto.</p>
         `
       },
       {

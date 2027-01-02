@@ -24,8 +24,8 @@
       "provisorio": "templates/calendario.html e calendario-lista.html"
     }
   ],
-  "status": "aberta",
+  "status": "planejada",
   "criadaEm": "2027-01-01",
-  "atualizadaEm": "2027-01-01",
+  "atualizadaEm": "2027-01-02",
   "release": null
 }

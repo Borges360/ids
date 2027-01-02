@@ -8,7 +8,7 @@ Sistema de identidade pessoal. Tokens, CSS, linha de comando e um contrato para 
 
 **Não eliminar a tensão. Dar forma a ela.**
 
-Este repositório transforma o documento de identidade em infraestrutura instalável: catálogo DTCG 2025.10, CSS, CLI, API para agentes, servidor MCP, adaptadores de harness, demonstração e testes. A versão do IDS é `3.1.0`; o catálogo semântico de tokens permanece em `1.1.0`, preservando IDs e valores anteriores. Metadados exportados acompanham a versão dos pacotes. A instalação é local, pelo monorepo ou por tarball.
+Este repositório transforma o documento de identidade em infraestrutura instalável: catálogo DTCG 2025.10, CSS, CLI, API para agentes, servidor MCP, adaptadores de harness, demonstração e testes. A versão do IDS é `3.2.0`; o catálogo semântico de tokens permanece em `1.1.0`, preservando IDs e valores anteriores. Metadados exportados acompanham a versão dos pacotes. A instalação é local, pelo monorepo ou por tarball.
 
 [INTEIRO Terminal](docs/terminal/README.md) acrescenta contratos e componentes de interação para CLIs e TUIs: menus, edição, salvamento, teclado, feedback, dados e integrações optativas Pi/prompts/linear. Contrato Terminal 1.0.0. Consulte o [estado de qualificação](docs/terminal/qualification.json); implementação não certifica plataformas ou leitores de tela sem ensaio.
 
@@ -92,7 +92,7 @@ Para um agente instalar o harness a partir deste monorepo, o contrato está em [
 ```
 
 ```html
-<html data-in-theme="dark" data-in-density="focus">
+<html data-in-theme="auto" data-in-density="focus">
   <button class="in-button in-button--primary">Salvar rascunho</button>
   <button class="in-button in-button--commit">Publicar</button>
 </html>
@@ -111,7 +111,8 @@ Exemplos em [`examples/html`](examples/html), [`examples/react`](examples/react)
 | `@inteiro/cli` | `init`, `doctor`, `tokens`, `themes`, `skills`, `agents`, `audit`, `migrate`. |
 | `@inteiro/agent-core` | Explicação, busca, recipes, guidelines e auditoria. |
 | `@inteiro/mcp` | Servidor MCP em stdio: consulta tokens, recipes, guidelines, auditoria estática e protocolo de revisão visual. |
-| `@inteiro/react` | Componentes acessíveis, provider e templates. ESM e declarações TypeScript. |
+| `@inteiro/design-system` | CSS, `inteiro.js` e todos os componentes como HTML pronto, para Angular, Vue, Svelte e páginas do servidor. |
+| `@inteiro/react` | Os mesmos componentes em React, com provider. ESM e declarações TypeScript. |
 | `@inteiro/skills` | Geração de `SKILL.md`. |
 | `@inteiro/adapter-*` | Codex, Claude, Devin, Cursor, Pi, Hermes. |
 | `@inteiro/integrations` | Tailwind, Vue, Svelte. |

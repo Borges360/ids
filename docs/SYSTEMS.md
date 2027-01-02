@@ -12,7 +12,7 @@ Sem npm (Java, PHP, HTML), a partir do repositório do IDS:
 node packages/cli/src/cli.ts vendor --out <sistema>/static/vendor/inteiro
 ```
 
-A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`, `inteiro.js`, `charts.css`, `inteiro-charts.js`, `charts-cases.json` e `inteiro.json` (versão e hashes). Os nomes não mudam entre versões: para atualizar, rode o mesmo comando. No CI, `vendor --out <pasta> --check` acusa cópia editada ou desatualizada.
+A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`, `inteiro.js`, `inteiro-html.js`, `charts.css`, `inteiro-charts.js`, `charts-cases.json` e `inteiro.json` (versão e hashes). Os nomes não mudam entre versões: para atualizar, rode o mesmo comando. No CI, `vendor --out <pasta> --check` acusa cópia editada ou desatualizada.
 
 ```html
 <html lang="pt-BR" data-in-theme="auto" data-in-density="focus">
@@ -35,7 +35,7 @@ A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`
 <button class="in-button in-button--ghost in-theme-toggle" type="button" data-in-theme-toggle>Tema escuro</button>
 ```
 
-A escolha fica salva em `inteiro.theme`. Para manter a chave que o sistema já usa: `<html data-in-theme-key="minha.chave">`. Para oferecer as cinco opções, use `<select data-in-theme-choice>` com `auto`, `light`, `dark`, `contrast-light` e `contrast-dark`. Em React: `ThemeToggle`.
+A escolha fica salva em `inteiro.theme`. Para manter a chave que o sistema já usa: `<html data-in-theme-key="minha.chave">`. Para oferecer as cinco opções, use `<select data-in-theme-choice>` com `auto`, `light`, `dark`, `contrast-light` e `contrast-dark`. Como componente: `ThemeChoice` para escolher, com “Igual ao aparelho” como padrão, e `ThemeToggle` para alternar.
 
 ## Tabelas
 
@@ -46,7 +46,7 @@ Toda `table.in-table` ordena por todas as colunas, sem marcação extra. O scrip
 | O texto não ordena bem ("ontem", "alta") | `<td data-in-value="3">` com número, ou `<time datetime>` |
 | Coluna que não deve ordenar | `<th data-in-sort="off">` |
 | Lista paginada no servidor | `<table data-in-sort="server">`, com link `class="in-sort"` e `aria-sort` no `<th>` |
-| Tabela em React | `DataTable`, ou `useSort` com `SortHeader` |
+| Tabela com título, busca, páginas, seleção e total | `DataTable`. Tabela própria em React: `useSort` com `SortHeader` |
 
 O script não toca em calendário, coluna de ações, tabela com célula mesclada, tabela do React e tabela ao lado de uma paginação. Nesse último caso, ordenar só a página visível daria a impressão de ordenar a lista toda.
 
@@ -72,22 +72,51 @@ O servidor calcula as posições; as fórmulas e o arquivo de casos estão em [G
 
 ## Peças
 
+Os nomes de componente valem em toda tecnologia: em HTML, copie a marcação do site; em Angular, Vue e Svelte, use a função; em React, o componente. Veja [Integrações](INTEGRATIONS.md).
+
 | Peça | Classe |
 | --- | --- |
-| Casca com menu lateral e gaveta no celular | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
+| Casca | `SystemShell`, com grupos, contexto, conta e barra só de ícones |
+| Navegação em dois níveis | `SectionNav`, com `level={1}` para a página e `level={2}` para a vista |
+| Arquivo | `FileField` |
+| Calendário de mês | `MonthCalendar` |
+| Classes da casca | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
 | Navegação | `in-nav-group`, `in-nav-item` com `aria-current="page"` |
 | Título da página e do painel | `in-page-head`, `in-panel-head`, `in-eyebrow` |
-| Indicadores em React | `Kpi`; só um por tela com `emphasis` |
-| Formulário em React | `Form`, com `FormSection` para grupos e `FormFooter` para o rodapé |
+| Indicador com a conta aberta | `Kpi`; só um por tela com `emphasis` |
+| Formulário | `Form`, com `FormSection` para grupos e `FormFooter` para o rodapé |
 | Indicadores | `in-kpis`, `in-kpi`, `in-delta` com `data-in-trend="good"` ou `"bad"` |
 | Formulário em colunas alinhadas | `in-form-grid`, `in-form-foot`, `in-fieldset` |
 | Filtros acima da tabela | `in-toolbar` |
 | Escolha em cartão | `in-choice-card` |
-| Senha com mostrar, em React | `PasswordField`; o botão fica dentro do campo |
-| Senha com mostrar, em HTML | `in-password`, `data-in-reveal="<id>"` |
+| Senha com mostrar | `PasswordField`; o botão fica dentro do campo. Classes: `in-password`, `data-in-reveal="<id>"` |
 | Pares rótulo e valor | `in-dl`, `in-dl--metrics` |
 | Seleção e ações em lote | `data-in-select-all="<id da barra>"`, `in-bulk-bar`, `data-in-select-count` |
 | Entrada suave do conteúdo | `in-enter` |
+
+## Casca, seções e calendário
+
+O exemplo está em React; as outras formas estão no site, em Telas prontas.
+
+```tsx
+<SystemShell
+  brand="Usina"
+  brandMark={<Logo />}
+  context={{ label: "Canal", title: "Ciência em casa" }}
+  groups={[{ label: "Trabalho", items: [{ href: "/filas", label: "Filas", icon: <IconeFila />, current: true }] }]}
+  account={{ name: "Marina Alves", detail: "Editora", action: <Button variant="ghost" size="sm">Sair</Button> }}
+  pageContext={{ area: "Trabalho", title: "Filas" }}
+  rail
+>
+  <PageTemplate title="Filas">…</PageTemplate>
+</SystemShell>
+```
+
+- **Celular:** a barra vira gaveta. Ela fecha com Escape, com toque fora, ao escolher um item ou no botão “Fechar menu”, e o foco volta para onde estava.
+- **Barra só de ícones:** `rail` vale entre 768 e 1279 px e exige ícone em todos os itens e na ação principal. Se faltar um, a barra continua com os nomes. O nome de cada item segue no leitor de tela.
+- **Seções:** `SectionNav` com `href` é navegação; sem `href`, são abas, e o produto mostra o conteúdo no elemento de `controls`. No nível 1, o que não cabe vai para “Mais”, e a seção atual sempre aparece. O nível 2 rola para o lado.
+- **Arquivo:** `FileField` é o campo nativo com outra aparência. Ele escolhe o arquivo; enviar, mostrar o progresso e retomar são do produto.
+- **Calendário:** em espaço estreito, a grade vira lista por dia. A situação de cada item é texto, não só cor. `date` é AAAA-MM-DD e `time` já vem no formato da tela.
 
 ## Entrar, criar conta e recuperar a senha
 

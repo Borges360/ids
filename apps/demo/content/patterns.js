@@ -13,7 +13,7 @@ export const patternPages = [
         id: "composicao",
         title: "Composição",
         html: `
-          <p>Campos usam <a href="#/components/input">Input</a>. Agrupe com <code>.in-stack</code>. O gap de lista segue a densidade; o gap interno do campo segue os tokens de input, que são menores. Não inverta essa relação.</p>
+          <p>Campos usam os <a href="#/components/forms">componentes de formulário</a>. Agrupe com <code>.in-stack</code>. O gap de lista segue a densidade; o gap interno do campo segue os tokens de input, que são menores. Não inverta essa relação.</p>
           <form class="in-stack form-sample" data-demo-form>
             <div class="in-field">
               <label class="in-field__label" for="proj-name">Nome do projeto</label>
