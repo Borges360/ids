@@ -3,7 +3,7 @@ export const libraryPages = [
   {
     "id": "components/library",
     "title": "Biblioteca React",
-    "lede": "80 componentes e templates implementados. Exemplos, imports e acessibilidade.",
+    "lede": "85 componentes e templates implementados. Exemplos, imports e acessibilidade.",
     "status": "implementado",
     "source": "@inteiro/react · docs/LIBRARY.md",
     "sections": [
@@ -66,6 +66,16 @@ export const libraryPages = [
         "id": "switch",
         "title": "Switch",
         "html": "<div class=\"component-example\" data-component-example=\"Switch\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Switch } from \"@inteiro/react\";\n&lt;Switch label=\"Receber avisos\" /&gt;</code></pre>"
+      },
+      {
+        "id": "filefield",
+        "title": "FileField",
+        "html": "<div class=\"component-example\" data-component-example=\"FileField\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { FileField } from \"@inteiro/react\";\n&lt;FileField label=\"Planilha\" accept=\".csv,.xlsx\" helpText=\"Até 20 MB.\" onChange={setFiles} /&gt;</code></pre>"
+      },
+      {
+        "id": "themechoice",
+        "title": "ThemeChoice",
+        "html": "<div class=\"component-example\" data-component-example=\"ThemeChoice\"></div><p>forms · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { ThemeChoice } from \"@inteiro/react\";\n&lt;ThemeChoice /&gt;</code></pre>"
       },
       {
         "id": "datepicker",
@@ -238,6 +248,11 @@ export const libraryPages = [
         "html": "<div class=\"component-example\" data-component-example=\"SideNav\"></div><p>navigation · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { SideNav } from \"@inteiro/react\";\n&lt;SideNav items={[{href:\"/\",label:\"Início\"}]} /&gt;</code></pre>"
       },
       {
+        "id": "sectionnav",
+        "title": "SectionNav",
+        "html": "<div class=\"component-example\" data-component-example=\"SectionNav\"></div><p>navigation · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { SectionNav } from \"@inteiro/react\";\n&lt;SectionNav label=\"Seções de Dados\" current=\"fontes\" items={[{id:\"visao\",label:\"Visão geral\",href:\"/dados\"},{id:\"fontes\",label:\"Fontes\",href:\"/dados/fontes\"}]} /&gt;</code></pre>"
+      },
+      {
         "id": "breadcrumbs",
         "title": "Breadcrumbs",
         "html": "<div class=\"component-example\" data-component-example=\"Breadcrumbs\"></div><p>navigation · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { Breadcrumbs } from \"@inteiro/react\";\n&lt;Breadcrumbs items={[{href:\"/\",label:\"Início\"}]} /&gt;</code></pre>"
@@ -271,6 +286,11 @@ export const libraryPages = [
         "id": "datatable",
         "title": "DataTable",
         "html": "<div class=\"component-example\" data-component-example=\"DataTable\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { DataTable } from \"@inteiro/react\";\n&lt;DataTable title=\"Projetos\" caption=\"Projetos\" rows={[{id:\"1\",name:\"Inteiro\",items:12}]} rowKey=\"id\" columns={[{key:\"name\",label:\"Nome\"},{key:\"items\",label:\"Itens\"}]} selection={{selected,onChange:setSelected}} bulkActions={&lt;Button variant=\"secondary\"&gt;Arquivar&lt;/Button&gt;} status=\"ready\" /&gt;</code></pre>"
+      },
+      {
+        "id": "monthcalendar",
+        "title": "MonthCalendar",
+        "html": "<div class=\"component-example\" data-component-example=\"MonthCalendar\"></div><p>data · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { MonthCalendar } from \"@inteiro/react\";\n&lt;MonthCalendar month=\"2027-01\" onMonthChange={setMonth} items={[{id:\"1\",date:\"2027-01-12\",time:\"18:00\",label:\"Vídeo novo\",status:\"Agendado\",href:\"/videos/1\"}]} /&gt;</code></pre>"
       },
       {
         "id": "chart",
@@ -346,6 +366,11 @@ export const libraryPages = [
         "id": "appshell",
         "title": "AppShell",
         "html": "<div class=\"component-example\" data-component-example=\"AppShell\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { AppShell } from \"@inteiro/react\";\n&lt;AppShell title=\"Inteiro\" navigation={[{href:\"/\",label:\"Início\"}]}&gt;&lt;h1&gt;Projeto&lt;/h1&gt;&lt;/AppShell&gt;</code></pre>"
+      },
+      {
+        "id": "systemshell",
+        "title": "SystemShell",
+        "html": "<div class=\"component-example\" data-component-example=\"SystemShell\"></div><p>templates · Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir=\"rtl\".</p><pre tabindex=\"0\"><code>import { SystemShell } from \"@inteiro/react\";\n&lt;SystemShell brand=\"Usina\" pageContext={{area:\"Trabalho\",title:\"Filas\"}} groups={[{label:\"Trabalho\",items:[{href:\"/filas\",label:\"Filas\",current:true}]}]}&gt;&lt;PageTemplate title=\"Filas\"&gt;Conteúdo&lt;/PageTemplate&gt;&lt;/SystemShell&gt;</code></pre>"
       },
       {
         "id": "logintemplate",

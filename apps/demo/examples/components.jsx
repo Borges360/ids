@@ -18,6 +18,35 @@ function Open({ label, children }) {
   );
 }
 
+function MonthExample({ t }) {
+  const [month, setMonth] = useState("2027-01");
+  return (
+    <I.MonthCalendar month={month} onMonthChange={setMonth} locale={t("pt-BR", "en-US")} onOpen={() => {}}
+      labels={t(undefined, { previous: "Previous month", next: "Next month", today: "Today", more: (n) => `${n} more`, less: "show less", empty: "Nothing this month", list: "View as list", grid: "View as grid" })}
+      items={[
+        { id: "1", date: "2027-01-05", time: "18:00", label: t("Por que o gelo flutua", "Why ice floats"), status: t("Publicado", "Published") },
+        { id: "2", date: "2027-01-12", time: "09:30", label: t("Gravação no laboratório", "Lab recording"), status: t("Confirmada", "Confirmed") },
+        { id: "3", date: "2027-01-12", time: "18:00", label: t("Como nasce um arco-íris", "How a rainbow forms"), status: t("Agendado", "Scheduled") },
+      ]} />
+  );
+}
+
+function SectionExample({ t }) {
+  const [section, setSection] = useState("sources");
+  const [view, setView] = useState("list");
+  return (
+    <div className="in-stack">
+      <I.SectionNav label={t("Seções de Dados", "Data sections")} moreLabel={t("Mais", "More")} current={section} onChange={setSection} items={[
+        { id: "overview", label: t("Visão geral", "Overview") }, { id: "sources", label: t("Fontes e rotinas", "Sources and routines") },
+        { id: "imports", label: t("Importações", "Imports") }, { id: "quality", label: t("Qualidade", "Quality") }, { id: "history", label: t("Histórico", "History") },
+      ]} />
+      <I.SectionNav label={t("Vista", "View")} level={2} current={view} onChange={setView} items={[
+        { id: "list", label: t("Lista", "List") }, { id: "chart", label: t("Gráfico", "Chart") }, { id: "timeline", label: t("Linha do tempo", "Timeline") },
+      ]} />
+    </div>
+  );
+}
+
 /* Dados comuns dos gráficos de análise. */
 const chartItems = [["1", "a", 18, "control"], ["1", "b", 34, "control"], ["1", "a", 27, "test"], ["2", "a", 41, "control"], ["2", "b", 58, "test"], ["2", "b", 72, "test"]]
   .map(([column, row, value, group], i) => ({ id: `v${i + 1}`, label: `V0${i + 1}`, value, group, column, row, date: `2026-12-1${4 + Math.floor(i / 2)}T1${i}:00` }));
@@ -111,6 +140,15 @@ export const examples = {
     </div>
   ),
   Switch: ({ t }) => <I.Switch label={t("Receber avisos", "Receive notifications")} defaultChecked />,
+  FileField: ({ t }) => (
+    <I.FileField label={t("Planilha", "Spreadsheet")} accept=".csv,.xlsx" helpText={t("CSV ou XLSX, até 20 MB.", "CSV or XLSX, up to 20 MB.")}
+      labels={{ choose: t("Escolher arquivo", "Choose file"), empty: t("Nenhum arquivo selecionado", "No file selected") }} />
+  ),
+  ThemeChoice: ({ t }) => (
+    <I.ThemeChoice label={t("Tema", "Theme")} labels={{ auto: t("Igual ao aparelho", "Same as device"), light: t("Claro", "Light"), dark: t("Escuro", "Dark") }} />
+  ),
+  MonthCalendar: ({ t }) => <MonthExample t={t} />,
+  SectionNav: ({ t }) => <SectionExample t={t} />,
   DatePicker: ({ t }) => <I.DatePicker label={t("Data", "Date")} min="2026-01-01" defaultValue="2026-12-24" />,
   TimePicker: ({ t }) => <I.TimePicker label={t("Horário", "Time")} defaultValue="09:30" />,
   Form: ({ t }) => {
@@ -310,6 +348,15 @@ export const examples = {
       { href: "#exemplo-9", label: t("Início", "Home"), current: true },
       { href: "#exemplo-10", label: t("Projetos", "Projects") },
     ]}><p>{t("Conteúdo da área de trabalho.", "Workspace content.")}</p></I.AppShell>
+  ),
+  SystemShell: ({ t }) => (
+    <I.SystemShell brand="Inteiro" brandHref="#exemplo-casca" pageContext={{ area: t("Trabalho", "Work"), title: t("Projetos", "Projects") }}
+      labels={{ open: t("Abrir menu", "Open menu"), close: t("Fechar menu", "Close menu"), skip: t("Pular para o conteúdo", "Skip to content"), navigation: t("Exemplo de casca", "Shell example") }}
+      account={{ name: "Marina Alves", detail: t("Editora", "Editor") }}
+      groups={[{ label: t("Trabalho", "Work"), items: [
+        { href: "#exemplo-casca-1", label: t("Início", "Home") },
+        { href: "#exemplo-casca-2", label: t("Projetos", "Projects"), current: true, count: 3 },
+      ] }]}><p>{t("Conteúdo da área de trabalho.", "Workspace content.")}</p></I.SystemShell>
   ),
   LoginTemplate: ({ t }) => (
     <I.LoginTemplate title={t("Entrar", "Sign in")} brand="Inteiro" description={t("Use sua conta.", "Use your account.")} remember forgotHref="#exemplo-login" onSubmit={async () => {}}

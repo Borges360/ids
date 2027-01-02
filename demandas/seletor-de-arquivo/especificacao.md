@@ -1,6 +1,6 @@
 # Seletor de arquivo
 
-> Demanda `seletor-de-arquivo` · tipo: componente · status: aberta
+> Demanda `seletor-de-arquivo` · tipo: componente · status: planejada
 
 ## Propósito
 Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.
