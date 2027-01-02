@@ -36,7 +36,7 @@ npx inteiro tokens explain color.identity.commit
 npx inteiro agents install cursor --yes
 ```
 
-`init` detecta React/Next/Vue/Svelte/HTML, grava `inteiro.css` e anexa um bloco INTEIRO em `AGENTS.md` sem apagar conteúdo existente.
+`init` detecta React/Next/Angular/Vue/Svelte/HTML, grava `inteiro.css` e anexa um bloco INTEIRO em `AGENTS.md` sem apagar conteúdo existente.
 
 ## 4. Primeira interface
 

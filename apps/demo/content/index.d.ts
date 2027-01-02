@@ -24,5 +24,7 @@ export const nav: Array<{
   label: string;
   items: Array<{ id: string; label: string; labelEn?: string; divisao?: string; divisaoEn?: string }>;
 }>;
+/** Novo endereço de um componente que mudou de página. */
+export function movedComponent(page: string, anchor?: string): { page: string; anchor: string } | undefined;
 export const pageById: Map<string, DemoPage>;
 export function catalogErrors(): string[];

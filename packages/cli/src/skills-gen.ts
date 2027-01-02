@@ -175,7 +175,7 @@ Warm Frost sobre Obsidian. Sem Inter, sem neon, sem glassmorphism.
     {
       name: "inteiro-components",
       description: "Criar componentes e padrões de interação (botão, input, card, dashboard, dialog).",
-      body: `Use a biblioteca implementada antes de reconstruir um controle. Consulte inteiro_get_component no MCP ou docs/LIBRARY.md.\n\n${COMPONENTS.map(c => `## ${c.name}\n${c.import}\n${c.example}`).join("\n\n")}\n\n${RECIPES.map((r) => `## ${r.title}\n${r.when}\nBom: ${r.good}\nRuim: ${r.bad}`).join("\n\n")}`
+      body: `Use o componente pronto antes de reconstruir um controle. Todo componente existe em três formas iguais: HTML com inteiro.js (página do servidor), função de @inteiro/design-system/html (Angular, Vue, Svelte) e @inteiro/react. Os exemplos abaixo são JSX; nas outras formas, \`<Button variant="primary">Salvar</Button>\` vira \`Button({ variant: "primary" }, "Salvar")\`, e a peça avisa por evento (\`html.events\`). Consulte inteiro_get_component no MCP ou docs/LIBRARY.md.\n\n${COMPONENTS.map(c => `## ${c.name}\n${c.import}\n${c.example}`).join("\n\n")}\n\n${RECIPES.map((r) => `## ${r.title}\n${r.when}\nBom: ${r.good}\nRuim: ${r.bad}`).join("\n\n")}`
     },
     {
       name: "inteiro-validate",

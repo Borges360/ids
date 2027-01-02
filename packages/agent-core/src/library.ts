@@ -9,8 +9,15 @@ export interface ComponentContract {
   states: string[];
   /** Quando escolher este componente e quando preferir outro. */
   when?: string;
-  /** Uso sem React: tipo em `data-in-chart` e página com a marcação completa. */
-  html?: { type: string; reference: string; script: string };
+  /** Uso fora do React, com a mesma marcação: função que devolve HTML, script e eventos que sobem pela página. */
+  html: {
+    import: string;
+    script: string;
+    events?: string[];
+    /** Gráficos de análise: tipo em `data-in-chart` e página com a marcação completa. */
+    type?: string;
+    reference?: string;
+  };
   props: { name: string; required: boolean; type: string }[];
 }
 const groups: Record<string, string[]> = {
@@ -200,15 +207,15 @@ const examples: Record<string, string> = {
   TimePicker: '<TimePicker label="Horário" />',
   Search: '<Search label="Pesquisar" />',
   Dialog:
-    '<Dialog open={open} onClose={() => setOpen(false)} title="Revisar"><p>Confira as alterações.</p></Dialog>',
+    '<Dialog open onClose={() => setOpen(false)} title="Revisar"><p>Confira as alterações.</p></Dialog>',
   Drawer:
-    '<Drawer open={open} onClose={() => setOpen(false)} title="Filtros">Conteúdo</Drawer>',
+    '<Drawer open onClose={() => setOpen(false)} title="Filtros">Conteúdo</Drawer>',
   Tabs: '<Tabs label="Projeto" items={[{id:"overview",label:"Visão geral",content:<p>Resumo</p>}]} />',
   Kpi: '<Kpi emphasis label="Saldo previsto" value="R$ 2.140,00" mechanism={{rows:[{label:"Saldo de hoje",value:"R$ 5.340,00"},{label:"Contas a pagar",value:"− R$ 3.200,00"}]}} />',
   Mechanism:
     '<Mechanism rows={[{label:"Contas fixas",value:"R$ 2.900"},{label:"Parcela nova",value:"R$ 250"}]} total={{label:"Previsto",value:"R$ 3.150"}} note="Não inclui viagens." />',
   DataTable:
-    '<DataTable title="Projetos" caption="Projetos" rows={[{id:"1",name:"Inteiro",items:12}]} rowKey="id" columns={[{key:"name",label:"Nome"},{key:"items",label:"Itens"}]} selection={{selected,onChange:setSelected}} bulkActions={<Button variant="secondary">Arquivar</Button>} status="ready" />',
+    '<DataTable title="Despesas de janeiro" description="4 de 24, na primeira quinzena" caption="Despesas de janeiro" searchLabel="Buscar" rowKey="id" rows={[{id:"1",name:"Aluguel",status:"Paga",amount:1250},{id:"2",name:"Internet",status:"Atrasada",amount:99.9}]} columns={[{key:"name",label:"Despesa"},{key:"status",label:"Situação",render:(row)=><Badge severity={row.status==="Paga"?"success":"danger"}>{row.status}</Badge>},{key:"amount",label:"Valor"}]} selection={{selected:["2"],onChange:setSelected}} bulkActions={<Button variant="secondary">Marcar como pagas</Button>} footer={<><span>Total</span><span>R$ 1.349,90</span></>} />',
   Chart:
     '<Chart title="Entregas" kind="bar" data={[{label:"Outubro",value:12}]} />',
   Alert:
@@ -247,8 +254,8 @@ const examples: Record<string, string> = {
   FormSection:
     '<FormSection title="Cobrança" description="Aparece na fatura."><TextField label="Valor" /><TextField label="Vencimento" /></FormSection>',
   FormFooter:
-    '<FormFooter dirty={changed}><Button variant="ghost">Descartar</Button><Button type="submit">Salvar</Button></FormFooter>',
-  InlineEdit: '<InlineEdit label="Nome" value={name} onSave={setName} />',
+    '<FormFooter dirty><Button variant="ghost">Descartar</Button><Button type="submit">Salvar</Button></FormFooter>',
+  InlineEdit: '<InlineEdit label="Nome" value="Inteiro" onSave={setName} />',
   PageTemplate:
     '<PageTemplate title="Projeto"><Card>Conteúdo</Card></PageTemplate>',
   AppShell:
@@ -257,13 +264,13 @@ const examples: Record<string, string> = {
     '<PasswordField label="Senha" name="password" autoComplete="current-password" required />',
   CodeField: '<CodeField label="Código" name="code" required />',
   LoginTemplate:
-    '<LoginTemplate onSubmit={authenticate} brand="Usina" description="Use sua conta da Usina." failure={failure} remember forgotHref="/esqueci" />',
+    '<LoginTemplate onSubmit={authenticate} brand="Usina" description="Use sua conta da Usina." remember forgotHref="/esqueci" />',
   SignupTemplate:
     '<SignupTemplate onSubmit={createAccount} brand="Usina" loginHref="/entrar" />',
   ForgotPasswordTemplate:
     '<ForgotPasswordTemplate onSubmit={sendLink} brand="Usina" loginHref="/entrar" />',
   NewPasswordTemplate:
-    '<NewPasswordTemplate onSubmit={savePassword} brand="Usina" email={email} loginHref="/entrar" />',
+    '<NewPasswordTemplate onSubmit={savePassword} brand="Usina" email="ana@exemplo.com" loginHref="/entrar" />',
   VerifyCodeTemplate:
     '<VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand="Usina" />',
   AccessFrame:
@@ -279,6 +286,23 @@ const examples: Record<string, string> = {
   EmptyState: '<EmptyState description="Crie o primeiro projeto." />',
   ErrorTemplate: '<ErrorTemplate code="404" />',
 };
+/** Avisos que a peça manda fora do React. O valor vem em `event.detail`. */
+const events: Record<string, string[]> = {
+  DataTable: ["in-change", "in-page", "in-retry"],
+  InlineEdit: ["in-save"],
+  Tag: ["in-dismiss"],
+  Alert: ["in-dismiss"],
+  Failure: ["in-retry", "in-export"],
+  Reading: ["in-disagree"],
+  SectionNav: ["in-change"],
+  Tabs: ["in-change"],
+  Pagination: ["in-page"],
+  MonthCalendar: ["in-month", "in-open"],
+  LoginTemplate: ["in-provider"],
+  SignupTemplate: ["in-provider", "in-leak"],
+  NewPasswordTemplate: ["in-leak"],
+  VerifyCodeTemplate: ["in-resend", "in-other"],
+};
 export const COMPONENTS: ComponentContract[] = Object.entries(groups).flatMap(
   ([category, names]) =>
     names.map((name): ComponentContract => ({
@@ -291,16 +315,18 @@ export const COMPONENTS: ComponentContract[] = Object.entries(groups).flatMap(
       css: charts[name]
         ? "@inteiro/design-system/css/components e @inteiro/design-system/css/charts"
         : "@inteiro/design-system/css/components",
-      ...(charts[name]
-        ? {
-            when: charts[name][1],
-            html: {
+      html: {
+        import: `import { ${name} } from "@inteiro/design-system/html";`,
+        script: charts[name] ? "inteiro-charts.js (opcional)" : "inteiro.js",
+        ...(events[name] ? { events: events[name] } : {}),
+        ...(charts[name]
+          ? {
               type: charts[name][0],
               reference: "packages/design-system/examples/graficos.html",
-              script: "inteiro-charts.js (opcional)",
-            },
-          }
-        : {}),
+            }
+          : {}),
+      },
+      ...(charts[name] ? { when: charts[name][1] } : {}),
       example: examples[name]!,
       accessibility: charts[name]
         ? [

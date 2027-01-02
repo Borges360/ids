@@ -1,6 +1,6 @@
 # Barra de ações em lote
 
-> Demanda `barra-de-acoes-em-lote` · tipo: componente · status: aberta
+> Demanda `barra-de-acoes-em-lote` · tipo: componente · status: implementada na 3.1.0
 
 ## Propósito
 Agir sobre várias linhas de uma tabela de uma vez (categorizar, mover, marcar como realizado, excluir) sem perder a lista de vista. O `DataTable` do INTEIRO não tem seleção nem barra de ações; `Toast`/`Banner` não servem porque a barra é interativa e persiste enquanto há seleção.
@@ -52,7 +52,10 @@ Quebra em várias linhas em 320px; propriedades lógicas; dark/light/contrast; m
 ## Alternativas avaliadas
 Barra de filtros (`filter-bar`) não tem estado de seleção; Drawer tira a lista de vista; Toast é efêmero.
 
+## Como saiu
+Entregue dentro do `DataTable`, com `selection` e `bulkActions`, e não como componente separado. O total entra pelo texto de `labels.selected`.
+
 ## Critérios de aceite
-- [ ] Componente React e classe CSS com tokens; integração opcional com seleção do `DataTable`.
-- [ ] Teclado, axe e revisão visual em 320/768/1440, temas e densidades.
+- [x] Componente React e classe CSS com tokens; integração opcional com seleção do `DataTable`.
+- [x] Teclado, axe e revisão visual em 320/768/1440, temas e densidades.
 - [ ] Projetos de origem avisados para trocar a implementação provisória.

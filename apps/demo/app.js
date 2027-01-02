@@ -1,4 +1,4 @@
-import { catalogErrors, nav, pageById, pages } from "./content/index.js";
+import { catalogErrors, movedComponent, nav, pageById, pages } from "./content/index.js";
 import { englishSections, localizedSections } from "./content/english.js";
 import { IDS_VERSION } from "./version.js";
 import { bindCena } from "./cena.js";
@@ -111,6 +111,8 @@ function parseHash() {
   const parts = raw.split("/").filter(Boolean);
   // Endereço antigo da página única do Terminal (IDS 1.3.0 a 1.3.1).
   if (parts[0] === "components" && parts[1] === "terminal") return { page: "terminal/components", anchor: parts[2] ?? "" };
+  const moved = parts[0] === "components" && movedComponent(parts[1], parts[2]);
+  if (moved) return moved;
   if (parts.length >= 2 && pageById.has(`${parts[0]}/${parts[1]}`)) {
     return { page: `${parts[0]}/${parts[1]}`, anchor: parts[2] ?? "" };
   }
@@ -213,6 +215,48 @@ async function bindExamples() {
   mountExamples(article, activeLocale);
 }
 
+/* As três formas de cada componente. A escolha vale para a página toda e fica guardada. */
+const codeForms = { html: "HTML", js: ["Função", "Function"], react: "React" };
+const codeKey = "inteiro-docs-code";
+function savedCodeForm() {
+  try { const form = localStorage.getItem(codeKey); return codeForms[form] ? form : "html"; } catch { return "html"; }
+}
+function selectCodeForm(form) {
+  for (const button of article.querySelectorAll("[data-code-form]")) button.setAttribute("aria-pressed", String(button.dataset.codeForm === form));
+  for (const pre of article.querySelectorAll("[data-code-of]")) pre.hidden = pre.dataset.codeOf !== form;
+}
+async function bindCodes() {
+  if (!article.querySelector("[data-component-code]")) return;
+  const { codes } = await import("./examples/code.js");
+  const english = activeLocale === "en";
+  const label = (text) => (Array.isArray(text) ? text[english ? 1 : 0] : text);
+  for (const node of article.querySelectorAll("[data-component-code]")) {
+    const entry = codes[node.dataset.componentCode];
+    if (!entry) continue;
+    const code = entry[activeLocale] ?? entry["pt-BR"];
+    const name = node.dataset.componentCode;
+    node.innerHTML = `<figure class="code"><figcaption><span class="code-forms" role="group" aria-label="${english ? "Code form" : "Forma do código"}: ${esc(name)}">${Object.entries(codeForms)
+      .map(([form, text]) => `<button type="button" class="code-form" data-code-form="${form}">${label(text)}</button>`)
+      .join("")}</span><button type="button" class="copy" data-copy>${esc(demoText(activeLocale, "copy"))}</button></figcaption>${Object.keys(codeForms)
+      .map((form) => `<pre tabindex="0" data-code-of="${form}"><code>${esc(code[form])}</code></pre>`)
+      .join("")}</figure>${entry.props.length ? `<details class="component-props"><summary>${english ? "Properties" : "Propriedades"}</summary><div class="table-wrap"><table><thead><tr><th>${english ? "Name" : "Nome"}</th><th>${english ? "Required" : "Obrigatória"}</th><th>${english ? "Type" : "Tipo"}</th></tr></thead><tbody>${entry.props
+      .map(([prop, required, type]) => `<tr><td><code>${esc(prop)}</code></td><td>${required ? (english ? "yes" : "sim") : (english ? "no" : "não")}</td><td><code>${esc(type)}</code></td></tr>`)
+      .join("")}</tbody></table></div></details>` : ""}`;
+  }
+  selectCodeForm(savedCodeForm());
+}
+
+/* O conteúdo chega depois e empurra a página: volta ao ponto pedido, se a pessoa ainda não rolou. */
+async function bindComponents(anchor) {
+  let moved = false;
+  const stop = () => { moved = true; };
+  for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) window.addEventListener(type, stop, { once: true, passive: true });
+  await Promise.all([bindExamples(), bindCodes()]);
+  focusWideTables();
+  if (!anchor) return;
+  requestAnimationFrame(() => { if (!moved && parseHash().anchor === anchor) document.getElementById(anchor)?.scrollIntoView({ block: "start" }); });
+}
+
 function renderPage(page, group) {
   const title = demoPageTitle(activeLocale, page);
   const lede = demoPageLede(activeLocale, page);
@@ -275,7 +319,7 @@ function refreshLocaleChrome() {
     article.querySelectorAll(".obj-filtros input, .obj-filtros select").forEach((field, index) => { field.value = objetoFields[index]; });
     bindCena(article);
     bindObjetos(article, activeLocale);
-    void bindExamples();
+    void bindComponents();
     if (filterValue !== undefined) {
       article.querySelector("[data-filter-input]").value = filterValue;
       bindFilter();
@@ -743,12 +787,22 @@ function bindMotionToggle(event) {
   button.textContent = paused ? button.dataset.off : button.dataset.on;
 }
 
+function bindCodeForm(event) {
+  const button = event.target.closest("[data-code-form]");
+  if (!button) return;
+  const top = button.getBoundingClientRect().top;
+  selectCodeForm(button.dataset.codeForm);
+  try { localStorage.setItem(codeKey, button.dataset.codeForm); } catch { /* sem armazenamento, vale só nesta página */ }
+  /* Os códigos de cima mudam de altura; o botão clicado fica onde estava. */
+  window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
+}
+
 function bindCopy(event) {
   const button = event.target.closest("[data-copy], [data-copy-text]");
   if (!button || !article.contains(button)) return;
   const text = button.hasAttribute("data-copy-text")
     ? button.getAttribute("data-copy-text")
-    : (button.closest("figure")?.querySelector("code")?.textContent ?? "");
+    : (button.closest("figure")?.querySelector("pre:not([hidden]) code")?.textContent ?? "");
   copyText(text).then(() => {
     const previous = button.textContent;
     button.textContent = demoText(activeLocale, "copied");
@@ -776,7 +830,7 @@ function show(route, { focusTitle = false } = {}) {
   bindMotion();
   bindCena(article);
   const openObjeto = bindObjetos(article, activeLocale);
-  void bindExamples();
+  void bindComponents(route.anchor);
   bindContrast();
   bindFilter();
   bindForm();
@@ -934,6 +988,7 @@ searchResults.addEventListener("click", (event) => {
 });
 
 article.addEventListener("click", bindCopy);
+article.addEventListener("click", bindCodeForm);
 article.addEventListener("click", bindMotionToggle);
 navEl.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeNav();

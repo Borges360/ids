@@ -1360,7 +1360,7 @@ body:has(> .in-system) {
   border-radius: var(--in-radius-md);
   background: var(--in-color-identity-subtle);
 }
-.in-bulk-bar[hidden] {
+[class*="in-"][hidden] {
   display: none;
 }
 

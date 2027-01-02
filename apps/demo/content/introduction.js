@@ -44,7 +44,7 @@ export const introductionPages = [
         title: "Para quem",
         html: `
           <p>Para quem implementa interfaces desta identidade: desenvolvedores, designers e agentes de IA que precisam decidir sem descaracterizar o sistema.</p>
-          <p>Não é um kit de marketing, nem um dashboard administrativo pronto. É um catálogo de tokens, CSS, componentes React, templates, peças de vídeo e práticas, que cada produto usa como precisar.</p>
+          <p>Não é um kit de marketing, nem um dashboard administrativo pronto. É um catálogo de tokens, CSS, componentes, telas prontas, peças de vídeo e práticas, que cada produto usa como precisar.</p>
           ${commitNote("<p>Use INTEIRO quando a interface precisa distinguir escolha, compromisso com o mundo e interpretação. Não use quando o produto pede outra personalidade, outro idioma visual ou componentes que o catálogo não tem.</p>")}
         `
       },
@@ -54,11 +54,11 @@ export const introductionPages = [
         html: `
           <ul>
             <li>Não há pacote npm público. A instalação é local ou por tarball.</li>
-            <li>A biblioteca React inclui Button, TextField, Dialog, tabelas, gráficos e templates. Consulte a Biblioteca React e o Storybook.</li>
-            <li>As classes CSS e os componentes React seguem o mesmo contrato. A lista atual está na <a href="#/components/library">Biblioteca React</a>.</li>
+            <li>Todo componente existe para HTML, Angular, Vue, Svelte e React, com a mesma aparência e o mesmo comportamento. Veja <a href="#/components/overview/como-usar">como usar na sua tecnologia</a>.</li>
+            <li>Aplicativos nativos, como Flutter e Swift, recebem só os tokens. O terminal tem <a href="#/terminal/components">componentes próprios</a>.</li>
             <li>Componente que não está no catálogo não deve ser apresentado como parte do sistema.</li>
           </ul>
-          <p>O mapa completo está no <a href="#/components/catalog">catálogo</a>.</p>
+          <p>A lista completa está em <a href="#/components/overview">todos os componentes</a>.</p>
         `
       },
       {
@@ -187,11 +187,11 @@ export const introductionPages = [
           <p>Ideias que combinam com a identidade, uma para cada tensão. São sugestões: cada produto decide se e como usa.</p>
           <ul>
             <li><strong>Dizer sem culpar.</strong> Diga a verdade e o próximo passo, sem apontar a pessoa: “O arquivo passa de 10 MB. Envie um menor.”, e não “Você enviou um arquivo inválido”.</li>
-            <li><strong>Mostrar a revisão.</strong> Diga o que mudou uma conclusão e o que falta saber. Veja <a href="#/components/library/reading">Reading</a>.</li>
-            <li><strong>Oferecer outra saída.</strong> Quando a falha se repete, diga o que houve com o texto da pessoa. Veja <a href="#/components/library/failure">Failure</a>.</li>
+            <li><strong>Mostrar a revisão.</strong> Diga o que mudou uma conclusão e o que falta saber. Veja <a href="#/components/indicators/reading">Reading</a>.</li>
+            <li><strong>Oferecer outra saída.</strong> Quando a falha se repete, diga o que houve com o texto da pessoa. Veja <a href="#/components/feedback/failure">Failure</a>.</li>
             <li><strong>Dizer que acabou.</strong> Quando não há mais nada a fazer, diga isso e pare: “Tudo revisado às 14:10. Nada espera você.” Sem sugerir outra tarefa.</li>
             <li><strong>Deixar desfazer.</strong> Quando a ação tem volta, faça e ofereça desfazer, em vez de pedir confirmação. Quando não tem, confirme antes.</li>
-            <li><strong>Abrir o mecanismo.</strong> Deixe a conta de um número a um clique. Veja <a href="#/components/library/mechanism">Mechanism</a>.</li>
+            <li><strong>Abrir o mecanismo.</strong> Deixe a conta de um número a um clique. Veja <a href="#/components/indicators/mechanism">Mechanism</a>.</li>
             <li><strong>Partir de um uso real.</strong> Antes de criar um componente, mostre a tela de um produto que precisa dele. Depois, use-o nela.</li>
           </ul>
           <h3 id="exemplo-desfazer">Exemplo: deixar desfazer</h3>

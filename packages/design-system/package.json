@@ -11,6 +11,10 @@
     "./css": "./src/inteiro.css",
     "./css/components": "./src/components.css",
     "./css/charts": "./src/charts.css",
+    "./html": {
+      "types": "./src/inteiro-html.d.ts",
+      "import": "./src/inteiro-html.js"
+    },
     "./js": "./src/inteiro.js",
     "./js/charts": "./src/inteiro-charts.js",
     "./charts/cases.json": "./charts/cases.json",
