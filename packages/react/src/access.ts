@@ -15,11 +15,14 @@ import {
   TextField,
   type TextFieldProps,
 } from "./components.ts";
+import { HTML } from "./markup.ts";
 
 /* ---- Campos ---- */
 export interface PasswordRequirement {
   label: string;
   met: boolean;
+  /** No HTML pronto: tamanho mínimo que o inteiro.js confere, ou "leak" para perguntar ao produto. */
+  rule?: number | "leak";
 }
 export type PasswordFieldProps = Omit<
   TextFieldProps,
@@ -79,6 +82,10 @@ export function PasswordField({
           "aria-label": shown ? text.hideName : text.revealName,
           "aria-controls": id,
           disabled: props.disabled,
+          ...(HTML && {
+            "data-in-reveal": id,
+            "data-in-hide": `${text.hide}|${text.hideName}`,
+          }),
           // O clique não tira o foco nem a posição do cursor no campo.
           onMouseDown: (event) => event.preventDefault(),
           onClick: () => setShown(!shown),
@@ -93,7 +100,14 @@ export function PasswordField({
           requirements.map((rule) =>
             h(
               "li",
-              { key: rule.label, "data-in-met": rule.met ? "" : undefined },
+              {
+                key: rule.label,
+                "data-in-met": rule.met ? "" : undefined,
+                ...(HTML && {
+                  "data-in-rule": rule.rule,
+                  "data-in-said": `${text.met}|${text.unmet}`,
+                }),
+              },
               rule.label,
               h(
                 "span",
@@ -119,6 +133,7 @@ export function CodeField({
     pattern: `[0-9]{${length}}`,
     ...props,
     className: ["in-code-field", className].filter(Boolean).join(" "),
+    ...(HTML && { "data-in-code": length }),
     onChange: (event) => {
       // Aceita “481 200” e “481-200” colados da mensagem.
       const digits = event.target.value.replace(/\D/g, "").slice(0, length);
@@ -136,6 +151,10 @@ export interface AccessFrameProps {
   /** Um pedaço do produto, com dados de exemplo. Some em tela estreita. */
   aside?: ReactNode;
   footer?: ReactNode;
+  /** Atributos do formulário, como `action` e `method`, para enviar sem JavaScript. */
+  form?: ComponentProps<"form">;
+  /** Campos ocultos do produto, como o token contra CSRF. */
+  fields?: ReactNode;
 }
 /** Moldura das telas de acesso. A Costura separa quem entra do que vai encontrar. */
 export function AccessFrame({
@@ -213,6 +232,7 @@ const Action = ({
         type: "submit",
         "aria-disabled": pending || undefined,
         "aria-busy": pending || undefined,
+        ...(HTML && { "data-in-pending-label": pendingLabel }),
       },
       pending ? pendingLabel : children,
     ),
@@ -295,6 +315,14 @@ function useSecondsLeft(target: number | undefined) {
 }
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/** Espera que o inteiro.js conta: segundos, texto durante e texto depois. */
+const wait = (
+  seconds: number,
+  during: (time: string) => string,
+  after: string,
+) =>
+  HTML && { "data-in-wait": `${seconds}|${during("{t}")}|${after}` };
 
 /** Envio, espera e falha: a mesma regra em todas as telas de acesso. */
 function useAccess(
@@ -480,7 +508,8 @@ export function LoginTemplate({
     notice,
     h(
       "form",
-      { ref: form, onSubmit: submitTo(run) },
+      { ...rest.form, ref: form, onSubmit: submitTo(run) },
+      rest.fields,
       h(TextField, {
         name: "email",
         label: text.email,
@@ -522,7 +551,12 @@ export function LoginTemplate({
       locked
         ? h(
             Button,
-            { type: "submit", variant: "secondary", disabled: true },
+            {
+              type: "submit",
+              variant: "secondary",
+              disabled: true,
+              ...(HTML && { "data-in-unlock": rest.retryAt?.getTime() }),
+            },
             enter,
           )
         : h(
@@ -543,6 +577,10 @@ export function LoginTemplate({
                 key: provider.id,
                 variant: "secondary",
                 onClick: provider.onSelect,
+                ...(HTML && {
+                  "data-in-action": "provider",
+                  "data-in-detail": provider.id,
+                }),
               },
               provider.icon,
               provider.label,
@@ -592,9 +630,13 @@ function useNewPassword(
   }, [password, minLength]);
   const requirements = [
     ...(checkLeak && leaked !== "failed"
-      ? [{ label: text.leak, met: leaked === false }]
+      ? [{ label: text.leak, met: leaked === false, rule: "leak" as const }]
       : []),
-    { label: text.length(minLength), met: password.length >= minLength },
+    {
+      label: text.length(minLength),
+      met: password.length >= minLength,
+      rule: minLength,
+    },
   ];
   const accepted = password.length >= minLength && leaked !== true;
   return {
@@ -611,6 +653,7 @@ function useNewPassword(
       autoComplete: "new-password" as const,
       required: true,
       requirements,
+      ...(HTML && { "data-in-unmet": text.unmet }),
       ...(refused && !accepted && { error: text.unmet }),
       onChange: (event: { target: { value: string } }) =>
         setPassword(event.target.value),
@@ -684,10 +727,8 @@ export function SignupTemplate({
     notice,
     h(
       "form",
-      {
-        ref: form,
-        onSubmit: rules.submit(run),
-      },
+      { ...rest.form, ref: form, onSubmit: rules.submit(run) },
+      rest.fields,
       h(TextField, {
         name: "email",
         label: text.email,
@@ -789,10 +830,8 @@ export function NewPasswordTemplate({
     notice,
     h(
       "form",
-      {
-        ref: form,
-        onSubmit: rules.submit(run),
-      },
+      { ...rest.form, ref: form, onSubmit: rules.submit(run) },
+      rest.fields,
       email &&
         h("input", {
           type: "text",
@@ -882,7 +921,8 @@ export function ForgotPasswordTemplate({
     notice,
     h(
       "form",
-      { ref: form, onSubmit: submitTo(run) },
+      { ...rest.form, ref: form, onSubmit: submitTo(run) },
+      rest.fields,
       sent
         ? h("input", { type: "hidden", name: "email", value: email })
         : h(TextField, {
@@ -899,7 +939,12 @@ export function ForgotPasswordTemplate({
       sent && left
         ? h(
             Button,
-            { type: "submit", variant: "secondary", disabled: true },
+            {
+              type: "submit",
+              variant: "secondary",
+              disabled: true,
+              ...wait(left, text.resendIn, text.resend),
+            },
             text.resendIn(clock(left)),
           )
         : h(
@@ -909,7 +954,14 @@ export function ForgotPasswordTemplate({
           ),
     ),
     sent
-      ? h(LinkButton, { onClick: () => setSent(false) }, text.other)
+      ? h(
+          LinkButton,
+          {
+            onClick: () => setSent(false),
+            ...(HTML && { "data-in-action": "other" }),
+          },
+          text.other,
+        )
       : loginHref && h("a", { href: loginHref }, text.back),
   );
 }
@@ -973,7 +1025,8 @@ export function VerifyCodeTemplate({
     notice,
     h(
       "form",
-      { ref: form, onSubmit: submitTo(run) },
+      { ...rest.form, ref: form, onSubmit: submitTo(run) },
+      rest.fields,
       h(CodeField, {
         name: "code",
         label: text.code,
@@ -988,6 +1041,8 @@ export function VerifyCodeTemplate({
         LinkButton,
         {
           disabled: pending || left > 0,
+          ...(HTML && { "data-in-action": "resend" }),
+          ...wait(resendAfter, text.resendIn, text.resend),
           onClick: () => {
             again.current = true;
             void run(new FormData());

@@ -22,6 +22,14 @@ for (const framework of ["html", "react", "vue", "svelte", "next"])
         await page.getByRole("button", { name: "Salvar rascunho" }).click();
         await expect(page.getByRole("status")).toHaveText("Rascunho salvo");
       }
+      /* O mesmo componente, dentro do framework: funciona e avisa pelo evento. */
+      if (["vue", "svelte"].includes(framework)) {
+        await page.getByRole("checkbox", { name: "Selecionar Internet" }).check();
+        await expect(page.getByText("1 na lista")).toBeVisible();
+        await page.getByRole("button", { name: "Valor" }).click();
+        await expect(page.locator("tbody tr").first()).toContainText("Internet");
+        await expect(page.getByRole("checkbox", { name: "Selecionar Internet" })).toBeChecked();
+      }
       expect(errors).toEqual([]);
       await page.addScriptTag({ content: axe.source });
       const violations = await page.evaluate(async () => {

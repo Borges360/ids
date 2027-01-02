@@ -4,7 +4,7 @@
   "titulo": "Campo de senha com mostrar/ocultar",
   "tipo": "variante",
   "categoria": "forms",
-  "status": "planejada",
+  "status": "implementada",
   "sinonimos": [
     "password field",
     "senha",
@@ -13,7 +13,7 @@
   ],
   "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2027-01-01",
+  "atualizadaEm": "2027-01-02",
   "ocorrencias": [
     {
       "projeto": "revisor",
@@ -74,5 +74,5 @@
       "provisorio": "nenhuma: src/app/login/login-form.tsx usa campo de senha sem a ação de mostrar"
     }
   ],
-  "release": null
+  "release": "3.1.0"
 }

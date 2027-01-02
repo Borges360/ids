@@ -115,13 +115,6 @@ const itemLabels = Object.freeze({
     "foundations/language": "Language",
     "foundations/tokens": "Tokens",
     "foundations/themes": "Themes",
-    "components/catalog": "Catalog",
-    "components/library": "React library",
-    "components/button": "Button",
-    "components/input": "Input",
-    "components/card": "Card",
-    "components/badge": "Badge",
-    "components/specified": "Recipes",
     "patterns/forms": "Forms",
     "patterns/data": "Navigation and data",
     "patterns/feedback": "Feedback",
@@ -252,34 +245,6 @@ const englishPages = Object.freeze({
   "foundations/themes": [
     "Themes and density",
     "Dark is the primary atmosphere. Light is the source theme. Contrast is implemented as an extension. Density changes rhythm, not personality.",
-  ],
-  "components/catalog": [
-    "Catalog",
-    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
-  ],
-  "components/button": [
-    "Button",
-    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
-  ],
-  "components/input": [
-    "Forms",
-    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
-  ],
-  "components/card": [
-    "Cards and panels",
-    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
-  ],
-  "components/badge": [
-    "Badges and identity",
-    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
-  ],
-  "components/specified": [
-    "Composition and interaction",
-    "Library implemented in @inteiro/react, with shared CSS and a typed API.",
-  ],
-  "components/library": [
-    "React library",
-    "55 implemented components and templates, with examples, imports and accessibility notes.",
   ],
   "patterns/forms": [
     "Forms",

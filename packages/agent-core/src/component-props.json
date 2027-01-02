@@ -175,6 +175,33 @@
       "type": "ReactNode"
     }
   ],
+  "FileField": [
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "helpText",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "onChange",
+      "required": false,
+      "type": "((files: File[]) => void) | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ choose: string; chooseMany: string; empty: string; }> | undefined"
+    }
+  ],
   "DatePicker": [
     {
       "name": "label",
@@ -432,6 +459,11 @@
   ],
   "Dialog": [
     {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
       "name": "open",
       "required": true,
       "type": "boolean"
@@ -463,6 +495,11 @@
     }
   ],
   "Drawer": [
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
     {
       "name": "open",
       "required": true,
@@ -1286,6 +1323,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "title",
       "required": true,
       "type": "string"
@@ -1368,6 +1415,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "error",
       "required": false,
       "type": "string | undefined"
@@ -1406,6 +1463,16 @@
     },
     {
       "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
       "required": false,
       "type": "ReactNode"
     },
@@ -1478,6 +1545,16 @@
     },
     {
       "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
       "required": false,
       "type": "ReactNode"
     },
@@ -1564,6 +1641,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "error",
       "required": false,
       "type": "string | undefined"
@@ -1636,6 +1723,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "error",
       "required": false,
       "type": "string | undefined"
@@ -1684,6 +1781,194 @@
       "name": "labels",
       "required": false,
       "type": "Partial<VerifyCodeLabels> | undefined"
+    }
+  ],
+  "SystemShell": [
+    {
+      "name": "brand",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "brandMark",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "brandHref",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "context",
+      "required": false,
+      "type": "{ label: string; title: string; detail?: string | undefined; } | undefined"
+    },
+    {
+      "name": "primaryAction",
+      "required": false,
+      "type": "SystemAction | undefined"
+    },
+    {
+      "name": "groups",
+      "required": true,
+      "type": "SystemNavGroup[]"
+    },
+    {
+      "name": "notice",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "account",
+      "required": false,
+      "type": "{ name: string; detail?: string | undefined; avatarSrc?: string | undefined; action?: ReactNode; } | undefined"
+    },
+    {
+      "name": "pageContext",
+      "required": true,
+      "type": "{ area?: string | undefined; title: string; }"
+    },
+    {
+      "name": "actions",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "rail",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "children",
+      "required": true,
+      "type": "ReactNode"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ open: string; close: string; skip: string; navigation: string; }> | undefined"
+    }
+  ],
+  "SectionNav": [
+    {
+      "name": "items",
+      "required": true,
+      "type": "SectionItem[]"
+    },
+    {
+      "name": "current",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "level",
+      "required": false,
+      "type": "1 | 2 | undefined"
+    },
+    {
+      "name": "label",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "onChange",
+      "required": false,
+      "type": "((id: string) => void) | undefined"
+    },
+    {
+      "name": "controls",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "moreLabel",
+      "required": false,
+      "type": "string | undefined"
+    }
+  ],
+  "ThemeChoice": [
+    {
+      "name": "error",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "helpText",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "label",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "contrast",
+      "required": false,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ auto: string; light: string; dark: string; \"contrast-light\": string; \"contrast-dark\": string; }> | undefined"
+    }
+  ],
+  "MonthCalendar": [
+    {
+      "name": "month",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "required": true,
+      "type": "CalendarItem[]"
+    },
+    {
+      "name": "onMonthChange",
+      "required": true,
+      "type": "(month: string) => void"
+    },
+    {
+      "name": "onOpen",
+      "required": false,
+      "type": "((item: CalendarItem) => void) | undefined"
+    },
+    {
+      "name": "weekStartsOn",
+      "required": false,
+      "type": "0 | 1 | undefined"
+    },
+    {
+      "name": "maxPerDay",
+      "required": false,
+      "type": "number | undefined"
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "\"loading\" | \"ready\" | \"failed\" | undefined"
+    },
+    {
+      "name": "onRetry",
+      "required": false,
+      "type": "(() => void) | undefined"
+    },
+    {
+      "name": "locale",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "today",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
+      "name": "labels",
+      "required": false,
+      "type": "Partial<{ previous: string; next: string; today: string; more: (count: number) => string; less: string; empty: string; list: string; grid: string; loading: string; failed: string; }> | undefined"
     }
   ],
   "DotChart": [

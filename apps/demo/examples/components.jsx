@@ -1,21 +1,94 @@
 // Exemplos vivos dos componentes React mostrados na documentação.
 // Cada chave é o nome exportado por @inteiro/react. Gere o pacote com
 // `npm run build:docs`; tests/docs-site-examples.test.ts exige um por componente.
-import { createElement, useState } from "react";
+import { createElement, Fragment, useId, useState } from "react";
 import { createRoot } from "react-dom/client";
 import * as I from "../../../packages/react/src/index.ts";
 import * as C from "../../../packages/react/src/charts/index.ts";
+import { HTML } from "../../../packages/react/src/markup.ts";
 
 const severities = ["success", "warning", "danger", "info"];
 
 function Open({ label, children }) {
   const [open, setOpen] = useState(false);
+  const id = useId();
   return (
     <>
-      <I.Button variant="secondary" onClick={() => setOpen(true)}>{label}</I.Button>
-      {children(open, () => setOpen(false))}
+      <I.Button variant="secondary" onClick={() => setOpen(true)} {...(HTML && { "data-in-open": id })}>{label}</I.Button>
+      {children(open, () => setOpen(false), id)}
     </>
   );
+}
+
+function MonthExample({ t }) {
+  const [month, setMonth] = useState("2027-01");
+  return (
+    <I.MonthCalendar month={month} onMonthChange={setMonth} locale={t("pt-BR", "en-US")} onOpen={() => {}}
+      labels={t(undefined, { previous: "Previous month", next: "Next month", today: "Today", more: (n) => `${n} more`, less: "show less", empty: "Nothing this month", list: "View as list", grid: "View as grid" })}
+      items={[
+        { id: "1", date: "2027-01-05", time: "18:00", label: t("Por que o gelo flutua", "Why ice floats"), status: t("Publicado", "Published") },
+        { id: "2", date: "2027-01-12", time: "09:30", label: t("Gravação no laboratório", "Lab recording"), status: t("Confirmada", "Confirmed") },
+        { id: "3", date: "2027-01-12", time: "18:00", label: t("Como nasce um arco-íris", "How a rainbow forms"), status: t("Agendado", "Scheduled") },
+      ]} />
+  );
+}
+
+function SectionExample({ t }) {
+  const [section, setSection] = useState("sources");
+  const [view, setView] = useState("list");
+  return (
+    <div className="in-stack">
+      <I.SectionNav label={t("Seções de Dados", "Data sections")} moreLabel={t("Mais", "More")} current={section} onChange={setSection} items={[
+        { id: "overview", label: t("Visão geral", "Overview") }, { id: "sources", label: t("Fontes e rotinas", "Sources and routines") },
+        { id: "imports", label: t("Importações", "Imports") }, { id: "quality", label: t("Qualidade", "Quality") }, { id: "history", label: t("Histórico", "History") },
+      ]} />
+      <I.SectionNav label={t("Vista", "View")} level={2} current={view} onChange={setView} items={[
+        { id: "list", label: t("Lista", "List") }, { id: "chart", label: t("Gráfico", "Chart") }, { id: "timeline", label: t("Linha do tempo", "Timeline") },
+      ]} />
+    </div>
+  );
+}
+
+/* Dados comuns dos exemplos de tabela. */
+const bills = (t) => {
+  const money = (n) => n.toLocaleString(t("pt-BR", "en-US"), { style: "currency", currency: "BRL" });
+  return {
+    money,
+    rows: [
+      { id: "a", name: t("Aluguel", "Rent"), detail: t("Imobiliária Norte", "North Realty"), category: t("Casa", "Home"), due: t("05/01", "Jan 5"), status: t("Paga", "Paid"), severity: "success", amount: 1250 },
+      { id: "i", name: "Internet", detail: t("Fibra 600 Mb", "600 Mb fiber"), category: t("Casa", "Home"), due: t("10/01", "Jan 10"), status: t("Atrasada", "Overdue"), severity: "danger", amount: 99.9 },
+      { id: "m", name: t("Mercado", "Groceries"), detail: t("Compra do mês", "Monthly shopping"), category: t("Casa", "Home"), due: t("12/01", "Jan 12"), status: t("Paga", "Paid"), severity: "success", amount: 1480.35 },
+      { id: "s", name: t("Seguro do carro", "Car insurance"), detail: t("Parcela 3 de 10", "Installment 3 of 10"), category: t("Transporte", "Transport"), due: t("15/01", "Jan 15"), status: t("Vence em 3 dias", "Due in 3 days"), severity: "warning", amount: 312.4 },
+    ],
+    columns: [
+      { key: "name", label: t("Despesa", "Expense"), render: (row) => <><strong>{row.name}</strong><br /><span className="in-muted">{row.detail}</span></> },
+      { key: "category", label: t("Categoria", "Category") },
+      { key: "due", label: t("Vencimento", "Due") },
+      { key: "status", label: t("Situação", "Status"), render: (row) => <I.Badge severity={row.severity}>{row.status}</I.Badge> },
+      { key: "amount", label: t("Valor", "Amount"), render: (row) => money(row.amount) },
+    ],
+    labels: t({}, {
+      selectAll: "Select all on this page", selectRow: (name) => `Select ${name}`, bulkActions: "Actions for the selection",
+      selected: (n) => <strong>{n} selected</strong>, clearSelection: "Clear", noMatch: (q) => `Nothing for “${q}”`, clearSearch: "Clear search",
+      failed: "Could not load the expenses.", retry: "Try again",
+    }),
+  };
+};
+function Bills({ t, initial = [], actions }) {
+  const [selected, setSelected] = useState(initial);
+  const { columns, rows, labels, money } = bills(t);
+  return (
+    <I.DataTable title={t("Despesas de janeiro", "January expenses")} caption={t("Despesas de janeiro", "January expenses")} description={t("4 de 24, na primeira quinzena", "4 of 24, in the first half of the month")}
+      rowKey="id" rows={rows} columns={columns} labels={labels} searchLabel={t("Buscar", "Search")} emptyMessage={t("Há 24 despesas em janeiro.", "There are 24 expenses in January.")}
+      toolbar={<><I.Button variant="secondary">{t("Filtro: primeira quinzena", "Filter: first half")}</I.Button>{actions}</>}
+      selection={{ selected, onChange: setSelected }}
+      bulkActions={<><I.Button variant="secondary">{t("Mudar categoria", "Change category")}</I.Button><I.Button variant="secondary">{t("Marcar como pagas", "Mark as paid")}</I.Button></>}
+      footer={<><span>{t("Total deste filtro", "Total for this filter")}</span><span>{money(3142.65)}</span></>} />
+  );
+}
+function BillState({ t, ...state }) {
+  const { columns, labels } = bills(t);
+  return <I.DataTable title={t("Despesas de janeiro", "January expenses")} caption={t("Despesas de janeiro", "January expenses")} rowKey="id" rows={[]} columns={columns} labels={labels} {...state} />;
 }
 
 /* Dados comuns dos gráficos de análise. */
@@ -111,6 +184,15 @@ export const examples = {
     </div>
   ),
   Switch: ({ t }) => <I.Switch label={t("Receber avisos", "Receive notifications")} defaultChecked />,
+  FileField: ({ t }) => (
+    <I.FileField label={t("Planilha", "Spreadsheet")} accept=".csv,.xlsx" helpText={t("CSV ou XLSX, até 20 MB.", "CSV or XLSX, up to 20 MB.")}
+      labels={{ choose: t("Escolher arquivo", "Choose file"), empty: t("Nenhum arquivo selecionado", "No file selected") }} />
+  ),
+  ThemeChoice: ({ t }) => (
+    <I.ThemeChoice label={t("Tema", "Theme")} labels={{ auto: t("Igual ao aparelho", "Same as device"), light: t("Claro", "Light"), dark: t("Escuro", "Dark") }} />
+  ),
+  MonthCalendar: ({ t }) => <MonthExample t={t} />,
+  SectionNav: ({ t }) => <SectionExample t={t} />,
   DatePicker: ({ t }) => <I.DatePicker label={t("Data", "Date")} min="2026-01-01" defaultValue="2026-12-24" />,
   TimePicker: ({ t }) => <I.TimePicker label={t("Horário", "Time")} defaultValue="09:30" />,
   Form: ({ t }) => {
@@ -203,8 +285,8 @@ export const examples = {
   ),
   Dialog: ({ t }) => (
     <Open label={t("Abrir diálogo", "Open dialog")}>
-      {(open, close) => (
-        <I.Dialog open={open} onClose={close} title={t("Revisar", "Review")} closeLabel={t("Fechar", "Close")}>
+      {(open, close, id) => (
+        <I.Dialog id={id} open={open} onClose={close} title={t("Revisar", "Review")} closeLabel={t("Fechar", "Close")}>
           <p>{t("Confira as alterações.", "Review the changes.")}</p>
         </I.Dialog>
       )}
@@ -212,8 +294,8 @@ export const examples = {
   ),
   Drawer: ({ t }) => (
     <Open label={t("Abrir filtros", "Open filters")}>
-      {(open, close) => (
-        <I.Drawer open={open} onClose={close} title={t("Filtros", "Filters")} closeLabel={t("Fechar", "Close")}>
+      {(open, close, id) => (
+        <I.Drawer id={id} open={open} onClose={close} title={t("Filtros", "Filters")} closeLabel={t("Fechar", "Close")}>
           <I.Checkbox label={t("Somente ativos", "Active only")} />
         </I.Drawer>
       )}
@@ -271,30 +353,19 @@ export const examples = {
     const [page, setPage] = useState(1);
     return <I.Pagination page={page} pageCount={4} onPageChange={setPage} />;
   },
-  DataTable: ({ t }) => {
-    const [selected, setSelected] = useState(["2"]);
-    return (
-    <I.DataTable caption={t("Projetos", "Projects")} title={t("Projetos", "Projects")} rowKey="id"
-      searchLabel={t("Buscar", "Search")} emptyMessage={t("Nenhum resultado", "No results")}
-      selection={{ selected, onChange: setSelected }}
-      bulkActions={<I.Button variant="secondary">{t("Arquivar", "Archive")}</I.Button>}
-      footer={<><span>{t("Total", "Total")}</span><span>43</span></>}
-      labels={t({}, {
-        selectAll: "Select all on this page", selectRow: (name) => `Select ${name}`, bulkActions: "Actions for the selection",
-        selected: (n) => <strong>{n} selected</strong>, clearSelection: "Clear", noMatch: (q) => `Nothing for “${q}”`, clearSearch: "Clear search",
-      })}
-      rows={[
-        { id: "1", name: "Inteiro", owner: "Ana", items: 12 },
-        { id: "2", name: "Aurora", owner: "Rui", items: 4 },
-        { id: "3", name: "Contorno", owner: "Luiz", items: 27 },
-      ]}
-      columns={[
-        { key: "name", label: t("Nome", "Name") },
-        { key: "owner", label: t("Responsável", "Owner") },
-        { key: "items", label: t("Itens", "Items") },
-      ]} />
-    );
+  DataTable: ({ t }) => <Bills t={t} initial={["i"]} actions={<I.Button>{t("Nova despesa", "New expense")}</I.Button>} />,
+  DataTableSimple: ({ t }) => {
+    const { columns, rows } = bills(t);
+    return <I.DataTable caption={t("Despesas", "Expenses")} rowKey="id" rows={rows} columns={columns} />;
   },
+  DataTablePages: ({ t }) => {
+    const { columns, rows, labels } = bills(t);
+    return <I.DataTable title={t("Despesas de janeiro", "January expenses")} caption={t("Despesas de janeiro", "January expenses")} rowKey="id" pageSize={2} rows={rows} columns={columns}
+      searchLabel={t("Buscar", "Search")} labels={labels} />;
+  },
+  DataTableLoading: ({ t }) => <BillState t={t} status="loading" />,
+  DataTableEmpty: ({ t }) => <BillState t={t} emptyMessage={t("Nenhuma despesa em janeiro.", "No expenses in January.")} />,
+  DataTableFailed: ({ t }) => <BillState t={t} status="failed" failureCause={t("O servidor não respondeu.", "The server did not respond.")} onRetry={() => {}} />,
   Chart: ({ t }) => (
     <I.Chart title={t("Entregas", "Deliveries")} kind="bar" data={[
       { label: t("Outubro", "October"), value: 12 },
@@ -310,6 +381,15 @@ export const examples = {
       { href: "#exemplo-9", label: t("Início", "Home"), current: true },
       { href: "#exemplo-10", label: t("Projetos", "Projects") },
     ]}><p>{t("Conteúdo da área de trabalho.", "Workspace content.")}</p></I.AppShell>
+  ),
+  SystemShell: ({ t }) => (
+    <I.SystemShell brand="Inteiro" brandHref="#exemplo-casca" pageContext={{ area: t("Trabalho", "Work"), title: t("Projetos", "Projects") }}
+      labels={{ open: t("Abrir menu", "Open menu"), close: t("Fechar menu", "Close menu"), skip: t("Pular para o conteúdo", "Skip to content"), navigation: t("Exemplo de casca", "Shell example") }}
+      account={{ name: "Marina Alves", detail: t("Editora", "Editor") }}
+      groups={[{ label: t("Trabalho", "Work"), items: [
+        { href: "#exemplo-casca-1", label: t("Início", "Home") },
+        { href: "#exemplo-casca-2", label: t("Projetos", "Projects"), current: true, count: 3 },
+      ] }]}><p>{t("Conteúdo da área de trabalho.", "Workspace content.")}</p></I.SystemShell>
   ),
   LoginTemplate: ({ t }) => (
     <I.LoginTemplate title={t("Entrar", "Sign in")} brand="Inteiro" description={t("Use sua conta.", "Use your account.")} remember forgotHref="#exemplo-login" onSubmit={async () => {}}
@@ -393,7 +473,7 @@ export const examples = {
     );
   },
   Failure: ({ t }) => {
-    const [attempts, setAttempts] = useState(1);
+    const [attempts, setAttempts] = useState(2);
     return (
       <I.Failure title={t("Não foi possível salvar.", "Could not save.")}
         cause={t("A conexão foi interrompida antes da confirmação.", "The connection was interrupted before confirmation.")}

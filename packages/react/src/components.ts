@@ -2,6 +2,7 @@ import {
   Children,
   createContext,
   createElement as h,
+  Fragment,
   isValidElement,
   useContext,
   useEffect,
@@ -14,6 +15,8 @@ import {
   type SyntheticEvent,
 } from "react";
 import { Failure, Mechanism } from "./identity.ts";
+import { HTML } from "./markup.ts";
+import { nextTab } from "./shared.ts";
 
 const cx = (...names: (string | undefined | false)[]) =>
   names.filter(Boolean).join(" ");
@@ -213,6 +216,82 @@ export function MultiSelect(props: ComponentProps<typeof Select>) {
 export function Search({ label = "Pesquisar", ...props }: TextFieldProps) {
   return h(TextField, { ...props, label, type: "search" });
 }
+const FILE_LABELS = {
+  choose: "Escolher arquivo",
+  chooseMany: "Escolher arquivos",
+  empty: "Nenhum arquivo selecionado",
+};
+export function FileField({
+  label,
+  error,
+  helpText,
+  id: supplied,
+  className,
+  multiple,
+  onChange,
+  labels,
+  ...props
+}: Omit<ComponentProps<"input">, "type" | "value" | "onChange"> &
+  FieldMeta & {
+    onChange?: (files: File[]) => void;
+    labels?: Partial<typeof FILE_LABELS>;
+  }) {
+  const generated = useId();
+  const id = supplied ?? generated;
+  const text = { ...FILE_LABELS, ...labels };
+  const input = useRef<HTMLInputElement>(null);
+  const [names, setNames] = useState<string[]>([]);
+  useEffect(() => {
+    const form = input.current?.form;
+    const clear = () => setNames([]);
+    form?.addEventListener("reset", clear);
+    return () => form?.removeEventListener("reset", clear);
+  }, []);
+  return h(Field, {
+    id,
+    label,
+    ...(error ? { error } : {}),
+    ...(helpText ? { helpText } : {}),
+    children: h(
+      "div",
+      {
+        className: cx("in-file", className),
+        ...(HTML && { "data-in-file": text.empty }),
+      },
+      // O campo nativo cobre o botão e o texto: clique, foco, arrastar e leitor de tela são dele.
+      h("input", {
+        ...props,
+        ref: input,
+        id,
+        type: "file",
+        multiple,
+        "aria-invalid": !!error,
+        "aria-describedby":
+          [props["aria-describedby"], (error || helpText) && `${id}-message`]
+            .filter(Boolean)
+            .join(" ") || undefined,
+        onChange: (event) => {
+          const files = Array.from(event.currentTarget.files ?? []);
+          setNames(files.map((file) => file.name));
+          onChange?.(files);
+        },
+      }),
+      h(
+        "span",
+        {
+          "aria-hidden": true,
+          className: "in-button in-button--secondary in-file__button",
+        },
+        multiple ? text.chooseMany : text.choose,
+      ),
+      h(
+        "span",
+        { "aria-hidden": true, className: "in-file__names" },
+        names.join(", ") || text.empty,
+      ),
+    ),
+  });
+}
 export function DatePicker(props: TextFieldProps) {
   return h(TextField, { ...props, type: "date" });
 }
@@ -321,7 +400,11 @@ export function FormFooter({
   return h(
     "div",
     { className: "in-form-foot" },
-    h("span", { role: "status" }, dirty && dirtyLabel),
+    h(
+      "span",
+      { role: "status", ...(HTML && { "data-in-dirty": dirtyLabel }) },
+      dirty && dirtyLabel,
+    ),
     children,
   );
 }
@@ -438,7 +521,13 @@ export function Tag({
     onRemove &&
       h(
         IconButton,
-        { label: removeLabel, variant: "text", size: "sm", onClick: onRemove },
+        {
+          label: removeLabel,
+          variant: "text",
+          size: "sm",
+          onClick: onRemove,
+          ...(HTML && { "data-in-dismiss": "" }),
+        },
         "×",
       ),
   );
@@ -506,7 +595,12 @@ export function Alert({
     onDismiss &&
       h(
         IconButton,
-        { label: dismissLabel, variant: "text", onClick: onDismiss },
+        {
+          label: dismissLabel,
+          variant: "text",
+          onClick: onDismiss,
+          ...(HTML && { "data-in-dismiss": "" }),
+        },
         "×",
       ),
   );
@@ -515,6 +609,8 @@ export const Banner = Alert;
 export const Toast = Alert;
 
 export interface DialogProps {
+  /** No HTML pronto, liga o diálogo ao botão com `data-in-open`. */
+  id?: string;
   open: boolean;
   title: string;
   children: ReactNode;
@@ -523,6 +619,7 @@ export interface DialogProps {
   className?: string;
 }
 export function Dialog({
+  id: dialogId,
   open,
   title,
   children,
@@ -573,6 +670,8 @@ export function Dialog({
     "dialog",
     {
       ref,
+      id: dialogId,
+      ...(HTML && { "data-in-dialog": open ? "open" : "" }),
       className: cx("in-dialog", className),
       "aria-labelledby": id,
       "aria-modal": true,
@@ -588,7 +687,12 @@ export function Dialog({
       h("h2", { id }, title),
       h(
         IconButton,
-        { label: closeLabel, variant: "text", onClick: onClose },
+        {
+          label: closeLabel,
+          variant: "text",
+          onClick: onClose,
+          ...(HTML && { "data-in-close": "" }),
+        },
         "×",
       ),
     ),
@@ -611,6 +715,7 @@ export function Tooltip({
     "span",
     {
       className: "in-tooltip-wrap",
+      ...(HTML && { "data-in-tooltip": "" }),
       onMouseEnter: () => setDismissed(false),
       onFocus: () => setDismissed(false),
       onKeyDown: (e) => {
@@ -649,6 +754,7 @@ export function Popover({
     {
       ref,
       className: "in-popover-wrap",
+      ...(HTML && { "data-in-popover": "" }),
       onKeyDown: (e) => {
         if (e.key === "Escape") {
           setOpen(false);
@@ -668,10 +774,16 @@ export function Popover({
       },
       label,
     ),
-    open &&
+    (HTML || open) &&
       h(
         "div",
-        { id, className: "in-popover", role: "region", "aria-label": label },
+        {
+          id,
+          className: "in-popover",
+          role: "region",
+          "aria-label": label,
+          ...(HTML && { hidden: !open }),
+        },
         children,
       ),
   );
@@ -698,33 +810,15 @@ export function Tabs({
     ? active
     : items.find((i) => !i.disabled)?.id;
   function move(event: React.KeyboardEvent<HTMLElement>, id: string) {
-    const available = items.filter((i) => !i.disabled);
-    const index = available.findIndex((i) => i.id === id);
-    const nextKey =
-      orientation === "vertical"
-        ? "ArrowDown"
-        : event.currentTarget.closest('[dir="rtl"]')
-          ? "ArrowLeft"
-          : "ArrowRight";
-    const prevKey =
-      orientation === "vertical"
-        ? "ArrowUp"
-        : nextKey === "ArrowLeft"
-          ? "ArrowRight"
-          : "ArrowLeft";
-    let next = index;
-    if (event.key === nextKey) next = (index + 1) % available.length;
-    else if (event.key === prevKey)
-      next = (index - 1 + available.length) % available.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = available.length - 1;
-    else return;
-    event.preventDefault();
-    const item = available[next];
-    if (item) {
-      setActive(item.id);
-      document.getElementById(`${uid}-tab-${item.id}`)?.focus();
-    }
+    const next = nextTab(
+      event,
+      items.filter((i) => !i.disabled).map((i) => i.id),
+      id,
+      orientation === "vertical",
+    );
+    if (!next) return;
+    setActive(next);
+    document.getElementById(`${uid}-tab-${next}`)?.focus();
   }
   return h(
     "div",
@@ -735,6 +829,7 @@ export function Tabs({
         role: "tablist",
         "aria-label": label,
         "aria-orientation": orientation,
+        ...(HTML && { "data-in-tabs": "" }),
         className: "in-tabs",
       },
       items.map((item) =>
@@ -746,6 +841,7 @@ export function Tabs({
             role: "tab",
             id: `${uid}-tab-${item.id}`,
             "aria-controls": `${uid}-panel-${item.id}`,
+            ...(HTML && { "data-in-detail": item.id }),
             "aria-selected": selected === item.id,
             disabled: item.disabled,
             tabIndex: selected === item.id ? 0 : -1,
@@ -846,6 +942,7 @@ export function Pagination({
   label = "Paginação",
   previousLabel = "Anterior",
   nextLabel = "Próxima",
+  ...wired
 }: {
   page: number;
   pageCount: number;
@@ -856,13 +953,18 @@ export function Pagination({
 }) {
   return h(
     "nav",
-    { "aria-label": label, className: "in-row" },
+    {
+      ...(HTML && { "data-in-pagination": `${page}/${pageCount}`, ...wired }),
+      "aria-label": label,
+      className: "in-row",
+    },
     h(
       Button,
       {
         variant: "text",
         disabled: page <= 1,
         onClick: () => onPageChange(page - 1),
+        ...(HTML && { "data-in-page": -1 }),
       },
       previousLabel,
     ),
@@ -873,6 +975,7 @@ export function Pagination({
         variant: "text",
         disabled: page >= pageCount,
         onClick: () => onPageChange(page + 1),
+        ...(HTML && { "data-in-page": 1 }),
       },
       nextLabel,
     ),
@@ -969,7 +1072,16 @@ export function SortHeader({
   return h(
     "th",
     { scope: "col", ...props, "aria-sort": direction },
-    h("button", { type: "button", className: "in-sort", onClick: onSort }, children),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "in-sort",
+        onClick: onSort,
+        ...(HTML && { "data-in-sort-button": "" }),
+      },
+      children,
+    ),
   );
 }
 /** Alterna claro/escuro. Exige `@inteiro/design-system/theme` carregado no `<head>`. */
@@ -1064,7 +1176,10 @@ export function DataTable<T extends Record<string, unknown>>({
   } = useSort(filtered, (row, key: keyof T & string) => row[key]);
   const count = Math.max(1, Math.ceil(filtered.length / limit));
   const current = Math.min(page, count);
-  const visible = ordered.slice((current - 1) * limit, current * limit);
+  // No HTML pronto vão todas as linhas: o inteiro.js busca, ordena e pagina.
+  const visible = HTML
+    ? ordered
+    : ordered.slice((current - 1) * limit, current * limit);
   const search = (value: string) => {
     setQuery(value);
     setPage(1);
@@ -1079,6 +1194,8 @@ export function DataTable<T extends Record<string, unknown>>({
   const aligned = columns.map((col) => ({ "data-in-align": alignOf(col) }));
   const keyOf = (row: T) => String(row[rowKey]);
   const chosen = new Set(selection?.selected);
+  const uid = useId();
+  const mark = (name: string) => HTML && { [`data-in-${name}`]: uid };
   const shown = visible.map(keyOf);
   const picked = shown.filter((key) => chosen.has(key)).length;
   const toggle = (keys: string[], on: boolean) =>
@@ -1104,12 +1221,14 @@ export function DataTable<T extends Record<string, unknown>>({
           placeholder: searchLabel,
           value: query,
           onChange: (e: { target: HTMLInputElement }) => search(e.target.value),
+          ...mark("search"),
         }),
       )
     : h(Search, {
         label: searchLabel,
         value: query,
         onChange: (e) => search(e.target.value),
+        ...mark("search"),
       });
   const head =
     title &&
@@ -1145,20 +1264,40 @@ export function DataTable<T extends Record<string, unknown>>({
         : h(Alert, { severity: "danger", title: text.failed }, failureCause),
     );
   return frame(
-    selection && selection.selected.length
+    selection && (HTML || selection.selected.length)
       ? h(
           "div",
           {
+            ...(HTML && { id: `${uid}-bar`, hidden: !selection.selected.length }),
             className: "in-bulk-bar",
             role: "group",
             "aria-label": text.bulkActions,
           },
-          h("span", { role: "status" }, text.selected(selection.selected.length)),
+          HTML
+            ? [true, false].map((one) =>
+                h(
+                  "span",
+                  {
+                    key: String(one),
+                    role: "status",
+                    "data-in-count": one ? "one" : "many",
+                    hidden: one !== (selection.selected.length === 1),
+                  },
+                  // O número entra no lugar de {n}, sem perder o plural do produto.
+                  text.selected(one ? 1 : ("{n}" as never)),
+                ),
+              )
+            : h(
+                "span",
+                { role: "status" },
+                text.selected(selection.selected.length),
+              ),
           bulkActions,
           h(
             Button,
             {
               variant: "ghost",
+              ...mark("select-clear"),
               onClick: () => {
                 // A barra some com o botão; o foco volta para a tabela.
                 all.current?.focus();
@@ -1179,7 +1318,10 @@ export function DataTable<T extends Record<string, unknown>>({
       },
       h(
         "table",
-        { className: "in-table" },
+        {
+          className: "in-table",
+          ...(HTML && { id: uid, "data-in-page-size": limit }),
+        },
         h("caption", title ? { className: "in-sr-only" } : null, caption),
         h(
           "thead",
@@ -1202,6 +1344,7 @@ export function DataTable<T extends Record<string, unknown>>({
                       node.indeterminate = picked > 0 && picked < shown.length;
                   },
                   onChange: () => toggle(shown, picked < shown.length),
+                  ...(HTML && { "data-in-select-all": `${uid}-bar` }),
                 }),
               ),
             columns.map((col, i) =>
@@ -1238,12 +1381,16 @@ export function DataTable<T extends Record<string, unknown>>({
                 ),
               )
             : filtered.length
-              ? visible.map((row) => {
+              ? visible.map((row, index) => {
                   const key = keyOf(row);
                   const on = chosen.has(key);
                   return h(
                     "tr",
-                    { key, "aria-selected": selection ? on : undefined },
+                    {
+                      key,
+                      "aria-selected": selection ? on : undefined,
+                      ...(HTML && { hidden: index >= limit }),
+                    },
                     selection &&
                       h(
                         "td",
@@ -1255,12 +1402,21 @@ export function DataTable<T extends Record<string, unknown>>({
                           ),
                           checked: on,
                           onChange: () => toggle([key], !on),
+                          ...(HTML && { name: caption, value: key }),
                         }),
                       ),
                     columns.map((col, i) =>
                       h(
                         "td",
-                        { key: col.key, ...aligned[i] },
+                        {
+                          key: col.key,
+                          ...aligned[i],
+                          ...(HTML &&
+                            col.render &&
+                            row[col.key] != null && {
+                              "data-in-value": String(row[col.key]),
+                            }),
+                        },
                         col.render
                           ? col.render(row)
                           : String(row[col.key] ?? ""),
@@ -1289,6 +1445,28 @@ export function DataTable<T extends Record<string, unknown>>({
                       : emptyMessage,
                   ),
                 ),
+          HTML &&
+            status === "ready" &&
+            filtered.length > 0 &&
+            h(
+              "tr",
+              { key: "no-match", hidden: true, "data-in-no-match": "" },
+              h(
+                "td",
+                { colSpan: width },
+                h(
+                  "div",
+                  { className: "in-empty" },
+                  h("strong", null, text.noMatch("{q}")),
+                  h("p", null, emptyMessage),
+                  h(
+                    Button,
+                    { variant: "secondary", ...mark("search-clear") },
+                    text.clearSearch,
+                  ),
+                ),
+              ),
+            ),
         ),
         footer &&
           status === "ready" &&
@@ -1312,6 +1490,7 @@ export function DataTable<T extends Record<string, unknown>>({
     status === "ready" && count > 1
       ? h(Pagination, {
           ...paginationLabels,
+          ...mark("pages"),
           page: current,
           pageCount: count,
           onPageChange: setPage,
@@ -1423,42 +1602,60 @@ export function InlineEdit({
     setEditing(false);
     requestAnimationFrame(() => trigger.current?.focus());
   }
+  const form = (): ReactNode =>
+    h(
+      "form",
+      {
+        key: "form",
+        className: "in-row",
+        ...(HTML && { hidden: true, "data-in-edit": label }),
+        onSubmit: (e: FormEvent) => {
+          e.preventDefault();
+          onSave(draft);
+          end();
+        },
+        onKeyDown: (e) => {
+          if (e.key === "Escape") end();
+        },
+      },
+      h(TextField, {
+        label,
+        value: draft,
+        autoFocus: !HTML,
+        onChange: (e) => setDraft(e.target.value),
+      }),
+      h(Button, { type: "submit" }, saveLabel),
+      h(
+        Button,
+        {
+          variant: "text",
+          onClick: end,
+          ...(HTML && { "data-in-edit-cancel": "" }),
+        },
+        cancelLabel,
+      ),
+    );
   return editing
-    ? h(
-        "form",
-        {
-          className: "in-row",
-          onSubmit: (e: FormEvent) => {
-            e.preventDefault();
-            onSave(draft);
-            end();
-          },
-          onKeyDown: (e) => {
-            if (e.key === "Escape") end();
-          },
-        },
-        h(TextField, {
-          label,
-          value: draft,
-          autoFocus: true,
-          onChange: (e) => setDraft(e.target.value),
-        }),
-        h(Button, { type: "submit" }, saveLabel),
-        h(Button, { variant: "text", onClick: end }, cancelLabel),
-      )
+    ? form()
     : h(
-        "button",
-        {
-          ref: trigger,
-          type: "button",
-          className: "in-button in-button--ghost",
-          "aria-label": `${label}: ${value}`,
-          onClick: () => {
-            setDraft(value);
-            setEditing(true);
+        Fragment,
+        null,
+        h(
+          "button",
+          {
+            ref: trigger,
+            type: "button",
+            className: "in-button in-button--ghost",
+            "aria-label": `${label}: ${value}`,
+            ...(HTML && { "data-in-edit-open": "" }),
+            onClick: () => {
+              setDraft(value);
+              setEditing(true);
+            },
           },
-        },
-        value,
+          value,
+        ),
+        HTML && form(),
       );
 }
 export interface ChartPoint {

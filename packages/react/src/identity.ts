@@ -1,5 +1,6 @@
 import { createElement as h, type ReactNode } from "react";
 import { Button } from "./components.ts";
+import { HTML } from "./markup.ts";
 
 /* ---------- Mecanismo: a conta por trás de um valor ---------- */
 export interface MechanismRow {
@@ -165,7 +166,11 @@ export function Reading({
         onDisagree &&
           h(
             Button,
-            { variant: "ghost", onClick: onDisagree },
+            {
+              variant: "ghost",
+              onClick: onDisagree,
+              ...(HTML && { "data-in-action": "disagree" }),
+            },
             labels?.disagree ?? "Discordar",
           ),
       ),
@@ -225,6 +230,7 @@ export function Failure({
       "aria-disabled": retrying || undefined,
       "aria-busy": retrying || undefined,
       onClick: retrying ? undefined : onRetry,
+      ...(HTML && { "data-in-action": "retry" }),
     },
     text.retry,
   );
@@ -236,6 +242,7 @@ export function Failure({
             key: "copy",
             variant: atRisk ? "primary" : "secondary",
             onClick: onExport,
+            ...(HTML && { "data-in-action": "export" }),
           },
           text.export,
         )

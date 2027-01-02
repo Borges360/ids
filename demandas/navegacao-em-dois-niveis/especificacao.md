@@ -1,6 +1,6 @@
 # Navegação em dois níveis dentro da página
 
-> Demanda `navegacao-em-dois-niveis` · tipo: variante · status: aberta
+> Demanda `navegacao-em-dois-niveis` · tipo: variante · status: planejada
 
 ## Propósito
 Em uma área com muitas seções, mostrar qual escolha manda em qual. `Tabs` tem um só estilo; duas fileiras dele, ou de botões, parecem ter o mesmo peso.
@@ -16,13 +16,15 @@ Em uma área com muitas seções, mostrar qual escolha manda em qual. `Tabs` tem
 | current | string | sim | — | Seção atual. |
 | level | 1 \| 2 | não | 1 | Define a aparência. |
 | label | string | sim | — | Nome acessível da navegação. |
+| onChange | (id: string) => void | sem `href` | — | Recebe a seção escolhida. |
+| controls | string | sem `href` | — | Id do elemento que mostra a seção. |
 | moreLabel | string | não | "Mais" | Texto do menu com o que não coube. |
 
 ## Variantes
 `level=1` para trocar de página; `level=2` para trocar a vista. Não há terceiro nível.
 
 ## Estados
-rest, hover, focus-visible, atual, disabled. O menu "Mais" fica marcado quando contém a seção atual.
+rest, hover, focus-visible, atual, disabled. A seção atual sempre aparece na fileira, então nunca fica escondida em "Mais".
 
 ## Tokens
 | Parte | Propriedade | Token |

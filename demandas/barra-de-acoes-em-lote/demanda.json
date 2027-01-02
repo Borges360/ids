@@ -12,9 +12,9 @@
     "toolbar de seleção"
   ],
   "resumo": "Barra fixa que aparece quando há linhas selecionadas numa tabela e reúne a contagem, o total e as ações sobre a seleção.",
-  "status": "planejada",
+  "status": "implementada",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-12-23",
+  "atualizadaEm": "2027-01-02",
   "ocorrencias": [
     {
       "projeto": "saude-financeira",
@@ -28,5 +28,5 @@
       "provisorio": "public/js/views/transactions.js + public/styles.css (.bulkbar)"
     }
   ],
-  "release": null
+  "release": "3.1.0"
 }

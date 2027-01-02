@@ -6,7 +6,7 @@ Cada JSON de `packages/composition/patterns` declara IDs, tokens reais, slots, v
 
 ## Uso e semântica
 
-Importe `@inteiro/composition/css` e use o HTML do exemplo correspondente. Configure `data-in-theme="dark|light"` e `data-in-density="calm|focus"` na raiz. Para comportamento progressivo, importe `enhance` de `@inteiro/composition/behavior` e execute `const cleanup = enhance(container)`. Chame `cleanup()` ao desmontar o container. As regras de apresentação e comportamento são compartilhadas por HTML, React, Vue e Svelte; as fixtures por framework estão em `examples`.
+Importe `@inteiro/composition/css` e use o HTML do exemplo correspondente. Configure `data-in-theme="auto|dark|light"` e `data-in-density="calm|focus"` na raiz. Para comportamento progressivo, importe `enhance` de `@inteiro/composition/behavior` e execute `const cleanup = enhance(container)`. Chame `cleanup()` ao desmontar o container. As regras de apresentação e comportamento são compartilhadas por HTML, React, Vue e Svelte; as fixtures por framework estão em `examples`.
 
 Use um único `main` e um título principal por página. O `app-shell` já contém esses elementos; os demais padrões são inseridos dentro do landmark da página. O cabeçalho de página já contém `h1`. Não aninhe shells.
 

@@ -162,11 +162,12 @@ export const GUIDELINES: Guideline[] = [
     body: "Tela de trabalho usa densidade focus e as peças prontas de sistema. Antes de criar um componente local, procure aqui.",
     rules: [
       'data-in-density="focus" na raiz; calm é para site.',
-      "Casca: in-system com in-system__sidebar, in-system__topbar e in-system__page.",
+      "Casca: SystemShell em React; em HTML, in-system com in-system__sidebar, in-system__topbar e in-system__page.",
+      "Muitas seções: SectionNav, nível 1 para a página e nível 2 para a vista. Não há terceiro nível.",
       "Indicadores in-kpi; pares rótulo/valor in-dl; filtros in-toolbar; formulário in-form-grid.",
       "Toda tabela é in-table e ordena por inteiro.js; paginada no servidor usa data-in-sort=\"server\".",
       "Em React, DataTable ou useSort com SortHeader.",
-      "Claro/escuro: theme.js no head e data-in-theme-toggle.",
+      "Tema: data-in-theme=\"auto\" segue o aparelho. Para escolher, theme.js no head e ThemeChoice ou data-in-theme-toggle.",
       "Peso: medium em rótulo e botão, semibold em título. Nada de 700 em tela de trabalho.",
       "Peça que falta vira demanda (inteiro-demand), não cópia local."
     ],

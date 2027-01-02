@@ -34,11 +34,11 @@ describe("documentação INTEIRO", () => {
       "foundations/type",
       "foundations/tokens",
       "foundations/themes",
-      "components/catalog",
-      "components/button",
-      "components/input",
-      "components/card",
-      "components/badge",
+      "components/overview",
+      "components/tables",
+      "components/actions",
+      "components/forms",
+      "components/charts",
       "patterns/forms",
       "patterns/feedback",
       "practice/identity",
@@ -49,9 +49,9 @@ describe("documentação INTEIRO", () => {
     ]) {
       expect(mod.pageById.has(id), id).toBe(true);
     }
-    const button = mod.pageById.get("components/button");
-    expect(button?.sections.map((section) => section.id)).toEqual(
-      expect.arrayContaining(["playground", "api", "anatomia"])
+    const tables = mod.pageById.get("components/tables");
+    expect(tables?.sections.map((section) => section.id)).toEqual(
+      ["datatable", "datatablesimple", "datatablepages", "datatableloading", "datatableempty", "datatablefailed"]
     );
   });
 
