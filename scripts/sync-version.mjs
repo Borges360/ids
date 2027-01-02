@@ -37,8 +37,6 @@ export const CARRIERS = [
   ...["components", "primitives", "semantic", "themes"].map((n) => [`packages/tokens/source/${n}.tokens.json`, String.raw`("version": ")(${V})(")`]),
   ["packages/evaluation/src/workspace.ts", String.raw`("@inteiro/[a-z-]+": ")(${V})(")`],
   ["apps/demo/version.js", String.raw`(IDS_VERSION = ")(${V})(")`],
-  ["apps/demo/content/components.js", String.raw`(@inteiro/react )(${V})(,)`],
-  ["scripts/generate-library-docs.mjs", String.raw`(@inteiro/react )(${V})(,)`],
   ["README.md", String.raw`(A versão do IDS é \x60)(${V})(\x60)`],
   ["docs/TOKENS.md", String.raw`(Prefixo CSS: \x60--in-\x60\. Versão )(${V})(\.)`],
   ["packages/terminal/README.md", String.raw`(^# @inteiro/terminal )(${V})($)`],

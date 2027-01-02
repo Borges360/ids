@@ -6,7 +6,7 @@ import { compile } from "svelte/compiler";
 const out = "apps/fixtures";
 await mkdir(out, { recursive: true });
 const header =
-  '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/packages/composition/src/composition.css">';
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/packages/composition/src/composition.css"><link rel="stylesheet" href="/packages/design-system/src/components.css"><script src="/packages/design-system/src/inteiro.js" defer></script>';
 for (const framework of ["html", "react", "vue", "svelte"]) {
   const body =
     framework === "html"

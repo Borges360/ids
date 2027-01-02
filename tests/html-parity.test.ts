@@ -1,14 +1,12 @@
 import { JSDOM } from "jsdom";
 import { beforeAll, describe, expect, it } from "vitest";
+import { loadExamples, type Examples } from "../scripts/lib/examples.mjs";
 import { COMPONENTS } from "../packages/agent-core/src/library.ts";
 
 /* O que tem em React tem em HTML: cada exemplo do site sai igual nas duas formas.
    O HTML pode ter a mais as marcas data-in-*, que o inteiro.js usa, e partes que nascem escondidas. */
-type Examples = { names: string[]; render: (name: string, locale?: string) => string };
 let react: Examples, html: Examples;
 beforeAll(async () => {
-  const specifier = "../scripts/lib/examples.mjs";
-  const { loadExamples } = (await import(specifier)) as { loadExamples: (kind: string) => Promise<Examples> };
   [react, html] = await Promise.all([loadExamples("react"), loadExamples("html")]);
 }, 30_000);
 
@@ -37,7 +35,7 @@ function difference(a: Node, b: Node, path: string): string | undefined {
     if (value(x, name) !== value(y, name)) return `${at} [${name}]: ${value(x, name)} ≠ ${value(y, name)}`;
   }
   // Régua invisível do React para medir as seções; o inteiro.js mede as próprias seções.
-  const left = [...x.childNodes].filter((n) => !(n as Element).classList?.contains("in-section-nav__ghost")), right = [...y.childNodes];
+  const left = Array.from(x.childNodes).filter((n) => !(n as Element).classList?.contains("in-section-nav__ghost")), right = Array.from(y.childNodes);
   let i = 0;
   for (const child of right) {
     const extra = child.nodeType === 1 && (child as Element).hasAttribute("hidden") && !(left[i]?.nodeType === 1 && (left[i] as Element).hasAttribute("hidden"));

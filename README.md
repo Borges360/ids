@@ -111,7 +111,8 @@ Exemplos em [`examples/html`](examples/html), [`examples/react`](examples/react)
 | `@inteiro/cli` | `init`, `doctor`, `tokens`, `themes`, `skills`, `agents`, `audit`, `migrate`. |
 | `@inteiro/agent-core` | Explicação, busca, recipes, guidelines e auditoria. |
 | `@inteiro/mcp` | Servidor MCP em stdio: consulta tokens, recipes, guidelines, auditoria estática e protocolo de revisão visual. |
-| `@inteiro/react` | Componentes acessíveis, provider e templates. ESM e declarações TypeScript. |
+| `@inteiro/design-system` | CSS, `inteiro.js` e todos os componentes como HTML pronto, para Angular, Vue, Svelte e páginas do servidor. |
+| `@inteiro/react` | Os mesmos componentes em React, com provider. ESM e declarações TypeScript. |
 | `@inteiro/skills` | Geração de `SKILL.md`. |
 | `@inteiro/adapter-*` | Codex, Claude, Devin, Cursor, Pi, Hermes. |
 | `@inteiro/integrations` | Tailwind, Vue, Svelte. |

@@ -9,17 +9,26 @@
 - Campo para escolher arquivo, um ou vários, com o nome do que foi escolhido.
 - Calendário de mês com itens por dia, situação em texto e avisos de carregando, mês vazio e falha.
 - Campo para a pessoa escolher o tema: igual ao aparelho, claro ou escuro.
+- Todo componente passa a existir em qualquer tecnologia web: HTML, Angular, Vue, Svelte e React, com a mesma aparência, os mesmos estados e o mesmo comportamento. Antes, parte deles só funcionava em React.
 
 ### Mudanças de experiência
 
 - Em tela média, a barra lateral pode mostrar só os ícones. O nome de cada item continua no leitor de tela.
 - Quando as abas não cabem, as que sobram vão para “Mais”, e a atual continua à vista.
 - No celular, o calendário vira uma lista por dia, sem os dias vazios.
+- No site, cada componente aparece uma vez, na página do seu assunto, com o código em três formas. A página “Biblioteca React” e as repetições saíram, e os endereços antigos levam ao lugar novo.
+- A tabela ganha página própria no site, com os estados completa, simples, com páginas, carregando, sem registros e com falha.
+- O site deixa de dizer que não há botão em React nem abas, e de levar ao Storybook, que não está no ar.
 - Os exemplos de início passam a seguir o tema do aparelho, em vez de fixar o escuro.
 
 ### Mudanças técnicas
 
 - React: novos `SystemShell`, `SectionNav`, `FileField`, `MonthCalendar` e `ThemeChoice`. Nenhuma peça existente muda de API.
+- `@inteiro/design-system/html`: os componentes de `@inteiro/react` como funções que devolvem HTML, geradas do mesmo código (`npm run generate:html`, `check:html`). O `inteiro vendor` entrega `inteiro-html.js`.
+- `inteiro.js` liga o comportamento das peças fora do React e avisa por eventos `in-*`.
+- `tests/html-parity.test.ts` compara a marcação das duas formas em todos os componentes; `tests/browser/html.spec.ts` testa o comportamento, o axe e a largura de 320 px sem React.
+- Contrato dos componentes: `html` traz import, script e eventos de todos, não só dos gráficos. `AccessFrame` aceita `form` e `fields`; `Dialog` e `Drawer`, `id`.
+- `inteiro init` reconhece Angular.
 - `inteiro.js` não mexe mais no menu de uma casca montada pelo React.
 - Documentação, exemplos e skills usam `data-in-theme="auto"` no modelo inicial. Quem já fixou um tema não muda.
 - Página de prova no Storybook (Biblioteca/Sistema) e testes de navegador das peças novas nos quatro temas, nas duas densidades e em 320 px.

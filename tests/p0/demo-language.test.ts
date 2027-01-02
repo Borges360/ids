@@ -39,7 +39,7 @@ test("translated overview keeps anchors and falls back to Portuguese for other p
   const setup = getPage("start/setup");
   expect(localizedSections(setup, "en").map((section) => section.id)).toEqual(setup.sections.map((section) => section.id));
   expect(localizedSections(setup, "en").find((section) => section.id === "monorepo")?.html).toContain("npm run build");
-  for (const id of ["foundations/language", "foundations/tokens", "foundations/themes", "foundations/shape", "foundations/space", "foundations/motion", "foundations/type", "foundations/color", "a11y/guide", "engineering/guide", "governance/guide", "components/button", "components/card", "components/badge", "components/input", "components/specified", "components/catalog", "components/library", "practice/identity", "patterns/data", "patterns/feedback", "resources/guide"]) {
+  for (const id of ["foundations/language", "foundations/tokens", "foundations/themes", "foundations/shape", "foundations/space", "foundations/motion", "foundations/type", "foundations/color", "a11y/guide", "engineering/guide", "governance/guide", "components/overview", "components/tables", "components/forms", "components/charts", "practice/identity", "patterns/data", "patterns/feedback", "resources/guide"]) {
     const page = getPage(id);
     expect(englishSections[id]).toBeDefined();
     expect(localizedSections(page, "en").map((section) => section.id)).toEqual(page.sections.map((section) => section.id));

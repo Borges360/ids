@@ -74,6 +74,7 @@ test("tabela: escolher linhas e agir sobre todas", async ({ page }) => {
   await boxes.nth(1).check();
   await boxes.nth(3).check();
   await expect(bar).toContainText("2 selecionados");
+  expect((await log(page)).at(-1)).toEqual(["change", ["a", "m"]]);
   expect(await boxes.first().evaluate((box: HTMLInputElement) => box.indeterminate)).toBe(true);
   await boxes.first().check();
   await expect(bar).toContainText("4 selecionados");
@@ -255,11 +256,13 @@ test("peça que chega depois também funciona", async ({ page }) => {
   expect(await names(page)).toEqual(["Mercado", "Seguro"]);
 });
 
-const groups = Map.groupBy(COMPONENTS, (c) => c.category);
+const groups = [...new Set(COMPONENTS.map((c) => c.category))].map(
+  (category) => [category, COMPONENTS.filter((c) => c.category === category)] as const,
+);
 for (const theme of ["dark", "light"])
   for (const [category, components] of groups)
     test(`exemplos de ${category} passam no axe e cabem em 320 px (${theme})`, async ({ page }) => {
-      const { render } = (await loadExamples("html")) as { render(name: string): string };
+      const { render } = await loadExamples("html");
       const found: unknown[] = [];
       await show(page, "", { theme });
       await page.addScriptTag({ content: axe.source });

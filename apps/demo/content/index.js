@@ -1,10 +1,9 @@
-import { componentPages } from "./components.js";
+import { componentAddress, componentNav, componentPages } from "./components.js";
 import { foundationPages } from "./foundations.js";
 import { introductionPages } from "./introduction.js";
 import { patternPages, practicePages } from "./patterns.js";
 import { qualityPages } from "./quality.js";
 import { startPages } from "./start.js";
-import { libraryPages } from "./library.js";
 import { terminalPages } from "./terminal.js";
 import { motionPages } from "./motion.js";
 import { itemPorEndereco, menuDeObjetos, menuDoCastor, objetoPages } from "./objetos.js";
@@ -17,7 +16,6 @@ export const pages = [
   ...startPages,
   ...foundationPages,
   ...componentPages,
-  ...libraryPages,
   ...terminalPages,
   ...motionPages,
   ...objetoPages,
@@ -60,15 +58,7 @@ export const nav = [
   {
     id: "components",
     label: "Components",
-    items: [
-      { id: "components/catalog", label: "Catálogo" },
-      { id: "components/library", label: "Biblioteca React" },
-      { id: "components/button", label: "Button" },
-      { id: "components/input", label: "Input" },
-      { id: "components/card", label: "Card" },
-      { id: "components/badge", label: "Badge" },
-      { id: "components/specified", label: "Recipes" }
-    ]
+    items: componentNav
   },
   {
     id: "patterns",
@@ -146,6 +136,16 @@ export const nav = [
     items: [{ id: "resources/guide", label: "Referências" }]
   }
 ];
+
+/* Endereços antigos: cada componente aparecia em várias páginas, e uma delas se chamava "Biblioteca React". */
+const oldComponentPages = { catalog: "overview", library: "overview", specified: "overview", button: "actions", input: "forms", card: "content", badge: "content" };
+/** @returns {{ page: string, anchor: string } | undefined} */
+export function movedComponent(page, anchor = "") {
+  const to = oldComponentPages[page];
+  if (!to) return undefined;
+  const own = componentAddress[anchor];
+  return own ? { page: own, anchor } : { page: `components/${to}`, anchor: "" };
+}
 
 export const pageById = new Map(pages.map((page) => [page.id, page]));
 

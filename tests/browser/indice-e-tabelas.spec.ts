@@ -61,3 +61,18 @@ for (const rota of ["introduction/overview", "introduction/principles"])
     await page.setViewportSize({ width: 1440, height: 900 });
     await expect(tabela).not.toHaveAttribute("tabindex");
   });
+
+test("componente: três formas de código, estados da tabela e endereço antigo", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("inteiro-docs-language", "pt-BR"));
+  await page.goto("http://127.0.0.1:4178/apps/demo/index.html#/components/library/datatable");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tabelas");
+  await expect(page.locator(".component-example table")).toHaveCount(5);
+  const first = page.locator(".component-code").first();
+  await expect(first.locator("pre:visible")).toContainText('class="in-data-panel"');
+  await first.getByRole("button", { name: "React" }).click();
+  await expect(page.locator(".component-code").nth(2).locator("pre:visible")).toContainText('from "@inteiro/react"');
+  await page.reload();
+  await expect(first.getByRole("button", { name: "React" })).toHaveAttribute("aria-pressed", "true");
+  await first.getByRole("button", { name: "Função" }).click();
+  await expect(first.locator("pre:visible")).toContainText('from "@inteiro/design-system/html"');
+});

@@ -101,7 +101,9 @@ async function cmdInit(
           ? "vue"
           : "svelte" in deps
             ? "svelte"
-            : "html");
+            : "@angular/core" in deps
+              ? "angular"
+              : "html");
   const cssSnippet = `/* INTEIRO */\n@import "@inteiro/tokens/css";\n`;
   const actions: string[] = [];
   const configPath = join(cwd, "inteiro.config.json");

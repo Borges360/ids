@@ -57,14 +57,14 @@ npx inteiro doctor
 npx inteiro tokens search commit
 npx inteiro tokens explain color.identity.commit
 npx inteiro agents install cursor --yes`)}
-          <p><code>init</code> detecta React, Next, Vue, Svelte ou HTML, grava CSS e anexa um bloco INTEIRO em <code>AGENTS.md</code> sem apagar o conteúdo existente. Skills por token são geradas com <code>npx inteiro skills generate</code> e consultadas sob demanda.</p>
+          <p><code>init</code> detecta React, Next, Angular, Vue, Svelte ou HTML, grava CSS e anexa um bloco INTEIRO em <code>AGENTS.md</code> sem apagar o conteúdo existente. Skills por token são geradas com <code>npx inteiro skills generate</code> e consultadas sob demanda.</p>
         `
       },
       {
         id: "react",
         title: "React",
         html: `
-          <p>O pacote <code>@inteiro/react</code> exporta provider, hook e um mapa parcial de CSS variables. Não exporta componentes de interface.</p>
+          <p>O pacote <code>@inteiro/react</code> traz os mesmos <a href="#/components/overview">componentes</a> das outras tecnologias, mais o provider e o hook de tema.</p>
           ${code("tsx", `import { InteiroProvider, useInteiro } from "@inteiro/react";
 
 export function App() {
@@ -81,7 +81,7 @@ export function App() {
         id: "exemplo-minimo",
         title: "Exemplo mínimo",
         html: `
-          <p>Esta página já é o exemplo: tema dark, densidade focus, um primary e, quando há fronteira com o mundo, um commit. O passo a passo está em <a href="#/start/setup/primeira">primeira interface</a>, abaixo, e o playground em <a href="#/components/button">Button</a>.</p>
+          <p>Esta página já é o exemplo: tema dark, densidade focus, um primary e, quando há fronteira com o mundo, um commit. O passo a passo está em <a href="#/start/setup/primeira">primeira interface</a>, abaixo, e o playground em <a href="#/components/actions">Botões</a>.</p>
           <div class="in-row">
             <button class="in-button in-button--primary" type="button">Salvar rascunho</button>
             <button class="in-button in-button--commit" type="button">Publicar</button>
@@ -147,7 +147,7 @@ export function App() {
       {
         id: "componente-ausente",
         title: "Não acho o componente",
-        html: `<p>Se a classe não está em <code>packages/design-system/src/components.css</code> e não há recipe em <code>packages/agent-core/src/recipes.ts</code>, o componente não faz parte do sistema. Confira o <a href="#/components/catalog">catálogo</a> antes de criar um.</p>`
+        html: `<p>Se a classe não está em <code>packages/design-system/src/components.css</code> e não há recipe em <code>packages/agent-core/src/recipes.ts</code>, o componente não faz parte do sistema. Confira o <a href="#/components/overview">a lista de componentes</a> antes de criar um.</p>`
       }
     ]
   })

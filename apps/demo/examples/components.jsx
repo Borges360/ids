@@ -473,7 +473,7 @@ export const examples = {
     );
   },
   Failure: ({ t }) => {
-    const [attempts, setAttempts] = useState(1);
+    const [attempts, setAttempts] = useState(2);
     return (
       <I.Failure title={t("Não foi possível salvar.", "Could not save.")}
         cause={t("A conexão foi interrompida antes da confirmação.", "The connection was interrupted before confirmation.")}

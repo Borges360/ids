@@ -459,6 +459,11 @@
   ],
   "Dialog": [
     {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
+    {
       "name": "open",
       "required": true,
       "type": "boolean"
@@ -490,6 +495,11 @@
     }
   ],
   "Drawer": [
+    {
+      "name": "id",
+      "required": false,
+      "type": "string | undefined"
+    },
     {
       "name": "open",
       "required": true,
@@ -1313,6 +1323,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "title",
       "required": true,
       "type": "string"
@@ -1395,6 +1415,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "error",
       "required": false,
       "type": "string | undefined"
@@ -1433,6 +1463,16 @@
     },
     {
       "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
       "required": false,
       "type": "ReactNode"
     },
@@ -1505,6 +1545,16 @@
     },
     {
       "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
       "required": false,
       "type": "ReactNode"
     },
@@ -1591,6 +1641,16 @@
       "type": "ReactNode"
     },
     {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
       "name": "error",
       "required": false,
       "type": "string | undefined"
@@ -1659,6 +1719,16 @@
     },
     {
       "name": "footer",
+      "required": false,
+      "type": "ReactNode"
+    },
+    {
+      "name": "form",
+      "required": false,
+      "type": "DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement> | undefined"
+    },
+    {
+      "name": "fields",
       "required": false,
       "type": "ReactNode"
     },

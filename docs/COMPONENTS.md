@@ -1,6 +1,6 @@
 # Componentes
 
-INTEIRO publica uma biblioteca React tipada, CSS compartilhado e contratos para agentes. A referência de componentes, props e templates está em [LIBRARY.md](LIBRARY.md); exemplos interativos e controles estão no Storybook (`npm run storybook`). A matriz de implementação do relatório está em [EXPANSION.md](EXPANSION.md).
+Todo componente existe para HTML, Angular, Vue, Svelte e React, com a mesma marcação e o mesmo comportamento. A referência está em [LIBRARY.md](LIBRARY.md), e os exemplos vivos, no site. O Storybook (`npm run storybook`) guarda os estados usados nos testes. A matriz de implementação do relatório está em [EXPANSION.md](EXPANSION.md).
 
 Recipes em `@inteiro/agent-core`: button-primary, button-commit, button-danger, button-secondary, button-ghost, button-quiet, input, card, card-reflection, card-commit, badge, dashboard, editorial, dialog, table, navigation, app-shell, mobile-navigation, profile, stepper, feedback-error, feedback-success, empty-state, loading, focus.
 

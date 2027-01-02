@@ -432,6 +432,13 @@
     if (box.dataset.inSelectAll !== undefined)
       for (const item of boxesOf(table, true)) item.checked = box.checked;
     syncSelection(table);
+    tell(
+      table,
+      "change",
+      boxesOf(table)
+        .filter((item) => item.checked)
+        .map((item) => item.value),
+    );
   });
 
   /* ---- Peças ---- */
@@ -606,7 +613,8 @@
     if (a.left < b.left) list.scrollLeft -= b.left - a.left;
     else if (a.right > b.right) list.scrollLeft += a.right - b.right;
   };
-  const sizes = new ResizeObserver((entries) => {
+  /* Ambiente de teste, como o jsdom, não mede tela. */
+  const sizes = window.ResizeObserver && new ResizeObserver((entries) => {
     for (const { target } of entries)
       if (target.isConnected) fitSections(target);
       else sizes.unobserve(target);
@@ -1015,7 +1023,7 @@
       root.querySelectorAll(selector).forEach(run);
     };
     each("dialog[data-in-dialog=open]", syncDialog);
-    each("[data-in-sections]", (node) => sizes.observe(node));
+    each("[data-in-sections]", (node) => sizes?.observe(node));
     each("[data-in-wait]:disabled", wait);
     each("[data-in-unlock]", (button) => {
       const left = Number(button.dataset.inUnlock) - Date.now();
