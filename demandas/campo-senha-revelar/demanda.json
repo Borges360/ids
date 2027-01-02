@@ -13,7 +13,7 @@
   ],
   "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
   "criadaEm": "2026-11-29",
-  "atualizadaEm": "2026-12-23",
+  "atualizadaEm": "2027-01-01",
   "ocorrencias": [
     {
       "projeto": "revisor",
@@ -39,6 +39,39 @@
       "importancia": 4,
       "relevancia": 5,
       "provisorio": "public/entrar.html + public/js/entrar.js (.password, [data-toggle])"
+    },
+    {
+      "projeto": "lume",
+      "rotas": [
+        "/"
+      ],
+      "usos": 11,
+      "importancia": 3,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "nenhuma: ui/app.js usa campo de senha sem a ação de mostrar"
+    },
+    {
+      "projeto": "reelpost",
+      "rotas": [
+        "/login"
+      ],
+      "usos": 1,
+      "importancia": 2,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "nenhuma: templates/login.html usa campo de senha sem a ação de mostrar"
+    },
+    {
+      "projeto": "interview",
+      "rotas": [
+        "/login"
+      ],
+      "usos": 1,
+      "importancia": 2,
+      "relevancia": 5,
+      "registradaEm": "2027-01-01",
+      "provisorio": "nenhuma: src/app/login/login-form.tsx usa campo de senha sem a ação de mostrar"
     }
   ],
   "release": null
