@@ -77,14 +77,52 @@ O servidor calcula as posições; as fórmulas e o arquivo de casos estão em [G
 | Casca com menu lateral e gaveta no celular | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
 | Navegação | `in-nav-group`, `in-nav-item` com `aria-current="page"` |
 | Título da página e do painel | `in-page-head`, `in-panel-head`, `in-eyebrow` |
+| Indicadores em React | `Kpi`; só um por tela com `emphasis` |
+| Formulário em React | `Form`, com `FormSection` para grupos e `FormFooter` para o rodapé |
 | Indicadores | `in-kpis`, `in-kpi`, `in-delta` com `data-in-trend="good"` ou `"bad"` |
 | Formulário em colunas alinhadas | `in-form-grid`, `in-form-foot`, `in-fieldset` |
 | Filtros acima da tabela | `in-toolbar` |
 | Escolha em cartão | `in-choice-card` |
-| Senha com mostrar | `in-password`, `data-in-reveal="<id>"` |
+| Senha com mostrar, em React | `PasswordField`; o botão fica dentro do campo |
+| Senha com mostrar, em HTML | `in-password`, `data-in-reveal="<id>"` |
 | Pares rótulo e valor | `in-dl`, `in-dl--metrics` |
 | Seleção e ações em lote | `data-in-select-all="<id da barra>"`, `in-bulk-bar`, `data-in-select-count` |
 | Entrada suave do conteúdo | `in-enter` |
+
+## Entrar, criar conta e recuperar a senha
+
+`LoginTemplate`, `SignupTemplate`, `ForgotPasswordTemplate`, `NewPasswordTemplate` e `VerifyCodeTemplate` usam a mesma moldura. Nenhum deles fala com servidor: o produto recebe os dados em `onSubmit` e diz o que aconteceu.
+
+```tsx
+<LoginTemplate
+  brand="Usina"
+  description="Use sua conta da Usina."
+  remember
+  forgotHref="/esqueci"
+  signupHref="/criar-conta"
+  failure={failure}
+  aside={<SampleQueue />}
+  onSubmit={async (data) => setFailure(await signIn(data))}
+/>
+```
+
+- **Painel:** `aside` mostra um pedaço do produto com dados de exemplo, nunca reais. Ele segue o tema e some em tela estreita. Sem ele, fica só o formulário.
+- **Destinos:** link ou botão sem destino não aparece.
+- **Outro idioma:** todo texto sai de `labels`; as falhas, de `labels.failures`.
+- **Moldura própria:** `AccessFrame` serve a outras telas de acesso, como aceitar um convite.
+
+| `failure` | Quando usar | O que a tela faz |
+| --- | --- | --- |
+| `credentials` | E-mail ou senha errados | Limpa a senha e leva o foco até ela |
+| `offline` | Não houve resposta do servidor | Mantém a senha e oferece tentar novamente |
+| `locked` | Tentativas demais; informe `retryAt` | Mostra a hora, oferece redefinir a senha e libera quando o prazo acaba |
+| `expired` | A sessão terminou | Pede para entrar de novo; `defaultEmail` já vem preenchido |
+| `unknown` | Erro sem causa conhecida; informe `supportCode` | Mantém a senha e mostra o código |
+| sem `failure` | O produto não sabe o motivo | Se `onSubmit` rejeitar, mostra a mensagem genérica |
+
+Nunca diga se o e-mail existe. Conta inexistente e senha errada são as duas `credentials`, e “Esqueci a senha” confirma o envio do mesmo jeito nos dois casos.
+
+Na senha nova, o requisito é o tamanho: 12 caracteres, ou `minLength`. A linha de vazamentos só aparece com `checkLeak`, um serviço do produto. Se ele falhar, a pessoa não fica impedida. O servidor confere tudo de novo.
 
 ## O que o lint aponta
 

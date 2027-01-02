@@ -465,7 +465,7 @@ export const foundationPages = [
   page({
     id: "foundations/tokens",
     title: "Tokens",
-    lede: "338 tokens na versão 1.1.0. Primitivo, semântico e componente. Intercâmbio DTCG 2025.10. Prefixo CSS --in-.",
+    lede: "338 tokens. Primitivo, semântico e componente. Intercâmbio DTCG 2025.10. Prefixo CSS --in-.",
     keywords: ["dtcg", "nomenclatura", "camadas", "338", "css variables"],
     status: "implementado",
     source: "docs/TOKENS.md · docs/ARCHITECTURE.md",

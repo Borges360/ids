@@ -154,11 +154,17 @@ export function runs(
   if (run.length) out.push(run);
   return out;
 }
-const pathOf = (list: { x: number; y: number }[][]) =>
+const pathOf = (list: { x: number; y: number }[][], step = false) =>
   list
     .filter((r) => r.length > 1)
     .map((r) =>
-      r.map((p, i) => `${i ? "L" : "M"}${p.x} ${round(100 - p.y)}`).join(""),
+      r
+        .map((p, i) =>
+          i && step
+            ? `H${p.x}V${round(100 - p.y)}`
+            : `${i ? "L" : "M"}${p.x} ${round(100 - p.y)}`,
+        )
+        .join(""),
     )
     .join("");
 /** O traço estica com a caixa; a espessura não. */
@@ -218,19 +224,29 @@ function spotsOf(
   ctx: Context,
   s: Placed,
   label: (x: string | number) => string,
+  now?: number,
 ) {
   const filled = s.spots.filter((p) => p.y !== null);
+  /* Previsto usa a marca vazada do provisório, com o próprio nome. */
+  const ahead = { ...ctx, t: { ...ctx.t, provisional: ctx.t.planned } };
+  const planned = (x: number) => now !== undefined && x > now;
   return filled.map((p, i) =>
     h(Item, {
       key: `${s.id}-${i}`,
-      ctx,
-      item: { label: s.label, group: s.id },
+      ctx: planned(p.x) ? ahead : ctx,
+      item: {
+        label: s.label,
+        group: s.id,
+        ...(planned(p.x) && { state: "provisional" as const }),
+      },
       x: p.x,
       y: 100 - p.y!,
       shape: SHAPE_ORDER[(s.rank ?? 1) - 1]!,
       emphasis: s.lit,
       rank: s.rank,
-      quiet: filled.length > 12 && i < filled.length - 1,
+      quiet:
+        (now === undefined ? filled.length > 12 : p.x !== now) &&
+        i < filled.length - 1,
       text: `${label(p.raw.x)}, ${ctx.format(p.raw.y!)}`,
     }),
   );
@@ -277,7 +293,14 @@ const attrsOf = (s: Placed) => ({
   "data-in-series": s.rank,
 });
 
-export interface LineChartProps extends SeriesProps {}
+export interface LineChartProps extends SeriesProps {
+  /** Último ponto que aconteceu. Dali em diante a linha é tracejada: é previsão. */
+  forecastFrom?: string | number;
+  /** Nome da marca em `forecastFrom`. */
+  nowLabel?: string;
+  /** Degraus: o valor vale até o próximo ponto, como um saldo. */
+  step?: boolean;
+}
 export function LineChart(props: LineChartProps) {
   const {
     series,
@@ -285,10 +308,14 @@ export function LineChart(props: LineChartProps) {
     breaks = [],
     highlight,
     scale = "linear",
+    forecastFrom,
+    nowLabel = "hoje",
+    step,
   } = props;
   const ctx = useChart(props);
   const list = allValues(series);
   const x = horizontal(series, xType, breaks, props.formatX);
+  const now = forecastFrom === undefined ? undefined : x.at(forecastFrom);
   const domain = domainOf(list, scale, props.domain);
   const at = place(domain, scale);
   const placed = placeSeries(series, x.at, at, highlight).filter((s) =>
@@ -395,21 +422,43 @@ export function LineChart(props: LineChartProps) {
           : null,
       },
       cutMarks(x.cuts),
-      stretch(
-        order.map((s) =>
-          lineOf(
-            s.id,
-            pathOf(
-              runs(
-                s.spots,
-                x.cuts.map((c) => c.at),
-              ),
+      now === undefined
+        ? null
+        : h(
+            "g",
+            { "aria-hidden": true },
+            h("line", {
+              className: "in-chart__leader",
+              x1: pct(now),
+              x2: pct(now),
+              y1: 0,
+              y2: "100%",
+            }),
+            h(
+              "text",
+              { className: "in-chart__text", x: pct(now), dx: 6, y: 10 },
+              nowLabel,
             ),
-            attrsOf(s),
           ),
-        ),
+      stretch(
+        order.flatMap((s) => {
+          const cuts = x.cuts.map((c) => c.at);
+          const draw = (key: string, spots: typeof s.spots, extra = {}) =>
+            lineOf(key, pathOf(runs(spots, cuts), step), {
+              ...attrsOf(s),
+              ...extra,
+            });
+          return now === undefined
+            ? [draw(s.id, s.spots)]
+            : [
+                draw(s.id, s.spots.filter((p) => p.x <= now)),
+                draw(`${s.id}-previsto`, s.spots.filter((p) => p.x >= now), {
+                  "data-in-forecast": "",
+                }),
+              ];
+        }),
       ),
-      marked.map((s) => spotsOf(ctx, s, x.label)),
+      marked.map((s) => spotsOf(ctx, s, x.label, now)),
       placed
         .filter((s) => !marked.includes(s))
         .map((s) => {

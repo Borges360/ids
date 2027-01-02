@@ -46,7 +46,7 @@ for (const dimensao of ["2d", "3d"] as const) {
 
 // Nestes a pose muda a opacidade ou troca o material; o castor e a gravura entram em cartão.
 test("objetos que animam a própria opacidade não herdam a do quadro anterior", async ({ page }) => {
-  const itens: [string, string?][] = [["3d-castor-acenar"], ["3d-geral-cadeado", "inteiro"], ["3d-historia-radio-antigo"], ["3d-astronomia-supernova"], ["3d-seguranca-escudo-digital"]];
+  const itens: [string, string?][] = [["3d-castor-acenar"], ["3d-geral-cadeado", "castor"], ["3d-historia-radio-antigo"], ["3d-astronomia-supernova"], ["3d-seguranca-escudo-digital"]];
   for (const f of new Set(["inteiro-motion.tokens.js", ...arquivos, ...arquivosDaCena({ dimensao: "3d", objetos: itens.map(([id]) => id) })])) await page.addScriptTag({ url: `http://cena.test/${f}` });
   await page.evaluate(async (itens) => {
     const c = ((window as any).cena = (window as any).InteiroCena.criar("#palco", { dimensao: "3d", segundos: 8, largura: 960, altura: 540 }));

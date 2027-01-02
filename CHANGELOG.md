@@ -5,12 +5,77 @@
 ## 3.1.0 — 2027-01-01
 
 ### Mudanças de negócio
+- O elenco dos vídeos foi redesenhado e passa a ter vinte pessoas, de criança a idoso, com corpos, cabelos e roupas diferentes. Qualquer uma pode vestir onze roupas, na cor que a cena pedir.
+- Pessoa pode segurar um de oito objetos: celular, livro, lâmpada, café, chave, moeda, lupa ou caixa.
+- As vinte pessoas do elenco também existem em 3D, com as mesmas nove expressões e onze roupas. Nos objetos 3D com gente, dá para escolher quem aparece, o rosto e a roupa.
+- Nova expressão de alegria, que passa a ser a padrão de quem acena ou comemora.
+- Lançar versão passa a ter aprovação: um pedido de integração leva a `develop` para a release antes de a versão existir, e a versão publicada sai sempre da `main`.
+- Um número calculado pode mostrar a conta por trás dele: a pessoa abre “Como foi calculado” e vê as parcelas, o total e o que ficou de fora.
+- Quando uma ação falha de novo, a tela diz se o que a pessoa escreveu está guardado e oferece baixar uma cópia. Com o texto em risco, a cópia vem primeiro.
+- Uma conclusão do sistema mostra quantas fontes concordam, o que a fez mudar e o que falta saber, e a pessoa pode discordar.
+- A identidade passa a ter oito leis, um manifesto, sete tensões aprovadas e uma prática sugerida para cada tensão. As práticas são sugestões: cada produto decide se usa.
+- O INTEIRO não tem um traço de ilustração próprio, e nenhum projeto é obrigado a usar ilustração.
+- A tabela permite escolher linhas e agir sobre todas de uma vez, com a contagem do que foi escolhido.
+- O formulário avisa quando há alterações não salvas.
+- O gráfico de linhas separa o que já aconteceu do que é previsão: linha cheia até hoje, tracejada depois.
+- O vermelho cheio passa a ser só do botão que confirma a exclusão.
+- A tela de entrar diz o que deu errado: dados que não conferem, falta de conexão, tentativas demais, sessão terminada ou erro com código para o suporte. Ela nunca diz se o e-mail tem conta.
+- A tela de entrar aceita “Manter conectado”, “Esqueci a senha”, entrada com outras contas, como Google e Microsoft, e pedido de acesso. O que não tiver destino não aparece.
+- Novas telas prontas: criar conta, esqueci a senha, criar nova senha e digitar o código de verificação.
+
+### Mudanças de experiência
+- Pessoas em cor chapada, sem contorno: a luz corta cada uma em duas metades, as roupas têm cor apagada e o violeta fica só na costura e em detalhes.
+- As pessoas dos objetos 3D deixam de ser bonecos brilhantes e passam a ter a mesma aparência do desenho, de frente, de lado e de costas. O castor não muda.
+- Documentação ganha a página Personagens, com quem são, as expressões, os gestos e as roupas. Os níveis de texto ficam em Tipografia cinética; cenários, gestos da cena e objetos principais, em Catálogo de cena.
+- No diálogo em pé, a fala não encosta mais nas pessoas. O livro fechado aparece de frente, com o título legível.
+- Na documentação, a página de feedback mostra a primeira e a segunda falha de verdade, e a borda da falha passa de violeta para vermelha.
+- No kit de vídeo, o traço “inteiro” passa a se chamar “castor”. O desenho é o mesmo, e vídeos feitos com o nome antigo continuam iguais.
+- A página de princípios mostra um exemplo de desfazer que funciona.
+- No celular, o índice “Nesta página” começa fechado, e o título aparece logo. Em tela larga, ele abre sozinho.
+- Tabelas largas da documentação podem ser roladas pelo teclado, e o leitor de tela encontra a área principal da página.
+- A documentação para de citar versões antigas e de dizer que faltam componentes que já existem.
+- O painel de exemplo em inglês não mistura mais textos em português.
+- Formulário sai alinhado sem ajuste: até dois campos por linha, mensagem de erro perto do campo e botões no rodapé, com largura própria. Os campos podem ficar em grupos com nome e explicação.
+- Números, dinheiro e porcentagens ficam à direita na tabela, com o cabeçalho do mesmo lado.
+- A tabela ganha título, filtros, total e avisos próprios para quando está carregando, quando a busca não acha nada e quando os dados não carregam. Com uma página só, os botões de página somem.
+- A altura da linha da tabela é a mesma em qualquer projeto.
+- Cartão com título fica com a mesma margem em cima e embaixo.
+- O painel mostra os indicadores em uma faixa própria, com o número maior; um deles pode ter destaque.
+- Login novo: a Costura separa o formulário de um pedaço do produto, e um fio sai do botão até ela. O fio fica laranja enquanto o acesso acontece. No celular, fica só o formulário.
+- O campo de senha tem “Mostrar” dentro dele, sem perder o texto nem o lugar do cursor.
+- Depois de uma falha ao entrar, o e-mail continua preenchido. A senha só é limpa quando os dados não conferem.
+- O código de verificação usa um campo só: dá para colar, com ou sem espaço, ou aceitar a sugestão do celular.
+- Em tela larga, botão empilhado com outros elementos não se estica mais. No celular, continua ocupando a linha.
+
+### Mudanças técnicas
+- As cores das pessoas ficam em `recorte`, na paleta do kit. Um teste garante que a sombra não some em fundo escuro.
+- Pessoas dos objetos 2D usam a cabeça do próprio elenco, e as 3D seguem o mesmo cabelo, pele e roupa. As peças de personagem ganham a variável `traje`.
+- `objetos/gente-3d.js` dá volume às pinturas do elenco, no traço `estudio`; os outros traços seguem com o boneco anterior. O catálogo marca com `pessoas` os itens que aceitam `quem`, `expressao` e `traje`, e o MCP recusa essas opções nos demais.
+- No MCP, a lista de scripts de uma cena inclui `inteiro-cenarios.js`, sem o qual `cenario` dava erro, e o limite informado da câmera passa de 2 para 4 vezes, o valor real.
+- Automação de versão no GitHub Actions passa ao fluxo com aprovação, com fechamento automático do changelog e branches `ajuste/` e `retorno/`.
+- `@inteiro/react` ganha `Mechanism`, e cada item de `metrics` do `DashboardTemplate` aceita `mechanism`, opcional. Quem já usa o painel não muda nada.
+- `@inteiro/react` ganha `Failure`. Durante a nova tentativa, o botão usa `aria-disabled`, para não perder o foco do teclado.
+- `@inteiro/react` ganha `Reading` e `confidenceFrom`, e o `DashboardTemplate` aceita `mechanismLabel`, para o gatilho em outro idioma.
+- Os agentes recebem as oito leis, o manifesto e as práticas nas diretrizes, e `@inteiro/motion` exporta `tracoAtual`, que traduz o nome antigo do traço.
+- O `DashboardTemplate` aceita `chartTitle` e `chartLabels`, para o gráfico em outro idioma.
+- Demandas dos projetos atualizadas pelo levantamento de 01/01/2027: duas novas (navegação em dois níveis e calendário de mês) e quatro com mais projetos (casca com barra lateral, lista de descrição, campo de senha e seletor de arquivo).
+- React: novos `FormSection`, `FormFooter` e `Kpi`. `DataTable` ganha `title`, `description`, `toolbar`, `selection`, `bulkActions`, `footer`, `status`, `failureCause`, `onRetry` e `labels`; `DataColumn`, `align`; `Button`, `flush`; `Progress`, `severity`; `LineChart`, `step`, `forecastFrom` e `nowLabel`. Tudo opcional.
+- `Form` usa `in-form-grid` no lugar de `in-stack`, e `Grid` dentro dele também. `DashboardTemplate` usa `in-kpis` no lugar de `in-grid` com `Card`. Quem seleciona essas classes em teste ou estilo próprio precisa ajustar.
+- As peças do INTEIRO declaram `box-sizing: border-box` com especificidade zero.
+- React: novos `PasswordField`, `CodeField`, `AccessFrame`, `SignupTemplate`, `ForgotPasswordTemplate`, `NewPasswordTemplate` e `VerifyCodeTemplate`. `TextField` ganha `trailing`. `LoginTemplate` ganha opções novas, todas opcionais, e `onSubmit` recebe também `remember`.
+- `LoginTemplate` usa `in-access` no lugar de `in-login` com `Card`, e o aviso de falha separa título e texto. A classe `in-login` continua na folha de estilos. Quem seleciona essas classes em teste ou estilo próprio precisa ajustar.
+- Telas de acesso no Storybook (Biblioteca/Acesso), com testes de navegador do fio, das falhas, do foco, do preenchimento automático e de 320 px com teclado aberto.
+- Página de prova no Storybook (Biblioteca/Garantias) e testes de navegador que medem alinhamento, espaçamento, contraste, área de toque e rolagem nos quatro temas e nas duas densidades.
+- Limites de tamanho, em bytes comprimidos: `components.css` passa de 8.000 para 9.500, e o pacote React, de 16.000 para 17.000.
+
+## 3.0.0 — 2027-01-01
+
+### Mudanças de negócio
 - Novo estilo de vídeo em todo o kit: seis cenários com luz, letra que se lê no celular, quinze objetos principais refeitos e um elenco de seis pessoas.
 - A cena contínua ganha gestos para dar impacto, transformar, montar, desmontar, empurrar, mergulhar, separar e cortar, e peças para dar nome a uma parte, medir, mostrar fluxo, comparar tamanhos e mostrar quantidade.
 - Objetos principais têm partes com nome: dá para apontar, tirar da frente e chegar perto de cada uma.
 - Em vídeo em pé, ficha, terminal e código aceitam até três linhas. Acima disso a cena mostra um erro que pede para dividir o conteúdo.
 - Texto que não cabe no tamanho mínimo do seu nível vira erro, em vez de letra pequena.
-- Lançar versão passa a ter aprovação: um pedido de integração leva a `develop` para a release antes de a versão existir, e a versão publicada sai sempre da `main`.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -26,7 +91,6 @@
 - O traço padrão dos objetos passa a ser `estudio`; o anterior, `liso`, atende também por `contorno`. Nenhum id de peça mudou.
 - Transformar um elemento no instante em que outro gesto começava podia entrar em laço; a posição é lida antes do gesto.
 - Testes de contraste, destaque do objeto, quadro sem repetição e renderização idêntica. Script `motion:fotos` refaz as fotos da documentação.
-- Automação de versão no GitHub Actions passa ao fluxo com aprovação, com fechamento automático do changelog e branches `ajuste/` e `retorno/`.
 
 ## 2.5.1 — 2026-12-29
 
@@ -356,18 +420,15 @@ Anunciada como release candidate com todos os pacotes numa única versão. Não 
 # 1.2.0 — 2026-10-18
 
 ## Added
-
 - Biblioteca React com formulários, navegação, overlays, feedback, dados e templates; contrato consultável no MCP.
 - Fonte JSON única; 22 tokens de extensão; exportação Figma/Tokens Studio e plugin local de variáveis.
 - Storybook, axe, testes de teclado/navegador, orçamento de bundle, CI e Jenkinsfile.
 - Guias de biblioteca, governança, implantação e rastreabilidade das recomendações.
 
 ## Fixed
-
 - Tema automático passa a aplicar todos os valores light, inclusive em providers aninhados.
 - Pacote React incluído em typecheck e distribuído como ESM com declarações.
 
 ## Migration
-
 - Catálogo de tokens 1.1.0: editar `source/catalog.json`; exports anteriores preservados. Pacotes IDS 1.2.0.
 - React exige build antes de consumir pelo workspace ou tarball. Consulte `docs/LIBRARY.md`.

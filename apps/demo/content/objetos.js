@@ -11,7 +11,7 @@ const OPCOES_EN = {
   texto: "Replaces the object's text. Lists use the same separator as the default value (/, ; or :).",
   valor: "Replaces the number: percentage, price, amount.",
   tema: "Background and outline. noite has a light outline, for dark backgrounds.",
-  traco: "Drawing style. estudio, the default, has material, light and shadow; contorno is flat color with an outline (formerly liso, still accepted); inteiro goes from exact engraving to loose watercolor. Each item lists the ones it accepts.",
+  traco: "Drawing style. estudio, the default, has material, light and shadow; contorno is flat color with an outline (formerly liso, still accepted); castor goes from exact engraving to loose watercolor. Each item lists the ones it accepts.",
   cores: "Replaces palette colors by role: principal, destaque, apoio, ouro, azul, perigo, corpo, metal…",
   fundo: "false makes the background transparent, to overlay on video.",
   velocidade: "1 is the normal pace; 0.5 takes twice as long.",
@@ -21,8 +21,11 @@ const OPCOES_EN = {
   proporcao: "Width divided by height: 16/9, 1, 9/16. The default is 4/3.",
   imagemA: "Image of the first scene, in transitions.",
   imagemB: "Image of the second scene, in transitions.",
+  quem: "In objects with a person, picks who appears: luiz, bia, amina… With several people, it applies to the main one.",
+  expressao: "In objects with a person, sets the face: neutro, alegria, orgulho, alivio, duvida, surpresa, medo, raiva or tristeza. Works in the estudio style.",
+  traje: "In objects with a person, changes the outfit: camiseta, blazer, jaleco… Works in the estudio style.",
 };
-const TIPOS_EN = { texto: "text", "número": "number", graus: "degrees", "endereço": "URL", "verdadeiro | falso": "true | false", "objeto { papel: cor }": "object { role: color }" };
+const TIPOS_EN = { "pessoa do elenco": "cast member", "expressão do elenco": "cast expression", "roupa do elenco": "cast outfit", texto: "text", "número": "number", graus: "degrees", "endereço": "URL", "verdadeiro | falso": "true | false", "objeto { papel: cor }": "object { role: color }" };
 const code = (value) => `<span class="in-voice-machine">${esc(value)}</span>`;
 
 const bloco = (t, titulo, fonte) =>
@@ -158,7 +161,7 @@ function uso(d, t) {
 }
 
 // ---------- Castor, o mascote ----------
-const TRACOS_NOMES = { inteiro: ["Inteiro", "Inteiro", "Do exato ao solto: gravura, hachura e aquarela.", "From exact to loose: engraving, hatching and watercolor."], linha: ["Linha", "Line", "Só o contorno.", "Outline only."], nanquim: ["Nanquim", "Ink", "Pincel e massa preta.", "Brush and black mass."], esboco: ["Esboço", "Sketch", "Lápis solto, que respira.", "Loose pencil that breathes."], gravura: ["Gravura", "Engraving", "Linhas que seguem o volume.", "Lines that follow the volume."], hachura: ["Hachura", "Hatching", "Riscos cruzados.", "Crossed strokes."], relevo: ["Relevo", "Relief", "Curvas de nível no escuro.", "Contour lines on dark."], pontos: ["Pontos", "Dots", "Pontilhismo.", "Stippling."], aquarela: ["Aquarela", "Watercolor", "Cor lavada, quase sem linha.", "Washed color, almost no line."] };
+const TRACOS_NOMES = { castor: ["Castor", "Beaver", "Do exato ao solto: gravura, hachura e aquarela.", "From exact to loose: engraving, hatching and watercolor."], linha: ["Linha", "Line", "Só o contorno.", "Outline only."], nanquim: ["Nanquim", "Ink", "Pincel e massa preta.", "Brush and black mass."], esboco: ["Esboço", "Sketch", "Lápis solto, que respira.", "Loose pencil that breathes."], gravura: ["Gravura", "Engraving", "Linhas que seguem o volume.", "Lines that follow the volume."], hachura: ["Hachura", "Hatching", "Riscos cruzados.", "Crossed strokes."], relevo: ["Relevo", "Relief", "Curvas de nível no escuro.", "Contour lines on dark."], pontos: ["Pontos", "Dots", "Pontilhismo.", "Stippling."], aquarela: ["Aquarela", "Watercolor", "Cor lavada, quase sem linha.", "Washed color, almost no line."] };
 const vivo = (id, extra, rotulo) => `<inteiro-objeto objeto="${id}"${extra} rotulo="${esc(rotulo)}"></inteiro-objeto>`;
 const tracosDe = (d, t) => `<ul class="castor-tracos">${tracosDoObjeto({ id: `${d}-castor-acenar`, dimensao: d, tema: "castor" }).map((n) => `<li>${vivo(`${d}-castor-parado`, ` traco="${n}" parado`, t(`Castor ${d.toUpperCase()} no traço ${TRACOS_NOMES[n][0]}`, `${d.toUpperCase()} beaver, ${TRACOS_NOMES[n][1]} style`))}<strong>${t(TRACOS_NOMES[n][0], TRACOS_NOMES[n][1])}</strong> ${code(n)}<span>${t(TRACOS_NOMES[n][2], TRACOS_NOMES[n][3])}</span></li>`).join("")}</ul>`;
 const castorAbertura = (t) => [
@@ -173,7 +176,7 @@ const castorAbertura = (t) => [
     [t("Animação", "Animation"), t("Quando usar", "When to use"), t("Abrir", "Open")],
     doTema("3d", "castor").filter((o) => o.categoria === c).map((o) => [`<span lang="pt-BR">${esc(o.nome)}</span>`, `<span lang="pt-BR">${esc(o.uso)}</span>`, `<a href="${enderecoDeObjeto(o)}">3D</a> · <a href="${enderecoDeObjeto({ ...o, id: o.id.replace("3d-", "2d-"), dimensao: "2d" })}">2D</a>`]),
   )}`).join("")}` },
-  { id: "tracos", title: t("Traços", "Drawing styles"), html: `<p>${t(`O traço ${code("inteiro")} é o oficial. Os outros servem a uma peça que já tem outra técnica.`, `The ${code("inteiro")} style is the official one. The others suit a piece that already uses another technique.`)}</p><h3 class="obj-sub">3D</h3>${tracosDe("3d", t)}<h3 class="obj-sub">2D</h3>${tracosDe("2d", t)}` },
+  { id: "tracos", title: t("Traços", "Drawing styles"), html: `<p>${t(`O traço ${code("castor")} foi criado para este personagem. Os outros servem a uma peça que já tem outra técnica.`, `The ${code("castor")} style was created for this character. The others suit a piece that already uses another technique.`)}</p><h3 class="obj-sub">3D</h3>${tracosDe("3d", t)}<h3 class="obj-sub">2D</h3>${tracosDe("2d", t)}` },
   { id: "cuidados-do-castor", title: t("Cuidados", "Guidelines"), html: `<ul><li>${t("Um castor por tela, com um motivo: receber, explicar, comemorar ou avisar.", "One beaver per screen, with a reason: to welcome, explain, celebrate or warn.")}</li><li>${t("Mantenha a cor do pelo. A paleta troca só o quadrado, os acessórios, a sombra violeta e o fundo.", "Keep the fur color. The palette only changes the square, the accessories, the violet shadow and the background.")}</li><li>${t("Não estique, não espelhe e não corte a cauda.", "Do not stretch it, mirror it or crop the tail.")}</li><li>${t("Num erro, use Errar ou Alertar junto do texto que explica o que fazer. O castor não substitui a mensagem.", "For an error, use Errar or Alertar next to the text that says what to do. The beaver does not replace the message.")}</li></ul>` },
 ];
 const castorUso = (t) => {
@@ -189,7 +192,7 @@ const castorUso = (t) => {
 
 const NOME_EM = { "3d": ["em 3D", "in 3D"], "2d": ["em 2D", "in 2D"] };
 const paginas = [
-  { id: "castor/overview", menu: ["O mascote", "The mascot"], title: ["Castor", "Beaver"], sections: castorAbertura, lede: ["O mascote oficial do INTEIRO, em 3D e em 2D, com sentimentos, reações e ações.", "INTEIRO's official mascot, in 3D and 2D, with feelings, reactions and actions."] },
+  { id: "castor/overview", menu: ["O mascote", "The mascot"], title: ["Castor", "Beaver"], sections: castorAbertura, lede: ["O mascote do kit de vídeo, em 3D e em 2D, com sentimentos, reações e ações.", "The video kit's mascot, in 3D and 2D, with feelings, reactions and actions."] },
   { id: "castor/usage", menu: ["Como usar", "How to use"], title: ["Usar o castor", "Using the beaver"], sections: castorUso, lede: ["Coloque o castor numa página, num projeto com empacotador ou num vídeo.", "Put the beaver on a page, in a bundled project or in a video."] },
   ...Object.keys(DIM).flatMap((d) => [
   { id: `${d}/catalog`, menu: ["Catálogo", "Catalog"], title: DIM[d].nome, sections: (t) => [{ id: "temas", title: t("Temas", "Themes"), html: indice(d, t) }],

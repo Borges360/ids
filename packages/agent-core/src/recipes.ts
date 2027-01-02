@@ -40,7 +40,7 @@ export const RECIPES: Recipe[] = [
     id: "button-danger",
     title: "Botão danger",
     sourceSection: "Componentes / Buttons",
-    when: "Ação destrutiva. Excluir, romper.",
+    when: "Só na confirmação, no botão que executa a exclusão. Fora dela, a ação que abre a confirmação é secondary ou ghost.",
     tokens: ["color.action.danger.background", "color.status.danger"],
     steps: ["Nomear o objeto.", "Listar consequências.", "Cancelar + Excluir concreto."],
     good: "Excluir “projeto-x”? Remove também os três ambientes. [Cancelar] [Excluir projeto]",
@@ -257,7 +257,7 @@ export const RECIPES: Recipe[] = [
     sourceSection: "Voz + inputs + status",
     when: "Algo falhou.",
     tokens: ["color.status.danger", "color.status.danger-subtle"],
-    steps: ["O que aconteceu. Por quê, se souber. O que fazer.", "Não 😅."],
+    steps: ["O que aconteceu. Por quê, se souber. O que fazer.", "Na segunda falha, diga o que houve com o que a pessoa escreveu e ofereça outra saída.", "Não 😅."],
     good: "Não foi possível salvar. A conexão foi interrompida antes da confirmação. Tentar novamente",
     bad: "Oops! Algo deu errado 😅"
   },

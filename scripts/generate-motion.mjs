@@ -224,7 +224,7 @@ const siteData = `// Gerado por scripts/generate-motion.mjs a partir de packages
 const siteCss = `${videoTokensCss()}\n/* Espécimes: cópia de packages/motion/css/specimens.css. */\n${specimensSource.replace(/\r\n/g, "\n")}`;
 
 const lf = (text) => text.replace(/\r\n/g, "\n");
-// Paleta dos objetos: os papéis saem do catálogo de tokens; só o castor e os tons de gente (pele e cabelo) têm cor própria.
+// Paleta dos objetos: os papéis saem do catálogo de tokens; só o castor e as pessoas têm cor própria.
 const LUZ = 0.45, SOMBRA = 0.42; // quanto cada tom anda até o branco e até a tinta
 async function paletaJs() {
   const c = (nome) => read(`color.${nome}`).toLowerCase();
@@ -243,7 +243,7 @@ async function paletaJs() {
     violeta: { ...papel, fundo: c("violet.200"), metal: mistura(papel.metal, c("neutral.600"), 0.35) },
   };
   const proprias = JSON.parse(await readFile(join(root, "packages/motion/src/cores-proprias.json"), "utf8"));
-  const cores = { temas, tons: { luz: LUZ, sombra: SOMBRA }, castor: proprias.castor, gente: proprias.gente };
+  const cores = { temas, tons: { luz: LUZ, sombra: SOMBRA }, castor: proprias.castor, gente: proprias.gente, recorte: proprias.recorte };
   return `// Gerado por scripts/generate-motion.mjs a partir dos tokens e de packages/motion/src/paleta.fonte.js. Não editar.\n${lf(await readFile(join(root, "packages/motion/src/paleta.fonte.js"), "utf8")).replace("__CORES__", JSON.stringify(cores, null, 2).replace(/\n/g, "\n  "))}`;
 }
 
@@ -267,7 +267,7 @@ function objetosCatalogJson() {
     const { texto, valor, imagens } = x.k.padroes, papel = globalThis.InteiroPaleta.temas.papel;
     // Só entram as cores que o desenho pediu à paleta: é a lista do que vale a pena trocar.
     const cores = Object.fromEntries([...(x.k.usadas ?? [])].filter((c) => !["contorno", "tinta", "papel", "branco", "fundo"].includes(c)).sort().map((c) => [c, papel[c]]));
-    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, ...(o.dimensao === "3d" ? { detalhe: x.k.modelo || o.tema === "castor" ? "completo" : "simples", ...(Object.keys(x.k.partes ?? {}).length ? { partes: Object.keys(x.k.partes) } : {}) } : {}), tracos: tracosDoObjeto(o) };
+    const linha = { ...o, segundos: x.duracao, ...(texto !== undefined ? { texto: String(texto) } : {}), ...(valor !== undefined ? { valor } : {}), ...(imagens ? { imagens: true } : {}), ...(x.k.temPessoa ? { pessoas: true } : {}), ...(o.dimensao === "3d" && x.giro !== -22 ? { giro: Math.round(x.giro) } : {}), cores, ...(o.dimensao === "3d" ? { detalhe: x.k.modelo || o.tema === "castor" ? "completo" : "simples", ...(Object.keys(x.k.partes ?? {}).length ? { partes: Object.keys(x.k.partes) } : {}) } : {}), tracos: tracosDoObjeto(o) };
     x.destruir();
     return `    ${JSON.stringify(linha)}`;
   });
@@ -292,7 +292,7 @@ export { arquivos, montar };
 `;
 const elementoKit = lf(await readFile(join(assetsDir, "inteiro-elemento.js"), "utf8"));
 const PADROES = objetosCatalogJson(), exemplosSource = `// Gerado por scripts/generate-motion.mjs. Não editar. Padrões reais dos itens que as páginas "Como usar" mostram.
-export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).objetos.filter((o) => o.tema === "castor" || ["3d-tecnologia-pente-de-memoria", "2d-geral-barras-verticais"].includes(o.id)).map(({ id, texto, valor, giro, cores, imagens }) => [id, { texto, valor, giro, cores, imagens }])), null, 2)};
+export const padroes = ${JSON.stringify(Object.fromEntries(JSON.parse(PADROES).objetos.filter((o) => o.tema === "castor" || ["3d-tecnologia-pente-de-memoria", "2d-geral-barras-verticais"].includes(o.id)).map(({ id, texto, valor, giro, cores, imagens, pessoas }) => [id, { texto, valor, giro, cores, imagens, pessoas }])), null, 2)};
 `;
 const itensSource = lf(await readFile(join(root, "packages/motion/src/objetos-itens.js"), "utf8"));
 

@@ -20,7 +20,7 @@ export const objetos = Object.freeze(
 );
 
 const BASE = {
-  "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js", "objetos/principais-3d.js"],
+  "3d": ["vendor/three.min.js", "objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-3d.js", "objetos/motor-3d.js", "objetos/gente-3d.js", "objetos/modelos-3d.js", "objetos/modelos-tema-3d.js", "objetos/principais-3d.js"],
   "2d": ["objetos/paleta.js", "objetos/elenco.js", "objetos/mapas.js", "objetos/traco-2d.js", "objetos/motor-2d.js", "objetos/modelos-2d.js"],
 };
 const DO_CASTOR = { "3d": ["objetos/castor-poses.js", "objetos/castor-gestos.js", "objetos/castor.js"], "2d": ["objetos/castor-poses.js", "objetos/castor-gestos.js"] };
@@ -29,21 +29,23 @@ export const arquivosDeObjeto = Object.freeze(Object.fromEntries(["3d", "2d"].ma
 /** Só os arquivos que um item usa. */
 export const arquivosDoObjeto = (o) => [...BASE[o.dimensao], ...(o.tema === "castor" || o.id === "3d-geral-mascote" ? DO_CASTOR[o.dimensao] : []), `objetos/${o.dimensao}-${o.tema}.js`];
 
-const TRACOS_3D = ["inteiro", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela"];
+const TRACOS_3D = ["castor", "linha", "nanquim", "esboco", "gravura", "hachura", "relevo", "pontos", "aquarela"];
 /** O castor é um personagem pronto: aparece no tema castor e no item Mascote. */
 const ehCastor = (o) => o.tema === "castor" || o.id === "3d-geral-mascote";
 /** Traços que o item aceita; o primeiro é o padrão dele. */
 export const tracosDoObjeto = (o) => {
-  if (ehCastor(o)) return o.dimensao === "3d" ? TRACOS_3D : ["inteiro", "linha", "gravura", "aquarela"];
-  return o.dimensao === "3d" ? ["estudio", "contorno", ...TRACOS_3D] : ["estudio", "contorno", "inteiro"];
+  if (ehCastor(o)) return o.dimensao === "3d" ? TRACOS_3D : ["castor", "linha", "gravura", "aquarela"];
+  return o.dimensao === "3d" ? ["estudio", "contorno", ...TRACOS_3D] : ["estudio", "contorno", "castor"];
 };
+/** Nome atual de um traço. "inteiro" é o nome antigo de "castor" e continua valendo. */
+export const tracoAtual = (nome) => (nome === "inteiro" ? "castor" : nome);
 
 /** Opções aceitas por criar(id, opcoes). `em` diz em qual dimensão a opção vale. */
 export const opcoesDeObjeto = Object.freeze([
   { id: "texto", tipo: "texto", em: ["3d", "2d"], para: "Troca o texto do objeto. Listas usam o mesmo separador do valor padrão (/, ; ou :)." },
   { id: "valor", tipo: "número", em: ["3d", "2d"], para: "Troca o número: porcentagem, preço, quantidade." },
   { id: "tema", tipo: "papel | noite | violeta", em: ["3d", "2d"], para: "Fundo e contorno. noite tem contorno claro, para fundo escuro." },
-  { id: "traco", tipo: "estudio | contorno | inteiro | linha | gravura | aquarela…", em: ["3d", "2d"], para: "Jeito de desenhar. estudio, o padrão, tem material, luz e sombra; contorno é a cor chapada com fio em volta (antes se chamava liso, que continua valendo); inteiro vai da gravura exata à aquarela solta. A lista de cada item vem em tracos." },
+  { id: "traco", tipo: "estudio | contorno | castor | linha | gravura | aquarela…", em: ["3d", "2d"], para: "Jeito de desenhar. estudio, o padrão, tem material, luz e sombra; contorno é a cor chapada com fio em volta (antes se chamava liso, que continua valendo); castor vai da gravura exata à aquarela solta. A lista de cada item vem em tracos." },
   { id: "cores", tipo: "objeto { papel: cor }", em: ["3d", "2d"], para: "Troca cores da paleta por papel: principal, destaque, apoio, ouro, azul, perigo, corpo, metal…" },
   { id: "fundo", tipo: "verdadeiro | falso", em: ["3d", "2d"], para: "falso deixa o fundo transparente, para sobrepor a um vídeo." },
   { id: "velocidade", tipo: "número", em: ["3d", "2d"], para: "1 é o ritmo normal; 0.5 leva o dobro do tempo." },
@@ -53,6 +55,9 @@ export const opcoesDeObjeto = Object.freeze([
   { id: "proporcao", tipo: "número", em: ["2d"], para: "Largura dividida pela altura: 16/9, 1, 9/16. O padrão é 4/3." },
   { id: "imagemA", tipo: "endereço", em: ["3d", "2d"], para: "Imagem da primeira cena, nas transições." },
   { id: "imagemB", tipo: "endereço", em: ["3d", "2d"], para: "Imagem da segunda cena, nas transições." },
+  { id: "quem", tipo: "pessoa do elenco", em: ["3d"], para: "Em objeto com pessoa, escolhe quem aparece: luiz, bia, amina… Com várias pessoas, vale para a principal." },
+  { id: "expressao", tipo: "expressão do elenco", em: ["3d"], para: "Em objeto com pessoa, fixa o rosto: neutro, alegria, orgulho, alivio, duvida, surpresa, medo, raiva ou tristeza. Vale no traço estudio." },
+  { id: "traje", tipo: "roupa do elenco", em: ["3d"], para: "Em objeto com pessoa, troca a roupa: camiseta, blazer, jaleco… Vale no traço estudio." },
 ]);
 
 /** Peça HyperFrames que carrega qualquer objeto da dimensão. */
@@ -92,6 +97,7 @@ export function parametrosDoObjeto(id, opcoes = {}, padroes = {}) {
   if (tresD) { poe("giro", padroes.giro ?? -22, "graus"); poe("inclinacao", ehCastor(o) ? 6 : 22, "altura da câmera, em graus"); poe("aproximar", 1, "1.5 chega mais perto"); }
   poe("proporcao", 1.333, "largura ÷ altura: 1.778 é 16:9, 0.5625 é 9:16");
   poe("imagemA", padroes.imagens ? "" : undefined, "imagem da primeira cena"); poe("imagemB", padroes.imagens ? "" : undefined, "imagem da segunda cena");
+  poe("quem", padroes.pessoas ? "" : undefined, "pessoa do elenco: luiz, bia, amina…"); poe("expressao", padroes.pessoas ? "" : undefined, "neutro, alegria, duvida…"); poe("traje", padroes.pessoas ? "" : undefined, "camiseta, blazer, jaleco…");
   linhas.push(["repetir", true, "false toca uma vez e para no fim"], ["rotulo", o.nome, "lido em voz alta por leitores de tela"]);
   return linhas;
 }
@@ -136,7 +142,7 @@ ${["inteiro-motion.tokens.js", "inteiro-motion.js", "inteiro-pecas.js", ...arqui
 <div id="${nome}" data-composition-id="${nome}" data-composition-src="compositions/${nome}.html"
   data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"
   data-variable-values='${valores}'></div>`;
-  const curto = nome.split("-").slice(1).join("-") || nome, naCena = Object.entries({ tema: opcoes?.tema, traco: opcoes?.traco, texto: opcoes?.texto, valor: opcoes?.valor, cores: opcoes?.cores, giro: opcoes?.giro, inclinacao: opcoes?.inclinacao, aproximar: opcoes?.aproximar, imagemA: opcoes?.imagemA, imagemB: opcoes?.imagemB }).filter(([, v]) => v !== undefined && v !== "" && v !== null).map(([k, v]) => `, ${k}: ${seguro(v)}`).join("");
+  const curto = nome.split("-").slice(1).join("-") || nome, naCena = Object.entries({ tema: opcoes?.tema, traco: opcoes?.traco, texto: opcoes?.texto, valor: opcoes?.valor, cores: opcoes?.cores, giro: opcoes?.giro, inclinacao: opcoes?.inclinacao, aproximar: opcoes?.aproximar, imagemA: opcoes?.imagemA, imagemB: opcoes?.imagemB, quem: opcoes?.quem, expressao: opcoes?.expressao, traje: opcoes?.traje }).filter(([, v]) => v !== undefined && v !== "" && v !== null).map(([k, v]) => `, ${k}: ${seguro(v)}`).join("");
   const cena = `// No roteiro de uma cena contínua (InteiroCena). ${tresD ? "Vale nos palcos 2D e 3D." : "Vale no palco 2D; no 3D, acrescente fixo: true."}
 cena.objeto("${curto}", { x: cena.largura / 2, y: cena.altura * 0.46, w: 640, h: 640, objeto: "${id}", nome: ${seguro(o.nome)}, parado: true${naCena} });
 cena.mostrar("${curto}", 0.3);
