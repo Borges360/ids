@@ -12,6 +12,8 @@ await build({
   },
   outdir: "packages/react/dist",
   bundle: true,
+  // Descarta as partes que só existem no HTML pronto (src/markup.ts).
+  minifySyntax: true,
   format: "esm",
   platform: "browser",
   external: ["react", "react-dom"],

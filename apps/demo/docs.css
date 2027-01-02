@@ -345,7 +345,7 @@ th { font-size: var(--in-type-caption-size); color: var(--in-color-text-secondar
   overflow-x: auto;
   border: 1px solid var(--in-color-border-subtle);
   border-radius: var(--in-radius-md);
-  background: var(--in-color-surface-canvas);
+  background: var(--in-color-background-canvas);
 }
 .ex-table { min-inline-size: 28rem; border-radius: var(--in-radius-none); }
 .ex-table tbody td { min-block-size: var(--in-density-table-row); }

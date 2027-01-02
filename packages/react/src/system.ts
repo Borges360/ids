@@ -15,6 +15,7 @@ import {
   type NavItem,
 } from "./components.ts";
 import { Failure } from "./identity.ts";
+import { HTML } from "./markup.ts";
 import { ShellContext, nextTab, useMeasure } from "./shared.ts";
 
 /* ---- Casca com barra lateral ---- */
@@ -170,6 +171,7 @@ export function SystemShell({
           variant: "ghost",
           className: "in-system__close",
           "aria-label": text.close,
+          ...(HTML && { "data-in-menu-close": "" }),
           onClick: () => setOpen(false),
         },
         line("M6 6l12 12M18 6L6 18"),
@@ -202,6 +204,8 @@ export function SystemShell({
               ? { href: primaryAction.href }
               : { type: "button" as const }),
             onClick: primaryAction.onClick,
+            ...(HTML &&
+              !primaryAction.href && { "data-in-action": "primary" }),
             className: "in-button in-button--primary in-system__action",
             title: narrow ? primaryAction.label : undefined,
           },
@@ -288,6 +292,7 @@ export function SystemShell({
             "aria-expanded": open,
             "aria-controls": `${id}-sidebar`,
             onClick: () => setOpen(true),
+            ...(HTML && { "data-in-menu-toggle": "" }),
           },
           line("M4 7h16M4 12h16M4 17h16"),
         ),
@@ -442,6 +447,8 @@ export function SectionNav({
     {
       ref: root,
       className: `in-section-nav in-section-nav--${level}`,
+      // No HTML pronto, o inteiro.js mede e cria o “Mais”.
+      ...(HTML && { "data-in-sections": level === 1 ? moreLabel : "" }),
       onKeyDown: (event: React.KeyboardEvent) => {
         if (event.key !== "Escape" || !open) return;
         event.preventDefault();
@@ -465,6 +472,7 @@ export function SectionNav({
             {
               role: "tablist",
               "aria-label": label,
+              ...(HTML && { "data-in-tabs": "" }),
               className: "in-section-nav__list",
             },
             shown.map((item) =>
@@ -477,6 +485,7 @@ export function SectionNav({
                   id: `${uid}-${item.id}`,
                   "aria-selected": item.id === current,
                   "aria-controls": controls,
+                  ...(HTML && { "data-in-detail": item.id }),
                   disabled: item.disabled,
                   tabIndex: item.id === current ? 0 : -1,
                   className: "in-section-nav__item",
@@ -548,6 +557,7 @@ export function SectionNav({
     ),
     // Fileira invisível com todos os nomes, só para medir. O texto vem do CSS.
     level === 1 &&
+      !HTML &&
       h(
         "div",
         { ref: ghost, "aria-hidden": true, className: "in-section-nav__ghost" },
@@ -685,12 +695,13 @@ export function MonthCalendar({
     return (date: Date) => formatter.format(date);
   };
   const first = utc(`${month}-01`);
-  const move = (by: number) =>
-    onMonthChange(
-      iso(
-        new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + by, 1)),
-      ).slice(0, 7),
-    );
+  const near = (by: number) =>
+    iso(
+      new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + by, 1)),
+    ).slice(0, 7);
+  const move = (by: number) => onMonthChange(near(by));
+  const go = (to: string) =>
+    HTML && { "data-in-action": "month", "data-in-detail": to };
   const start = shift(first, -((first.getUTCDay() - weekStartsOn + 7) % 7));
   const weeks: Date[][] = [];
   for (let day = start; iso(day).slice(0, 7) <= month; day = shift(day, 7))
@@ -708,7 +719,7 @@ export function MonthCalendar({
   const short = format({ weekday: "short" });
   const full = format({ weekday: "long" });
 
-  const entry = (item: CalendarItem) => {
+  const entry = (item: CalendarItem, extra?: boolean) => {
     const content = [
       h(
         "span",
@@ -731,13 +742,21 @@ export function MonthCalendar({
     const className = "in-calendar__item";
     return h(
       "li",
-      { key: item.id },
+      { key: item.id, ...(HTML && extra && { hidden: true, "data-in-extra": "" }) },
       item.href
         ? h("a", { href: item.href, className }, content)
         : onOpen
           ? h(
               "button",
-              { type: "button", className, onClick: () => onOpen(item) },
+              {
+                type: "button",
+                className,
+                onClick: () => onOpen(item),
+                ...(HTML && {
+                  "data-in-action": "open",
+                  "data-in-detail": item.id,
+                }),
+              },
               content,
             )
           : h("div", { className }, content),
@@ -747,7 +766,7 @@ export function MonthCalendar({
     const day = iso(date);
     const all = byDay.get(day) ?? [];
     const expanded = opened === day;
-    const visible = expanded ? all : all.slice(0, maxPerDay);
+    const visible = HTML || expanded ? all : all.slice(0, maxPerDay);
     return h(
       "td",
       {
@@ -760,7 +779,11 @@ export function MonthCalendar({
         { dateTime: day, className: "in-calendar__day" },
         date.getUTCDate(),
       ),
-      visible.length > 0 && h("ul", null, visible.map(entry)),
+      visible.length > 0 && h(
+          "ul",
+          null,
+          visible.map((item, index) => entry(item, index >= maxPerDay)),
+        ),
       all.length > maxPerDay &&
         h(
           "button",
@@ -769,8 +792,9 @@ export function MonthCalendar({
             className: "in-calendar__more",
             "aria-expanded": expanded,
             onClick: () => setOpened(expanded ? undefined : day),
+            ...(HTML && { "data-in-more": text.less }),
           },
-          expanded ? text.less : text.more(all.length - maxPerDay),
+          h("span", null, expanded ? text.less : text.more(all.length - maxPerDay)),
           h("span", { className: "in-sr-only" }, `, ${long(date)}`),
         ),
     );
@@ -783,6 +807,7 @@ export function MonthCalendar({
         className: "in-calendar__step",
         "aria-label": name,
         onClick: () => move(by),
+        ...go(near(by)),
       },
       line(d),
     );
@@ -793,6 +818,8 @@ export function MonthCalendar({
       "aria-labelledby": `${id}-title`,
       "aria-busy": status === "loading" || undefined,
       "data-in-view": list ? "list" : undefined,
+      // Sem `today`, o inteiro.js marca o dia do aparelho.
+      ...(HTML && !fixed && { "data-in-today": text.today }),
     },
     h(
       "div",
@@ -807,6 +834,7 @@ export function MonthCalendar({
             variant: "ghost",
             className: "in-calendar__view",
             onClick: () => setList(!list),
+            ...(HTML && { "data-in-view-toggle": text.grid }),
           },
           list ? text.grid : text.list,
         ),
@@ -817,6 +845,7 @@ export function MonthCalendar({
             variant: "secondary",
             onClick: () =>
               onMonthChange((fixed ?? localToday()).slice(0, 7)),
+            ...go(fixed?.slice(0, 7) ?? "today"),
           },
           text.today,
         ),
@@ -878,6 +907,7 @@ export function MonthCalendar({
                   {
                     key: day,
                     "aria-current": day === today ? "date" : undefined,
+                    ...(HTML && { "data-in-day": day }),
                   },
                   h(
                     "h3",
@@ -886,7 +916,7 @@ export function MonthCalendar({
                     day === today &&
                       h("span", { className: "in-badge" }, text.today),
                   ),
-                  h("ul", null, byDay.get(day)!.map(entry)),
+                  h("ul", null, byDay.get(day)!.map((item) => entry(item))),
                 ),
               ),
             ),
