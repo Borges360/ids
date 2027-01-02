@@ -22,6 +22,9 @@
 - O formulário avisa quando há alterações não salvas.
 - O gráfico de linhas separa o que já aconteceu do que é previsão: linha cheia até hoje, tracejada depois.
 - O vermelho cheio passa a ser só do botão que confirma a exclusão.
+- A tela de entrar diz o que deu errado: dados que não conferem, falta de conexão, tentativas demais, sessão terminada ou erro com código para o suporte. Ela nunca diz se o e-mail tem conta.
+- A tela de entrar aceita “Manter conectado”, “Esqueci a senha”, entrada com outras contas, como Google e Microsoft, e pedido de acesso. O que não tiver destino não aparece.
+- Novas telas prontas: criar conta, esqueci a senha, criar nova senha e digitar o código de verificação.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -45,6 +48,10 @@
 - A altura da linha da tabela é a mesma em qualquer projeto.
 - Cartão com título fica com a mesma margem em cima e embaixo.
 - O painel mostra os indicadores em uma faixa própria, com o número maior; um deles pode ter destaque.
+- Login novo: a Costura separa o formulário de um pedaço do produto, e um fio sai do botão até ela. O fio fica laranja enquanto o acesso acontece. No celular, fica só o formulário.
+- O campo de senha tem “Mostrar” dentro dele, sem perder o texto nem o lugar do cursor.
+- Depois de uma falha ao entrar, o e-mail continua preenchido. A senha só é limpa quando os dados não conferem.
+- O código de verificação usa um campo só: dá para colar, com ou sem espaço, ou aceitar a sugestão do celular.
 - Em tela larga, botão empilhado com outros elementos não se estica mais. No celular, continua ocupando a linha.
 
 ### Mudanças técnicas
@@ -68,6 +75,9 @@
 - React: novos `FormSection`, `FormFooter` e `Kpi`. `DataTable` ganha `title`, `description`, `toolbar`, `selection`, `bulkActions`, `footer`, `status`, `failureCause`, `onRetry` e `labels`; `DataColumn`, `align`; `Button`, `flush`; `Progress`, `severity`; `LineChart`, `step`, `forecastFrom` e `nowLabel`. Tudo opcional.
 - `Form` usa `in-form-grid` no lugar de `in-stack`, e `Grid` dentro dele também. `DashboardTemplate` usa `in-kpis` no lugar de `in-grid` com `Card`. Quem seleciona essas classes em teste ou estilo próprio precisa ajustar.
 - As peças do INTEIRO declaram `box-sizing: border-box` com especificidade zero.
+- React: novos `PasswordField`, `CodeField`, `AccessFrame`, `SignupTemplate`, `ForgotPasswordTemplate`, `NewPasswordTemplate` e `VerifyCodeTemplate`. `TextField` ganha `trailing`. `LoginTemplate` ganha opções novas, todas opcionais, e `onSubmit` recebe também `remember`.
+- `LoginTemplate` usa `in-access` no lugar de `in-login` com `Card`, e o aviso de falha separa título e texto. A classe `in-login` continua na folha de estilos. Quem seleciona essas classes em teste ou estilo próprio precisa ajustar.
+- Telas de acesso no Storybook (Biblioteca/Acesso), com testes de navegador do fio, das falhas, do foco, do preenchimento automático e de 320 px com teclado aberto.
 - Página de prova no Storybook (Biblioteca/Garantias) e testes de navegador que medem alinhamento, espaçamento, contraste, área de toque e rolagem nos quatro temas e nas duas densidades.
 - Limite de tamanho de `components.css` passa de 8.000 para 9.000 bytes comprimidos.
 

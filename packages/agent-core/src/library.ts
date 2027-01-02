@@ -17,6 +17,8 @@ const groups: Record<string, string[]> = {
   actions: ["Button", "IconButton"],
   forms: [
     "TextField",
+    "PasswordField",
+    "CodeField",
     "Textarea",
     "Select",
     "MultiSelect",
@@ -82,6 +84,11 @@ const groups: Record<string, string[]> = {
     "PageTemplate",
     "AppShell",
     "LoginTemplate",
+    "SignupTemplate",
+    "ForgotPasswordTemplate",
+    "NewPasswordTemplate",
+    "VerifyCodeTemplate",
+    "AccessFrame",
     "DashboardTemplate",
     "MasterDetailTemplate",
     "SettingsTemplate",
@@ -226,7 +233,21 @@ const examples: Record<string, string> = {
     '<PageTemplate title="Projeto"><Card>Conteúdo</Card></PageTemplate>',
   AppShell:
     '<AppShell title="Inteiro" navigation={[{href:"/",label:"Início"}]}><h1>Projeto</h1></AppShell>',
-  LoginTemplate: "<LoginTemplate onSubmit={authenticate} />",
+  PasswordField:
+    '<PasswordField label="Senha" name="password" autoComplete="current-password" required />',
+  CodeField: '<CodeField label="Código" name="code" required />',
+  LoginTemplate:
+    '<LoginTemplate onSubmit={authenticate} brand="Usina" description="Use sua conta da Usina." failure={failure} remember forgotHref="/esqueci" />',
+  SignupTemplate:
+    '<SignupTemplate onSubmit={createAccount} brand="Usina" loginHref="/entrar" />',
+  ForgotPasswordTemplate:
+    '<ForgotPasswordTemplate onSubmit={sendLink} brand="Usina" loginHref="/entrar" />',
+  NewPasswordTemplate:
+    '<NewPasswordTemplate onSubmit={savePassword} brand="Usina" email={email} loginHref="/entrar" />',
+  VerifyCodeTemplate:
+    '<VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand="Usina" />',
+  AccessFrame:
+    '<AccessFrame brand="Usina" title="Aceitar convite" aside={<Card title="Projetos">12 em andamento</Card>}><Button>Aceitar</Button></AccessFrame>',
   DashboardTemplate:
     '<DashboardTemplate title="Operação" metrics={[{label:"Latência p95",value:"18 ms",mechanism:[{label:"Comparado com",value:"20,5 ms nas 24h anteriores"}]},{label:"Fila",value:"0"}]} data={[{label:"Hoje",value:12}]} />',
   MasterDetailTemplate:

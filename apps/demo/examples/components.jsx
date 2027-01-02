@@ -70,6 +70,12 @@ export const examples = {
       <I.IconButton label={t("Indisponível", "Unavailable")} disabled>×</I.IconButton>
     </div>
   ),
+  PasswordField: ({ t }) => (
+    <I.PasswordField label={t("Nova senha", "New password")} autoComplete="new-password"
+      labels={{ reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password"), met: t("atendido", "met"), unmet: t("falta", "missing") }}
+      requirements={[{ label: t("Pelo menos 12 caracteres", "At least 12 characters"), met: false }]} />
+  ),
+  CodeField: ({ t }) => <I.CodeField label={t("Código", "Code")} />,
   TextField: ({ t }) => (
     <div className="in-stack">
       <I.TextField label={t("Nome", "Name")} helpText={t("Como aparece no projeto.", "As shown in the project.")} />
@@ -305,7 +311,29 @@ export const examples = {
       { href: "#exemplo-10", label: t("Projetos", "Projects") },
     ]}><p>{t("Conteúdo da área de trabalho.", "Workspace content.")}</p></I.AppShell>
   ),
-  LoginTemplate: ({ t }) => <I.LoginTemplate title={t("Entrar", "Sign in")} onSubmit={async () => {}} />,
+  LoginTemplate: ({ t }) => (
+    <I.LoginTemplate title={t("Entrar", "Sign in")} brand="Inteiro" description={t("Use sua conta.", "Use your account.")} remember forgotHref="#exemplo-login" onSubmit={async () => {}}
+      labels={{ email: t("E-mail", "Email"), password: t("Senha", "Password"), remember: t("Manter conectado", "Keep me signed in"), forgot: t("Esqueci a senha", "Forgot password"), pending: t("Entrando…", "Signing in…"), passwordField: { reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password") } }} />
+  ),
+  SignupTemplate: ({ t }) => (
+    <I.SignupTemplate title={t("Criar conta", "Create account")} brand="Inteiro" onSubmit={async () => {}}
+      labels={{ email: t("E-mail", "Email"), password: t("Crie uma senha", "Create a password"), submit: t("Criar conta", "Create account"), pending: t("Criando…", "Creating…"), unmet: t("A senha ainda não atende aos requisitos.", "The password does not meet the requirements yet."), length: (n) => t(`Pelo menos ${n} caracteres`, `At least ${n} characters`), passwordField: { reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password"), met: t("atendido", "met"), unmet: t("falta", "missing") } }} />
+  ),
+  ForgotPasswordTemplate: ({ t }) => (
+    <I.ForgotPasswordTemplate title={t("Esqueci a senha", "Forgot password")} description={t("Enviaremos um link para criar outra.", "We will send a link to create a new one.")} brand="Inteiro" loginHref="#exemplo-login" onSubmit={async () => {}}
+      labels={{ email: t("E-mail", "Email"), submit: t("Enviar link", "Send link"), pending: t("Enviando…", "Sending…"), back: t("Voltar para entrar", "Back to sign in"), sentTitle: t("Confira seu e-mail", "Check your email"), sentText: (email) => t(`Se houver uma conta com ${email}, o link chega em alguns minutos.`, `If there is an account for ${email}, the link arrives in a few minutes.`), resend: t("Enviar de novo", "Send again"), resendIn: (time) => t(`Enviar de novo em ${time}`, `Send again in ${time}`), other: t("Usar outro e-mail", "Use another email") }} />
+  ),
+  NewPasswordTemplate: ({ t }) => (
+    <I.NewPasswordTemplate title={t("Criar nova senha", "Create new password")} description={t("As outras sessões serão encerradas.", "Other sessions will be signed out.")} brand="Inteiro" onSubmit={async () => {}}
+      labels={{ password: t("Nova senha", "New password"), submit: t("Salvar senha", "Save password"), pending: t("Salvando…", "Saving…"), unmet: t("A senha ainda não atende aos requisitos.", "The password does not meet the requirements yet."), length: (n) => t(`Pelo menos ${n} caracteres`, `At least ${n} characters`), doneTitle: t("Senha alterada", "Password changed"), doneText: t("Entre com a nova senha para continuar.", "Sign in with the new password to continue."), passwordField: { reveal: t("Mostrar", "Show"), hide: t("Ocultar", "Hide"), revealName: t("Mostrar senha", "Show password"), hideName: t("Ocultar senha", "Hide password"), met: t("atendido", "met"), unmet: t("falta", "missing") } }} />
+  ),
+  VerifyCodeTemplate: ({ t }) => (
+    <I.VerifyCodeTemplate title={t("Digite o código", "Enter the code")} description={t("Enviamos seis números para o seu e-mail.", "We sent six digits to your email.")} brand="Inteiro" onSubmit={async () => {}} onResend={async () => {}}
+      labels={{ code: t("Código", "Code"), submit: t("Confirmar", "Confirm"), pending: t("Confirmando…", "Confirming…"), resend: t("Enviar outro código", "Send another code"), resendIn: (time) => t(`Enviar outro código em ${time}`, `Send another code in ${time}`) }} />
+  ),
+  AccessFrame: ({ t }) => (
+    <I.AccessFrame brand="Inteiro" title={t("Aceitar convite", "Accept invitation")} description={t("Você foi convidado para o projeto Portal.", "You were invited to the Portal project.")}><I.Button>{t("Aceitar", "Accept")}</I.Button></I.AccessFrame>
+  ),
   DashboardTemplate: ({ t }) => (
     <I.DashboardTemplate title={t("Operação", "Operations")} mechanismLabel={t("Como foi calculado", "How it was calculated")} chartTitle={t("Evolução", "Trend")}
       chartLabels={{ series: t("Série", "Series"), value: t("Valor", "Value"), data: t("dados", "data"), table: t("Ver os números", "See the numbers") }}

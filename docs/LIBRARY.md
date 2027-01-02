@@ -63,6 +63,51 @@ import { TextField } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## PasswordField
+
+Categoria: forms.
+
+```tsx
+import { PasswordField } from "@inteiro/react";
+<PasswordField label="Senha" name="password" autoComplete="current-password" required />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| error | não | `string \| undefined` |
+| helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
+| autoComplete | sim | `"current-password" \| "new-password"` |
+| requirements | não | `PasswordRequirement[] \| undefined` |
+| labels | não | `Partial<{ reveal: string; hide: string; revealName: string; hideName: string; met: string; unmet: string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## CodeField
+
+Categoria: forms.
+
+```tsx
+import { CodeField } from "@inteiro/react";
+<CodeField label="Código" name="code" required />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| error | não | `string \| undefined` |
+| helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
+| length | não | `number \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -141,6 +186,7 @@ import { Search } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -211,6 +257,7 @@ import { DatePicker } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -230,6 +277,7 @@ import { TimePicker } from "@inteiro/react";
 | label | sim | `string` |
 | error | não | `string \| undefined` |
 | helpText | não | `string \| undefined` |
+| trailing | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -1518,14 +1566,173 @@ Categoria: templates.
 
 ```tsx
 import { LoginTemplate } from "@inteiro/react";
-<LoginTemplate onSubmit={authenticate} />
+<LoginTemplate onSubmit={authenticate} brand="Usina" description="Use sua conta da Usina." failure={failure} remember forgotHref="/esqueci" />
 ```
 
 | Prop | Obrigatória | Tipo |
 |---|---|---|
-| onSubmit | sim | `(credentials: { email: string; password: string; }) => Promise<void>` |
+| onSubmit | sim | `(data: { email: string; password: string; remember: boolean; }) => Promise<void>` |
 | title | não | `string \| undefined` |
+| defaultEmail | não | `string \| undefined` |
+| forgotHref | não | `string \| undefined` |
+| signupHref | não | `string \| undefined` |
+| remember | não | `boolean \| undefined` |
+| providers | não | `{ id: string; label: string; icon?: ReactNode; onSelect: () => void; }[] \| undefined` |
+| labels | não | `Partial<LoginLabels> \| undefined` |
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
 | error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## SignupTemplate
+
+Categoria: templates.
+
+```tsx
+import { SignupTemplate } from "@inteiro/react";
+<SignupTemplate onSubmit={createAccount} brand="Usina" loginHref="/entrar" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| minLength | não | `number \| undefined` |
+| checkLeak | não | `((password: string) => Promise<boolean>) \| undefined` |
+| onSubmit | sim | `(data: { email: string; password: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| loginHref | não | `string \| undefined` |
+| labels | não | `Partial<SignupLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## ForgotPasswordTemplate
+
+Categoria: templates.
+
+```tsx
+import { ForgotPasswordTemplate } from "@inteiro/react";
+<ForgotPasswordTemplate onSubmit={sendLink} brand="Usina" loginHref="/entrar" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| onSubmit | sim | `(data: { email: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| loginHref | não | `string \| undefined` |
+| sentTo | não | `string \| undefined` |
+| resendAfter | não | `number \| undefined` |
+| labels | não | `Partial<ForgotPasswordLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## NewPasswordTemplate
+
+Categoria: templates.
+
+```tsx
+import { NewPasswordTemplate } from "@inteiro/react";
+<NewPasswordTemplate onSubmit={savePassword} brand="Usina" email={email} loginHref="/entrar" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| minLength | não | `number \| undefined` |
+| checkLeak | não | `((password: string) => Promise<boolean>) \| undefined` |
+| onSubmit | sim | `(data: { password: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| email | não | `string \| undefined` |
+| loginHref | não | `string \| undefined` |
+| done | não | `boolean \| undefined` |
+| labels | não | `Partial<NewPasswordLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## VerifyCodeTemplate
+
+Categoria: templates.
+
+```tsx
+import { VerifyCodeTemplate } from "@inteiro/react";
+<VerifyCodeTemplate onSubmit={confirmCode} onResend={sendCode} brand="Usina" />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| error | não | `string \| undefined` |
+| failure | não | `LoginFailure \| undefined` |
+| retryAt | não | `Date \| undefined` |
+| supportCode | não | `string \| undefined` |
+| onSubmit | sim | `(data: { code: string; }) => Promise<void>` |
+| title | não | `string \| undefined` |
+| length | não | `number \| undefined` |
+| onResend | não | `(() => Promise<void>) \| undefined` |
+| resendAfter | não | `number \| undefined` |
+| labels | não | `Partial<VerifyCodeLabels> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## AccessFrame
+
+Categoria: templates.
+
+```tsx
+import { AccessFrame } from "@inteiro/react";
+<AccessFrame brand="Usina" title="Aceitar convite" aside={<Card title="Projetos">12 em andamento</Card>}><Button>Aceitar</Button></AccessFrame>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | não | `ReactNode` |
+| description | não | `ReactNode` |
+| aside | não | `ReactNode` |
+| footer | não | `ReactNode` |
+| title | sim | `string` |
+| step | não | `string \| boolean \| undefined` |
+| pending | não | `boolean \| undefined` |
+| children | não | `ReactNode` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 

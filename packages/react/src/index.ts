@@ -5,3 +5,4 @@ export type { InteiroContextValue } from "./InteiroProvider.ts";
 export * from "./components.ts";
 export * from "./identity.ts";
 export * from "./templates.ts";
+export * from "./access.ts";
