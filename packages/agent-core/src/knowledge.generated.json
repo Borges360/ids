@@ -63,6 +63,182 @@
       {
         "rank": 1,
         "schemaVersion": "1.0",
+        "slug": "campo-senha-revelar",
+        "titulo": "Campo de senha com mostrar/ocultar",
+        "tipo": "variante",
+        "categoria": "forms",
+        "status": "planejada",
+        "sinonimos": [
+          "password field",
+          "senha",
+          "revelar senha",
+          "toggle password"
+        ],
+        "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2027-01-01",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/entrar/",
+              "/cadastro/",
+              "/redefinir-senha/",
+              "/admin/"
+            ],
+            "usos": 5,
+            "importancia": 4,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/components/PasswordField.tsx"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/entrar"
+            ],
+            "usos": 2,
+            "importancia": 4,
+            "relevancia": 5,
+            "provisorio": "public/entrar.html + public/js/entrar.js (.password, [data-toggle])"
+          },
+          {
+            "projeto": "lume",
+            "rotas": [
+              "/"
+            ],
+            "usos": 11,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "nenhuma: ui/app.js usa campo de senha sem a ação de mostrar"
+          },
+          {
+            "projeto": "reelpost",
+            "rotas": [
+              "/login"
+            ],
+            "usos": 1,
+            "importancia": 2,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "nenhuma: templates/login.html usa campo de senha sem a ação de mostrar"
+          },
+          {
+            "projeto": "interview",
+            "rotas": [
+              "/login"
+            ],
+            "usos": 1,
+            "importancia": 2,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "nenhuma: src/app/login/login-form.tsx usa campo de senha sem a ação de mostrar"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 5,
+          "importancia": 4,
+          "relevancia": 5,
+          "usos": 20,
+          "prioridade": 100
+        },
+        "especificacao": "# Campo de senha com mostrar/ocultar\n\n> Demanda `campo-senha-revelar` · tipo: variante · status: aberta\n\n## Propósito\nVariante do TextField para senha com botão Mostrar/Ocultar acessível.\n\n## Anatomia\nRótulo; linha com input e botão secundário \"Mostrar\"/\"Ocultar\"; mensagem de ajuda/erro.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| label | string | sim | — | Nome do campo. |\n| helpText / error | string | não | — | Ajuda e erro. |\n| revealLabel / hideLabel | string | não | Mostrar/Ocultar | Textos do botão. |\n| autoComplete | \"current-password\" | \"new-password\" | sim | — | Preenchimento. |\n\n## Variantes\ncurrent-password e new-password (com regra de força no helpText).\n\n## Estados\noculta, visível (aria-pressed=true), focus-visible, disabled, error.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| linha | gap | space.200 |\n| input | dimensões | input.height.md |\n| botão | estilo | Button secondary |\n\n## Acessibilidade\nBotão com aria-controls para o input, aria-pressed e nome \"Mostrar senha\"/\"Ocultar senha\"; o tipo do input alterna entre password e text; não move o foco ao alternar.\n\n## Responsividade, RTL, tema e densidade\nEm 320px o botão mantém 44px e o input encolhe (min-inline-size 0).\n\n## Microcopy\n\"Mostrar\", \"Ocultar\"; nome acessível \"Mostrar senha\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /entrar/, /cadastro/, /redefinir-senha/, /admin/ | 5 | `web/components/PasswordField.tsx` (comentário `inteiro-demand: campo-senha-revelar`) |\n| saude-financeira | /entrar | 2 | `public/entrar.html + public/js/entrar.js (.password, [data-toggle])` (comentário `inteiro-demand: campo-senha-revelar`) |\n| lume | / | 11 | nenhuma: ui/app.js usa campo de senha sem a ação de mostrar |\n| reelpost | /login | 1 | nenhuma: templates/login.html usa campo de senha sem a ação de mostrar |\n| interview | /login | 1 | nenhuma: src/app/login/login-form.tsx usa campo de senha sem a ação de mostrar |\n\n### saude-financeira\nEntrar e Criar conta: botão Mostrar/Ocultar (`aria-controls` no campo) ao lado do `in-input`.\n\n### lume, reelpost e interview\nNão refizeram a peça: as telas não oferecem mostrar a senha. Entram aqui porque a receita `in-password` já existe no CSS e não chegou a eles.\n\n### Posição do botão\nNo revisor e no saude-financeira o botão fica fora do campo e o deixa mais curto que os demais. Proposta: botão dentro do campo, para a largura continuar igual à dos outros.\n\n## Alternativas avaliadas\nTextField type=password não tem a ação; IconButton ao lado exige montar a composição em cada tela.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 2,
+        "schemaVersion": "1.0",
+        "slug": "seletor-de-arquivo",
+        "titulo": "Seletor de arquivo",
+        "tipo": "componente",
+        "categoria": "forms",
+        "status": "planejada",
+        "sinonimos": [
+          "file input",
+          "upload",
+          "anexo",
+          "escolher arquivo",
+          "dropzone"
+        ],
+        "resumo": "Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.",
+        "criadaEm": "2026-11-29",
+        "atualizadaEm": "2027-01-01",
+        "ocorrencias": [
+          {
+            "projeto": "revisor",
+            "rotas": [
+              "/projetos/novo/",
+              "/projetos/detalhe/",
+              "/conta/atendimento/"
+            ],
+            "usos": 3,
+            "importancia": 4,
+            "relevancia": 5,
+            "registradaEm": "2026-11-29",
+            "provisorio": "web/components/FilePicker.tsx + web/app/file-picker.css"
+          },
+          {
+            "projeto": "saude-financeira",
+            "registradaEm": "2026-11-29",
+            "rotas": [
+              "/#/importar",
+              "/#/assistente"
+            ],
+            "usos": 2,
+            "importancia": 4,
+            "relevancia": 5,
+            "provisorio": "public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)"
+          },
+          {
+            "projeto": "reelpost",
+            "rotas": [
+              "/painel/publicacoes/nova",
+              "/painel/publicacoes"
+            ],
+            "usos": 3,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "templates/publicacao-nova.html e publicacao.html; painel.css estiliza ::file-selector-button"
+          },
+          {
+            "projeto": "interview",
+            "rotas": [
+              "/interviews/documents"
+            ],
+            "usos": 2,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "src/app/interviews/documents/documents-form.tsx; src/components/study/study-page-editor.tsx"
+          },
+          {
+            "projeto": "trader",
+            "rotas": [
+              "/ (Dados)"
+            ],
+            "usos": 7,
+            "importancia": 4,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "frontend/src: CoverageFileRepair, DataImports, DataLibrary, ReferenceDataWorkspace, SourceFileImport e TaskMeasurement"
+          }
+        ],
+        "release": null,
+        "score": {
+          "projetos": 5,
+          "importancia": 4,
+          "relevancia": 5,
+          "usos": 17,
+          "prioridade": 100
+        },
+        "especificacao": "# Seletor de arquivo\n\n> Demanda `seletor-de-arquivo` · tipo: componente · status: aberta\n\n## Propósito\nCampo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.\n\n## Anatomia\nRótulo do campo (`in-field__label`); input `type=file` nativo, visualmente sobreposto ao botão; botão secundário \"Escolher arquivo(s)\"; texto com o(s) nome(s) selecionado(s) ou \"Nenhum arquivo selecionado\"; mensagem de ajuda/erro.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| label | string | sim | — | Nome do campo. |\n| accept | string | não | — | Tipos aceitos. |\n| multiple | boolean | não | false | Vários arquivos. |\n| helpText / error | string | não | — | Ajuda e erro (in-field__message). |\n| onChange | (files: File[]) => void | sim | — | Seleção. |\n\n## Variantes\nSimples e múltiplo. Arrastar e soltar fica fora desta demanda.\n\n## Estados\nrest, hover, focus-visible (anel no botão), disabled, error (mensagem textual + aria-invalid), com seleção.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| botão | estilo | componente Button secondary |\n| texto da seleção | color | color.text.secondary |\n| anel de foco | outline | border.focus + color.focus.ring |\n| espaço | gap | space.200 |\n\n## Acessibilidade\nO input nativo recebe foco e nome pelo rótulo (aria-labelledby); botão e texto de seleção são aria-hidden para não duplicar; mudança de seleção anunciada pelo próprio input; alvo ≥ 44px.\n\n## Responsividade, RTL, tema e densidade\nEm 320px botão e nome quebram em duas linhas; nomes longos quebram sem empurrar a página.\n\n## Microcopy\n\"Escolher arquivo\", \"Escolher arquivos\", \"Nenhum arquivo selecionado\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /projetos/novo/, /projetos/detalhe/, /conta/atendimento/ | 3 | `web/components/FilePicker.tsx + web/app/file-picker.css` (comentário `inteiro-demand: seletor-de-arquivo`) |\n| saude-financeira | /#/importar, /#/assistente | 2 | `public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)` (comentário `inteiro-demand: seletor-de-arquivo`) |\n| reelpost | /painel/publicacoes/nova, /painel/publicacoes | 3 | templates/publicacao-nova.html e publicacao.html; painel.css estiliza ::file-selector-button |\n| interview | /interviews/documents | 2 | src/app/interviews/documents/documents-form.tsx; src/components/study/study-page-editor.tsx |\n| trader | / (Dados) | 7 | frontend/src: CoverageFileRepair, DataImports, DataLibrary, ReferenceDataWorkspace, SourceFileImport e TaskMeasurement |\n\n### saude-financeira\nVariante área de soltar (drag-and-drop) com botão primário, múltiplos arquivos e estado `is-over`; no assistente, botão ghost que abre o seletor e mostra os anexos como Badge com remoção.\n\n### reelpost, interview e trader\nUsam o controle nativo. O texto \"Nenhum arquivo escolhido\" é cortado em 390 px no reelpost. O trader envia arquivos grandes e precisa de progresso, pausa e retomada.\n\n## Alternativas avaliadas\nTextField com type=file mostra o controle nativo do navegador, fora da identidade e diferente entre navegadores.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 3,
+        "schemaVersion": "1.0",
         "slug": "app-shell-barra-lateral",
         "titulo": "AppShell com barra lateral de altura total e cabeçalho móvel contextual",
         "tipo": "variante",
@@ -77,7 +253,7 @@
         ],
         "resumo": "Variante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.",
         "criadaEm": "2026-11-29",
-        "atualizadaEm": "2026-12-23",
+        "atualizadaEm": "2027-01-01",
         "ocorrencias": [
           {
             "projeto": "revisor",
@@ -135,20 +311,42 @@
             "relevancia": 4,
             "registradaEm": "2026-11-29",
             "provisorio": "ui/index.html (#app-sidebar, header.topbar.in-app-header, #main com role=main alternado pelo JS) + ui/app.css (.sidebar, .app-shell, --lume-sidebar-inline-size, gaveta < 760px)"
+          },
+          {
+            "projeto": "reelpost",
+            "rotas": [
+              "/painel"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2027-01-01",
+            "provisorio": "templates/base.html (.in-app-shell.casca, .in-app-sidebar.lateral)"
+          },
+          {
+            "projeto": "trader",
+            "rotas": [
+              "/"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2027-01-01",
+            "provisorio": "frontend/src/App.tsx (.app-shell, .sidebar, .sidebar-bottom)"
           }
         ],
         "release": null,
         "score": {
-          "projetos": 3,
+          "projetos": 5,
           "importancia": 4,
           "relevancia": 4,
-          "usos": 3,
-          "prioridade": 48
+          "usos": 5,
+          "prioridade": 80
         },
-        "especificacao": "# AppShell com barra lateral de altura total e cabeçalho móvel contextual\n\n> Demanda `app-shell-barra-lateral` · tipo: variante · status: aberta\n\n## Propósito\nVariante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.\n\n## Anatomia\nBarra lateral fixa (sticky, 100dvh): marca; bloco de contexto do espaço de trabalho; navegação com rótulos de grupo e itens com ícone; rodapé com avatar, nome, papel e Sair. Área de trabalho: barra superior com área e título da página e ações (tema, perfil); `main`. No celular (≤ 760px): cabeçalho de uma faixa com marca, botão de menu, área/título e ações; o menu abre a navegação em painel.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| brand | ReactNode | sim | — | Marca com link para o início. |\n| context | { label: string; title: string; detail?: string } | não | — | Bloco de contexto do espaço. |\n| groups | { label: string; items: NavItem & { icon?: ReactNode }[] }[] | sim | — | Navegação agrupada. |\n| account | ReactNode | não | — | Rodapé da barra (avatar, nome, sair). |\n| pageContext | { area: string; title: string } | sim | — | Área e título exibidos na barra superior e no cabeçalho móvel. |\n| actions | ReactNode | não | — | Ações globais (tema, perfil). |\n\n## Variantes\n`sidebar` (esta) e a atual `header` do AppShell. Densidade focus para admin (já existente).\n\n## Estados\nMenu móvel fechado/aberto (aria-expanded); item atual (aria-current=page, violeta); hover nos itens; foco visível; navegação fecha o menu.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| barra lateral | background | color.background.surface |\n| barra lateral | border-inline-end | border.hairline + color.border.subtle |\n| item | min-block-size | touch.target.min |\n| item atual | background / color | color.identity.subtle / color.identity.primary |\n| item hover | background | color.background.raised |\n| espaços | padding / gap | space.100 … space.800 |\n| avatar | tamanho | avatar.size.md |\n\n## Acessibilidade\nUm `main`; skip link para ele; `nav` com nome; botão de menu com aria-controls/aria-expanded e nome que muda (Abrir/Fechar menu); Escape fecha e devolve o foco ao botão; alvos ≥ 44px; ordem de foco: marca, menu, contexto, navegação.\n\n## Responsividade, RTL, tema e densidade\nDesktop: barra 224–248px; tablet (≤ 1100px) estreita; ≤ 760px vira cabeçalho de uma faixa (≤ 64px) sem rolagem horizontal em 320px; propriedades lógicas para RTL; dark/light pelos semânticos.\n\n## Microcopy\n\"Abrir menu\" / \"Fechar menu\"; \"Pular para o conteúdo\"; rótulos de grupo curtos (\"Trabalho\", \"Minha conta\", \"Gestão\").\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/, /parceiros/, /admin/, /admin/atendimento/ | 1 | `web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)` (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta | 1 | `public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)` (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| lume | /#dashboard, /#campaigns, /#chat, /#insights, /#reports, /#explore, /#control, /#profile, /#admin | 1 | `ui/index.html` + `ui/app.css` (`.sidebar`, `.app-shell`, `--lume-sidebar-inline-size`, gaveta < 760px) (comentário `inteiro-demand: app-shell-barra-lateral`) |\n\n### saude-financeira\nPainel financeiro em HTML puro: barra lateral de altura total com marca e navegação com ícones; no topo da área principal, título da página, seletores de carteira e mês e a conta. No celular usa `details.in-mobile-nav` com Esc e fechamento ao navegar, implementados no projeto.\n\n### lume\nPainel de Google Ads em HTML puro (Spring Boot serve os estáticos). Pede duas variantes que o AppShell oficial não tem:\n1. **Trilho de ícones** entre 760 e 1180px: a barra lateral encolhe para 195px e depois 84px/64px, os rótulos somem visualmente e o nome acessível fica em `aria-label`/`title` do link; grupo, contexto e nota da barra são ocultados.\n2. **Gaveta de navegação abaixo de 760px**: a mesma barra vira painel deslizante `inline-start` (`min(18rem, 86vw)`, 100dvh) com scrim `color.overlay.scrim`, botão com `aria-expanded`/`aria-controls`, Escape fecha e devolve o foco, `prefers-reduced-motion` sem transição. A troca por `details.in-mobile-nav` mudaria a navegação já aprovada.\nCamadas por token: scrim em `z.overlay`, painel em `z.modal`; movimento `motion.normal` + `ease.enter`. A largura da barra é um token de componente local (`--lume-sidebar-inline-size`) — candidata a `layout.sidebar.*` no IDS.\n\n## Alternativas avaliadas\nAppShell oficial: cabeçalho no topo de largura total, sem bloco de contexto nem conta, menu móvel por `<details>` sem Escape nem retorno de foco e sem título contextual no celular. SideNav/Navigation: itens sem ícone e sem grupos.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+        "especificacao": "# AppShell com barra lateral de altura total e cabeçalho móvel contextual\n\n> Demanda `app-shell-barra-lateral` · tipo: variante · status: aberta\n\n## Propósito\nVariante do AppShell em que a barra lateral ocupa a altura toda (marca, contexto do espaço, navegação agrupada com ícones e conta) e o celular tem cabeçalho com título da página e menu que fecha com Escape.\n\n## Anatomia\nBarra lateral fixa (sticky, 100dvh): marca; bloco de contexto do espaço de trabalho; navegação com rótulos de grupo e itens com ícone; rodapé com avatar, nome, papel e Sair. Área de trabalho: barra superior com área e título da página e ações (tema, perfil); `main`. No celular (≤ 760px): cabeçalho de uma faixa com marca, botão de menu, área/título e ações; o menu abre a navegação em painel.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| brand | ReactNode | sim | — | Marca com link para o início. |\n| context | { label: string; title: string; detail?: string } | não | — | Bloco de contexto do espaço. |\n| groups | { label: string; items: NavItem & { icon?: ReactNode }[] }[] | sim | — | Navegação agrupada. |\n| account | ReactNode | não | — | Rodapé da barra (avatar, nome, sair). |\n| pageContext | { area: string; title: string } | sim | — | Área e título exibidos na barra superior e no cabeçalho móvel. |\n| actions | ReactNode | não | — | Ações globais (tema, perfil). |\n\n## Variantes\n`sidebar` (esta) e a atual `header` do AppShell. Densidade focus para admin (já existente).\n\n## Estados\nMenu móvel fechado/aberto (aria-expanded); item atual (aria-current=page, violeta); hover nos itens; foco visível; navegação fecha o menu.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| barra lateral | background | color.background.surface |\n| barra lateral | border-inline-end | border.hairline + color.border.subtle |\n| item | min-block-size | touch.target.min |\n| item atual | background / color | color.identity.subtle / color.identity.primary |\n| item hover | background | color.background.raised |\n| espaços | padding / gap | space.100 … space.800 |\n| avatar | tamanho | avatar.size.md |\n\n## Acessibilidade\nUm `main`; skip link para ele; `nav` com nome; botão de menu com aria-controls/aria-expanded e nome que muda (Abrir/Fechar menu); Escape fecha e devolve o foco ao botão; alvos ≥ 44px; ordem de foco: marca, menu, contexto, navegação.\n\n## Responsividade, RTL, tema e densidade\nDesktop: barra 224–248px; tablet (≤ 1100px) estreita; ≤ 760px vira cabeçalho de uma faixa (≤ 64px) sem rolagem horizontal em 320px; propriedades lógicas para RTL; dark/light pelos semânticos.\n\n## Microcopy\n\"Abrir menu\" / \"Fechar menu\"; \"Pular para o conteúdo\"; rótulos de grupo curtos (\"Trabalho\", \"Minha conta\", \"Gestão\").\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /projetos/detalhe/, /assistente/, /conta/, /parceiros/, /admin/, /admin/atendimento/ | 1 | `web/components/AppNavigation.tsx + web/app/shell.css (.app-shell, .app-sidebar, .app-topbar, .app-mobile-header, .app-nav-link)` (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| saude-financeira | /#/visao, /#/lancamentos, /#/importar, /#/categorias, /#/oportunidades, /#/investimentos, /#/carteiras, /#/assistente, /#/conta | 1 | `public/index.html + public/styles.css (.shell, .shell__side, .topbar, .nav-list, .mobile-menu)` (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| lume | /#dashboard, /#campaigns, /#chat, /#insights, /#reports, /#explore, /#control, /#profile, /#admin | 1 | `ui/index.html` + `ui/app.css` (`.sidebar`, `.app-shell`, `--lume-sidebar-inline-size`, gaveta < 760px) (comentário `inteiro-demand: app-shell-barra-lateral`) |\n| reelpost | /painel | 1 | templates/base.html (.in-app-shell.casca, .in-app-sidebar.lateral) |\n| trader | / | 1 | frontend/src/App.tsx (.app-shell, .sidebar, .sidebar-bottom) |\n\n### saude-financeira\nPainel financeiro em HTML puro: barra lateral de altura total com marca e navegação com ícones; no topo da área principal, título da página, seletores de carteira e mês e a conta. No celular usa `details.in-mobile-nav` com Esc e fechamento ao navegar, implementados no projeto.\n\n### lume\nPainel de Google Ads em HTML puro (Spring Boot serve os estáticos). Pede duas variantes que o AppShell oficial não tem:\n1. **Trilho de ícones** entre 760 e 1180px: a barra lateral encolhe para 195px e depois 84px/64px, os rótulos somem visualmente e o nome acessível fica em `aria-label`/`title` do link; grupo, contexto e nota da barra são ocultados.\n2. **Gaveta de navegação abaixo de 760px**: a mesma barra vira painel deslizante `inline-start` (`min(18rem, 86vw)`, 100dvh) com scrim `color.overlay.scrim`, botão com `aria-expanded`/`aria-controls`, Escape fecha e devolve o foco, `prefers-reduced-motion` sem transição. A troca por `details.in-mobile-nav` mudaria a navegação já aprovada.\nCamadas por token: scrim em `z.overlay`, painel em `z.modal`; movimento `motion.normal` + `ease.enter`. A largura da barra é um token de componente local (`--lume-sidebar-inline-size`) — candidata a `layout.sidebar.*` no IDS.\n\n### reelpost e trader\nLevantamento de 01/01/2027, em 390 e 1440 px. O reelpost parte de `in-app-shell` e acrescenta ação principal no topo da barra e grupos com título. O trader faz a barra inteira no projeto, com nove áreas e um aviso no rodapé.\n\n## Alternativas avaliadas\nAppShell oficial: cabeçalho no topo de largura total, sem bloco de contexto nem conta, menu móvel por `<details>` sem Escape nem retorno de foco e sem título contextual no celular. SideNav/Navigation: itens sem ícone e sem grupos.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
       },
       {
-        "rank": 2,
+        "rank": 4,
         "schemaVersion": "1.0",
         "slug": "lista-de-descricao",
         "titulo": "Lista de descrição (pares e métricas)",
@@ -166,7 +364,7 @@
         ],
         "resumo": "Lista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.",
         "criadaEm": "2026-11-29",
-        "atualizadaEm": "2026-12-23",
+        "atualizadaEm": "2027-01-01",
         "ocorrencias": [
           {
             "projeto": "revisor",
@@ -208,126 +406,32 @@
             "relevancia": 5,
             "registradaEm": "2026-11-29",
             "provisorio": "ui/app.css (.profile-grid dl, .ai-billing-panel dl, .ai-activity-grid, .admin-ai-keys)"
+          },
+          {
+            "projeto": "reelpost",
+            "rotas": [
+              "/painel",
+              "/painel/blocos",
+              "/painel/pesos",
+              "/painel/qualidade",
+              "/painel/experimentos"
+            ],
+            "usos": 7,
+            "importancia": 3,
+            "relevancia": 5,
+            "registradaEm": "2027-01-01",
+            "provisorio": "sete templates montam a faixa com .in-kpis e .in-kpi"
           }
         ],
         "release": null,
         "score": {
-          "projetos": 3,
+          "projetos": 4,
           "importancia": 3,
           "relevancia": 5,
-          "usos": 25,
-          "prioridade": 45
+          "usos": 32,
+          "prioridade": 60
         },
-        "especificacao": "# Lista de descrição (pares e métricas)\n\n> Demanda `lista-de-descricao` · tipo: componente · status: aberta\n\n## Propósito\nLista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.\n\n## Anatomia\n`dl` com grupos `div > dt + dd`. Variante pairs: linha com dt à esquerda e dd à direita, separador hairline; total destacado. Variante metrics: grade auto-fit, dt pequeno e dd em heading h3 com algarismos tabulares.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| items | { label: string; value: ReactNode; emphasis?: boolean }[] | sim | — | Pares. |\n| variant | \"pairs\" | \"metrics\" | não | \"pairs\" | Layout. |\n| label | string | não | — | Nome acessível do grupo. |\n\n## Variantes\npairs (resumos, cotação, extrato) e metrics (painéis).\n\n## Estados\nrest; vazio (valor \"—\" com texto alternativo); carregando (Skeleton no dd).\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| dt | color / size | color.text.secondary / type.body.sm.size |\n| dd metrics | size / weight | type.heading.h3.size / font.weight.semibold |\n| separador | border | border.hairline + color.border.subtle |\n| espaço | gap / padding | space.100 … space.400 |\n\n## Acessibilidade\nSemântica dl/dt/dd preservada; valores numéricos com font-variant-numeric tabular-nums; valor monetário com moeda por extenso no nome acessível quando abreviado.\n\n## Responsividade, RTL, tema e densidade\npairs quebra dt/dd em duas linhas em 320px; metrics vira 1–2 colunas; quebra de emergência só em identificadores.\n\n## Microcopy\nRótulos substantivos curtos (\"Total\", \"Disponível\", \"Em revisão\").\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /parceiros/, /admin/ | 14 | `web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)` (comentário `inteiro-demand: lista-de-descricao`) |\n| saude-financeira | /#/visao, /#/investimentos, /#/carteiras, /#/importar | 4 | `public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)` (comentário `inteiro-demand: lista-de-descricao`) |\n| lume | /#profile, /#admin | 7 | `ui/app.css` (`.profile-grid dl`, `.ai-billing-panel dl`, `.ai-activity-grid`, `.admin-ai-keys`) (comentário `inteiro-demand: lista-de-descricao`) |\n\n### saude-financeira\nGrade de indicadores (receitas, despesas, resultado, investido) no padrão stat-card, com valor em voz machine e nota de contexto; totais por carteira e resumo da planilha.\n\n### lume\nPerfil (conta, Google Ads, cobrança e uso de IA) e admin (chaves e atividade de IA): `dl` de pares em duas colunas que vira uma coluna abaixo de 760px; a variante de métricas mostra uso e limite com algarismos tabulares.\n\n## Alternativas avaliadas\nList é `ul` sem pares; DataTable é pesado para 2–6 pares; Card + Text perde a semântica dl.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
-      },
-      {
-        "rank": 3,
-        "schemaVersion": "1.0",
-        "slug": "campo-senha-revelar",
-        "titulo": "Campo de senha com mostrar/ocultar",
-        "tipo": "variante",
-        "categoria": "forms",
-        "status": "planejada",
-        "sinonimos": [
-          "password field",
-          "senha",
-          "revelar senha",
-          "toggle password"
-        ],
-        "resumo": "Variante do TextField para senha com botão Mostrar/Ocultar acessível.",
-        "criadaEm": "2026-11-29",
-        "atualizadaEm": "2026-12-23",
-        "ocorrencias": [
-          {
-            "projeto": "revisor",
-            "rotas": [
-              "/entrar/",
-              "/cadastro/",
-              "/redefinir-senha/",
-              "/admin/"
-            ],
-            "usos": 5,
-            "importancia": 4,
-            "relevancia": 5,
-            "registradaEm": "2026-11-29",
-            "provisorio": "web/components/PasswordField.tsx"
-          },
-          {
-            "projeto": "saude-financeira",
-            "registradaEm": "2026-11-29",
-            "rotas": [
-              "/entrar"
-            ],
-            "usos": 2,
-            "importancia": 4,
-            "relevancia": 5,
-            "provisorio": "public/entrar.html + public/js/entrar.js (.password, [data-toggle])"
-          }
-        ],
-        "release": null,
-        "score": {
-          "projetos": 2,
-          "importancia": 4,
-          "relevancia": 5,
-          "usos": 7,
-          "prioridade": 40
-        },
-        "especificacao": "# Campo de senha com mostrar/ocultar\n\n> Demanda `campo-senha-revelar` · tipo: variante · status: aberta\n\n## Propósito\nVariante do TextField para senha com botão Mostrar/Ocultar acessível.\n\n## Anatomia\nRótulo; linha com input e botão secundário \"Mostrar\"/\"Ocultar\"; mensagem de ajuda/erro.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| label | string | sim | — | Nome do campo. |\n| helpText / error | string | não | — | Ajuda e erro. |\n| revealLabel / hideLabel | string | não | Mostrar/Ocultar | Textos do botão. |\n| autoComplete | \"current-password\" | \"new-password\" | sim | — | Preenchimento. |\n\n## Variantes\ncurrent-password e new-password (com regra de força no helpText).\n\n## Estados\noculta, visível (aria-pressed=true), focus-visible, disabled, error.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| linha | gap | space.200 |\n| input | dimensões | input.height.md |\n| botão | estilo | Button secondary |\n\n## Acessibilidade\nBotão com aria-controls para o input, aria-pressed e nome \"Mostrar senha\"/\"Ocultar senha\"; o tipo do input alterna entre password e text; não move o foco ao alternar.\n\n## Responsividade, RTL, tema e densidade\nEm 320px o botão mantém 44px e o input encolhe (min-inline-size 0).\n\n## Microcopy\n\"Mostrar\", \"Ocultar\"; nome acessível \"Mostrar senha\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /entrar/, /cadastro/, /redefinir-senha/, /admin/ | 5 | `web/components/PasswordField.tsx` (comentário `inteiro-demand: campo-senha-revelar`) |\n| saude-financeira | /entrar | 2 | `public/entrar.html + public/js/entrar.js (.password, [data-toggle])` (comentário `inteiro-demand: campo-senha-revelar`) |\n\n### saude-financeira\nEntrar e Criar conta: botão Mostrar/Ocultar (`aria-controls` no campo) ao lado do `in-input`.\n\n## Alternativas avaliadas\nTextField type=password não tem a ação; IconButton ao lado exige montar a composição em cada tela.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
-      },
-      {
-        "rank": 4,
-        "schemaVersion": "1.0",
-        "slug": "seletor-de-arquivo",
-        "titulo": "Seletor de arquivo",
-        "tipo": "componente",
-        "categoria": "forms",
-        "status": "planejada",
-        "sinonimos": [
-          "file input",
-          "upload",
-          "anexo",
-          "escolher arquivo",
-          "dropzone"
-        ],
-        "resumo": "Campo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.",
-        "criadaEm": "2026-11-29",
-        "atualizadaEm": "2026-12-23",
-        "ocorrencias": [
-          {
-            "projeto": "revisor",
-            "rotas": [
-              "/projetos/novo/",
-              "/projetos/detalhe/",
-              "/conta/atendimento/"
-            ],
-            "usos": 3,
-            "importancia": 4,
-            "relevancia": 5,
-            "registradaEm": "2026-11-29",
-            "provisorio": "web/components/FilePicker.tsx + web/app/file-picker.css"
-          },
-          {
-            "projeto": "saude-financeira",
-            "registradaEm": "2026-11-29",
-            "rotas": [
-              "/#/importar",
-              "/#/assistente"
-            ],
-            "usos": 2,
-            "importancia": 4,
-            "relevancia": 5,
-            "provisorio": "public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)"
-          }
-        ],
-        "release": null,
-        "score": {
-          "projetos": 2,
-          "importancia": 4,
-          "relevancia": 5,
-          "usos": 5,
-          "prioridade": 40
-        },
-        "especificacao": "# Seletor de arquivo\n\n> Demanda `seletor-de-arquivo` · tipo: componente · status: aberta\n\n## Propósito\nCampo de arquivo com botão visível no padrão INTEIRO e o nome do arquivo escolhido, mantendo o input nativo acessível.\n\n## Anatomia\nRótulo do campo (`in-field__label`); input `type=file` nativo, visualmente sobreposto ao botão; botão secundário \"Escolher arquivo(s)\"; texto com o(s) nome(s) selecionado(s) ou \"Nenhum arquivo selecionado\"; mensagem de ajuda/erro.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| label | string | sim | — | Nome do campo. |\n| accept | string | não | — | Tipos aceitos. |\n| multiple | boolean | não | false | Vários arquivos. |\n| helpText / error | string | não | — | Ajuda e erro (in-field__message). |\n| onChange | (files: File[]) => void | sim | — | Seleção. |\n\n## Variantes\nSimples e múltiplo. Arrastar e soltar fica fora desta demanda.\n\n## Estados\nrest, hover, focus-visible (anel no botão), disabled, error (mensagem textual + aria-invalid), com seleção.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| botão | estilo | componente Button secondary |\n| texto da seleção | color | color.text.secondary |\n| anel de foco | outline | border.focus + color.focus.ring |\n| espaço | gap | space.200 |\n\n## Acessibilidade\nO input nativo recebe foco e nome pelo rótulo (aria-labelledby); botão e texto de seleção são aria-hidden para não duplicar; mudança de seleção anunciada pelo próprio input; alvo ≥ 44px.\n\n## Responsividade, RTL, tema e densidade\nEm 320px botão e nome quebram em duas linhas; nomes longos quebram sem empurrar a página.\n\n## Microcopy\n\"Escolher arquivo\", \"Escolher arquivos\", \"Nenhum arquivo selecionado\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /projetos/novo/, /projetos/detalhe/, /conta/atendimento/ | 3 | `web/components/FilePicker.tsx + web/app/file-picker.css` (comentário `inteiro-demand: seletor-de-arquivo`) |\n| saude-financeira | /#/importar, /#/assistente | 2 | `public/js/views/import.js + public/styles.css (.dropzone); public/js/views/chat.js (anexo)` (comentário `inteiro-demand: seletor-de-arquivo`) |\n\n### saude-financeira\nVariante área de soltar (drag-and-drop) com botão primário, múltiplos arquivos e estado `is-over`; no assistente, botão ghost que abre o seletor e mostra os anexos como Badge com remoção.\n\n## Alternativas avaliadas\nTextField com type=file mostra o controle nativo do navegador, fora da identidade e diferente entre navegadores.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+        "especificacao": "# Lista de descrição (pares e métricas)\n\n> Demanda `lista-de-descricao` · tipo: componente · status: aberta\n\n## Propósito\nLista semântica `dl` de pares rótulo/valor, em linhas (resumo, cotação) ou em grade de métricas com valor destacado.\n\n## Anatomia\n`dl` com grupos `div > dt + dd`. Variante pairs: linha com dt à esquerda e dd à direita, separador hairline; total destacado. Variante metrics: grade auto-fit, dt pequeno e dd em heading h3 com algarismos tabulares.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| items | { label: string; value: ReactNode; emphasis?: boolean }[] | sim | — | Pares. |\n| variant | \"pairs\" | \"metrics\" | não | \"pairs\" | Layout. |\n| label | string | não | — | Nome acessível do grupo. |\n\n## Variantes\npairs (resumos, cotação, extrato) e metrics (painéis).\n\n## Estados\nrest; vazio (valor \"—\" com texto alternativo); carregando (Skeleton no dd).\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| dt | color / size | color.text.secondary / type.body.sm.size |\n| dd metrics | size / weight | type.heading.h3.size / font.weight.semibold |\n| separador | border | border.hairline + color.border.subtle |\n| espaço | gap / padding | space.100 … space.400 |\n\n## Acessibilidade\nSemântica dl/dt/dd preservada; valores numéricos com font-variant-numeric tabular-nums; valor monetário com moeda por extenso no nome acessível quando abreviado.\n\n## Responsividade, RTL, tema e densidade\npairs quebra dt/dd em duas linhas em 320px; metrics vira 1–2 colunas; quebra de emergência só em identificadores.\n\n## Microcopy\nRótulos substantivos curtos (\"Total\", \"Disponível\", \"Em revisão\").\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| revisor | /, /projetos/, /projetos/novo/, /parceiros/, /admin/ | 14 | `web/app/ui-recipes.css (.revisor-summary--pairs, .revisor-summary--metrics), web/app/admin.css (.admin-data-list), web/app/wizard.css (.quote-values)` (comentário `inteiro-demand: lista-de-descricao`) |\n| saude-financeira | /#/visao, /#/investimentos, /#/carteiras, /#/importar | 4 | `public/js/views/overview.js kpi() + public/styles.css (.stat__label, .stat__value)` (comentário `inteiro-demand: lista-de-descricao`) |\n| lume | /#profile, /#admin | 7 | `ui/app.css` (`.profile-grid dl`, `.ai-billing-panel dl`, `.ai-activity-grid`, `.admin-ai-keys`) (comentário `inteiro-demand: lista-de-descricao`) |\n| reelpost | /painel, /painel/blocos, /painel/pesos, /painel/qualidade, /painel/experimentos | 7 | sete templates montam a faixa com .in-kpis e .in-kpi |\n\n### saude-financeira\nGrade de indicadores (receitas, despesas, resultado, investido) no padrão stat-card, com valor em voz machine e nota de contexto; totais por carteira e resumo da planilha.\n\n### lume\nPerfil (conta, Google Ads, cobrança e uso de IA) e admin (chaves e atividade de IA): `dl` de pares em duas colunas que vira uma coluna abaixo de 760px; a variante de métricas mostra uso e limite com algarismos tabulares.\n\n### reelpost\nUsa só a variante de métricas. A classe `in-kpi` já existe no CSS; falta o componente React, com rótulo, valor, variação com sentido (melhor ou pior) e nota.\n\n## Alternativas avaliadas\nList é `ul` sem pares; DataTable é pesado para 2–6 pares; Card + Text perde a semântica dl.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
       },
       {
         "rank": 5,
@@ -700,6 +804,47 @@
       {
         "rank": 11,
         "schemaVersion": "1.0",
+        "slug": "navegacao-em-dois-niveis",
+        "titulo": "Navegação em dois níveis dentro da página",
+        "tipo": "variante",
+        "categoria": "navigation",
+        "sinonimos": [
+          "subnavegação",
+          "abas aninhadas",
+          "tabs e segmented control",
+          "seções da página"
+        ],
+        "resumo": "Dois níveis de navegação com aparências diferentes: o primeiro troca de página, o segundo troca a vista dentro dela.",
+        "ocorrencias": [
+          {
+            "projeto": "trader",
+            "rotas": [
+              "/ (Dados)",
+              "/ (Experimentos)"
+            ],
+            "usos": 3,
+            "importancia": 4,
+            "relevancia": 4,
+            "registradaEm": "2027-01-01",
+            "provisorio": "frontend/src/App.tsx, DataWorkspace.tsx e DataCatalog.tsx (botões secundários com aria-pressed)"
+          }
+        ],
+        "status": "aberta",
+        "criadaEm": "2027-01-01",
+        "atualizadaEm": "2027-01-01",
+        "release": null,
+        "score": {
+          "projetos": 1,
+          "importancia": 4,
+          "relevancia": 4,
+          "usos": 3,
+          "prioridade": 16
+        },
+        "especificacao": "# Navegação em dois níveis dentro da página\n\n> Demanda `navegacao-em-dois-niveis` · tipo: variante · status: aberta\n\n## Propósito\nEm uma área com muitas seções, mostrar qual escolha manda em qual. `Tabs` tem um só estilo; duas fileiras dele, ou de botões, parecem ter o mesmo peso.\n\n## Anatomia\n1. Nível 1: abas com sublinhado, na largura da página, com \"Mais\" para o que não couber.\n2. Nível 2: seletor segmentado, menor e contido, logo abaixo do nível 1.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| items | { id: string; label: string; href?: string }[] | sim | — | Seções do nível. |\n| current | string | sim | — | Seção atual. |\n| level | 1 \\| 2 | não | 1 | Define a aparência. |\n| label | string | sim | — | Nome acessível da navegação. |\n| moreLabel | string | não | \"Mais\" | Texto do menu com o que não coube. |\n\n## Variantes\n`level=1` para trocar de página; `level=2` para trocar a vista. Não há terceiro nível.\n\n## Estados\nrest, hover, focus-visible, atual, disabled. O menu \"Mais\" fica marcado quando contém a seção atual.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| item atual, nível 1 | border-block-end-color | color.identity.primary |\n| item atual, nível 2 | background | color.identity.subtle |\n| contorno do nível 2 | border-color | color.border.subtle |\n| item | min-block-size | touch.target.min |\n\n## Acessibilidade\nCom `href`, `nav` com nome e `aria-current=\"page\"`. Sem `href`, `tablist` com setas, Home e End. O menu \"Mais\" abre com Enter e fecha com Escape, devolvendo o foco. Alvo ≥ 44px.\n\n## Responsividade, RTL, tema e densidade\nOs itens nunca encolhem mais que o texto. Em 320px, o nível 1 mostra o item atual e \"Mais\"; o nível 2 rola na horizontal. Propriedades lógicas; dark/light/contrast pelos semânticos.\n\n## Microcopy\nRótulos de uma a três palavras. \"Mais\" para o restante.\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| trader | / (Dados), / (Experimentos) | 3 | `frontend/src/App.tsx`, `DataWorkspace.tsx` e `DataCatalog.tsx` |\n\n## Alternativas avaliadas\n`Tabs` nos dois níveis: aparência igual. `SideNav`: disputa espaço com a barra lateral da casca.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 12,
+        "schemaVersion": "1.0",
         "slug": "barra-de-acoes-em-lote",
         "titulo": "Barra de ações em lote",
         "tipo": "componente",
@@ -737,6 +882,46 @@
           "prioridade": 12
         },
         "especificacao": "# Barra de ações em lote\n\n> Demanda `barra-de-acoes-em-lote` · tipo: componente · status: aberta\n\n## Propósito\nAgir sobre várias linhas de uma tabela de uma vez (categorizar, mover, marcar como realizado, excluir) sem perder a lista de vista. O `DataTable` do INTEIRO não tem seleção nem barra de ações; `Toast`/`Banner` não servem porque a barra é interativa e persiste enquanto há seleção.\n\n## Anatomia\n1. Resumo da seleção: \"N selecionado(s) · total\".\n2. Ações rápidas: Select (categorizar, mover) e Buttons (secundário, danger, ghost \"Limpar seleção\").\n3. Contêiner entre os filtros e a tabela, elevado, sem sobrepor linhas (WCAG 2.4.11).\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| count | number | sim | — | Quantidade selecionada; 0 esconde a barra. |\n| summary | ReactNode | não | — | Texto complementar (ex.: soma dos valores). |\n| actions | ReactNode | sim | — | Ações; no máximo uma danger. |\n| onClear | () => void | sim | — | Limpa a seleção. |\n| label | string | não | \"Ações para os selecionados\" | Nome da região. |\n\n## Variantes\nPadrão (acima da tabela). Uma variante aderente só pode existir se reservar espaço para não encobrir linhas e foco. Sem primary: ações em lote são secundárias; excluir usa danger com confirmação que nomeia a quantidade e o total.\n\n## Estados\noculta (0), visível, ação em andamento (loading no botão), erro (Toast danger), após excluir (Toast com Desfazer).\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| contêiner | background | `color.background.raised` |\n| contêiner | border | `border.hairline` + `color.border.strong` |\n| contêiner | radius | `radius.lg` |\n| contêiner | shadow | `elevation.2` |\n| contêiner | padding | `space.300` `space.400` |\n| contêiner | gap | `space.200` |\n\n## Acessibilidade\n`role=\"region\"` com nome; a contagem anunciada por `aria-live=\"polite\"`; ordem de foco depois da tabela; alvos ≥ 44px; \"Limpar seleção\" devolve o foco ao \"selecionar todos\".\n\n## Responsividade, RTL, tema e densidade\nQuebra em várias linhas em 320px; propriedades lógicas; dark/light/contrast; mesma altura de controles em calm e focus.\n\n## Microcopy\n\"N selecionado(s) · R$ X\", \"Categorizar como…\", \"Mover para a carteira…\", \"Marcar como realizado\", \"Excluir\", \"Limpar seleção\". Confirmação: \"Excluir N lançamentos? Total de R$ X. Eles saem dos totais e das comparações.\"\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| saude-financeira | /#/lancamentos | 1 | `public/js/views/transactions.js + public/styles.css (.bulkbar)` (comentário `inteiro-demand: barra-de-acoes-em-lote`) |\n\n## Alternativas avaliadas\nBarra de filtros (`filter-bar`) não tem estado de seleção; Drawer tira a lista de vista; Toast é efêmero.\n\n## Critérios de aceite\n- [ ] Componente React e classe CSS com tokens; integração opcional com seleção do `DataTable`.\n- [ ] Teclado, axe e revisão visual em 320/768/1440, temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
+      },
+      {
+        "rank": 13,
+        "schemaVersion": "1.0",
+        "slug": "calendario-de-mes",
+        "titulo": "Calendário de mês com itens",
+        "tipo": "componente",
+        "categoria": "data",
+        "sinonimos": [
+          "month calendar",
+          "agenda do mês",
+          "grade de mês",
+          "calendário editorial"
+        ],
+        "resumo": "Grade de mês com itens por dia, que vira lista por dia no celular.",
+        "ocorrencias": [
+          {
+            "projeto": "reelpost",
+            "rotas": [
+              "/painel/calendario"
+            ],
+            "usos": 1,
+            "importancia": 4,
+            "relevancia": 3,
+            "registradaEm": "2027-01-01",
+            "provisorio": "templates/calendario.html e calendario-lista.html"
+          }
+        ],
+        "status": "aberta",
+        "criadaEm": "2027-01-01",
+        "atualizadaEm": "2027-01-01",
+        "release": null,
+        "score": {
+          "projetos": 1,
+          "importancia": 4,
+          "relevancia": 3,
+          "usos": 1,
+          "prioridade": 12
+        },
+        "especificacao": "# Calendário de mês com itens\n\n> Demanda `calendario-de-mes` · tipo: componente · status: aberta\n\n## Propósito\nMostrar o que acontece em cada dia do mês. O catálogo não tem calendário com itens.\n\n## Anatomia\n1. Cabeçalho: mês anterior, próximo, \"Hoje\" e nome do mês.\n2. Grade de sete colunas com o número do dia, até três itens e \"mais N\".\n3. No celular, lista agrupada por dia, sem os dias vazios.\n\n## API proposta\n| Prop | Tipo | Obrigatória | Padrão | Descrição |\n| --- | --- | --- | --- | --- |\n| month | string (AAAA-MM) | sim | — | Mês exibido. |\n| items | { id: string; date: string; time?: string; label: string; status?: string; href?: string }[] | sim | — | Itens do mês. |\n| onMonthChange | (month: string) => void | sim | — | Troca de mês. |\n| weekStartsOn | 0 \\| 1 | não | 1 | Primeiro dia da semana. |\n| maxPerDay | number | não | 3 | Itens visíveis por dia na grade. |\n| labels | objeto de textos | não | português | Textos dos botões e do estado vazio. |\n\n## Variantes\n`grade` e `lista`. A troca é pela largura do contêiner, e a pessoa pode escolher lista em tela larga.\n\n## Estados\nnormal, hoje, dia de outro mês, carregando, mês vazio e erro. A situação do item tem texto, não só cor.\n\n## Tokens\n| Parte | Propriedade | Token |\n| --- | --- | --- |\n| grade | border-color | color.border.subtle |\n| hoje | background / color | color.identity.subtle / color.identity.primary |\n| item | background | color.background.raised |\n| célula | padding | space.200 |\n\n## Acessibilidade\nTabela com nome do mês e cabeçalho por dia da semana. Cada item é link ou botão com data, hora e título no nome. Trocar de mês anuncia o novo mês. Alvo ≥ 44px na lista.\n\n## Responsividade, RTL, tema e densidade\nLista em contêiner estreito, sem rolagem horizontal em 320px. Setas do mês invertem em RTL. dark/light/contrast pelos semânticos.\n\n## Microcopy\n\"Mês anterior\", \"Próximo mês\", \"Hoje\", \"mais N\", \"Nada neste mês\".\n\n## Casos de uso por projeto\n| Projeto | Rota | Uso | Implementação provisória |\n| --- | --- | --- | --- |\n| reelpost | /painel/calendario | 1 | `templates/calendario.html` e `calendario-lista.html` |\n\n## Alternativas avaliadas\n`DataTable` com coluna de data: perde a visão dos dias vazios e da concentração de itens.\n\n## Critérios de aceite\n- [ ] Componente React e classes CSS com tokens.\n- [ ] Story, documentação em `docs/LIBRARY.md` e contrato no MCP `inteiro_get_component`.\n- [ ] Testes de teclado, axe e revisão visual nos temas e densidades.\n- [ ] Projetos de origem avisados para trocar a implementação provisória.\n"
       }
     ]
   },

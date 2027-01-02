@@ -50,6 +50,7 @@
 - `@inteiro/react` ganha `Reading` e `confidenceFrom`, e o `DashboardTemplate` aceita `mechanismLabel`, para o gatilho em outro idioma.
 - Os agentes recebem as oito leis, o manifesto e as práticas nas diretrizes, e `@inteiro/motion` exporta `tracoAtual`, que traduz o nome antigo do traço.
 - O `DashboardTemplate` aceita `chartTitle` e `chartLabels`, para o gráfico em outro idioma.
+- Demandas dos projetos atualizadas pelo levantamento de 01/01/2027: duas novas (navegação em dois níveis e calendário de mês) e quatro com mais projetos (casca com barra lateral, lista de descrição, campo de senha e seletor de arquivo).
 
 ## 2.5.1 — 2026-12-29
 
