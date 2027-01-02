@@ -3,15 +3,35 @@
 ## Unreleased
 
 ### Mudanças de negócio
-- Novo estilo de vídeo em todo o kit: seis cenários com luz, letra que se lê no celular, quinze objetos principais refeitos e pessoas para contar a história.
+
+- Nova casca para sistemas, pronta para usar: barra lateral com grupos, espaço de trabalho, ação principal e conta. No celular, ela vira um menu que abre por cima da página.
+- Navegação em dois níveis: abas para trocar de página e um seletor menor para trocar a vista, com aparências diferentes.
+- Campo para escolher arquivo, um ou vários, com o nome do que foi escolhido.
+- Calendário de mês com itens por dia, situação em texto e avisos de carregando, mês vazio e falha.
+- Campo para a pessoa escolher o tema: igual ao aparelho, claro ou escuro.
+
+### Mudanças de experiência
+
+- Em tela média, a barra lateral pode mostrar só os ícones. O nome de cada item continua no leitor de tela.
+- Quando as abas não cabem, as que sobram vão para “Mais”, e a atual continua à vista.
+- No celular, o calendário vira uma lista por dia, sem os dias vazios.
+- Os exemplos de início passam a seguir o tema do aparelho, em vez de fixar o escuro.
+
+### Mudanças técnicas
+
+- React: novos `SystemShell`, `SectionNav`, `FileField`, `MonthCalendar` e `ThemeChoice`. Nenhuma peça existente muda de API.
+- `inteiro.js` não mexe mais no menu de uma casca montada pelo React.
+- Documentação, exemplos e skills usam `data-in-theme="auto"` no modelo inicial. Quem já fixou um tema não muda.
+- Página de prova no Storybook (Biblioteca/Sistema) e testes de navegador das peças novas nos quatro temas, nas duas densidades e em 320 px.
+- Com as peças de sistema, os limites de tamanho sobem de novo, em bytes comprimidos: `components.css` passa de 9.500 para 11.500, e o pacote React, de 17.000 para 23.000.
+
+## 3.1.0 — 2027-01-01
+
+### Mudanças de negócio
 - O elenco dos vídeos foi redesenhado e passa a ter vinte pessoas, de criança a idoso, com corpos, cabelos e roupas diferentes. Qualquer uma pode vestir onze roupas, na cor que a cena pedir.
 - Pessoa pode segurar um de oito objetos: celular, livro, lâmpada, café, chave, moeda, lupa ou caixa.
 - As vinte pessoas do elenco também existem em 3D, com as mesmas nove expressões e onze roupas. Nos objetos 3D com gente, dá para escolher quem aparece, o rosto e a roupa.
 - Nova expressão de alegria, que passa a ser a padrão de quem acena ou comemora.
-- A cena contínua ganha gestos para dar impacto, transformar, montar, desmontar, empurrar, mergulhar, separar e cortar, e peças para dar nome a uma parte, medir, mostrar fluxo, comparar tamanhos e mostrar quantidade.
-- Objetos principais têm partes com nome: dá para apontar, tirar da frente e chegar perto de cada uma.
-- Em vídeo em pé, ficha, terminal e código aceitam até três linhas. Acima disso a cena mostra um erro que pede para dividir o conteúdo.
-- Texto que não cabe no tamanho mínimo do seu nível vira erro, em vez de letra pequena.
 - Lançar versão passa a ter aprovação: um pedido de integração leva a `develop` para a release antes de a versão existir, e a versão publicada sai sempre da `main`.
 - Um número calculado pode mostrar a conta por trás dele: a pessoa abre “Como foi calculado” e vê as parcelas, o total e o que ficou de fora.
 - Quando uma ação falha de novo, a tela diz se o que a pessoa escreveu está guardado e oferece baixar uma cópia. Com o texto em risco, a cópia vem primeiro.
@@ -25,21 +45,12 @@
 - A tela de entrar diz o que deu errado: dados que não conferem, falta de conexão, tentativas demais, sessão terminada ou erro com código para o suporte. Ela nunca diz se o e-mail tem conta.
 - A tela de entrar aceita “Manter conectado”, “Esqueci a senha”, entrada com outras contas, como Google e Microsoft, e pedido de acesso. O que não tiver destino não aparece.
 - Novas telas prontas: criar conta, esqueci a senha, criar nova senha e digitar o código de verificação.
-- Nova casca para sistemas, pronta para usar: barra lateral com grupos, espaço de trabalho, ação principal e conta. No celular, ela vira um menu que abre por cima da página.
-- Navegação em dois níveis: abas para trocar de página e um seletor menor para trocar a vista, com aparências diferentes.
-- Campo para escolher arquivo, um ou vários, com o nome do que foi escolhido.
-- Calendário de mês com itens por dia, situação em texto e avisos de carregando, mês vazio e falha.
-- Campo para a pessoa escolher o tema: igual ao aparelho, claro ou escuro.
 
 ### Mudanças de experiência
-- O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
-- Nenhum quadro fica congelado: sem gesto, a câmera ainda se move de leve.
-- Legenda de impacto para vídeo em pé, palavra a palavra, com destaque de cor.
 - Pessoas em cor chapada, sem contorno: a luz corta cada uma em duas metades, as roupas têm cor apagada e o violeta fica só na costura e em detalhes.
 - As pessoas dos objetos 3D deixam de ser bonecos brilhantes e passam a ter a mesma aparência do desenho, de frente, de lado e de costas. O castor não muda.
 - Documentação ganha a página Personagens, com quem são, as expressões, os gestos e as roupas. Os níveis de texto ficam em Tipografia cinética; cenários, gestos da cena e objetos principais, em Catálogo de cena.
 - No diálogo em pé, a fala não encosta mais nas pessoas. O livro fechado aparece de frente, com o título legível.
-- Novo exemplo completo: um short que explica por que a placa de vídeo esquenta.
 - Na documentação, a página de feedback mostra a primeira e a segunda falha de verdade, e a borda da falha passa de violeta para vermelha.
 - No kit de vídeo, o traço “inteiro” passa a se chamar “castor”. O desenho é o mesmo, e vídeos feitos com o nome antigo continuam iguais.
 - A página de princípios mostra um exemplo de desfazer que funciona.
@@ -58,22 +69,12 @@
 - Depois de uma falha ao entrar, o e-mail continua preenchido. A senha só é limpa quando os dados não conferem.
 - O código de verificação usa um campo só: dá para colar, com ou sem espaço, ou aceitar a sugestão do celular.
 - Em tela larga, botão empilhado com outros elementos não se estica mais. No celular, continua ocupando a linha.
-- Em tela média, a barra lateral pode mostrar só os ícones. O nome de cada item continua no leitor de tela.
-- Quando as abas não cabem, as que sobram vão para “Mais”, e a atual continua à vista.
-- No celular, o calendário vira uma lista por dia, sem os dias vazios.
-- Os exemplos de início passam a seguir o tema do aparelho, em vez de fixar o escuro.
 
 ### Mudanças técnicas
-- Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
-- Cores dos objetos saem de uma paleta única, derivada dos tokens; teste reprova cor escrita à mão nas peças de vídeo.
-- Catálogo de objetos informa `detalhe` (`completo` ou `simples`) e `partes`; o MCP descreve os gestos e as peças novas pela intenção da frase.
-- O traço padrão dos objetos passa a ser `estudio`; o anterior, `liso`, atende também por `contorno`. Nenhum id de peça mudou.
 - As cores das pessoas ficam em `recorte`, na paleta do kit. Um teste garante que a sombra não some em fundo escuro.
 - Pessoas dos objetos 2D usam a cabeça do próprio elenco, e as 3D seguem o mesmo cabelo, pele e roupa. As peças de personagem ganham a variável `traje`.
 - `objetos/gente-3d.js` dá volume às pinturas do elenco, no traço `estudio`; os outros traços seguem com o boneco anterior. O catálogo marca com `pessoas` os itens que aceitam `quem`, `expressao` e `traje`, e o MCP recusa essas opções nos demais.
 - No MCP, a lista de scripts de uma cena inclui `inteiro-cenarios.js`, sem o qual `cenario` dava erro, e o limite informado da câmera passa de 2 para 4 vezes, o valor real.
-- Transformar um elemento no instante em que outro gesto começava podia entrar em laço; a posição é lida antes do gesto.
-- Testes de contraste, destaque do objeto, quadro sem repetição e renderização idêntica. Script `motion:fotos` refaz as fotos da documentação.
 - Automação de versão no GitHub Actions passa ao fluxo com aprovação, com fechamento automático do changelog e branches `ajuste/` e `retorno/`.
 - `@inteiro/react` ganha `Mechanism`, e cada item de `metrics` do `DashboardTemplate` aceita `mechanism`, opcional. Quem já usa o painel não muda nada.
 - `@inteiro/react` ganha `Failure`. Durante a nova tentativa, o botão usa `aria-disabled`, para não perder o foco do teclado.
@@ -89,11 +90,30 @@
 - Telas de acesso no Storybook (Biblioteca/Acesso), com testes de navegador do fio, das falhas, do foco, do preenchimento automático e de 320 px com teclado aberto.
 - Página de prova no Storybook (Biblioteca/Garantias) e testes de navegador que medem alinhamento, espaçamento, contraste, área de toque e rolagem nos quatro temas e nas duas densidades.
 - Limites de tamanho, em bytes comprimidos: `components.css` passa de 8.000 para 9.500, e o pacote React, de 16.000 para 17.000.
-- React: novos `SystemShell`, `SectionNav`, `FileField`, `MonthCalendar` e `ThemeChoice`. Nenhuma peça existente muda de API.
-- `inteiro.js` não mexe mais no menu de uma casca montada pelo React.
-- Documentação, exemplos e skills usam `data-in-theme="auto"` no modelo inicial. Quem já fixou um tema não muda.
-- Página de prova no Storybook (Biblioteca/Sistema) e testes de navegador das peças novas nos quatro temas, nas duas densidades e em 320 px.
-- Com as peças de sistema, os limites de tamanho sobem de novo, em bytes comprimidos: `components.css` passa de 9.500 para 11.500, e o pacote React, de 17.000 para 23.000.
+
+## 3.0.0 — 2027-01-01
+
+### Mudanças de negócio
+- Novo estilo de vídeo em todo o kit: seis cenários com luz, letra que se lê no celular, quinze objetos principais refeitos e um elenco de seis pessoas.
+- A cena contínua ganha gestos para dar impacto, transformar, montar, desmontar, empurrar, mergulhar, separar e cortar, e peças para dar nome a uma parte, medir, mostrar fluxo, comparar tamanhos e mostrar quantidade.
+- Objetos principais têm partes com nome: dá para apontar, tirar da frente e chegar perto de cada uma.
+- Em vídeo em pé, ficha, terminal e código aceitam até três linhas. Acima disso a cena mostra um erro que pede para dividir o conteúdo.
+- Texto que não cabe no tamanho mínimo do seu nível vira erro, em vez de letra pequena.
+
+### Mudanças de experiência
+- O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
+- Nenhum quadro fica congelado: sem gesto, a câmera ainda se move de leve.
+- Legenda de impacto para vídeo em pé, palavra a palavra, com destaque de cor.
+- Documentação ganha a página Estilo de vídeo, com os níveis de texto, os cenários, cada gesto em cinco quadros, os modelos e o elenco.
+- Novo exemplo completo: um short que explica por que a placa de vídeo esquenta.
+
+### Mudanças técnicas
+- Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
+- Cores dos objetos saem de uma paleta única, derivada dos tokens; teste reprova cor escrita à mão nas peças de vídeo.
+- Catálogo de objetos informa `detalhe` (`completo` ou `simples`) e `partes`; o MCP descreve os gestos e as peças novas pela intenção da frase.
+- O traço padrão dos objetos passa a ser `estudio`; o anterior, `liso`, atende também por `contorno`. Nenhum id de peça mudou.
+- Transformar um elemento no instante em que outro gesto começava podia entrar em laço; a posição é lida antes do gesto.
+- Testes de contraste, destaque do objeto, quadro sem repetição e renderização idêntica. Script `motion:fotos` refaz as fotos da documentação.
 
 ## 2.5.1 — 2026-12-29
 
@@ -423,15 +443,18 @@ Anunciada como release candidate com todos os pacotes numa única versão. Não 
 # 1.2.0 — 2026-10-18
 
 ## Added
+
 - Biblioteca React com formulários, navegação, overlays, feedback, dados e templates; contrato consultável no MCP.
 - Fonte JSON única; 22 tokens de extensão; exportação Figma/Tokens Studio e plugin local de variáveis.
 - Storybook, axe, testes de teclado/navegador, orçamento de bundle, CI e Jenkinsfile.
 - Guias de biblioteca, governança, implantação e rastreabilidade das recomendações.
 
 ## Fixed
+
 - Tema automático passa a aplicar todos os valores light, inclusive em providers aninhados.
 - Pacote React incluído em typecheck e distribuído como ESM com declarações.
 
 ## Migration
+
 - Catálogo de tokens 1.1.0: editar `source/catalog.json`; exports anteriores preservados. Pacotes IDS 1.2.0.
 - React exige build antes de consumir pelo workspace ou tarball. Consulte `docs/LIBRARY.md`.
