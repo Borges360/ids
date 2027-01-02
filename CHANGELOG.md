@@ -79,7 +79,7 @@
 - `LoginTemplate` usa `in-access` no lugar de `in-login` com `Card`, e o aviso de falha separa título e texto. A classe `in-login` continua na folha de estilos. Quem seleciona essas classes em teste ou estilo próprio precisa ajustar.
 - Telas de acesso no Storybook (Biblioteca/Acesso), com testes de navegador do fio, das falhas, do foco, do preenchimento automático e de 320 px com teclado aberto.
 - Página de prova no Storybook (Biblioteca/Garantias) e testes de navegador que medem alinhamento, espaçamento, contraste, área de toque e rolagem nos quatro temas e nas duas densidades.
-- Limite de tamanho de `components.css` passa de 8.000 para 9.000 bytes comprimidos.
+- Limites de tamanho, em bytes comprimidos: `components.css` passa de 8.000 para 9.500, e o pacote React, de 16.000 para 17.000.
 
 ## 2.5.1 — 2026-12-29
 
