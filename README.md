@@ -92,7 +92,7 @@ Para um agente instalar o harness a partir deste monorepo, o contrato está em [
 ```
 
 ```html
-<html data-in-theme="dark" data-in-density="focus">
+<html data-in-theme="auto" data-in-density="focus">
   <button class="in-button in-button--primary">Salvar rascunho</button>
   <button class="in-button in-button--commit">Publicar</button>
 </html>

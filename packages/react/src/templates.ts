@@ -1,9 +1,4 @@
-import {
-  createElement as h,
-  createContext,
-  useContext,
-  type ReactNode,
-} from "react";
+import { createElement as h, useContext, type ReactNode } from "react";
 import {
   Alert,
   Button,
@@ -16,8 +11,8 @@ import {
   type NavItem,
 } from "./components.ts";
 import { type MechanismRow } from "./identity.ts";
+import { ShellContext } from "./shared.ts";
 
-const ShellContext = createContext(false);
 export function PageTemplate({
   title,
   description,

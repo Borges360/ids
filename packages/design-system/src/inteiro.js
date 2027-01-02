@@ -280,6 +280,11 @@
   };
 
   /* ---- Menu do sistema ---- */
+  /* A casca do React cuida do próprio menu. */
+  const openMenu = () =>
+    [...document.querySelectorAll('.in-system[data-in-menu="open"]')].find(
+      (system) => !reactOwned(system),
+    );
   const setMenu = (system, open, toggle) => {
     const sidebar = system.querySelector(".in-system__sidebar");
     const work = system.querySelector(".in-system__work");
@@ -334,7 +339,7 @@
       if (system) setMenu(system, system.dataset.inMenu !== "open", menu);
       return;
     }
-    const open = document.querySelector('.in-system[data-in-menu="open"]');
+    const open = openMenu();
     if (
       open &&
       (!target.closest(".in-system__sidebar") ||
@@ -352,7 +357,7 @@
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;
-    const open = document.querySelector('.in-system[data-in-menu="open"]');
+    const open = openMenu();
     if (open) setMenu(open, false);
   });
   document.addEventListener("change", (event) => {

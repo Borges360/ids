@@ -17,9 +17,9 @@ Prioridade = projetos distintos × maior importância × média de relevância. 
 | 7 | [Rótulo de contexto (eyebrow)](./rotulo-de-contexto/especificacao.md) | componente | planejada | 30 | 3 | 2 | 5 | 46 | revisor, saude-financeira, lume |
 | 8 | [Normalização de Button e da tabela rolável](./normalizacao-botao-e-tabela/especificacao.md) | variante | planejada | 30 | 2 | 3 | 5 | 6 | saude-financeira, lume |
 | 9 | [Cartão de escolha (radio/checkbox em cartão)](./cartao-de-escolha/especificacao.md) | variante | planejada | 16 | 1 | 4 | 4 | 7 | revisor |
-| 10 | [Navegação em dois níveis dentro da página](./navegacao-em-dois-niveis/especificacao.md) | variante | aberta | 16 | 1 | 4 | 4 | 3 | trader |
+| 10 | [Navegação em dois níveis dentro da página](./navegacao-em-dois-niveis/especificacao.md) | variante | planejada | 16 | 1 | 4 | 4 | 3 | trader |
 | 11 | [Barra de ações em lote](./barra-de-acoes-em-lote/especificacao.md) | componente | planejada | 12 | 1 | 3 | 4 | 1 | saude-financeira |
-| 12 | [Calendário de mês com itens](./calendario-de-mes/especificacao.md) | componente | aberta | 12 | 1 | 4 | 3 | 1 | reelpost |
+| 12 | [Calendário de mês com itens](./calendario-de-mes/especificacao.md) | componente | planejada | 12 | 1 | 4 | 3 | 1 | reelpost |
 
 ## Implementadas e recusadas
 

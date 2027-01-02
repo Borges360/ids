@@ -116,7 +116,7 @@ Skills relacionadas: inteiro-interface, inteiro-audit, inteiro-migrate, inteiro-
       name: "inteiro-interface",
       description: "Criar uma interface nova seguindo INTEIRO (layout, densidade, vozes, ações).",
       body: `Crie a interface com:
-- data-in-theme dark|light e data-in-density calm|focus
+- data-in-theme auto (segue o aparelho), dark ou light, e data-in-density calm|focus
 - Recursive nas quatro vozes
 - Hierarquia tipográfica da escala type.*
 - Espaço da escala space.*

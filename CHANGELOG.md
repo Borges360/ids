@@ -25,6 +25,11 @@
 - A tela de entrar diz o que deu errado: dados que não conferem, falta de conexão, tentativas demais, sessão terminada ou erro com código para o suporte. Ela nunca diz se o e-mail tem conta.
 - A tela de entrar aceita “Manter conectado”, “Esqueci a senha”, entrada com outras contas, como Google e Microsoft, e pedido de acesso. O que não tiver destino não aparece.
 - Novas telas prontas: criar conta, esqueci a senha, criar nova senha e digitar o código de verificação.
+- Nova casca para sistemas, pronta para usar: barra lateral com grupos, espaço de trabalho, ação principal e conta. No celular, ela vira um menu que abre por cima da página.
+- Navegação em dois níveis: abas para trocar de página e um seletor menor para trocar a vista, com aparências diferentes.
+- Campo para escolher arquivo, um ou vários, com o nome do que foi escolhido.
+- Calendário de mês com itens por dia, situação em texto e avisos de carregando, mês vazio e falha.
+- Campo para a pessoa escolher o tema: igual ao aparelho, claro ou escuro.
 
 ### Mudanças de experiência
 - O menor texto de vídeo passa de 28 px para 34 px deitado e 40 px em pé, e o texto principal ficou bem maior.
@@ -53,6 +58,10 @@
 - Depois de uma falha ao entrar, o e-mail continua preenchido. A senha só é limpa quando os dados não conferem.
 - O código de verificação usa um campo só: dá para colar, com ou sem espaço, ou aceitar a sugestão do celular.
 - Em tela larga, botão empilhado com outros elementos não se estica mais. No celular, continua ocupando a linha.
+- Em tela média, a barra lateral pode mostrar só os ícones. O nome de cada item continua no leitor de tela.
+- Quando as abas não cabem, as que sobram vão para “Mais”, e a atual continua à vista.
+- No celular, o calendário vira uma lista por dia, sem os dias vazios.
+- Os exemplos de início passam a seguir o tema do aparelho, em vez de fixar o escuro.
 
 ### Mudanças técnicas
 - Configuração do Cursor e do Codex removida; o repositório atende só o Claude Code e o Pi.
@@ -80,6 +89,10 @@
 - Telas de acesso no Storybook (Biblioteca/Acesso), com testes de navegador do fio, das falhas, do foco, do preenchimento automático e de 320 px com teclado aberto.
 - Página de prova no Storybook (Biblioteca/Garantias) e testes de navegador que medem alinhamento, espaçamento, contraste, área de toque e rolagem nos quatro temas e nas duas densidades.
 - Limites de tamanho, em bytes comprimidos: `components.css` passa de 8.000 para 9.500, e o pacote React, de 16.000 para 17.000.
+- React: novos `SystemShell`, `SectionNav`, `FileField`, `MonthCalendar` e `ThemeChoice`. Nenhuma peça existente muda de API.
+- `inteiro.js` não mexe mais no menu de uma casca montada pelo React.
+- Documentação, exemplos e skills usam `data-in-theme="auto"` no modelo inicial. Quem já fixou um tema não muda.
+- Página de prova no Storybook (Biblioteca/Sistema) e testes de navegador das peças novas nos quatro temas, nas duas densidades e em 320 px.
 
 ## 2.5.1 — 2026-12-29
 

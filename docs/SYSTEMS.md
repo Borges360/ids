@@ -35,7 +35,7 @@ A pasta recebe `tokens.css`, `components.css`, `fonts.css`, `fonts/`, `theme.js`
 <button class="in-button in-button--ghost in-theme-toggle" type="button" data-in-theme-toggle>Tema escuro</button>
 ```
 
-A escolha fica salva em `inteiro.theme`. Para manter a chave que o sistema já usa: `<html data-in-theme-key="minha.chave">`. Para oferecer as cinco opções, use `<select data-in-theme-choice>` com `auto`, `light`, `dark`, `contrast-light` e `contrast-dark`. Em React: `ThemeToggle`.
+A escolha fica salva em `inteiro.theme`. Para manter a chave que o sistema já usa: `<html data-in-theme-key="minha.chave">`. Para oferecer as cinco opções, use `<select data-in-theme-choice>` com `auto`, `light`, `dark`, `contrast-light` e `contrast-dark`. Em React: `ThemeChoice` para escolher, com “Igual ao aparelho” como padrão, e `ThemeToggle` para alternar.
 
 ## Tabelas
 
@@ -74,7 +74,11 @@ O servidor calcula as posições; as fórmulas e o arquivo de casos estão em [G
 
 | Peça | Classe |
 | --- | --- |
-| Casca com menu lateral e gaveta no celular | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
+| Casca em React | `SystemShell`, com grupos, contexto, conta e barra só de ícones |
+| Navegação em dois níveis | `SectionNav`, com `level={1}` para a página e `level={2}` para a vista |
+| Arquivo | `FileField` |
+| Calendário de mês | `MonthCalendar` |
+| Casca com menu lateral e gaveta no celular, em HTML | `in-system`, `in-system__sidebar`, `in-system__topbar`, `in-system__page`, `data-in-menu-toggle` |
 | Navegação | `in-nav-group`, `in-nav-item` com `aria-current="page"` |
 | Título da página e do painel | `in-page-head`, `in-panel-head`, `in-eyebrow` |
 | Indicadores em React | `Kpi`; só um por tela com `emphasis` |
@@ -88,6 +92,28 @@ O servidor calcula as posições; as fórmulas e o arquivo de casos estão em [G
 | Pares rótulo e valor | `in-dl`, `in-dl--metrics` |
 | Seleção e ações em lote | `data-in-select-all="<id da barra>"`, `in-bulk-bar`, `data-in-select-count` |
 | Entrada suave do conteúdo | `in-enter` |
+
+## Casca, seções e calendário em React
+
+```tsx
+<SystemShell
+  brand="Usina"
+  brandMark={<Logo />}
+  context={{ label: "Canal", title: "Ciência em casa" }}
+  groups={[{ label: "Trabalho", items: [{ href: "/filas", label: "Filas", icon: <IconeFila />, current: true }] }]}
+  account={{ name: "Marina Alves", detail: "Editora", action: <Button variant="ghost" size="sm">Sair</Button> }}
+  pageContext={{ area: "Trabalho", title: "Filas" }}
+  rail
+>
+  <PageTemplate title="Filas">…</PageTemplate>
+</SystemShell>
+```
+
+- **Celular:** a barra vira gaveta. Ela fecha com Escape, com toque fora, ao escolher um item ou no botão “Fechar menu”, e o foco volta para onde estava.
+- **Barra só de ícones:** `rail` vale entre 768 e 1279 px e exige ícone em todos os itens e na ação principal. Se faltar um, a barra continua com os nomes. O nome de cada item segue no leitor de tela.
+- **Seções:** `SectionNav` com `href` é navegação; sem `href`, são abas, e o produto mostra o conteúdo no elemento de `controls`. No nível 1, o que não cabe vai para “Mais”, e a seção atual sempre aparece. O nível 2 rola para o lado.
+- **Arquivo:** `FileField` é o campo nativo com outra aparência. Ele escolhe o arquivo; enviar, mostrar o progresso e retomar são do produto.
+- **Calendário:** em espaço estreito, a grade vira lista por dia. A situação de cada item é texto, não só cor. `date` é AAAA-MM-DD e `time` já vem no formato da tela.
 
 ## Entrar, criar conta e recuperar a senha
 

@@ -1,6 +1,6 @@
 # Calendário de mês com itens
 
-> Demanda `calendario-de-mes` · tipo: componente · status: aberta
+> Demanda `calendario-de-mes` · tipo: componente · status: planejada
 
 ## Propósito
 Mostrar o que acontece em cada dia do mês. O catálogo não tem calendário com itens.
@@ -18,6 +18,11 @@ Mostrar o que acontece em cada dia do mês. O catálogo não tem calendário com
 | onMonthChange | (month: string) => void | sim | — | Troca de mês. |
 | weekStartsOn | 0 \| 1 | não | 1 | Primeiro dia da semana. |
 | maxPerDay | number | não | 3 | Itens visíveis por dia na grade. |
+| onOpen | (item) => void | não | — | Item sem `href` vira botão. |
+| status | ready \| loading \| failed | não | ready | Situação dos dados. |
+| onRetry | () => void | não | — | Nova tentativa depois da falha. |
+| locale | string | não | pt-BR | Idioma de mês e dia. |
+| today | string (AAAA-MM-DD) | não | data do aparelho | Dia marcado como hoje. |
 | labels | objeto de textos | não | português | Textos dos botões e do estado vazio. |
 
 ## Variantes

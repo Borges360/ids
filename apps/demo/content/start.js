@@ -42,7 +42,7 @@ npm install ../IDS/artifacts/inteiro-tokens-*.tgz`)}
           ${code("ts", `import { tokens } from "@inteiro/tokens";`)}
           ${code("css", `@import "@inteiro/tokens/css";
 @import "@inteiro/design-system/css/components";`)}
-          ${code("html", `<html data-in-theme="dark" data-in-density="focus">
+          ${code("html", `<html data-in-theme="auto" data-in-density="focus">
   <button class="in-button in-button--primary" type="button">Salvar rascunho</button>
   <button class="in-button in-button--commit" type="button">Publicar</button>
 </html>`)}
@@ -69,7 +69,7 @@ npx inteiro agents install cursor --yes`)}
 
 export function App() {
   return (
-    <InteiroProvider appearance="dark" density="focus">
+    <InteiroProvider appearance="auto" density="focus">
       <Screen />
     </InteiroProvider>
   );
@@ -93,7 +93,7 @@ export function App() {
         title: "Primeira interface",
         html: `
           <ol>
-            <li>Defina <code>data-in-theme="dark"</code> e <code>data-in-density="focus"</code>. Use <code>calm</code> se a página for editorial.</li>
+            <li>Defina <code>data-in-theme="auto"</code>, que segue o aparelho, e <code>data-in-density="focus"</code>. Use <code>calm</code> se a página for editorial.</li>
             <li>Um botão primary por contexto.</li>
             <li>Commit apenas para publicar, fazer deploy ou aplicar uma mudança externa.</li>
             <li>Costura só se a informação muda a interpretação.</li>

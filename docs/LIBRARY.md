@@ -243,6 +243,48 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## FileField
+
+Categoria: forms.
+
+```tsx
+import { FileField } from "@inteiro/react";
+<FileField label="Planilha" accept=".csv,.xlsx" helpText="Até 20 MB." onChange={setFiles} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| label | sim | `string` |
+| error | não | `string \| undefined` |
+| helpText | não | `string \| undefined` |
+| onChange | não | `((files: File[]) => void) \| undefined` |
+| labels | não | `Partial<{ choose: string; chooseMany: string; empty: string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## ThemeChoice
+
+Categoria: forms.
+
+```tsx
+import { ThemeChoice } from "@inteiro/react";
+<ThemeChoice />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| error | não | `string \| undefined` |
+| helpText | não | `string \| undefined` |
+| label | não | `string \| undefined` |
+| contrast | não | `boolean \| undefined` |
+| labels | não | `Partial<{ auto: string; light: string; dark: string; "contrast-light": string; "contrast-dark": string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## DatePicker
 
 Categoria: forms.
@@ -882,6 +924,29 @@ Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e supor
 
 Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
 
+## SectionNav
+
+Categoria: navigation.
+
+```tsx
+import { SectionNav } from "@inteiro/react";
+<SectionNav label="Seções de Dados" current="fontes" items={[{id:"visao",label:"Visão geral",href:"/dados"},{id:"fontes",label:"Fontes",href:"/dados/fontes"}]} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| items | sim | `SectionItem[]` |
+| current | sim | `string` |
+| level | não | `1 \| 2 \| undefined` |
+| label | sim | `string` |
+| onChange | não | `((id: string) => void) \| undefined` |
+| controls | não | `string \| undefined` |
+| moreLabel | não | `string \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
 ## Breadcrumbs
 
 Categoria: navigation.
@@ -1038,6 +1103,33 @@ import { DataTable } from "@inteiro/react";
 | failureCause | não | `string \| undefined` |
 | onRetry | não | `(() => void) \| undefined` |
 | labels | não | `Partial<{ selectAll: string; bulkActions: string; selectRow: (name: string) => string; selected: (n: number) => ReactNode; clearSelection: string; noMatch: (query: string) => string; clearSearch: string; loading: string; failed: string; retry: string; }> \| undefined` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest, hover, focus-visible, disabled, error, loading.
+
+## MonthCalendar
+
+Categoria: data.
+
+```tsx
+import { MonthCalendar } from "@inteiro/react";
+<MonthCalendar month="2027-01" onMonthChange={setMonth} items={[{id:"1",date:"2027-01-12",time:"18:00",label:"Vídeo novo",status:"Agendado",href:"/videos/1"}]} />
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| month | sim | `string` |
+| items | sim | `CalendarItem[]` |
+| onMonthChange | sim | `(month: string) => void` |
+| onOpen | não | `((item: CalendarItem) => void) \| undefined` |
+| weekStartsOn | não | `0 \| 1 \| undefined` |
+| maxPerDay | não | `number \| undefined` |
+| status | não | `"loading" \| "ready" \| "failed" \| undefined` |
+| onRetry | não | `(() => void) \| undefined` |
+| locale | não | `string \| undefined` |
+| today | não | `string \| undefined` |
+| labels | não | `Partial<{ previous: string; next: string; today: string; more: (count: number) => string; less: string; empty: string; list: string; grid: string; loading: string; failed: string; }> \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
@@ -1555,6 +1647,35 @@ import { AppShell } from "@inteiro/react";
 | children | sim | `ReactNode` |
 | title | sim | `string` |
 | footer | não | `ReactNode` |
+
+Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
+
+Estados aplicáveis à categoria: rest.
+
+## SystemShell
+
+Categoria: templates.
+
+```tsx
+import { SystemShell } from "@inteiro/react";
+<SystemShell brand="Usina" pageContext={{area:"Trabalho",title:"Filas"}} groups={[{label:"Trabalho",items:[{href:"/filas",label:"Filas",current:true}]}]}><PageTemplate title="Filas">Conteúdo</PageTemplate></SystemShell>
+```
+
+| Prop | Obrigatória | Tipo |
+|---|---|---|
+| brand | sim | `string` |
+| brandMark | não | `ReactNode` |
+| brandHref | não | `string \| undefined` |
+| context | não | `{ label: string; title: string; detail?: string \| undefined; } \| undefined` |
+| primaryAction | não | `SystemAction \| undefined` |
+| groups | sim | `SystemNavGroup[]` |
+| notice | não | `ReactNode` |
+| account | não | `{ name: string; detail?: string \| undefined; avatarSrc?: string \| undefined; action?: ReactNode; } \| undefined` |
+| pageContext | sim | `{ area?: string \| undefined; title: string; }` |
+| actions | não | `ReactNode` |
+| rail | não | `boolean \| undefined` |
+| children | sim | `ReactNode` |
+| labels | não | `Partial<{ open: string; close: string; skip: string; navigation: string; }> \| undefined` |
 
 Usar nome acessível e HTML semântico. Foco visível, textos dinâmicos e suporte a dir="rtl".
 
