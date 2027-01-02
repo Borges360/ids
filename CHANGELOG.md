@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+### Mudanças de negócio
+
+- Nova casca para sistemas, pronta para usar: barra lateral com grupos, espaço de trabalho, ação principal e conta. No celular, ela vira um menu que abre por cima da página.
+- Navegação em dois níveis: abas para trocar de página e um seletor menor para trocar a vista, com aparências diferentes.
+- Campo para escolher arquivo, um ou vários, com o nome do que foi escolhido.
+- Calendário de mês com itens por dia, situação em texto e avisos de carregando, mês vazio e falha.
+- Campo para a pessoa escolher o tema: igual ao aparelho, claro ou escuro.
+
+### Mudanças de experiência
+
+- Em tela média, a barra lateral pode mostrar só os ícones. O nome de cada item continua no leitor de tela.
+- Quando as abas não cabem, as que sobram vão para “Mais”, e a atual continua à vista.
+- No celular, o calendário vira uma lista por dia, sem os dias vazios.
+- Os exemplos de início passam a seguir o tema do aparelho, em vez de fixar o escuro.
+
+### Mudanças técnicas
+
+- React: novos `SystemShell`, `SectionNav`, `FileField`, `MonthCalendar` e `ThemeChoice`. Nenhuma peça existente muda de API.
+- `inteiro.js` não mexe mais no menu de uma casca montada pelo React.
+- Documentação, exemplos e skills usam `data-in-theme="auto"` no modelo inicial. Quem já fixou um tema não muda.
+- Página de prova no Storybook (Biblioteca/Sistema) e testes de navegador das peças novas nos quatro temas, nas duas densidades e em 320 px.
+- Com as peças de sistema, os limites de tamanho sobem de novo, em bytes comprimidos: `components.css` passa de 9.500 para 11.500, e o pacote React, de 17.000 para 23.000.
+
 ## 3.1.0 — 2027-01-01
 
 ### Mudanças de negócio
@@ -420,15 +443,18 @@ Anunciada como release candidate com todos os pacotes numa única versão. Não 
 # 1.2.0 — 2026-10-18
 
 ## Added
+
 - Biblioteca React com formulários, navegação, overlays, feedback, dados e templates; contrato consultável no MCP.
 - Fonte JSON única; 22 tokens de extensão; exportação Figma/Tokens Studio e plugin local de variáveis.
 - Storybook, axe, testes de teclado/navegador, orçamento de bundle, CI e Jenkinsfile.
 - Guias de biblioteca, governança, implantação e rastreabilidade das recomendações.
 
 ## Fixed
+
 - Tema automático passa a aplicar todos os valores light, inclusive em providers aninhados.
 - Pacote React incluído em typecheck e distribuído como ESM com declarações.
 
 ## Migration
+
 - Catálogo de tokens 1.1.0: editar `source/catalog.json`; exports anteriores preservados. Pacotes IDS 1.2.0.
 - React exige build antes de consumir pelo workspace ou tarball. Consulte `docs/LIBRARY.md`.

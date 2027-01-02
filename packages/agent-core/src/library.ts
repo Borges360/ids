@@ -26,6 +26,8 @@ const groups: Record<string, string[]> = {
     "Checkbox",
     "Radio",
     "Switch",
+    "FileField",
+    "ThemeChoice",
     "DatePicker",
     "TimePicker",
     "Form",
@@ -60,12 +62,20 @@ const groups: Record<string, string[]> = {
     "Spinner",
     "Skeleton",
   ],
-  navigation: ["Navigation", "SideNav", "Breadcrumbs", "Tabs", "Pagination"],
+  navigation: [
+    "Navigation",
+    "SideNav",
+    "SectionNav",
+    "Breadcrumbs",
+    "Tabs",
+    "Pagination",
+  ],
   data: [
     "Kpi",
     "Mechanism",
     "Reading",
     "DataTable",
+    "MonthCalendar",
     "Chart",
     "DotChart",
     "StripChart",
@@ -83,6 +93,7 @@ const groups: Record<string, string[]> = {
   templates: [
     "PageTemplate",
     "AppShell",
+    "SystemShell",
     "LoginTemplate",
     "SignupTemplate",
     "ForgotPasswordTemplate",
@@ -177,6 +188,15 @@ const examples: Record<string, string> = {
   Radio: '<Radio name="density" value="focus" label="Focus" />',
   Switch: '<Switch label="Receber avisos" />',
   DatePicker: '<DatePicker label="Data" min="2026-01-01" />',
+  FileField:
+    '<FileField label="Planilha" accept=".csv,.xlsx" helpText="Até 20 MB." onChange={setFiles} />',
+  ThemeChoice: "<ThemeChoice />",
+  MonthCalendar:
+    '<MonthCalendar month="2027-01" onMonthChange={setMonth} items={[{id:"1",date:"2027-01-12",time:"18:00",label:"Vídeo novo",status:"Agendado",href:"/videos/1"}]} />',
+  SectionNav:
+    '<SectionNav label="Seções de Dados" current="fontes" items={[{id:"visao",label:"Visão geral",href:"/dados"},{id:"fontes",label:"Fontes",href:"/dados/fontes"}]} />',
+  SystemShell:
+    '<SystemShell brand="Usina" pageContext={{area:"Trabalho",title:"Filas"}} groups={[{label:"Trabalho",items:[{href:"/filas",label:"Filas",current:true}]}]}><PageTemplate title="Filas">Conteúdo</PageTemplate></SystemShell>',
   TimePicker: '<TimePicker label="Horário" />',
   Search: '<Search label="Pesquisar" />',
   Dialog:

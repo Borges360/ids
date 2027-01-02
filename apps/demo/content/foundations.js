@@ -535,12 +535,13 @@ npx inteiro tokens explain color.identity.primary`)}
         id: "temas",
         title: "Temas",
         html: `
-          ${code("html", `<html data-in-theme="dark" data-in-density="focus">`)}
+          ${code("html", `<html data-in-theme="auto" data-in-density="focus">`)}
           <div class="table-wrap">
             <table>
               <thead><tr><th>Valor</th><th>Status</th><th>Papel</th></tr></thead>
               <tbody>
-                <tr><td><code>dark</code></td><td>Implementado. Padrão.</td><td>Atmosfera primária.</td></tr>
+                <tr><td><code>auto</code></td><td>Implementado. Ponto de partida.</td><td>Segue o aparelho da pessoa.</td></tr>
+                <tr><td><code>dark</code></td><td>Implementado. Fonte.</td><td>Atmosfera primária.</td></tr>
                 <tr><td><code>light</code></td><td>Implementado. Fonte.</td><td>Mesma semântica, matéria mais clara.</td></tr>
                 <tr><td><code>contrast-dark</code></td><td>Implementado como extensão.</td><td><code>docs/THEMING.md</code> registra que o documento mestre cita high contrast sem tabela completa. O CSS aumenta contraste de texto e borda.</td></tr>
                 <tr><td><code>contrast-light</code></td><td>Implementado como extensão.</td><td>Idem, sobre o tema claro.</td></tr>

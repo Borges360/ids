@@ -14,6 +14,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import { Failure, Mechanism } from "./identity.ts";
+import { nextTab } from "./shared.ts";
 
 const cx = (...names: (string | undefined | false)[]) =>
   names.filter(Boolean).join(" ");
@@ -212,6 +213,79 @@ export function MultiSelect(props: ComponentProps<typeof Select>) {
 }
 export function Search({ label = "Pesquisar", ...props }: TextFieldProps) {
   return h(TextField, { ...props, label, type: "search" });
+}
+const FILE_LABELS = {
+  choose: "Escolher arquivo",
+  chooseMany: "Escolher arquivos",
+  empty: "Nenhum arquivo selecionado",
+};
+export function FileField({
+  label,
+  error,
+  helpText,
+  id: supplied,
+  className,
+  multiple,
+  onChange,
+  labels,
+  ...props
+}: Omit<ComponentProps<"input">, "type" | "value" | "onChange"> &
+  FieldMeta & {
+    onChange?: (files: File[]) => void;
+    labels?: Partial<typeof FILE_LABELS>;
+  }) {
+  const generated = useId();
+  const id = supplied ?? generated;
+  const text = { ...FILE_LABELS, ...labels };
+  const input = useRef<HTMLInputElement>(null);
+  const [names, setNames] = useState<string[]>([]);
+  useEffect(() => {
+    const form = input.current?.form;
+    const clear = () => setNames([]);
+    form?.addEventListener("reset", clear);
+    return () => form?.removeEventListener("reset", clear);
+  }, []);
+  return h(Field, {
+    id,
+    label,
+    ...(error ? { error } : {}),
+    ...(helpText ? { helpText } : {}),
+    children: h(
+      "div",
+      { className: cx("in-file", className) },
+      // O campo nativo cobre o botão e o texto: clique, foco, arrastar e leitor de tela são dele.
+      h("input", {
+        ...props,
+        ref: input,
+        id,
+        type: "file",
+        multiple,
+        "aria-invalid": !!error,
+        "aria-describedby":
+          [props["aria-describedby"], (error || helpText) && `${id}-message`]
+            .filter(Boolean)
+            .join(" ") || undefined,
+        onChange: (event) => {
+          const files = Array.from(event.currentTarget.files ?? []);
+          setNames(files.map((file) => file.name));
+          onChange?.(files);
+        },
+      }),
+      h(
+        "span",
+        {
+          "aria-hidden": true,
+          className: "in-button in-button--secondary in-file__button",
+        },
+        multiple ? text.chooseMany : text.choose,
+      ),
+      h(
+        "span",
+        { "aria-hidden": true, className: "in-file__names" },
+        names.join(", ") || text.empty,
+      ),
+    ),
+  });
 }
 export function DatePicker(props: TextFieldProps) {
   return h(TextField, { ...props, type: "date" });
@@ -698,33 +772,15 @@ export function Tabs({
     ? active
     : items.find((i) => !i.disabled)?.id;
   function move(event: React.KeyboardEvent<HTMLElement>, id: string) {
-    const available = items.filter((i) => !i.disabled);
-    const index = available.findIndex((i) => i.id === id);
-    const nextKey =
-      orientation === "vertical"
-        ? "ArrowDown"
-        : event.currentTarget.closest('[dir="rtl"]')
-          ? "ArrowLeft"
-          : "ArrowRight";
-    const prevKey =
-      orientation === "vertical"
-        ? "ArrowUp"
-        : nextKey === "ArrowLeft"
-          ? "ArrowRight"
-          : "ArrowLeft";
-    let next = index;
-    if (event.key === nextKey) next = (index + 1) % available.length;
-    else if (event.key === prevKey)
-      next = (index - 1 + available.length) % available.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = available.length - 1;
-    else return;
-    event.preventDefault();
-    const item = available[next];
-    if (item) {
-      setActive(item.id);
-      document.getElementById(`${uid}-tab-${item.id}`)?.focus();
-    }
+    const next = nextTab(
+      event,
+      items.filter((i) => !i.disabled).map((i) => i.id),
+      id,
+      orientation === "vertical",
+    );
+    if (!next) return;
+    setActive(next);
+    document.getElementById(`${uid}-tab-${next}`)?.focus();
   }
   return h(
     "div",

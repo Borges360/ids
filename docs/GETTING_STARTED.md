@@ -40,7 +40,7 @@ npx inteiro agents install cursor --yes
 
 ## 4. Primeira interface
 
-1. `data-in-theme="dark"` e `data-in-density="focus"` (ou `calm` se for editorial).
+1. `data-in-theme="auto"`, que segue o aparelho, e `data-in-density="focus"` (ou `calm` se for editorial).
 2. Um botão primary (violeta) por contexto.
 3. Commit (laranja) só para publicar/deploy/aplicar.
 4. Costura (`border-inline-start`) só se a informação muda interpretação.

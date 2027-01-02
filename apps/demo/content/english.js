@@ -251,7 +251,7 @@ npm test`)}<p><code>npm run build</code> generates CSS, DTCG JSON, TypeScript, S
     { id: "consumir", title: "Use tokens and CSS", html: `<p>From another project, reference the workspace or a locally generated tarball. <code>npm install @inteiro/tokens</code> is not currently available from the public registry.</p>${englishCode("bash", `npm install ../IDS/packages/tokens
 # or
 npm install ../IDS/artifacts/inteiro-tokens-*.tgz`)}${englishCode("ts", `import { tokens } from "@inteiro/tokens";`)}${englishCode("css", `@import "@inteiro/tokens/css";
-@import "@inteiro/design-system/css/components";`)}${englishCode("html", `<html data-in-theme="dark" data-in-density="focus">
+@import "@inteiro/design-system/css/components";`)}${englishCode("html", `<html data-in-theme="auto" data-in-density="focus">
   <button class="in-button in-button--primary" type="button">Save draft</button>
   <button class="in-button in-button--commit" type="button">Publish</button>
 </html>`)}` },
@@ -264,13 +264,13 @@ npx inteiro agents install cursor --yes`)}<p><code>init</code> detects React, Ne
 
 export function App() {
   return (
-    <InteiroProvider appearance="dark" density="focus">
+    <InteiroProvider appearance="auto" density="focus">
       <Screen />
     </InteiroProvider>
   );
 }`)}<p><code>appearance</code> accepts <code>dark</code>, <code>light</code>, <code>contrast-dark</code>, <code>contrast-light</code> or <code>auto</code>. The provider defaults to <code>auto</code> and <code>focus</code> density. <code>useInteiro()</code> throws outside the provider. Apply overrides as custom properties on the root element, not raw primitive hex values when the intent is semantic.</p>` },
     { id: "exemplo-minimo", title: "Minimal example", html: `<p>This page is the example: dark theme, focus density, one primary action and, when an action crosses into the world, a commit. See <a href="#/start/setup/primeira">your first interface</a> below and the <a href="#/components/button">Button</a> playground.</p><div class="in-row"><button class="in-button in-button--primary" type="button">Save draft</button><button class="in-button in-button--commit" type="button">Publish</button></div>` },
-    { id: "primeira", title: "First interface", html: `<ol><li>Set <code>data-in-theme="dark"</code> and <code>data-in-density="focus"</code>. Use <code>calm</code> for editorial pages.</li><li>Use one primary button per context.</li><li>Use commit only for publication, deployment or another external change.</li><li>Use costura only when the information changes interpretation.</li><li>Use <code>color.text.*</code> for text. Opacity does not create hierarchy in active text.</li></ol>` },
+    { id: "primeira", title: "First interface", html: `<ol><li>Set <code>data-in-theme="auto"</code>, which follows the device, and <code>data-in-density="focus"</code>. Use <code>calm</code> for editorial pages.</li><li>Use one primary button per context.</li><li>Use commit only for publication, deployment or another external change.</li><li>Use costura only when the information changes interpretation.</li><li>Use <code>color.text.*</code> for text. Opacity does not create hierarchy in active text.</li></ol>` },
     { id: "integrar", title: "Integrate into an existing application", html: `<p>Import CSS after the product reset and before local rules. Map old colors to semantic tokens instead of searching and replacing hex values. <code>docs/MIGRATION.md</code> treats <code>#8B5CF6</code> and <code>#FF9138</code> as the generic source system, not the approved palette.</p>${englishCode("bash", "npx inteiro migrate .")}` }
   ],
   "foundations/language": [
@@ -372,9 +372,10 @@ npm run test:contrast`)}<p>The contrast test measures contract pairs; it is not 
       <p>Opacity: 0, 0.08, 0.16, 0.24, 0.40, 0.56, 0.72, 0.88, 1. The dark scrim uses 0.72. Active text does not use alpha: use <code>text.secondary</code> or <code>text.tertiary</code>.</p><p>Z-index: base 0, raised 10, sticky 20, dropdown 30, overlay 40, modal 50, toast 60, command 70, debug 100. There is no 999999.</p><div class="elevation-row"><div class="elevation-sample" style="box-shadow:var(--in-elevation-0)">0</div><div class="elevation-sample" style="box-shadow:var(--in-elevation-1)">1</div><div class="elevation-sample" style="box-shadow:var(--in-elevation-2)">2</div><div class="elevation-sample" style="box-shadow:var(--in-elevation-3)">3</div></div>` }
   ],
   "foundations/themes": [
-    { id: "temas", title: "Themes", html: `${englishCode("html", `<html data-in-theme="dark" data-in-density="focus">`)}
+    { id: "temas", title: "Themes", html: `${englishCode("html", `<html data-in-theme="auto" data-in-density="focus">`)}
       <div class="table-wrap"><table><thead><tr><th>Value</th><th>Status</th><th>Role</th></tr></thead><tbody>
-      <tr><td><code>dark</code></td><td>Implemented. Default.</td><td>Primary atmosphere.</td></tr>
+      <tr><td><code>auto</code></td><td>Implemented. Starting point.</td><td>Follows the person's device.</td></tr>
+      <tr><td><code>dark</code></td><td>Implemented. Source.</td><td>Primary atmosphere.</td></tr>
       <tr><td><code>light</code></td><td>Implemented. Source.</td><td>Same semantics, lighter material.</td></tr>
       <tr><td><code>contrast-dark</code></td><td>Implemented as an extension.</td><td><code>docs/THEMING.md</code> notes that the master document mentions high contrast without a complete table. CSS increases text and border contrast.</td></tr>
       <tr><td><code>contrast-light</code></td><td>Implemented as an extension.</td><td>The same on the light theme.</td></tr>
